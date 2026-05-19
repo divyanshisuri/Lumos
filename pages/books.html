@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartKart — Books 📚</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    .books-hero {
+      background: linear-gradient(135deg, #e8f5e9, #fff9e6);
+      padding: 60px 40px 40px;
+      text-align: center;
+    }
+    .books-hero h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 12px; }
+    .books-hero p { color: var(--gray); font-size: 1.1rem; max-width: 560px; margin: 0 auto 32px; }
+
+    .filter-bar {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px;
+    }
+    .filter-btn {
+      padding: 10px 22px; border-radius: 50px; border: 2px solid var(--green-mid);
+      background: white; color: var(--green-dark); font-weight: 700; font-size: .9rem;
+      cursor: pointer; transition: all .2s; font-family: 'Nunito', sans-serif;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--green-dark); color: white; border-color: var(--green-dark);
+    }
+
+    .books-section { padding: 20px 40px 80px; max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      font-size: 1.5rem; font-weight: 900; margin-bottom: 24px;
+      display: flex; align-items: center; gap: 10px; color: var(--green-dark);
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 2px; background: var(--green-light); border-radius: 2px;
+    }
+
+    .books-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .book-card {
+      background: white; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07); transition: transform .25s, box-shadow .25s;
+      display: flex; flex-direction: column;
+    }
+    .book-card:hover { transform: translateY(-8px); box-shadow: 0 12px 32px rgba(0,0,0,0.13); }
+
+    .book-cover {
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative;
+    }
+    .book-badge {
+      position: absolute; top: 12px; right: 12px; background: var(--yellow);
+      color: #333; padding: 4px 10px; border-radius: 50px; font-size: .75rem; font-weight: 800;
+    }
+    .book-badge.new { background: #4caf50; color: white; }
+    .book-badge.popular { background: var(--orange); color: white; }
+
+    .book-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .book-subject {
+      font-size: .78rem; font-weight: 800; color: var(--green-mid);
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px;
+    }
+    .book-title { font-size: 1rem; font-weight: 900; margin-bottom: 8px; line-height: 1.35; }
+    .book-desc { font-size: .88rem; color: var(--gray); line-height: 1.55; flex: 1; margin-bottom: 16px; }
+
+    .book-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .book-price { font-size: 1.3rem; font-weight: 900; color: var(--green-dark); }
+    .book-pages { font-size: .8rem; color: var(--gray); }
+
+    .stars { color: var(--yellow); font-size: .9rem; margin-bottom: 4px; }
+
+    .book-btns { display: flex; gap: 8px; }
+    .btn-buy {
+      flex: 1; background: var(--green-dark); color: white; border: none;
+      padding: 11px; border-radius: 50px; font-weight: 700; font-size: .9rem;
+      cursor: pointer; transition: background .2s; font-family: 'Nunito', sans-serif;
+    }
+    .btn-buy:hover { background: var(--green-mid); }
+    .btn-preview {
+      background: var(--green-light); color: var(--green-dark); border: none;
+      padding: 11px 14px; border-radius: 50px; font-weight: 700; font-size: .9rem;
+      cursor: pointer; transition: background .2s; font-family: 'Nunito', sans-serif;
+    }
+    .btn-preview:hover { background: #a5d6a7; }
+
+    /* Bundle banner */
+    .bundle-banner {
+      background: linear-gradient(135deg, var(--green-dark), #1b5e20);
+      border-radius: 24px; padding: 40px; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+      margin-bottom: 60px; color: white;
+    }
+    .bundle-banner h3 { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+    .bundle-banner p { opacity: .85; max-width: 460px; line-height: 1.6; }
+    .bundle-price { text-align: center; }
+    .bundle-price .was { font-size: 1rem; opacity: .6; text-decoration: line-through; }
+    .bundle-price .now { font-size: 2.4rem; font-weight: 900; color: var(--yellow); }
+    .btn-bundle {
+      background: var(--yellow); color: #333; padding: 14px 32px;
+      border-radius: 50px; font-weight: 900; font-size: 1rem; border: none;
+      cursor: pointer; font-family: 'Nunito', sans-serif; transition: transform .2s;
+      display: inline-block; text-decoration: none; margin-top: 10px;
+    }
+    .btn-bundle:hover { transform: scale(1.05); }
+
+    /* Cart toast */
+    .toast {
+      position: fixed; bottom: 30px; right: 30px;
+      background: var(--green-dark); color: white; padding: 14px 24px;
+      border-radius: 50px; font-weight: 700; font-size: .95rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2); opacity: 0;
+      transform: translateY(20px); transition: all .35s; pointer-events: none; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .books-hero { padding: 40px 20px 30px; }
+      .books-hero h1 { font-size: 2rem; }
+      .books-section { padding: 20px 20px 60px; }
+      .bundle-banner { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="books.html" style="color:var(--green-dark)">Books</a></li>
+      <li><a href="practice.html">Practice</a></li>
+      <li><a href="progress.html">My Garden</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="#" class="btn-nav">Get Started</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="books-hero">
+    <span class="badge">📚 SmartKart Books</span>
+    <h1>Books That Actually <span class="highlight">Work</span> 🌱</h1>
+    <p>Written for Australian students. Every book links to practice questions inside the platform — so the learning never stops.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterBooks('all', this)">All Books</button>
+      <button class="filter-btn" onclick="filterBooks('naplan', this)">NAPLAN</button>
+      <button class="filter-btn" onclick="filterBooks('gate', this)">GATE / ASET</button>
+      <button class="filter-btn" onclick="filterBooks('maths', this)">Maths</button>
+      <button class="filter-btn" onclick="filterBooks('english', this)">English</button>
+      <button class="filter-btn" onclick="filterBooks('writing', this)">Writing</button>
+    </div>
+  </div>
+
+  <div class="books-section">
+
+    <!-- BUNDLE BANNER -->
+    <div class="bundle-banner">
+      <div>
+        <h3>🌟 Ultimate SmartKart Bundle</h3>
+        <p>Get every book + 365-day platform access with unlimited adaptive practice questions. The complete prep package for Australian exams.</p>
+      </div>
+      <div class="bundle-price">
+        <div class="was">Was $499</div>
+        <div class="now">$299</div>
+        <a href="#" class="btn-bundle">🛒 Get the Bundle</a>
+      </div>
+    </div>
+
+    <!-- GATE / ASET -->
+    <div class="section-title">⭐ GATE / ASET Books</div>
+    <div class="books-grid" id="booksGrid">
+
+      <div class="book-card" data-category="gate">
+        <div class="book-cover" style="background: linear-gradient(135deg,#e8f5e9,#c8e6c9)">
+          🧠
+          <span class="book-badge popular">Popular</span>
+        </div>
+        <div class="book-info">
+          <div class="book-subject">GATE / ASET</div>
+          <div class="book-title">Quantitative Reasoning Practice Pack</div>
+          <div class="stars">★★★★★</div>
+          <div class="book-desc">Master number patterns, problem solving and mathematical reasoning with 200+ practice questions and full explanations.</div>
+          <div class="book-meta">
+            <div class="book-price">$34.99</div>
+            <div class="book-pages">📄 180 pages</div>
+          </div>
+          <div class="book-btns">
+            <button class="btn-buy" onclick="addToCart('Quantitative Reasoning Pack')">🛒 Buy Now</button>
+            <button class="btn-preview" onclick="previewBook('gate-qr')">👁</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-category="gate">
+        <div class="book-cover" style="background: linear-gradient(135deg,#fff9e6,#ffe082)">
+          📖
+          <span class="book-badge new">New</span>
+        </div>
+        <div class="book-info">
+          <div class="book-subject">GATE / ASET</div>
+          <div class="book-title">Reading Comprehension Mastery</div>
+          <div class="stars">★★★★★</div>
+          <div class="book-desc">Improve speed and accuracy in comprehension with real exam-style passages, question breakdowns, and timed practice.</div>
+          <div class="book-meta">
+            <div class="book-price">$34.99</div>
+            <div class="book-pages">📄 160 pages</div>
+          </div>
+          <div class="book-btns">
+            <button class="btn-buy" onclick="addToCart('Reading Comprehension Mastery')">🛒 Buy Now</button>
+            <button class="btn-preview" onclick="previewBook('gate-rc')">👁</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-category="gate">
+        <div class="book-cover" style="background: linear-gradient(135deg,#fce4ec,#f8bbd9)">
+          🔷
+        </div>
+        <div class="book-info">
+          <div class="book-subject">GATE / ASET</div>
+          <div class="book-title">Abstract Reasoning Complete Guide</div>
+          <div class="stars">★★★★☆</div>
+          <div class="book-desc">Patterns, sequences, shapes and spatial reasoning — every type of abstract question with step-by-step strategies.</div>
+          <div class="book-meta">
+            <div class="book-price">$29.99</div>
+            <div class="book-pages">📄 140 pages</div>
+          </div>
+          <div class="book-btns">
+            <button class="btn-buy" onclick="addToCart('Abstract Reasoning Guide')">🛒 Buy Now</button>
+            <button class="btn-preview" onclick="previewBook('gate-ar')">👁</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-category="gate writing">
+        <div class="book-cover" style="background: linear-gradient(135deg,#e3f2fd,#bbdefb)">
+          ✍️
+          <span class="book-badge popular">Popular</span>
+        </div>
+        <div class="book-info">
+          <div class="book-subject">GATE / ASET — Writing</div>
+          <div class="book-title">GATE Writing Course: All Genres</div>
+          <div class="stars">★★★★★</div>
+          <div class="book-desc">Creative, persuasive and informative writing. 55 lessons, 15 prompts and marked responses with teacher feedback.</div>
+          <div class="book-meta">
+            <div class="book-price">$49.99</div>
+            <div class="book-pages">📄 220 pages</div>
+          </div>
+          <div class="book-btns">
+            <button class="btn-buy" onclick="addToCart('GATE Writing Course')">🛒 Buy Now</button>
+            <button class="btn-preview" onclick="previewBook('gate-writing')">👁</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NAPLAN -->
+    <div class="section-title">📝 NAPLAN Books</div>
+    <div class="books-grid">
+
+      <div class="book-card" data-category="naplan maths">
+        <div class="book-cover" style="background: linear-gradient(135deg,#f3e5f5,#e1bee7)">
+          🔢
+          <span class="book-badge new">New</span>
+        </div>
+        <div class="book-info">
+          <div class="book-subject">NAPLAN — Maths</div>
+          <div class="book-title">NAPLAN Numeracy Year 5 & 7</div>
+          <div class="stars">★★★★★</div>
+          <div class="book-desc">Covers every numeracy strand tested in NAPLAN — number, algebra, measurement, geometry and statistics.</div>
+          <div class="book-meta">
+            <div class="book-price">$29.99</div>
+            <div class="book-pages">📄 150 pages</div>
+          </div>
+          <div class="book-btns">
+            <button class="btn-buy" onclick="addToCart('NAPLAN Numeracy Y5&7')">🛒 Buy Now</button>
+            <button class="btn-preview" onclick="previewBook('naplan-num')">👁</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-category="naplan english">
+        <div class="book-cover" style="background: linear-gradient(135deg,#e0f7fa,#b2ebf2)">
+          📚
+        </div>
+        <div class="book-info">
+          <div class="book-subject">NAPLAN — English</div>
+          <div class="book-title">NAPLAN Reading & Language Conventions</div>
+          <div class="stars">★★★★☆</div>
+          <div class="book-desc">Spelling, grammar, punctuation and reading comprehension — everything tested in NAPLAN English sections.</div>
+          <div class="book-meta">
+            <div class="book-price">$29.99</div>
+            <div class="book-pages">📄 145 pages</div>
+          </div>
+          <div class="book-btns">
+            <button class="btn-buy" onclick="addToCart('NAPLAN Reading & Language')">🛒 Buy Now</button>
+            <button class="btn-preview" onclick="previewBook('naplan-eng')">👁</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" data-category="naplan writing english">
+        <div class="book-cover" style="background: linear-gradient(135deg,#fff3e0,#ffe0b2)">
+          ✏️
+          <span class="book-badge popular">Popular</span>
+        </div>
+        <div class="book-info">
+          <div class="book-subject">NAPLAN — Writing</div>
+          <div class="book-title">NAPLAN Writing: Narrative & Persuasive</div>
+          <div class="stars">★★★★★</div>
+          <div class="book-desc">Master both NAPLAN writing genres with scaffolds, model answers and examiner tips to maximise your score.</div>
+          <div class="book-meta">
+            <div class="book-price">$24.99</div>
+            <div class="book-pages">📄 120 pages</div>
+          </div>
+          <div class="book-btns">
+            <button class="btn-buy" onclick="addToCart('NAPLAN Writing Book')">🛒 Buy Now</button>
+            <button class="btn-preview" onclick="previewBook('naplan-writing')">👁</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- VOCAB -->
+    <div class="section-title">📖 Vocabulary & English</div>
+    <div class="books-grid">
+      <div class="book-card" data-category="english">
+        <div class="book-cover" style="background: linear-gradient(135deg,#e8eaf6,#c5cae9)">
+          🔤
+          <span class="book-badge" style="background:#7c4dff;color:white">Free with plan</span>
+        </div>
+        <div class="book-info">
+          <div class="book-subject">Vocabulary</div>
+          <div class="book-title">SmartKart Vocabulary Builder</div>
+          <div class="stars">★★★★★</div>
+          <div class="book-desc">500+ words tested in GATE and NAPLAN exams. Definitions, usage examples and quizzes included.</div>
+          <div class="book-meta">
+            <div class="book-price">$19.99</div>
+            <div class="book-pages">📄 100 pages</div>
+          </div>
+          <div class="book-btns">
+            <button class="btn-buy" onclick="addToCart('Vocabulary Builder')">🛒 Buy Now</button>
+            <button class="btn-preview" onclick="previewBook('vocab')">👁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">✅ Added to cart!</div>
+
+  <!-- PREVIEW MODAL -->
+  <div id="previewModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6);
+    z-index:200; align-items:center; justify-content:center;">
+    <div style="background:white; border-radius:24px; padding:40px; max-width:500px; width:90%;
+      text-align:center; position:relative;">
+      <button onclick="closePreview()" style="position:absolute;top:16px;right:20px;background:none;
+        border:none;font-size:1.5rem;cursor:pointer;">✕</button>
+      <div style="font-size:4rem;margin-bottom:16px" id="previewEmoji">📖</div>
+      <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:12px" id="previewTitle">Book Preview</h3>
+      <p style="color:var(--gray);line-height:1.6;margin-bottom:24px" id="previewText"></p>
+      <div style="background:#f0faf3;border-radius:12px;padding:16px;text-align:left;margin-bottom:24px">
+        <div style="font-weight:800;color:var(--green-dark);margin-bottom:8px">Sample Question:</div>
+        <div id="sampleQuestion" style="font-size:.95rem;line-height:1.6"></div>
+      </div>
+      <a href="practice.html" class="btn-primary">Try Practice Questions 🌱</a>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function addToCart(bookName) {
+      const toast = document.getElementById('toast');
+      toast.textContent = `✅ "${bookName}" added to cart!`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    const previews = {
+      'gate-qr': {
+        emoji: '🧠', title: 'Quantitative Reasoning Pack',
+        text: 'This book teaches students to tackle number patterns, word problems and data interpretation under timed conditions.',
+        question: 'If 3 pens cost $4.50, how much would 7 pens cost? Explain how you worked it out.'
+      },
+      'gate-rc': {
+        emoji: '📖', title: 'Reading Comprehension Mastery',
+        text: 'Students learn to extract meaning, identify tone, and answer inference questions from complex exam passages.',
+        question: 'Read the passage. Why did the author use the word "crumbled" to describe the old building? What does this suggest?'
+      },
+      'gate-ar': {
+        emoji: '🔷', title: 'Abstract Reasoning Guide',
+        text: 'Pattern recognition and spatial thinking — the two skills that determine GATE abstract reasoning scores.',
+        question: 'The sequence shows: ▲ ▲▲ ▲▲▲ ___ What comes next? (A) ▲▲▲▲ (B) ▲▲ (C) ▲▲▲▲▲'
+      },
+      'gate-writing': {
+        emoji: '✍️', title: 'GATE Writing Course',
+        text: 'Covers all 12 writing genres tested in GATE/ASET exams with video lessons, quizzes and marked writing samples.',
+        question: 'Prompt: "The best inventions are simple ones." Write a persuasive essay agreeing or disagreeing with this statement.'
+      },
+      'naplan-num': {
+        emoji: '🔢', title: 'NAPLAN Numeracy',
+        text: 'Every strand of NAPLAN numeracy — number, measurement, geometry, statistics — with worked solutions.',
+        question: 'A rectangle has a perimeter of 36cm. If the length is 10cm, what is the width?'
+      },
+      'naplan-eng': {
+        emoji: '📚', title: 'NAPLAN Reading & Language',
+        text: 'Reading comprehension passages and language conventions (spelling, grammar, punctuation) in one book.',
+        question: 'Choose the correctly punctuated sentence: (A) Its a lovely day. (B) It\'s a lovely day. (C) Its\' a lovely day.'
+      },
+      'naplan-writing': {
+        emoji: '✏️', title: 'NAPLAN Writing',
+        text: 'Narrative and persuasive writing techniques with real NAPLAN prompts and marked model answers.',
+        question: 'Prompt: Write a story that begins with "No one believed me when I said I had found it..."'
+      },
+      'vocab': {
+        emoji: '🔤', title: 'Vocabulary Builder',
+        text: '500+ words organised by difficulty, topic and exam relevance. Includes memory tricks and example sentences.',
+        question: 'What does "benevolent" mean? Use it in a sentence that shows you understand its meaning.'
+      }
+    };
+
+    function previewBook(id) {
+      const p = previews[id];
+      document.getElementById('previewEmoji').textContent = p.emoji;
+      document.getElementById('previewTitle').textContent = p.title;
+      document.getElementById('previewText').textContent = p.text;
+      document.getElementById('sampleQuestion').textContent = p.question;
+      const modal = document.getElementById('previewModal');
+      modal.style.display = 'flex';
+    }
+    function closePreview() {
+      document.getElementById('previewModal').style.display = 'none';
+    }
+
+    function filterBooks(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.book-card').forEach(card => {
+        if (category === 'all' || card.dataset.category?.includes(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

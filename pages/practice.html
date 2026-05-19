@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartKart — Practice 🌱</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/auth.js"></script>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background: #f0faf3; }
+
+    /* ── LAYOUT ── */
+    .practice-wrap {
+      display: grid;
+      grid-template-columns: 260px 1fr 220px;
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 24px 60px;
+    }
+
+    /* ── LEFT PANEL — subject picker ── */
+    .subject-panel { display: flex; flex-direction: column; gap: 10px; }
+    .panel-title { font-size: .8rem; font-weight: 900; color: var(--gray);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+
+    .subject-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; border-radius: 14px; border: 2px solid transparent;
+      background: white; cursor: pointer; font-family: 'Nunito', sans-serif;
+      font-weight: 700; font-size: .95rem; transition: all .2s; text-align: left;
+    }
+    .subject-btn:hover { border-color: var(--green-mid); background: #f0faf3; }
+    .subject-btn.active {
+      background: var(--green-dark); color: white; border-color: var(--green-dark);
+    }
+    .subject-btn .icon { font-size: 1.3rem; }
+    .subject-btn .count {
+      margin-left: auto; font-size: .75rem; background: var(--green-light);
+      color: var(--green-dark); padding: 2px 8px; border-radius: 50px;
+    }
+    .subject-btn.active .count { background: rgba(255,255,255,0.25); color: white; }
+
+    /* ── CENTRE — question card ── */
+    .question-area { display: flex; flex-direction: column; gap: 20px; }
+
+    .xp-bar-wrap {
+      background: white; border-radius: 16px; padding: 16px 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      display: flex; align-items: center; gap: 16px;
+    }
+    .xp-label { font-weight: 800; font-size: .9rem; white-space: nowrap; color: var(--green-dark); }
+    .xp-bar { flex: 1; height: 14px; background: var(--green-light); border-radius: 50px; overflow: hidden; }
+    .xp-fill {
+      height: 100%; background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
+      border-radius: 50px; transition: width .6s ease;
+    }
+    .xp-score { font-weight: 900; font-size: 1rem; color: var(--green-dark); white-space: nowrap; }
+    .streak-badge {
+      background: var(--yellow); color: #333; padding: 4px 12px;
+      border-radius: 50px; font-weight: 800; font-size: .85rem; white-space: nowrap;
+    }
+
+    .q-card {
+      background: white; border-radius: 24px; padding: 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07); position: relative; overflow: hidden;
+    }
+    .q-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--green-mid), var(--yellow));
+    }
+
+    .q-meta {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .q-subject-tag {
+      background: var(--green-light); color: var(--green-dark);
+      padding: 4px 14px; border-radius: 50px; font-weight: 800; font-size: .8rem;
+    }
+    .q-difficulty {
+      padding: 4px 14px; border-radius: 50px; font-weight: 800; font-size: .8rem; color: white;
+    }
+    .diff-easy { background: #4caf50; }
+    .diff-medium { background: var(--orange); }
+    .diff-hard { background: #e53935; }
+
+    .q-number { color: var(--gray); font-size: .85rem; margin-left: auto; font-weight: 700; }
+
+    .q-text {
+      font-size: 1.2rem; font-weight: 700; line-height: 1.65;
+      margin-bottom: 28px; color: var(--text);
+    }
+    .q-passage {
+      background: #f8fffe; border-left: 4px solid var(--green-mid);
+      padding: 16px 20px; border-radius: 0 12px 12px 0;
+      margin-bottom: 20px; font-size: .95rem; line-height: 1.75; color: #444;
+      font-style: italic;
+    }
+
+    /* options */
+    .options-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .option-btn {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px; border-radius: 14px; border: 2px solid #e0e0e0;
+      background: white; cursor: pointer; font-family: 'Nunito', sans-serif;
+      font-weight: 600; font-size: 1rem; transition: all .2s; text-align: left;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--green-mid); background: #f0faf3; transform: translateX(4px); }
+    .option-btn .opt-letter {
+      width: 32px; height: 32px; border-radius: 50%; background: #f0f0f0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: .9rem; flex-shrink: 0; transition: all .2s;
+    }
+    .option-btn.correct { border-color: #4caf50; background: #e8f5e9; }
+    .option-btn.correct .opt-letter { background: #4caf50; color: white; }
+    .option-btn.wrong { border-color: #e53935; background: #ffebee; }
+    .option-btn.wrong .opt-letter { background: #e53935; color: white; }
+    .option-btn.selected { border-color: var(--green-dark); }
+    .option-btn:disabled { cursor: default; }
+
+    /* text input questions */
+    .text-answer-wrap { margin-bottom: 28px; }
+    .text-answer-wrap textarea {
+      width: 100%; border: 2px solid #e0e0e0; border-radius: 14px;
+      padding: 16px; font-family: 'Nunito', sans-serif; font-size: 1rem;
+      resize: vertical; min-height: 100px; transition: border .2s; outline: none;
+    }
+    .text-answer-wrap textarea:focus { border-color: var(--green-mid); }
+
+    .action-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .btn-submit {
+      background: var(--green-dark); color: white; padding: 14px 32px;
+      border-radius: 50px; font-weight: 900; font-size: 1rem; border: none;
+      cursor: pointer; font-family: 'Nunito', sans-serif; transition: all .2s;
+    }
+    .btn-submit:hover { background: var(--green-mid); transform: translateY(-2px); }
+    .btn-submit:disabled { background: #ccc; cursor: default; transform: none; }
+    .btn-skip {
+      background: transparent; color: var(--gray); padding: 14px 20px;
+      border-radius: 50px; font-weight: 700; font-size: .95rem; border: 2px solid #ddd;
+      cursor: pointer; font-family: 'Nunito', sans-serif; transition: all .2s;
+    }
+    .btn-skip:hover { border-color: var(--gray); }
+    .btn-hint {
+      background: #fff9e6; color: #f57c00; padding: 14px 20px;
+      border-radius: 50px; font-weight: 700; font-size: .95rem; border: 2px solid #ffe082;
+      cursor: pointer; font-family: 'Nunito', sans-serif; transition: all .2s;
+    }
+    .btn-hint:hover { background: #ffe082; }
+
+    /* feedback */
+    .feedback-box {
+      border-radius: 16px; padding: 20px 24px; margin-top: 20px;
+      display: none; animation: fadeInUp .35s ease;
+    }
+    .feedback-box.correct-fb { background: #e8f5e9; border: 2px solid #4caf50; }
+    .feedback-box.wrong-fb  { background: #ffebee; border: 2px solid #e53935; }
+    .feedback-title { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+    .feedback-box.correct-fb .feedback-title { color: #2e7d32; }
+    .feedback-box.wrong-fb  .feedback-title { color: #c62828; }
+    .feedback-explain { font-size: .95rem; line-height: 1.6; color: #444; }
+
+    /* hint box */
+    .hint-box {
+      background: #fff9e6; border: 2px solid #ffe082; border-radius: 14px;
+      padding: 16px 20px; margin-bottom: 16px; display: none;
+      font-size: .95rem; line-height: 1.6; color: #7c4400;
+    }
+
+    /* ── RIGHT PANEL — live garden ── */
+    .garden-panel {
+      background: white; border-radius: 20px; padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      position: sticky; top: 90px; height: fit-content;
+    }
+    .garden-panel h3 { font-size: 1rem; font-weight: 900; color: var(--green-dark); }
+
+    .live-plant {
+      font-size: 4rem; transition: all .5s;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+      animation: float 3s ease-in-out infinite;
+    }
+    .plant-name { font-weight: 800; font-size: .9rem; color: var(--green-dark); }
+    .plant-stage { font-size: .8rem; color: var(--gray); }
+
+    .watering-bar-wrap { width: 100%; }
+    .watering-label { font-size: .78rem; font-weight: 700; color: var(--gray); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .watering-bar { height: 10px; background: var(--green-light); border-radius: 50px; overflow: hidden; }
+    .watering-fill {
+      height: 100%; background: linear-gradient(90deg, #81c784, #2d6a4f);
+      border-radius: 50px; transition: width .5s ease;
+    }
+
+    .stats-mini { width: 100%; }
+    .stat-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: .88rem;
+    }
+    .stat-row:last-child { border: none; }
+    .stat-label { color: var(--gray); font-weight: 600; }
+    .stat-val { font-weight: 900; color: var(--green-dark); }
+
+    .garden-btn {
+      width: 100%; background: var(--green-light); color: var(--green-dark);
+      border: none; padding: 11px; border-radius: 50px; font-weight: 800;
+      font-size: .9rem; cursor: pointer; font-family: 'Nunito', sans-serif;
+      transition: background .2s;
+    }
+    .garden-btn:hover { background: #a5d6a7; }
+
+    /* confetti burst */
+    .confetti-wrap {
+      position: fixed; inset: 0; pointer-events: none; z-index: 500; overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute; width: 10px; height: 10px; border-radius: 2px;
+      animation: confettiFall 1.2s ease forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .practice-wrap { grid-template-columns: 1fr; }
+      .subject-panel { flex-direction: row; flex-wrap: wrap; }
+      .subject-btn { flex: 1; min-width: 120px; }
+      .garden-panel { position: static; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .q-card { padding: 24px 18px; }
+      .q-text { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="books.html">Books</a></li>
+      <li><a href="practice.html" style="color:var(--green-dark)">Practice</a></li>
+      <li><a href="progress.html">My Garden</a></li>
+      <li><a href="../index.html#pricing">Pricing</a></li>
+      <li><a href="#" class="btn-nav">Get Started</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <div class="practice-wrap">
+
+    <!-- LEFT: subjects -->
+    <aside class="subject-panel">
+      <div class="panel-title">📚 Subjects</div>
+      <button class="subject-btn active" onclick="setSubject('maths', this)">
+        <span class="icon">🔢</span> Maths <span class="count">42</span>
+      </button>
+      <button class="subject-btn" onclick="setSubject('reading', this)">
+        <span class="icon">📖</span> Reading <span class="count">38</span>
+      </button>
+      <button class="subject-btn" onclick="setSubject('reasoning', this)">
+        <span class="icon">🧠</span> Reasoning <span class="count">30</span>
+      </button>
+      <button class="subject-btn" onclick="setSubject('writing', this)">
+        <span class="icon">✍️</span> Writing <span class="count">24</span>
+      </button>
+      <button class="subject-btn" onclick="setSubject('vocabulary', this)">
+        <span class="icon">🔤</span> Vocabulary <span class="count">50</span>
+      </button>
+      <button class="subject-btn" onclick="setSubject('science', this)">
+        <span class="icon">🔬</span> Science <span class="count">20</span>
+      </button>
+    </aside>
+
+    <!-- CENTRE: question -->
+    <main class="question-area">
+
+      <!-- XP bar -->
+      <div class="xp-bar-wrap">
+        <span class="xp-label">🌱 XP</span>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+        <span class="xp-score" id="xpScore">0 / 100</span>
+        <span class="streak-badge" id="streakBadge">🔥 0 streak</span>
+      </div>
+
+      <!-- Question card -->
+      <div class="q-card" id="questionCard">
+        <div class="q-meta">
+          <span class="q-subject-tag" id="qSubjectTag">🔢 Maths</span>
+          <span class="q-difficulty diff-easy" id="qDiff">Easy</span>
+          <span class="q-number" id="qNumber">Q 1</span>
+        </div>
+
+        <div class="q-passage" id="qPassage" style="display:none"></div>
+        <div class="q-text" id="qText">Loading question...</div>
+
+        <div class="hint-box" id="hintBox"></div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="text-answer-wrap" id="textAnswerWrap" style="display:none">
+          <textarea id="textAnswer" placeholder="Write your answer here..."></textarea>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-submit" id="submitBtn" onclick="submitAnswer()">Check Answer ✅</button>
+          <button class="btn-hint" onclick="showHint()">💡 Hint</button>
+          <button class="btn-skip" onclick="nextQuestion()">Skip →</button>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="feedback-explain" id="feedbackExplain"></div>
+          <button class="btn-submit" onclick="nextQuestion()" style="margin-top:16px">Next Question →</button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT: live garden -->
+    <aside class="garden-panel">
+      <h3>🌱 Your Garden</h3>
+      <div class="live-plant" id="livePlant">🌱</div>
+      <div class="plant-name" id="plantName">Seedling</div>
+      <div class="plant-stage" id="plantStage">Stage 1 of 5</div>
+
+      <div class="watering-bar-wrap">
+        <div class="watering-label">
+          <span>Water 💧</span>
+          <span id="waterPct">0%</span>
+        </div>
+        <div class="watering-bar">
+          <div class="watering-fill" id="waterFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="stats-mini">
+        <div class="stat-row">
+          <span class="stat-label">✅ Correct</span>
+          <span class="stat-val" id="statCorrect">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">❌ Wrong</span>
+          <span class="stat-val" id="statWrong">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">🎯 Accuracy</span>
+          <span class="stat-val" id="statAcc">—</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">⭐ Plants Grown</span>
+          <span class="stat-val" id="statPlants">0</span>
+        </div>
+      </div>
+
+      <button class="garden-btn" onclick="window.location='progress.html'">🌻 Full Garden →</button>
+    </aside>
+
+  </div>
+
+  <!-- confetti container -->
+  <div class="confetti-wrap" id="confettiWrap"></div>
+
+  <script src="../js/main.js"></script>
+  <script>
+// ═══════════════════════════════════════════
+//  QUESTION BANK
+// ═══════════════════════════════════════════
+const questionBank = {
+  maths: [
+    { text:"If 3 pens cost $4.50, how much do 7 pens cost?", type:"mcq", options:["$9.00","$10.50","$12.00","$8.50"], answer:1, difficulty:"Easy", hint:"Find cost of 1 pen first: $4.50 ÷ 3, then × 7.", explain:"$4.50 ÷ 3 = $1.50 per pen. 7 × $1.50 = $10.50 ✅" },
+    { text:"A rectangle has perimeter 36 cm and length 10 cm. What is its width?", type:"mcq", options:["6 cm","7 cm","8 cm","9 cm"], answer:2, difficulty:"Easy", hint:"P = 2(l + w). So l + w = 18.", explain:"36 = 2(10 + w) → w = 8 cm ✅" },
+    { text:"What is 15% of 240?", type:"mcq", options:["30","36","40","24"], answer:1, difficulty:"Medium", hint:"10% = 24. 5% = 12. Add them.", explain:"10% + 5% = 24 + 12 = 36 ✅" },
+    { text:"The sequence is: 3, 7, 15, 31, ___. What is the next number?", type:"mcq", options:["47","55","63","67"], answer:2, difficulty:"Hard", hint:"Each term is doubled then +1.", explain:"31 × 2 + 1 = 63 ✅" },
+    { text:"If a train travels 180 km in 2.5 hours, what is its average speed?", type:"mcq", options:["60 km/h","70 km/h","72 km/h","75 km/h"], answer:2, difficulty:"Medium", hint:"Speed = Distance ÷ Time.", explain:"180 ÷ 2.5 = 72 km/h ✅" },
+  ],
+  reading: [
+    { passage:'"The old lighthouse stood at the edge of the cliffs, its light sweeping the dark sea like a slow, patient eye."', text:"What does the author compare the lighthouse light to?", type:"mcq", options:["A slow, patient eye","A sweeping sword","A bright star","A lantern"], answer:0, difficulty:"Easy", hint:"Look for a simile using 'like'.", explain:"The simile is 'like a slow, patient eye'. ✅" },
+    { passage:'"Despite the heavy rain, Amara went ahead with the outdoor science fair. She had spent three months on her solar-powered water filter."', text:"What does this tell us about Amara's character?", type:"mcq", options:["Careless","Determined","Fearful","Impatient"], answer:1, difficulty:"Easy", hint:"Why would someone continue despite bad conditions?", explain:"Continuing despite rain after 3 months of work shows determination. ✅" },
+    { passage:'"The new shopping centre was praised by developers. Local residents, however, felt it erased the character of the historic town square."', text:"Which word best describes the residents' attitude?", type:"mcq", options:["Admiring","Indifferent","Critical","Confused"], answer:2, difficulty:"Medium", hint:"They say it 'erased' something they valued.", explain:"Feeling that something important was destroyed is a critical attitude. ✅" },
+  ],
+  reasoning: [
+    { text:"The sequence: ▲ ▲▲ ▲▲▲ ___. What comes next?", type:"mcq", options:["▲▲▲▲","▲▲","▲▲▲▲▲","▲"], answer:0, difficulty:"Easy", hint:"How many triangles added each time?", explain:"1 → 2 → 3 → 4 ✅" },
+    { text:"If CAT = 3+1+20 = 24, what does DOG equal?", type:"mcq", options:["24","26","27","28"], answer:1, difficulty:"Medium", hint:"A=1, B=2... D=4, O=15, G=7.", explain:"4 + 15 + 7 = 26 ✅" },
+    { text:"All Blooms are Flowers. All Flowers are Plants. Therefore, all Blooms are ___.", type:"mcq", options:["Animals","Flowers only","Plants","Neither"], answer:2, difficulty:"Medium", hint:"A→B and B→C means A→C.", explain:"Blooms → Flowers → Plants ✅" },
+    { text:"Which number does NOT belong: 4, 9, 16, 25, 35, 49?", type:"mcq", options:["16","25","35","49"], answer:2, difficulty:"Hard", hint:"Think about square numbers.", explain:"All others are perfect squares. 35 is not. ✅" },
+  ],
+  writing: [
+    { text:"Write 2–3 sentences persuading someone why reading every day is important.", type:"text", difficulty:"Easy", hint:"Strong claim + a reason + example.", explain:"Great persuasive writing has a claim, a reason and evidence. Well done! ✅" },
+    { text:"Write the opening paragraph of a story: 'No one believed me when I said I had found it...'", type:"text", difficulty:"Medium", hint:"Hook the reader. Build mystery immediately.", explain:"Strong openings create curiosity and hint at conflict. ✅" },
+  ],
+  vocabulary: [
+    { text:"What does 'BENEVOLENT' mean?", type:"mcq", options:["Mean-spirited","Well-meaning and kind","Extremely brave","Deeply curious"], answer:1, difficulty:"Medium", hint:"'Bene' = good (benefit, beneficial).", explain:"Benevolent = well-meaning and kind. ✅" },
+    { text:"Which sentence uses 'ELABORATE' correctly?", type:"mcq", options:["She elaborate the answer.","He gave an elaborate explanation with many details.","They were elaborate quickly.","The elaborate was finished."], answer:1, difficulty:"Easy", hint:"Elaborate as adjective = detailed and complex.", explain:"Option B uses elaborate correctly as an adjective. ✅" },
+    { text:"'AMBIGUOUS' most closely means:", type:"mcq", options:["Very clear","Open to more than one interpretation","Extremely difficult","Easy to understand"], answer:1, difficulty:"Hard", hint:"'Ambi' = both sides.", explain:"Ambiguous = open to more than one meaning. ✅" },
+  ],
+  science: [
+    { text:"What process do plants use to make food using sunlight?", type:"mcq", options:["Respiration","Germination","Photosynthesis","Pollination"], answer:2, difficulty:"Easy", hint:"Photo = light. Synthesis = making.", explain:"Photosynthesis converts sunlight + CO₂ + water into glucose. ✅" },
+    { text:"Which is NOT a property of metals?", type:"mcq", options:["Conducts electricity","Malleable","Transparent","Lustrous"], answer:2, difficulty:"Medium", hint:"What can you see through?", explain:"Metals are NOT transparent. ✅" },
+  ],
+};
+
+// ═══════════════════════════════════════════
+//  STATE — loaded from localStorage
+// ═══════════════════════════════════════════
+let saved = window.SK.get();
+let state = {
+  subject:        'maths',
+  qIndex:         0,
+  xp:             saved.xp % 100,
+  streak:         saved.streak,
+  correct:        saved.correct,
+  wrong:          saved.wrong,
+  plantsGrown:    saved.plantsGrown,
+  waterPct:       saved.waterPct,
+  plantLevel:     saved.plantLevel,
+  answered:       false,
+  selectedOption: null,
+  shuffled:       []
+};
+
+const plantStages = [
+  { emoji:'🌱', name:'Seedling',    stage:'Stage 1 of 5' },
+  { emoji:'🌿', name:'Sprout',      stage:'Stage 2 of 5' },
+  { emoji:'🪴', name:'Young Plant', stage:'Stage 3 of 5' },
+  { emoji:'🌸', name:'Blooming',    stage:'Stage 4 of 5' },
+  { emoji:'🌻', name:'Full Bloom',  stage:'Stage 5 of 5 🎉' },
+];
+
+// ── PERSIST STATE ──
+function persist() {
+  window.SK.update({
+    xp:          state.xp,
+    streak:      state.streak,
+    correct:     state.correct,
+    wrong:       state.wrong,
+    plantsGrown: state.plantsGrown,
+    waterPct:    state.waterPct,
+    plantLevel:  state.plantLevel,
+    lastSeen:    new Date().toDateString(),
+  });
+}
+
+// ── SHUFFLE ──
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+// ── SUBJECT SWITCH ──
+function setSubject(subject, btn) {
+  document.querySelectorAll('.subject-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.subject  = subject;
+  state.qIndex   = 0;
+  state.answered = false;
+  state.shuffled = shuffle(questionBank[subject]);
+  loadQuestion();
+}
+
+// ── LOAD QUESTION ──
+function loadQuestion() {
+  if (!state.shuffled.length) state.shuffled = shuffle(questionBank[state.subject]);
+  const q = state.shuffled[state.qIndex % state.shuffled.length];
+  const icons = { maths:'🔢', reading:'📖', reasoning:'🧠', writing:'✍️', vocabulary:'🔤', science:'🔬' };
+
+  document.getElementById('qSubjectTag').textContent = `${icons[state.subject]} ${cap(state.subject)}`;
+  document.getElementById('qDiff').textContent = q.difficulty;
+  document.getElementById('qDiff').className = `q-difficulty diff-${q.difficulty.toLowerCase()}`;
+  document.getElementById('qNumber').textContent = `Q ${state.qIndex + 1}`;
+  document.getElementById('qText').textContent = q.text;
+
+  const passEl = document.getElementById('qPassage');
+  if (q.passage) { passEl.textContent = q.passage; passEl.style.display = 'block'; }
+  else             passEl.style.display = 'none';
+
+  const optGrid = document.getElementById('optionsGrid');
+  const textWrap = document.getElementById('textAnswerWrap');
+  optGrid.innerHTML = '';
+
+  if (q.type === 'mcq') {
+    textWrap.style.display = 'none';
+    optGrid.style.display  = 'flex';
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.onclick   = () => selectOption(i);
+      btn.innerHTML = `<span class="opt-letter">${'ABCD'[i]}</span>${opt}`;
+      optGrid.appendChild(btn);
+    });
+  } else {
+    optGrid.style.display  = 'none';
+    textWrap.style.display = 'block';
+    document.getElementById('textAnswer').value = '';
+  }
+
+  document.getElementById('feedbackBox').style.display  = 'none';
+  document.getElementById('hintBox').style.display      = 'none';
+  document.getElementById('submitBtn').disabled         = false;
+  document.getElementById('submitBtn').textContent      = 'Check Answer ✅';
+  state.answered       = false;
+  state.selectedOption = null;
+  updateUI();
+}
+
+function selectOption(i) {
+  if (state.answered) return;
+  state.selectedOption = i;
+  document.querySelectorAll('.option-btn').forEach((b, idx) => {
+    b.classList.toggle('selected', idx === i);
+  });
+}
+
+// ── SUBMIT ──
+function submitAnswer() {
+  if (state.answered) return;
+  const q = state.shuffled[state.qIndex % state.shuffled.length];
+
+  if (q.type === 'mcq' && state.selectedOption === null) {
+    pulse(document.getElementById('submitBtn'), 'Pick an option first!');
+    return;
+  }
+  if (q.type === 'text' && !document.getElementById('textAnswer').value.trim()) {
+    pulse(document.getElementById('submitBtn'), 'Write something first!');
+    return;
+  }
+
+  state.answered = true;
+  document.getElementById('submitBtn').disabled = true;
+
+  const fb      = document.getElementById('feedbackBox');
+  const fbTitle = document.getElementById('feedbackTitle');
+  const fbExp   = document.getElementById('feedbackExplain');
+  let isCorrect = q.type === 'text' ? true : state.selectedOption === q.answer;
+
+  if (q.type === 'mcq') {
+    document.querySelectorAll('.option-btn').forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.answer)                             b.classList.add('correct');
+      else if (i === state.selectedOption && !isCorrect) b.classList.add('wrong');
+    });
+  }
+
+  if (isCorrect) {
+    state.correct++;
+    state.streak++;
+    const gain    = q.difficulty === 'Hard' ? 20 : q.difficulty === 'Medium' ? 15 : 10;
+    state.xp      = Math.min(state.xp + gain, 100);
+    state.waterPct = Math.min(state.waterPct + 20, 100);
+
+    fb.className       = 'feedback-box correct-fb';
+    fbTitle.textContent = `✅ Correct! +${gain} XP`;
+    fbExp.textContent   = q.explain;
+
+    if (state.waterPct >= 100) growPlant();
+    if (state.xp >= 100)       state.xp = 5;
+
+    confettiBurst();
+    showFloatingXP(`+${gain} XP`);
+  } else {
+    state.wrong++;
+    state.streak       = 0;
+    fb.className       = 'feedback-box wrong-fb';
+    fbTitle.textContent = '❌ Not quite!';
+    fbExp.textContent   = q.explain;
+  }
+
+  fb.style.display = 'block';
+  persist();
+  updateUI();
+}
+
+function nextQuestion() {
+  state.qIndex++;
+  state.answered       = false;
+  state.selectedOption = null;
+  loadQuestion();
+}
+
+function showHint() {
+  const q   = state.shuffled[state.qIndex % state.shuffled.length];
+  const el  = document.getElementById('hintBox');
+  el.textContent  = '💡 ' + q.hint;
+  el.style.display = 'block';
+}
+
+// ── PLANT GROWTH ──
+function growPlant() {
+  state.waterPct = 0;
+  if (state.plantLevel < 4) {
+    state.plantLevel++;
+  } else {
+    state.plantLevel = 0;
+    state.plantsGrown++;
+    showLevelUpBanner();
+  }
+  const s = plantStages[state.plantLevel];
+  document.getElementById('livePlant').textContent  = s.emoji;
+  document.getElementById('plantName').textContent  = s.name;
+  document.getElementById('plantStage').textContent = s.stage;
+  document.getElementById('statPlants').textContent = state.plantsGrown;
+}
+
+// ── UI ──
+function updateUI() {
+  document.getElementById('xpFill').style.width        = state.xp + '%';
+  document.getElementById('xpScore').textContent       = `${state.xp} / 100`;
+  document.getElementById('streakBadge').textContent   = `🔥 ${state.streak} streak`;
+  document.getElementById('waterFill').style.width     = state.waterPct + '%';
+  document.getElementById('waterPct').textContent      = state.waterPct + '%';
+  document.getElementById('statCorrect').textContent   = state.correct;
+  document.getElementById('statWrong').textContent     = state.wrong;
+  const total = state.correct + state.wrong;
+  document.getElementById('statAcc').textContent = total ? Math.round(state.correct/total*100)+'%' : '—';
+  const s = plantStages[state.plantLevel];
+  document.getElementById('livePlant').textContent  = s.emoji;
+  document.getElementById('plantName').textContent  = s.name;
+  document.getElementById('plantStage').textContent = s.stage;
+}
+
+// ── FLOATING +XP LABEL ──
+function showFloatingXP(text) {
+  const el = document.createElement('div');
+  el.textContent = text;
+  el.style.cssText = `
+    position:fixed; right:60px; bottom:120px;
+    background:#2d6a4f; color:white;
+    font-family:'Nunito',sans-serif; font-weight:900; font-size:1.1rem;
+    padding:8px 18px; border-radius:50px;
+    box-shadow:0 4px 16px rgba(0,0,0,.2);
+    animation:floatUp .9s ease forwards; pointer-events:none; z-index:400;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+
+// ── LEVEL UP BANNER ──
+function showLevelUpBanner() {
+  const el = document.createElement('div');
+  el.innerHTML = '🌻 New Plant Grown! Your garden expanded!';
+  el.style.cssText = `
+    position:fixed; top:90px; left:50%; transform:translateX(-50%);
+    background:linear-gradient(135deg,#2d6a4f,#52b788);
+    color:white; font-family:'Nunito',sans-serif; font-weight:900; font-size:1rem;
+    padding:14px 32px; border-radius:50px;
+    box-shadow:0 6px 24px rgba(0,0,0,.2);
+    animation:fadeInUp .4s ease; z-index:400;
+  `;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ── CONFETTI ──
+function confettiBurst() {
+  const wrap   = document.getElementById('confettiWrap');
+  const colors = ['#52b788','#f4c542','#f77f00','#e53935','#7c4dff','#00bcd4'];
+  for (let i = 0; i < 30; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left:${Math.random()*100}%; top:-10px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*.4}s;
+      animation-duration:${.9+Math.random()*.6}s;
+      border-radius:${Math.random()>.5?'50%':'2px'};
+    `;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
+}
+
+// ── HELPERS ──
+function pulse(btn, msg) {
+  const orig = btn.textContent;
+  btn.textContent = msg;
+  setTimeout(() => btn.textContent = orig, 1400);
+}
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+// ── FLOATING +XP KEYFRAME ──
+const style = document.createElement('style');
+style.textContent = `@keyframes floatUp {
+  0%   { opacity:1; transform:translateY(0); }
+  100% { opacity:0; transform:translateY(-60px); }
+}`;
+document.head.appendChild(style);
+
+// ── BOOT ──
+state.shuffled = shuffle(questionBank['maths']);
+loadQuestion();
+updateUI();
+</script>
+</body>
+</html>

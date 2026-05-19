@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartKart — Grow Your Knowledge 🌱</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">🌿 SmartKart</div>
+    <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="pages/books.html">Books</a></li>
+    <li><a href="pages/sample.html">Try a Sample</a></li>
+    <li><a href="pages/practice.html">Practice</a></li>
+    <li><a href="pages/progress.html">My Garden</a></li>
+    <li><a href="index.html#pricing">Pricing</a></li>
+    <li id="navAuthBtn"><a href="pages/login.html" class="btn-nav">Log In</a></li>
+</ul>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="badge">🌱 Learn. Grow. Succeed.</span>
+      <h1>Your Knowledge <br/><span class="highlight">Garden</span> Starts Here</h1>
+      <p>Practice questions straight from SmartKart books. Watch your plant grow as you learn — NAPLAN, GATE, ASET and more.</p>
+      <div class="hero-btns">
+        <a href="pages/practice.html" class="btn-primary">Start Practicing 🌻</a>
+        <a href="pages/books.html" class="btn-secondary">Browse Books</a>
+      </div>
+    </div>
+    <div class="hero-garden" id="heroGarden">
+      <!-- Plants rendered by JS -->
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2>Everything your child needs to grow 🌿</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Book-Based Questions</h3>
+        <p>Every practice question comes directly from SmartKart books — no guesswork, just targeted prep.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <h3>Grow Your Plant</h3>
+        <p>Answer questions correctly and watch your garden bloom. Progress you can actually see and feel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Adaptive Learning</h3>
+        <p>Like IXL, questions get harder as you improve. Always the right level of challenge.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>GATE & NAPLAN Ready</h3>
+        <p>Targeted practice for Australia's toughest selective school exams and national testing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="subjects">
+    <h2>What can you practice? 🎯</h2>
+    <div class="subjects-row">
+      <div class="subject-pill" onclick="window.location='pages/practice.html'">🔢 Maths</div>
+      <div class="subject-pill" onclick="window.location='pages/practice.html'">📖 Reading</div>
+      <div class="subject-pill" onclick="window.location='pages/practice.html'">✍️ Writing</div>
+      <div class="subject-pill" onclick="window.location='pages/practice.html'">🧠 Reasoning</div>
+      <div class="subject-pill" onclick="window.location='pages/practice.html'">🔬 Science</div>
+      <div class="subject-pill" onclick="window.location='pages/practice.html'">📝 NAPLAN</div>
+      <div class="subject-pill" onclick="window.location='pages/practice.html'">⭐ GATE/ASET</div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <h2>Simple Pricing 🌻</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-badge">Starter</div>
+        <div class="price-amount">$149<span>/year</span></div>
+        <ul>
+          <li>✅ 13 Practice Tests</li>
+          <li>✅ 365 Days Access</li>
+          <li>✅ Detailed Explanations</li>
+          <li>✅ 1 Free Vocabulary Book</li>
+          <li>✅ 2 Marked Writing Tests</li>
+        </ul>
+        <a href="#" class="btn-primary">Get Started</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">⭐ Most Popular</div>
+        <div class="price-amount">$249<span>/year</span></div>
+        <ul>
+          <li>✅ 15 Practice Tests</li>
+          <li>✅ 365 Days Access</li>
+          <li>✅ Unlimited Attempts</li>
+          <li>✅ 1 Free Vocabulary Book</li>
+          <li>✅ 2 Marked Writing Tests</li>
+          <li>✅ Priority New Resources</li>
+        </ul>
+        <a href="#" class="btn-primary">Get Platinum</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">🌿 SmartKart</div>
+    <p>Helping Australian students grow, one question at a time.</p>
+    <p>© 2025 SmartKart. All rights reserved.</p>
+  </footer>
+
+  <script src="js/garden.js"></script>
+  <script src="js/main.js"></script>
+
+<script>
+  const skUser = JSON.parse(localStorage.getItem('sk_user') || 'null');
+
+  if (skUser?.loggedIn) {
+    // Logged in — show name + logout
+    const btn = document.getElementById('navAuthBtn');
+    btn.innerHTML = `
+      <span style="font-weight:800;color:#2d6a4f">🌱 ${skUser.name.split(' ')[0]}</span>
+      <a href="#" onclick="logout()" style="margin-left:12px;font-size:.85rem;color:#999">Log out</a>
+    `;
+  } else {
+    // Not logged in — hide Practice and My Garden
+    document.querySelectorAll('.nav-links li a').forEach(a => {
+      const text = a.textContent.trim();
+      if (text === 'Practice' || text === 'My Garden') {
+        a.closest('li').style.display = 'none';
+      }
+    });
+  }
+
+  function logout() {
+    localStorage.removeItem('sk_user');
+    window.location.reload();
+  }
+</script>
+
+</body>
+</html>

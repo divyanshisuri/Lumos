@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartKart — Try a Free Sample 🌱</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { background: #f0faf3; }
+
+    .sample-hero {
+      background: linear-gradient(135deg, #e8f5e9, #fff9e6);
+      padding: 60px 40px 50px; text-align: center;
+    }
+    .sample-hero h1 { font-size: 2.4rem; font-weight: 900; margin-bottom: 12px; }
+    .sample-hero p  { color: #666; font-size: 1.05rem; max-width: 520px; margin: 0 auto 8px; }
+    .sample-hero .sub { font-size: .9rem; color: #52b788; font-weight: 700; margin-bottom: 0; }
+
+    /* progress dots */
+    .dots-row {
+      display: flex; justify-content: center; gap: 10px; margin: 28px 0 0;
+    }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #d0d0d0; transition: background .3s, transform .3s;
+    }
+    .dot.active   { background: #2d6a4f; transform: scale(1.3); }
+    .dot.complete { background: #52b788; }
+
+    /* question card */
+    .sample-wrap { max-width: 680px; margin: 0 auto; padding: 36px 24px 80px; }
+
+    .q-card {
+      background: white; border-radius: 24px; padding: 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07); position: relative; overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .q-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #52b788, #f4c542);
+    }
+    .q-meta { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
+    .q-subject-tag {
+      background: #b7e4c7; color: #2d6a4f;
+      padding: 4px 14px; border-radius: 50px; font-weight: 800; font-size: .8rem;
+    }
+    .q-difficulty {
+      padding: 4px 14px; border-radius: 50px; font-weight: 800; font-size: .8rem; color: white;
+    }
+    .diff-Easy   { background: #4caf50; }
+    .diff-Medium { background: #f77f00; }
+    .q-num { margin-left: auto; font-size: .85rem; color: #999; font-weight: 700; }
+
+    .q-passage {
+      background: #f8fffe; border-left: 4px solid #52b788;
+      padding: 14px 18px; border-radius: 0 12px 12px 0;
+      margin-bottom: 18px; font-size: .95rem; line-height: 1.75;
+      color: #444; font-style: italic;
+    }
+    .q-text { font-size: 1.15rem; font-weight: 700; line-height: 1.6; margin-bottom: 24px; }
+
+    .options-grid { display: flex; flex-direction: column; gap: 11px; margin-bottom: 24px; }
+    .option-btn {
+      display: flex; align-items: center; gap: 13px;
+      padding: 15px 18px; border-radius: 13px; border: 2px solid #e0e0e0;
+      background: white; cursor: pointer; font-family: 'Nunito', sans-serif;
+      font-weight: 600; font-size: .98rem; transition: all .2s; text-align: left;
+    }
+    .option-btn:hover:not(:disabled) { border-color: #52b788; background: #f0faf3; transform: translateX(4px); }
+    .option-btn .opt-letter {
+      width: 30px; height: 30px; border-radius: 50%; background: #f0f0f0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: .85rem; flex-shrink: 0; transition: all .2s;
+    }
+    .option-btn.correct { border-color: #4caf50; background: #e8f5e9; }
+    .option-btn.correct .opt-letter { background: #4caf50; color: white; }
+    .option-btn.wrong   { border-color: #e53935; background: #ffebee; }
+    .option-btn.wrong   .opt-letter { background: #e53935; color: white; }
+    .option-btn.selected { border-color: #2d6a4f; }
+    .option-btn:disabled { cursor: default; }
+
+    .feedback-box {
+      border-radius: 14px; padding: 18px 22px; margin-bottom: 20px;
+      display: none; animation: fadeInUp .3s ease;
+    }
+    .feedback-box.correct-fb { background: #e8f5e9; border: 2px solid #4caf50; }
+    .feedback-box.wrong-fb   { background: #ffebee; border: 2px solid #e53935; }
+    .feedback-title { font-weight: 900; margin-bottom: 5px; }
+    .correct-fb .feedback-title { color: #2e7d32; }
+    .wrong-fb   .feedback-title { color: #c62828; }
+    .feedback-explain { font-size: .93rem; line-height: 1.6; color: #444; }
+
+    .action-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-submit {
+      background: #2d6a4f; color: white; padding: 13px 30px;
+      border-radius: 50px; font-weight: 900; font-size: .98rem;
+      border: none; cursor: pointer; font-family: 'Nunito', sans-serif; transition: all .2s;
+    }
+    .btn-submit:hover  { background: #52b788; transform: translateY(-2px); }
+    .btn-submit:disabled { background: #ccc; cursor: default; transform: none; }
+
+    /* score card */
+    .score-card {
+      background: white; border-radius: 24px; padding: 48px 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08); text-align: center; display: none;
+    }
+    .score-plant { font-size: 5rem; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+    .score-title { font-size: 1.8rem; font-weight: 900; color: #2d6a4f; margin-bottom: 8px; }
+    .score-sub   { font-size: 1rem; color: #666; margin-bottom: 28px; line-height: 1.6; }
+    .score-num   { font-size: 3rem; font-weight: 900; color: #2d6a4f; margin-bottom: 6px; }
+    .score-label { font-size: .9rem; color: #999; margin-bottom: 32px; }
+    .score-btns  { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* lock banner */
+    .lock-banner {
+      background: linear-gradient(135deg, #2d6a4f, #1b5e20);
+      border-radius: 20px; padding: 32px; text-align: center; color: white; margin-top: 24px;
+    }
+    .lock-banner h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 8px; }
+    .lock-banner p  { opacity: .85; margin-bottom: 20px; font-size: .95rem; line-height: 1.6; }
+    .lock-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      background: white; color: #2d6a4f; padding: 12px 28px;
+      border-radius: 50px; font-weight: 900; font-size: .95rem;
+      text-decoration: none; transition: all .2s; display: inline-block;
+    }
+    .btn-white:hover { background: #f0faf3; transform: translateY(-2px); }
+    .btn-yellow {
+      background: #f4c542; color: #333; padding: 12px 28px;
+      border-radius: 50px; font-weight: 900; font-size: .95rem;
+      text-decoration: none; transition: all .2s; display: inline-block;
+    }
+    .btn-yellow:hover { background: #ffe082; transform: translateY(-2px); }
+
+    /* confetti */
+    .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 500; overflow: hidden; }
+    .confetti-piece {
+      position: absolute; width: 9px; height: 9px; border-radius: 2px;
+      animation: confettiFall 1.2s ease forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    @media (max-width: 600px) {
+      .sample-hero { padding: 40px 20px 36px; }
+      .sample-hero h1 { font-size: 1.8rem; }
+      .q-card { padding: 24px 18px; }
+      .sample-wrap { padding: 24px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="books.html">Books</a></li>
+      <li><a href="sample.html" style="color:#2d6a4f">Try a Sample</a></li>
+      <li><a href="login.html" class="btn-nav">Log In</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="sample-hero">
+    <span class="badge">🆓 Free Preview</span>
+    <h1>Try 5 Sample Questions 🌱</h1>
+    <p>Get a taste of how SmartKart practice works — no account needed.</p>
+    <p class="sub">Sign up free to unlock hundreds more questions and grow your garden!</p>
+    <div class="dots-row" id="dotsRow"></div>
+  </div>
+
+  <div class="sample-wrap">
+    <!-- question card -->
+    <div class="q-card" id="questionCard" style="display:none">
+      <div class="q-meta">
+        <span class="q-subject-tag" id="qTag"></span>
+        <span class="q-difficulty" id="qDiff"></span>
+        <span class="q-num" id="qNum"></span>
+      </div>
+      <div class="q-passage" id="qPassage" style="display:none"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox">
+        <div class="feedback-title" id="fbTitle"></div>
+        <div class="feedback-explain" id="fbExplain"></div>
+      </div>
+      <div class="action-row">
+        <button class="btn-submit" id="submitBtn" onclick="submitAnswer()">Check Answer ✅</button>
+      </div>
+    </div>
+
+    <!-- score card (shown at end) -->
+    <div class="score-card" id="scoreCard">
+      <div class="score-plant" id="scorePlant">🌱</div>
+      <div class="score-title" id="scoreTitle">Sample Complete!</div>
+      <div class="score-sub"  id="scoreSub"></div>
+      <div class="score-num"  id="scoreNum"></div>
+      <div class="score-label">out of 5 questions</div>
+      <div class="lock-banner">
+        <h3>🔓 Ready to keep growing?</h3>
+        <p>Create a free account to access hundreds of questions, track your progress, grow your garden and earn badges.</p>
+        <div class="lock-btns">
+          <a href="login.html?tab=signup" class="btn-yellow">🌱 Sign Up Free</a>
+          <a href="login.html" class="btn-white">Log In</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- lock banner shown before starting -->
+    <div class="lock-banner" id="startBanner" style="margin-top:0">
+      <h3>🌟 Want unlimited practice?</h3>
+      <p>These 5 questions are free. Sign up to unlock everything — adaptive questions, your garden, badges and more.</p>
+      <div class="lock-btns">
+        <a href="login.html?tab=signup" class="btn-yellow">🌱 Sign Up Free</a>
+        <a href="login.html" class="btn-white">Already have an account</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti-wrap" id="confettiWrap"></div>
+  <script src="../js/main.js"></script>
+  <script>
+    const sampleQs = [
+      {
+        subject:'🔢 Maths', difficulty:'Easy',
+        text:'If 3 pens cost $4.50, how much do 7 pens cost?',
+        options:['$9.00','$10.50','$12.00','$8.50'], answer:1,
+        explain:'1 pen = $4.50 ÷ 3 = $1.50. So 7 pens = 7 × $1.50 = $10.50 ✅'
+      },
+      {
+        subject:'📖 Reading', difficulty:'Easy',
+        passage:'"The old lighthouse stood at the edge of the cliffs, its light sweeping the dark sea like a slow, patient eye."',
+        text:'What does the author compare the lighthouse light to?',
+        options:['A sweeping sword','A bright star','A slow, patient eye','A fisherman\'s lantern'], answer:2,
+        explain:'The simile "like a slow, patient eye" compares the light\'s slow sweeping motion to a watching eye. ✅'
+      },
+      {
+        subject:'🧠 Reasoning', difficulty:'Medium',
+        text:'Which number does NOT belong: 4, 9, 16, 25, 35, 49?',
+        options:['16','25','35','49'], answer:2,
+        explain:'All others are perfect squares (4=2², 9=3², 16=4², 25=5², 49=7²). 35 is not a perfect square. ✅'
+      },
+      {
+        subject:'🔤 Vocabulary', difficulty:'Medium',
+        text:'What does the word "BENEVOLENT" mean?',
+        options:['Mean-spirited','Extremely brave','Well-meaning and kind','Deeply curious'], answer:2,
+        explain:'"Bene" = good (benefit, beneficial). Benevolent means well-meaning and kind. ✅'
+      },
+      {
+        subject:'🔬 Science', difficulty:'Easy',
+        text:'What process do plants use to make food using sunlight?',
+        options:['Respiration','Germination','Pollination','Photosynthesis'], answer:3,
+        explain:'Photosynthesis converts sunlight + CO₂ + water into glucose and oxygen. ✅'
+      },
+    ];
+
+    let current = 0, score = 0, selected = null, answered = false;
+
+    // build dots
+    function buildDots() {
+      const row = document.getElementById('dotsRow');
+      row.innerHTML = '';
+      sampleQs.forEach((_, i) => {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === 0 ? ' active' : '');
+        d.id = 'dot' + i;
+        row.appendChild(d);
+      });
+    }
+
+    function updateDots() {
+      sampleQs.forEach((_, i) => {
+        const d = document.getElementById('dot' + i);
+        if (!d) return;
+        d.className = 'dot' + (i === current ? ' active' : i < current ? ' complete' : '');
+      });
+    }
+
+    function loadQ() {
+      const q = sampleQs[current];
+      document.getElementById('questionCard').style.display = 'block';
+      document.getElementById('startBanner').style.display  = 'none';
+      document.getElementById('qTag').textContent  = q.subject;
+      document.getElementById('qDiff').textContent = q.difficulty;
+      document.getElementById('qDiff').className   = `q-difficulty diff-${q.difficulty}`;
+      document.getElementById('qNum').textContent  = `Q ${current+1} of ${sampleQs.length}`;
+      document.getElementById('qText').textContent = q.text;
+
+      const passEl = document.getElementById('qPassage');
+      if (q.passage) { passEl.textContent = q.passage; passEl.style.display = 'block'; }
+      else             passEl.style.display = 'none';
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.onclick   = () => pick(i);
+        btn.innerHTML = `<span class="opt-letter">${'ABCD'[i]}</span>${opt}`;
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('feedbackBox').style.display  = 'none';
+      document.getElementById('submitBtn').disabled         = false;
+      document.getElementById('submitBtn').textContent      = 'Check Answer ✅';
+      answered = false; selected = null;
+      updateDots();
+    }
+
+    function pick(i) {
+      if (answered) return;
+      selected = i;
+      document.querySelectorAll('.option-btn').forEach((b, idx) => {
+        b.classList.toggle('selected', idx === i);
+      });
+    }
+
+    function submitAnswer() {
+      if (answered || selected === null) {
+        const btn = document.getElementById('submitBtn');
+        btn.textContent = 'Pick an answer first!';
+        setTimeout(() => btn.textContent = 'Check Answer ✅', 1200);
+        return;
+      }
+      answered = true;
+      document.getElementById('submitBtn').disabled = true;
+
+      const q  = sampleQs[current];
+      const ok = selected === q.answer;
+      if (ok) { score++; confettiBurst(); }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answer)              b.classList.add('correct');
+        else if (i === selected && !ok)  b.classList.add('wrong');
+      });
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = ok ? 'feedback-box correct-fb' : 'feedback-box wrong-fb';
+      document.getElementById('fbTitle').textContent   = ok ? `✅ Correct!` : '❌ Not quite!';
+      document.getElementById('fbExplain').textContent = q.explain;
+      fb.style.display = 'block';
+
+      document.getElementById('submitBtn').textContent = current < sampleQs.length - 1
+        ? 'Next Question →' : 'See My Score 🌻';
+      document.getElementById('submitBtn').disabled = false;
+      document.getElementById('submitBtn').onclick  = nextQ;
+    }
+
+    function nextQ() {
+      current++;
+      if (current >= sampleQs.length) { showScore(); return; }
+      document.getElementById('submitBtn').onclick = submitAnswer;
+      loadQ();
+    }
+
+    function showScore() {
+      document.getElementById('questionCard').style.display = 'none';
+      const card = document.getElementById('scoreCard');
+      card.style.display = 'block';
+
+      const pct = score / sampleQs.length;
+      const plant = pct >= .8 ? '🌻' : pct >= .6 ? '🌸' : pct >= .4 ? '🌿' : '🌱';
+      const title = pct >= .8 ? 'Amazing work! 🎉' : pct >= .6 ? 'Great job! 🌸' : pct >= .4 ? 'Good effort! 🌿' : 'Keep growing! 🌱';
+      const sub   = pct >= .8
+        ? 'You\'re ready for the full SmartKart platform!'
+        : 'Sign up to practise more and watch your scores improve!';
+
+      document.getElementById('scorePlant').textContent = plant;
+      document.getElementById('scoreTitle').textContent = title;
+      document.getElementById('scoreSub').textContent   = sub;
+      document.getElementById('scoreNum').textContent   = `${score} / ${sampleQs.length}`;
+      if (pct >= .8) confettiBurst();
+    }
+
+    function confettiBurst() {
+      const wrap   = document.getElementById('confettiWrap');
+      const colors = ['#52b788','#f4c542','#f77f00','#e53935','#7c4dff','#00bcd4'];
+      for (let i = 0; i < 30; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.cssText = `
+          left:${Math.random()*100}%; top:-10px;
+          background:${colors[Math.floor(Math.random()*colors.length)]};
+          animation-delay:${Math.random()*.4}s;
+          animation-duration:${.9+Math.random()*.6}s;
+          border-radius:${Math.random()>.5?'50%':'2px'};
+        `;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+    }
+
+    buildDots();
+    loadQ();
+
+    // handle ?tab=signup
+    if (new URLSearchParams(location.search).get('tab') === 'signup') {
+      // auto-switch on login page (handled there)
+    }
+  </script>
+</body>
+</html>
