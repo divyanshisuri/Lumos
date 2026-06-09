@@ -6,16 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SmartKart — Login</title>
     <link rel="stylesheet" href="../css/style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 
     <!-- Supabase CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase.js"></script>
 
     <style>
+        /* ── NAV OVERRIDES (match index.html) ── */
+        :root {
+          --c-forest: #1e2d1a; --c-green: #2e4a27; --c-sage: #4a6741;
+          --c-mid: #4a4842; --c-white: #ffffff; --c-border: #ddd9d0;
+          --font-serif: 'Playfair Display', Georgia, serif;
+          --font-sans: 'Inter', -apple-system, sans-serif;
+        }
+        .navbar {
+          background: #ffffff !important;
+          border-bottom: 1px solid var(--c-border) !important;
+          backdrop-filter: none !important;
+          padding: 0 60px !important;
+          height: 60px !important;
+        }
+        .nav-logo {
+          font-family: var(--font-serif) !important;
+          font-size: 1.18rem !important;
+          color: var(--c-forest) !important;
+          display: flex !important;
+          align-items: center !important;
+          gap: 9px !important;
+        }
+        .nav-links a:not(.btn-nav) { color: var(--c-mid) !important; font-size: .83rem !important; font-weight: 500 !important; }
+        .nav-links a:not(.btn-nav):hover { color: var(--c-forest) !important; }
+        .btn-nav { background: #1e2d1a !important; background-color: #1e2d1a !important; color: #ffffff !important; font-weight: 600 !important; opacity: 1 !important; font-size: .83rem !important; }
+        .btn-nav:hover { background: #2e4a27 !important; color: #ffffff !important; }
+        .hamburger { font-size: 0 !important; line-height: 0 !important; display: none !important; }
+
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #e8f5e9 0%, #f0faf3 50%, #fff9e6 100%);
+            background: #f4f1eb;
             display: flex;
             flex-direction: column;
         }
@@ -197,20 +225,21 @@
         }
 
         .btn-demo {
-            background: #f0faf3;
-            color: #2d6a4f;
-            border: 2px solid #b7e4c7;
+            background: transparent;
+            color: #1e2d1a;
+            border: 1.5px solid #1e2d1a;
             padding: 13px;
             border-radius: 50px;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
             font-size: .95rem;
             cursor: pointer;
             transition: all .2s;
         }
 
         .btn-demo:hover {
-            background: #b7e4c7;
+            background: #1e2d1a;
+            color: #ffffff;
         }
 
         .spinner {
@@ -298,19 +327,110 @@
                 padding: 36px 20px;
             }
         }
+
+        .forgot-row {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .forgot-row.visible { display: flex; }
+        .forgot-row-inputs {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .forgot-row input[type="email"] {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: .85rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border .2s;
+        }
+        .forgot-row input[type="email"]:focus { border-color: #1e2d1a; }
+        .forgot-row .btn-reset {
+            padding: 9px 14px;
+            background: #1e2d1a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: .82rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .2s;
+        }
+        .forgot-row .btn-reset:hover { background: #2e4a27; }
+        .forgot-cancel {
+            font-size: .78rem;
+            color: #aaa;
+            cursor: pointer;
+            text-align: right;
+        }
+        .forgot-cancel:hover { color: #666; }
+        .perk-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: .88rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .btn-google {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 13px;
+            border-radius: 50px;
+            border: 1.5px solid #e0e0e0;
+            background: white;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: .95rem;
+            cursor: pointer;
+            color: #333;
+            transition: all .2s;
+        }
+
+        .btn-google:hover {
+            background: #f5f5f5;
+            border-color: #ccc;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 
 <body>
 
     <nav class="navbar">
-        <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
-        <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="books.html">Books</a></li>
-            <li><a href="sample.html">Try a Sample</a></li>
-        </ul>
-        <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <div class="nav-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+        SmartKart
+      </div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="sample.html">Try a Sample</a></li>
+        <li><a href="plans.html">Pricing</a></li>
+        <li id="navAuthBtn"><a href="login.html" class="btn-nav">Log In</a></li>
+      </ul>
+      <div class="hamburger" onclick="toggleMenu()">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </div>
     </nav>
 
     <div class="auth-wrap">
@@ -318,9 +438,9 @@
 
             <div class="auth-logo">
                 <a href="../index.html">
-                    <div class="auth-logo-text">🌿 SmartKart</div>
+                    <div class="auth-logo-text">SmartKart</div>
                 </a>
-                <div class="auth-logo-sub">Grow your knowledge, one question at a time 🌱</div>
+                <div class="auth-logo-sub">Grow your knowledge, one question at a time</div>
             </div>
 
             <div class="auth-tabs">
@@ -340,13 +460,33 @@
                         <label>Password</label>
                         <input type="password" id="loginPass" placeholder="Your password"
                             onkeydown="if(event.key==='Enter') doLogin()" />
-                        <a class="forgot" onclick="doForgot()">Forgot password?</a>
+                        <a class="forgot" id="forgotLink" onclick="showForgot()">Forgot password?</a>
+                        <div class="forgot-row" id="forgotRow">
+                            <div class="forgot-row-inputs">
+                                <input type="email" id="forgotEmail" placeholder="your@email.com"/>
+                                <button class="btn-reset" onclick="doForgot()">Send Reset Link</button>
+                            </div>
+                            <span class="forgot-cancel" onclick="hideForgot()">Cancel</span>
+                        </div>
                     </div>
                     <div class="error-msg" id="loginError"></div>
                     <div class="success-msg" id="loginSuccess"></div>
-                    <button class="btn-auth" id="loginBtn" onclick="doLogin()">Log In 🌱</button>
+                    <button class="btn-auth" id="loginBtn" onclick="doLogin()">Log In</button>
                     <div class="divider">or</div>
-                    <button class="btn-demo" onclick="demoLogin()">🎮 Try Demo — no account needed</button>
+                    <button class="btn-google" onclick="signInWithGoogle()">
+                        <svg width="18" height="18" viewBox="0 0 18 18">
+                            <path fill="#4285F4"
+                                d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" />
+                            <path fill="#34A853"
+                                d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" />
+                            <path fill="#FBBC05"
+                                d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z" />
+                            <path fill="#EA4335"
+                                d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" />
+                        </svg>
+                        Continue with Google
+                    </button>
+                    <button class="btn-demo" onclick="demoLogin()">Try Demo — no account needed</button>
                 </div>
             </div>
 
@@ -375,9 +515,22 @@
                     </div>
                     <div class="error-msg" id="signupError"></div>
                     <div class="success-msg" id="signupSuccess"></div>
-                    <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Account 🌱</button>
+                    <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Account</button>
                     <div class="divider">or</div>
-                    <button class="btn-demo" onclick="demoLogin()">🎮 Try Demo — no account needed</button>
+                    <button class="btn-google" onclick="signInWithGoogle()">
+                        <svg width="18" height="18" viewBox="0 0 18 18">
+                            <path fill="#4285F4"
+                                d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" />
+                            <path fill="#34A853"
+                                d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" />
+                            <path fill="#FBBC05"
+                                d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z" />
+                            <path fill="#EA4335"
+                                d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" />
+                        </svg>
+                        Continue with Google
+                    </button>
+                    <button class="btn-demo" onclick="demoLogin()">Try Demo — no account needed</button>
                     <div class="terms">By signing up you agree to SmartKart's Terms of Service.</div>
                 </div>
             </div>
@@ -404,9 +557,7 @@
                     <div class="error-msg" id="otpError"></div>
                     <div class="success-msg" id="otpSuccess"></div>
 
-                    <button class="btn-auth" id="otpBtn" onclick="verifyOTP()">
-                        Verify & Log In 🌱
-                    </button>
+                    <button class="btn-auth" id="otpBtn" onclick="verifyOTP()">Verify &amp; Log In</button>
 
                     <div style="text-align:center; font-size:.85rem; color:#aaa; margin-top:8px">
                         Didn't get it?
@@ -419,10 +570,22 @@
             </div>
 
             <div class="auth-perks">
-                <div class="perk-row">🌱 Watch your knowledge garden grow</div>
-                <div class="perk-row">📊 Track progress across all subjects</div>
-                <div class="perk-row">🏆 Earn badges and climb the leaderboard</div>
-                <div class="perk-row">📚 Questions from real SmartKart books</div>
+                <div class="perk-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Watch your knowledge garden grow
+                </div>
+                <div class="perk-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Track progress across all subjects
+                </div>
+                <div class="perk-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Earn badges and climb the leaderboard
+                </div>
+                <div class="perk-row">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Questions from real SmartKart books
+                </div>
             </div>
 
         </div>
@@ -529,35 +692,38 @@
             }
 
             setLoading('signupBtn', true, 'Create Account 🌱');
+
             try {
-                // First create the account
                 const { data, error } = await sb.auth.signUp({
-                    email, password: pass,
+                    email,
+                    password: pass,
                     options: { data: { name, role } }
                 });
+
                 if (error) throw error;
 
-                // Now send OTP code
-                const { error: otpError } = await sb.auth.signInWithOtp({
-                    email,
-                    options: { shouldCreateUser: false }
-                });
-                if (otpError) throw otpError;
-
-                // Save for verification step
-                pendingEmail = email;
-                pendingName = name;
-
-                // Show OTP screen
-                document.getElementById('formSignup').style.display = 'none';
-                document.getElementById('formOTP').style.display = 'block';
-                document.getElementById('otpSubtext').textContent =
-                    `We sent a 6-digit code to ${email}. Enter it below to verify your account.`;
+                if (data.session) {
+                    // email confirmation is OFF — log straight in
+                    showToast(`🌱 Welcome, ${name.split(' ')[0]}!`);
+                    setTimeout(() => goHome(data.user), 900);
+                } else {
+                    // email confirmation is ON — show waiting screen
+                    pendingEmail = email;
+                    pendingName = name;
+                    document.getElementById('formSignup').style.display = 'none';
+                    document.getElementById('formOTP').style.display = 'block';
+                    document.getElementById('otpSubtext').innerHTML =
+                        `We sent a confirmation link to <strong>${email}</strong>.<br/>
+         Click the link in your email to finish signing up.`;
+                    // hide the code input since we're using link not OTP
+                    document.getElementById('otpCode').style.display = 'none';
+                    document.getElementById('otpBtn').style.display = 'none';
+                }
 
             } catch (e) {
                 showErr('signupError', e.message);
-                console.error('Signup error:', e);
             }
+
             setLoading('signupBtn', false, 'Create Account 🌱');
         }
 
@@ -609,13 +775,34 @@
         }
 
         // ── FORGOT PASSWORD ──
+        function showForgot() {
+            const prefill = document.getElementById('loginEmail').value.trim();
+            if (prefill) document.getElementById('forgotEmail').value = prefill;
+            document.getElementById('forgotLink').style.display = 'none';
+            document.getElementById('forgotRow').classList.add('visible');
+            document.getElementById('forgotEmail').focus();
+        }
+        function hideForgot() {
+            document.getElementById('forgotRow').classList.remove('visible');
+            document.getElementById('forgotLink').style.display = '';
+        }
         async function doForgot() {
             if (!sb) return;
-            const email = document.getElementById('loginEmail').value.trim();
-            if (!email) { showErr('loginError', 'Enter your email above first.'); return; }
-            const { error } = await sb.auth.resetPasswordForEmail(email);
-            if (error) { showErr('loginError', error.message); return; }
-            showOk('loginSuccess', '📧 Password reset email sent! Check your inbox.');
+            const email = document.getElementById('forgotEmail').value.trim();
+            if (!email) {
+                document.getElementById('forgotEmail').style.borderColor = '#c62828';
+                setTimeout(() => document.getElementById('forgotEmail').style.borderColor = '', 2000);
+                return;
+            }
+            const btn = document.querySelector('#forgotRow .btn-reset');
+            btn.textContent = 'Sending...'; btn.disabled = true;
+            const { error } = await sb.auth.resetPasswordForEmail(email, {
+                redirectTo: window.location.origin + '/pages/reset-password.html'
+            });
+            btn.textContent = 'Send Reset Link'; btn.disabled = false;
+            if (error) { showErr('loginError', error.message); hideForgot(); return; }
+            hideForgot();
+            showOk('loginSuccess', 'Check your email for a reset link.');
         }
 
         // ── DEMO LOGIN ──
@@ -651,6 +838,17 @@
 
         function toggleMenu() {
             document.querySelector('.nav-links')?.classList.toggle('open');
+        }
+
+        async function signInWithGoogle() {
+            if (!sb) return;
+            const { error } = await sb.auth.signInWithOAuth({
+                provider: 'google',
+                options: {
+                    redirectTo: 'http://127.0.0.1:8080/index.html'
+                }
+            });
+            if (error) showErr('loginError', error.message);
         }
     </script>
 </body>

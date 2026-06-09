@@ -1,546 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SmartKart — My Garden 🌻</title>
-  <link rel="stylesheet" href="../css/style.css"/>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/supabase.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/auth.js"></script>
-  <link rel="stylesheet" href="../css/animations.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <style>
-    body { background: #f0faf3; }
-
-    /* ── PAGE HEADER ── */
-    .garden-header {
-      background: linear-gradient(135deg, #1b5e20, #2d6a4f, #52b788);
-      padding: 50px 40px 60px;
-      text-align: center;
-      color: white;
-      position: relative;
-      overflow: hidden;
-    }
-    .garden-header::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-    .garden-header h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 10px; position: relative; }
-    .garden-header p  { opacity: .85; font-size: 1.1rem; max-width: 500px; margin: 0 auto 28px; position: relative; }
-
-    .header-stats {
-      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; position: relative;
-    }
-    .h-stat {
-      background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
-      border-radius: 16px; padding: 16px 28px; min-width: 120px;
-      border: 1px solid rgba(255,255,255,0.2);
-    }
-    .h-stat-val { font-size: 2rem; font-weight: 900; }
-    .h-stat-label { font-size: .8rem; opacity: .8; margin-top: 2px; }
-
-    /* ── MAIN LAYOUT ── */
-    .garden-wrap {
-      max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px;
-      display: grid; grid-template-columns: 1fr 300px; gap: 28px;
-    }
-    .garden-main { display: flex; flex-direction: column; gap: 28px; }
-    .garden-side  { display: flex; flex-direction: column; gap: 20px; }
-
-    /* ── SECTION CARDS ── */
-    .section-card {
-      background: white; border-radius: 24px; padding: 28px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-    }
-    .section-card h2 {
-      font-size: 1.2rem; font-weight: 900; color: var(--green-dark);
-      margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
-    }
-
-    /* ── LIVE GARDEN GRID ── */
-    .garden-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
-    }
-    .plot {
-      aspect-ratio: 1;
-      border-radius: 16px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      font-size: 2rem; cursor: pointer;
-      transition: transform .25s, box-shadow .25s;
-      position: relative; overflow: hidden;
-      border: 2px solid transparent;
-    }
-    .plot:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
-    .plot.empty {
-      background: #f5f5f5; border: 2px dashed #ddd; font-size: 1.4rem; color: #bbb;
-    }
-    .plot.grown { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-color: #81c784; }
-    .plot.locked { background: #fafafa; border: 2px dashed #e0e0e0; opacity: .5; cursor: default; }
-    .plot-label {
-      font-size: .6rem; font-weight: 800; color: var(--green-dark);
-      margin-top: 2px; text-align: center; line-height: 1.2;
-    }
-    .plot-new {
-      position: absolute; top: 4px; right: 4px;
-      background: var(--yellow); color: #333;
-      font-size: .5rem; font-weight: 900; padding: 1px 5px; border-radius: 50px;
-    }
-
-    /* ── SUBJECT PROGRESS ── */
-    .subject-progress { display: flex; flex-direction: column; gap: 14px; }
-    .subj-row { display: flex; align-items: center; gap: 14px; }
-    .subj-icon { font-size: 1.4rem; width: 36px; text-align: center; flex-shrink: 0; }
-    .subj-info { flex: 1; }
-    .subj-name { font-weight: 800; font-size: .9rem; margin-bottom: 4px; display: flex; justify-content: space-between; }
-    .subj-bar { height: 10px; background: var(--green-light); border-radius: 50px; overflow: hidden; }
-    .subj-fill {
-      height: 100%; border-radius: 50px;
-      transition: width 1s ease;
-    }
-    .subj-xp { font-size: .78rem; color: var(--gray); margin-top: 3px; }
-
-    /* ── ACHIEVEMENT BADGES ── */
-    .badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .badge-item {
-      border-radius: 16px; padding: 16px 10px; text-align: center;
-      transition: transform .2s;
-    }
-    .badge-item:hover { transform: translateY(-3px); }
-    .badge-item.earned { background: linear-gradient(135deg, #fff9e6, #ffe082); border: 2px solid var(--yellow); }
-    .badge-item.locked-badge { background: #f5f5f5; border: 2px solid #e0e0e0; opacity: .5; filter: grayscale(1); }
-    .badge-emoji { font-size: 2rem; margin-bottom: 6px; }
-    .badge-name { font-size: .75rem; font-weight: 800; color: var(--green-dark); }
-    .badge-desc { font-size: .65rem; color: var(--gray); margin-top: 2px; line-height: 1.3; }
-
-    /* ── STREAK CALENDAR ── */
-    .calendar-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
-    }
-    .cal-day-label {
-      font-size: .7rem; font-weight: 800; color: var(--gray);
-      text-align: center; padding-bottom: 4px;
-    }
-    .cal-day {
-      aspect-ratio: 1; border-radius: 8px; display: flex;
-      align-items: center; justify-content: center; font-size: .7rem; font-weight: 700;
-    }
-    .cal-day.done     { background: var(--green-dark); color: white; }
-    .cal-day.today    { background: var(--yellow); color: #333; border: 2px solid var(--orange); }
-    .cal-day.missed   { background: #ffebee; color: #e53935; }
-    .cal-day.future   { background: #f5f5f5; color: #ccc; }
-
-    /* ── SIDE WIDGETS ── */
-    .level-card {
-      background: linear-gradient(135deg, var(--green-dark), #1b5e20);
-      border-radius: 20px; padding: 24px; color: white; text-align: center;
-    }
-    .level-plant { font-size: 4rem; animation: float 3s ease-in-out infinite; margin-bottom: 8px; }
-    .level-name  { font-size: 1.2rem; font-weight: 900; }
-    .level-sub   { opacity: .75; font-size: .85rem; margin-bottom: 16px; }
-    .level-bar-wrap { background: rgba(255,255,255,.2); border-radius: 50px; height: 12px; margin-bottom: 8px; }
-    .level-bar-fill {
-      height: 100%; border-radius: 50px;
-      background: linear-gradient(90deg, var(--yellow), var(--orange));
-      transition: width 1s ease;
-    }
-    .level-pct { font-size: .8rem; opacity: .8; }
-
-    .leaderboard { }
-    .lb-row {
-      display: flex; align-items: center; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid #f0f0f0;
-    }
-    .lb-row:last-child { border: none; }
-    .lb-rank { font-weight: 900; font-size: 1rem; width: 24px; color: var(--gray); }
-    .lb-rank.gold   { color: #f4c542; }
-    .lb-rank.silver { color: #90a4ae; }
-    .lb-rank.bronze { color: #a1887f; }
-    .lb-avatar { font-size: 1.4rem; }
-    .lb-info { flex: 1; }
-    .lb-name  { font-weight: 800; font-size: .9rem; }
-    .lb-score { font-size: .78rem; color: var(--gray); }
-    .lb-xp    { font-weight: 900; font-size: .9rem; color: var(--green-dark); }
-    .lb-you   { background: #e8f5e9; border-radius: 10px; padding: 10px; }
-
-    /* ── PLANT TOOLTIP ── */
-    .tooltip-overlay {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,.5); z-index: 200;
-      align-items: center; justify-content: center;
-    }
-    .tooltip-box {
-      background: white; border-radius: 24px; padding: 36px;
-      max-width: 360px; width: 90%; text-align: center; position: relative;
-    }
-    .tooltip-close {
-      position: absolute; top: 14px; right: 18px;
-      background: none; border: none; font-size: 1.4rem; cursor: pointer;
-    }
-    .tooltip-plant { font-size: 5rem; margin-bottom: 12px; }
-    .tooltip-name  { font-size: 1.3rem; font-weight: 900; color: var(--green-dark); margin-bottom: 6px; }
-    .tooltip-meta  { font-size: .9rem; color: var(--gray); margin-bottom: 16px; }
-    .tooltip-fact  {
-      background: #f0faf3; border-radius: 12px; padding: 14px;
-      font-size: .9rem; line-height: 1.6; color: #444; margin-bottom: 20px;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .garden-wrap { grid-template-columns: 1fr; }
-      .garden-grid { grid-template-columns: repeat(4, 1fr); }
-      .badges-grid { grid-template-columns: repeat(3, 1fr); }
-      .garden-header h1 { font-size: 2rem; }
-    }
-    @media (max-width: 520px) {
-      .garden-grid { grid-template-columns: repeat(3, 1fr); }
-      .garden-header { padding: 36px 20px 48px; }
-      .garden-wrap { padding: 24px 16px 60px; }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartKart — My Garden 🌻</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/auth.js"></script>
+<link rel="stylesheet" href="../css/animations.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+@keyframes fadeUp  { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+@keyframes popIn   { from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)} }
+@keyframes float   { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+body { background: var(--cream); }
+.garden-header { background:linear-gradient(150deg,var(--forest) 0%,var(--forest-mid) 60%,var(--bistre) 100%); padding:56px 40px 64px; text-align:center; color:white; position:relative; overflow:hidden; }
+.garden-header::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 60% 40%,rgba(76,100,68,0.3) 0%,transparent 60%); pointer-events:none; }
+.garden-header h1 { font-family:var(--font-serif); font-size:2.8rem; font-weight:400; margin-bottom:10px; position:relative; animation:fadeUp .5s ease; }
+.garden-header p { opacity:.75; font-size:1rem; max-width:480px; margin:0 auto 28px; line-height:1.75; position:relative; animation:fadeUp .5s .1s ease both; }
+.header-stats { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; position:relative; animation:fadeUp .5s .2s ease both; }
+.h-stat { background:rgba(255,255,255,0.1); backdrop-filter:blur(8px); border-radius:14px; padding:16px 24px; min-width:110px; border:1px solid rgba(255,255,255,0.15); transition:transform .2s; }
+.h-stat:hover { transform:translateY(-3px); }
+.h-stat-val { font-family:var(--font-serif); font-size:2rem; font-weight:400; }
+.h-stat-label { font-size:.68rem; opacity:.65; margin-top:2px; letter-spacing:.05em; text-transform:uppercase; font-weight:600; }
+.garden-wrap { max-width:1100px; margin:0 auto; padding:36px 24px 80px; display:grid; grid-template-columns:1fr 280px; gap:24px; }
+.garden-main { display:flex; flex-direction:column; gap:22px; }
+.garden-side { display:flex; flex-direction:column; gap:18px; }
+.section-card { background:var(--white); border-radius:20px; padding:26px; border:1.5px solid var(--border); animation:fadeUp .4s ease both; }
+.section-card h2 { font-family:var(--font-serif); font-size:1.25rem; font-weight:400; color:var(--forest); margin-bottom:18px; display:flex; align-items:center; gap:8px; }
+.garden-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+.plot { aspect-ratio:1; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:1.8rem; cursor:pointer; transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s; position:relative; overflow:hidden; border:1.5px solid transparent; }
+.plot:hover { transform:scale(1.1); box-shadow:var(--shadow-md); }
+.plot.empty { background:var(--cream-dark); border:1.5px dashed var(--border); font-size:1.2rem; color:var(--border); }
+.plot.grown { background:linear-gradient(135deg,rgba(76,100,68,0.08),rgba(47,61,32,0.04)); border-color:rgba(76,100,68,0.2); }
+.plot.locked { background:var(--cream); border:1.5px dashed var(--border); opacity:.45; cursor:default; }
+.plot-label { font-size:.52rem; font-weight:700; color:var(--forest); margin-top:2px; text-align:center; line-height:1.2; }
+.plot-new { position:absolute; top:3px; right:3px; background:var(--gold); color:var(--bistre); font-size:.48rem; font-weight:800; padding:1px 5px; border-radius:50px; }
+.subject-progress { display:flex; flex-direction:column; gap:14px; }
+.subj-row { display:flex; align-items:center; gap:12px; }
+.subj-icon { font-size:1.3rem; width:34px; text-align:center; flex-shrink:0; }
+.subj-info { flex:1; }
+.subj-name { font-weight:600; font-size:.88rem; margin-bottom:4px; display:flex; justify-content:space-between; color:var(--text-mid); }
+.subj-bar { height:8px; background:var(--cream-dark); border-radius:50px; overflow:hidden; }
+.subj-fill { height:100%; border-radius:50px; transition:width 1.2s cubic-bezier(.34,1.56,.64,1); }
+.badges-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.badge-item { border-radius:14px; padding:14px 10px; text-align:center; transition:transform .2s; animation:popIn .4s ease both; }
+.badge-item:hover { transform:translateY(-4px); }
+.badge-item.earned { background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.05)); border:1.5px solid rgba(201,168,76,0.3); }
+.badge-item.locked-badge { background:var(--cream-dark); border:1.5px solid var(--border); opacity:.5; filter:grayscale(1); }
+.badge-emoji { font-size:1.8rem; margin-bottom:5px; }
+.badge-name { font-size:.72rem; font-weight:700; color:var(--forest); }
+.badge-desc { font-size:.62rem; color:var(--text-light); margin-top:2px; line-height:1.3; }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+.cal-day-label { font-size:.65rem; font-weight:700; color:var(--text-light); text-align:center; padding-bottom:4px; }
+.cal-day { aspect-ratio:1; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:.68rem; font-weight:600; transition:transform .15s; }
+.cal-day:hover { transform:scale(1.15); }
+.cal-day.done { background:var(--forest); color:white; }
+.cal-day.today { background:var(--gold); color:var(--bistre); border:2px solid var(--raw-umber); }
+.cal-day.missed { background:rgba(192,57,43,0.08); color:#c0392b; }
+.cal-day.future { background:var(--cream-dark); color:var(--border); }
+.level-card { background:linear-gradient(150deg,var(--forest),var(--bistre)); border-radius:18px; padding:22px; color:white; text-align:center; animation:fadeUp .4s .1s ease both; }
+.level-plant { font-size:3.5rem; animation:float 3s ease-in-out infinite; margin-bottom:8px; }
+.level-name { font-family:var(--font-serif); font-size:1.2rem; font-weight:400; }
+.level-sub { opacity:.65; font-size:.82rem; margin-bottom:14px; }
+.level-bar-wrap { background:rgba(255,255,255,.15); border-radius:50px; height:10px; margin-bottom:7px; }
+.level-bar-fill { height:100%; border-radius:50px; background:linear-gradient(90deg,var(--gold),var(--raw-umber)); transition:width 1.2s ease; }
+.level-pct { font-size:.75rem; opacity:.6; }
+.lb-row { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--cream-dark); }
+.lb-row:last-child { border:none; }
+.lb-rank { font-weight:700; font-size:.95rem; width:22px; color:var(--text-light); }
+.lb-avatar { font-size:1.3rem; }
+.lb-info { flex:1; }
+.lb-name { font-weight:600; font-size:.87rem; color:var(--text-mid); }
+.lb-score { font-size:.75rem; color:var(--text-light); }
+.lb-you { background:rgba(47,61,32,0.05); border-radius:10px; padding:9px 8px; }
+.lb-you .lb-name { color:var(--forest); }
+.tooltip-overlay { display:none; position:fixed; inset:0; background:rgba(30,20,10,0.65); z-index:200; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+.tooltip-box { background:var(--cream); border-radius:20px; padding:32px; max-width:340px; width:90%; text-align:center; position:relative; border:1.5px solid var(--border); animation:popIn .3s ease; }
+.tooltip-close { position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--text-light); }
+.tooltip-plant { font-size:4.5rem; margin-bottom:10px; animation:float 2s ease-in-out infinite; }
+.tooltip-name { font-family:var(--font-serif); font-size:1.3rem; font-weight:400; color:var(--forest); margin-bottom:4px; }
+.tooltip-meta { font-size:.82rem; color:var(--text-light); margin-bottom:14px; }
+.tooltip-fact { background:var(--cream-dark); border-radius:12px; padding:14px; font-size:.88rem; line-height:1.65; color:var(--text-mid); margin-bottom:18px; border:1px solid var(--border); }
+@media(max-width:900px){ .garden-wrap{grid-template-columns:1fr;} .garden-grid{grid-template-columns:repeat(4,1fr);} .garden-header h1{font-size:2.1rem;} .garden-header{padding:40px 20px 52px;} }
+@media(max-width:520px){ .garden-grid{grid-template-columns:repeat(3,1fr);} .garden-wrap{padding:20px 14px 60px;} }
+</style>
 </head>
 <body>
-
-<!-- NAV -->
 <nav class="navbar">
   <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
   <ul class="nav-links">
     <li><a href="../index.html">Home</a></li>
     <li><a href="books.html">Books</a></li>
     <li><a href="practice.html">Practice</a></li>
-    <li><a href="progress.html" style="color:var(--green-dark)">My Garden</a></li>
+    <li><a href="progress.html" style="color:var(--forest);font-weight:700;">My Garden</a></li>
     <li><a href="../index.html#pricing">Pricing</a></li>
-    <li><a href="#" class="btn-nav">Get Started</a></li>
+    <li id="navAuthBtn"><a href="login.html" class="btn-nav">Get Started</a></li>
   </ul>
   <div class="hamburger" onclick="toggleMenu()">☰</div>
 </nav>
 
-<!-- HEADER -->
 <div class="garden-header">
   <h1>🌻 My Knowledge Garden</h1>
   <p>Every question you answer grows your garden. Keep practising to unlock new plants!</p>
   <div class="header-stats">
-    <div class="h-stat">
-      <div class="h-stat-val" id="hPlants">12</div>
-      <div class="h-stat-label">🌱 Plants Grown</div>
-    </div>
-    <div class="h-stat">
-      <div class="h-stat-val" id="hStreak">7</div>
-      <div class="h-stat-label">🔥 Day Streak</div>
-    </div>
-    <div class="h-stat">
-      <div class="h-stat-val" id="hXP">840</div>
-      <div class="h-stat-label">⭐ Total XP</div>
-    </div>
-    <div class="h-stat">
-      <div class="h-stat-val" id="hAccuracy">78%</div>
-      <div class="h-stat-label">🎯 Accuracy</div>
-    </div>
+    <div class="h-stat"><div class="h-stat-val" id="hPlants">0</div><div class="h-stat-label">🌱 Plants Grown</div></div>
+    <div class="h-stat"><div class="h-stat-val" id="hStreak">0</div><div class="h-stat-label">🔥 Day Streak</div></div>
+    <div class="h-stat"><div class="h-stat-val" id="hXP">0</div><div class="h-stat-label">⭐ Total XP</div></div>
+    <div class="h-stat"><div class="h-stat-val" id="hAccuracy">—</div><div class="h-stat-label">🎯 Accuracy</div></div>
   </div>
 </div>
 
 <div class="garden-wrap">
   <div class="garden-main">
-
-    <!-- LIVE GARDEN -->
     <div class="section-card">
       <h2>🏡 My Garden Plots</h2>
       <div class="garden-grid" id="gardenGrid"></div>
-      <p style="margin-top:16px; font-size:.85rem; color:var(--gray); text-align:center">
-        Click any plant to learn a fun fact! Answer more questions to unlock new plots 🌱
-      </p>
+      <p style="margin-top:14px;font-size:.82rem;color:var(--text-light);text-align:center">Click any plant to learn a fun fact! Answer more questions to unlock new plots 🌱</p>
     </div>
-
-    <!-- SUBJECT PROGRESS -->
-    <div class="section-card">
-      <h2>📊 Progress by Subject</h2>
-      <div class="subject-progress" id="subjectProgress"></div>
-    </div>
-
-    <!-- ACHIEVEMENTS -->
-    <div class="section-card">
-      <h2>🏆 Achievements</h2>
-      <div class="badges-grid" id="badgesGrid"></div>
-    </div>
-
-    <!-- STREAK CALENDAR -->
-    <div class="section-card">
-      <h2>📅 This Month's Streak</h2>
-      <div class="calendar-grid" id="calGrid"></div>
-    </div>
-
+    <div class="section-card"><h2>📊 Progress by Subject</h2><div class="subject-progress" id="subjectProgress"></div></div>
+    <div class="section-card"><h2>🏆 Achievements</h2><div class="badges-grid" id="badgesGrid"></div></div>
+    <div class="section-card"><h2>📅 This Month's Streak</h2><div class="calendar-grid" id="calGrid"></div></div>
   </div>
-
-  <!-- SIDE -->
   <div class="garden-side">
-
-    <!-- LEVEL CARD -->
     <div class="level-card">
-      <div class="level-plant" id="levelPlant">🌸</div>
-      <div class="level-name" id="levelName">Blooming Scholar</div>
-      <div class="level-sub" id="levelSub">Level 4 · 840 XP</div>
-      <div class="level-bar-wrap">
-        <div class="level-bar-fill" id="levelFill" style="width: 40%"></div>
-      </div>
-      <div class="level-pct">400 XP to next level</div>
-      <a href="practice.html" class="btn-primary" style="display:block; margin-top:18px; text-align:center">
-        Keep Growing 🌱
-      </a>
+      <div class="level-plant" id="levelPlant">🌱</div>
+      <div class="level-name" id="levelName">Seedling Explorer</div>
+      <div class="level-sub" id="levelSub">0 XP</div>
+      <div class="level-bar-wrap"><div class="level-bar-fill" id="levelFill" style="width:0%"></div></div>
+      <div class="level-pct" id="levelPct">100 XP to next level</div>
+      <a href="practice.html" class="btn-primary" style="display:block;margin-top:16px;text-align:center;">Keep Growing 🌱</a>
     </div>
-
-    <!-- LEADERBOARD -->
-    <div class="section-card">
-      <h2>🏅 Leaderboard</h2>
-      <div class="leaderboard" id="leaderboard"></div>
-    </div>
-
-    <!-- NEXT UNLOCK -->
+    <div class="section-card"><h2>🏅 Leaderboard</h2><div id="leaderboard"></div></div>
     <div class="section-card" style="text-align:center">
       <h2 style="justify-content:center">🔒 Next Unlock</h2>
-      <div style="font-size:3.5rem; filter:grayscale(1); opacity:.4; margin:8px 0">🌴</div>
-      <div style="font-weight:800; color:var(--green-dark); margin-bottom:6px">Tropical Palm</div>
-      <div style="font-size:.85rem; color:var(--gray); margin-bottom:16px">Reach 1000 XP to unlock</div>
-      <div style="background:var(--green-light); border-radius:50px; height:10px; overflow:hidden">
-        <div style="width:84%; height:100%; background:var(--green-dark); border-radius:50px"></div>
-      </div>
-      <div style="font-size:.78rem; color:var(--gray); margin-top:6px">840 / 1000 XP</div>
+      <div style="font-size:3rem;filter:grayscale(1);opacity:.3;margin:6px 0">🌴</div>
+      <div style="font-weight:700;color:var(--forest);margin-bottom:5px;font-size:.9rem">Tropical Palm</div>
+      <div style="font-size:.82rem;color:var(--text-light);margin-bottom:14px">Reach 1000 XP to unlock</div>
+      <div style="background:var(--cream-dark);border-radius:50px;height:8px;overflow:hidden;border:1px solid var(--border)"><div id="unlockBar" style="width:0%;height:100%;background:var(--forest);border-radius:50px;transition:width 1.2s ease;"></div></div>
+      <div id="unlockPct" style="font-size:.75rem;color:var(--text-light);margin-top:5px">0 / 1000 XP</div>
     </div>
-
   </div>
 </div>
 
-<!-- PLANT TOOLTIP -->
 <div class="tooltip-overlay" id="tooltipOverlay">
   <div class="tooltip-box">
     <button class="tooltip-close" onclick="closeTooltip()">✕</button>
     <div class="tooltip-plant" id="ttPlant"></div>
-    <div class="tooltip-name"  id="ttName"></div>
-    <div class="tooltip-meta"  id="ttMeta"></div>
-    <div class="tooltip-fact"  id="ttFact"></div>
+    <div class="tooltip-name" id="ttName"></div>
+    <div class="tooltip-meta" id="ttMeta"></div>
+    <div class="tooltip-fact" id="ttFact"></div>
     <a href="practice.html" class="btn-primary">Practice to Grow More 🌱</a>
   </div>
 </div>
 
 <script src="../js/main.js"></script>
 <script>
-// ── LOAD REAL DATA FROM localStorage ──
-const saved = window.SK.get();
-const totalXP = saved.correct * 12 + saved.plantsGrown * 50;
-
-// Update header stats from real data
-document.getElementById('hPlants').textContent   = saved.plantsGrown || 0;
-document.getElementById('hStreak').textContent   = saved.streak || 0;
-document.getElementById('hXP').textContent       = totalXP || 0;
-const total = (saved.correct||0) + (saved.wrong||0);
-document.getElementById('hAccuracy').textContent = total
-  ? Math.round((saved.correct / total) * 100) + '%' : '—';
-
-// Update level card
-const levelThresholds = [
-  { name:'Seedling Explorer',  emoji:'🌱', min:0    },
-  { name:'Sprouting Learner',  emoji:'🌿', min:100  },
-  { name:'Growing Scholar',    emoji:'🪴', min:300  },
-  { name:'Blooming Scholar',   emoji:'🌸', min:600  },
-  { name:'Knowledge Champion', emoji:'🌻', min:1000 },
-];
-const level = [...levelThresholds].reverse().find(l => totalXP >= l.min) || levelThresholds[0];
-const nextLevel = levelThresholds[levelThresholds.indexOf(level) + 1];
-document.getElementById('levelPlant').textContent = level.emoji;
-document.getElementById('levelName').textContent  = level.name;
-document.getElementById('levelSub').textContent   = `${totalXP} XP`;
-if (nextLevel) {
-  const pct = Math.min(((totalXP - level.min) / (nextLevel.min - level.min)) * 100, 100);
-  document.getElementById('levelFill').style.width = pct + '%';
-}
-
-// ── GARDEN DATA ──
-const gardenPlants = [
-  { emoji:'🌻', name:'Sunflower',      subject:'Maths',      fact:'Sunflower seeds follow the Fibonacci sequence — a famous maths pattern found in nature!' },
-  { emoji:'🌿', name:'Fern',           subject:'Reading',     fact:'Ferns have been on Earth for over 360 million years — older than the dinosaurs!' },
-  { emoji:'🌸', name:'Cherry Blossom', subject:'Writing',     fact:'In Japan, cherry blossoms symbolise new beginnings — perfect for a writer!' },
-  { emoji:'🍀', name:'Clover',         subject:'Reasoning',   fact:'The chance of finding a four-leaf clover is 1 in 10,000 — can you work out the probability?' },
-  { emoji:'🌺', name:'Hibiscus',       subject:'Science',     fact:'Hibiscus flowers can be used as a natural pH indicator!' },
-  { emoji:'🌱', name:'Seedling',       subject:'Vocabulary',  fact:'"Vocabulary" comes from the Latin "vocabulum" meaning a word or name.' },
-  { emoji:'🪴', name:'Potted Plant',   subject:'Maths',       fact:'The spiral pattern of leaves follows a mathematical ratio called phyllotaxis!' },
-  { emoji:'🌵', name:'Cactus',         subject:'Science',     fact:'A cactus can survive for 2 years without rain by storing water in its stem.' },
-  { emoji:'🌾', name:'Wheat',          subject:'Reading',     fact:'The world\'s oldest story was written where wheat was first farmed — Mesopotamia.' },
-  { emoji:'🍃', name:'Leaf',           subject:'Reasoning',   fact:'Leaves look green because chlorophyll reflects green light back to your eyes.' },
-  { emoji:'🌼', name:'Daisy',          subject:'Writing',     fact:'"Daisy" means "day\'s eye" in Old English — it opens at dawn, closes at dusk.' },
-  { emoji:'🎋', name:'Bamboo',         subject:'Vocabulary',  fact:'Bamboo is the fastest-growing plant on Earth — up to 91 cm in one day!' },
-];
-
-const subjects = [
-  { icon:'🔢', name:'Maths',      pct: Math.min((saved.subjects?.maths||0)*5, 100),      color:'#4caf50' },
-  { icon:'📖', name:'Reading',    pct: Math.min((saved.subjects?.reading||0)*5, 100),    color:'#2196f3' },
-  { icon:'🧠', name:'Reasoning',  pct: Math.min((saved.subjects?.reasoning||0)*5, 100),  color:'#9c27b0' },
-  { icon:'✍️', name:'Writing',    pct: Math.min((saved.subjects?.writing||0)*5, 100),    color:'#ff9800' },
-  { icon:'🔤', name:'Vocabulary', pct: Math.min((saved.subjects?.vocabulary||0)*5, 100), color:'#00bcd4' },
-  { icon:'🔬', name:'Science',    pct: Math.min((saved.subjects?.science||0)*5, 100),    color:'#f44336' },
-];
-
-const badges = [
-  { emoji:'🌱', name:'First Sprout',   desc:'Answer your first question', earned: saved.correct >= 1    },
-  { emoji:'🔥', name:'On Fire',        desc:'5 correct in a row',          earned: saved.streak >= 5     },
-  { emoji:'📚', name:'Bookworm',       desc:'Answer 10 questions',          earned: saved.correct >= 10   },
-  { emoji:'🌻', name:'Full Bloom',     desc:'Grow 3 plants',               earned: saved.plantsGrown >= 3 },
-  { emoji:'⭐', name:'Star Student',   desc:'Reach 200 XP',                earned: totalXP >= 200        },
-  { emoji:'🏆', name:'Champion',       desc:'Reach 1000 XP',               earned: totalXP >= 1000       },
-  { emoji:'🌴', name:'Tropical',       desc:'Grow 10 plants',              earned: saved.plantsGrown >= 10},
-  { emoji:'🎯', name:'Sharpshooter',   desc:'90%+ accuracy (20+ questions)',earned: total>=20 && saved.correct/total>=0.9 },
-  { emoji:'🚀', name:'Rocket Start',   desc:'7-day streak',                earned: saved.streak >= 7     },
-];
-
-const leaderboard = [
-  { rank:1, avatar:'🧑‍🌾', name:'Alex T.',   score:'1,240 XP', you:false },
-  { rank:2, avatar:'👩‍🎓', name:'Sarah M.',  score:'1,100 XP', you:false },
-  { rank:3, avatar:'🧒',   name:'Jordan K.', score:'980 XP',   you:false },
-  { rank:4, avatar:'🌱',   name:'You',       score: totalXP + ' XP', you:true },
-  { rank:5, avatar:'👦',   name:'Priya S.',  score:'720 XP',   you:false },
-];
-
-// ── RENDER GARDEN GRID ──
-function renderGarden() {
-  const grid   = document.getElementById('gardenGrid');
-  grid.innerHTML = '';
-  const grown  = Math.max(saved.plantsGrown || 0, 1);
-  const show   = Math.min(grown, gardenPlants.length);
-  const locked = 24 - show;
-
-  gardenPlants.slice(0, show).forEach((p, i) => {
-    const div = document.createElement('div');
-    div.className = 'plot grown';
-    div.innerHTML = `
-      <span>${p.emoji}</span>
-      <span class="plot-label">${p.name}</span>
-      ${i === show-1 ? '<span class="plot-new">NEW</span>' : ''}
-    `;
-    div.onclick = () => openTooltip(p);
-    grid.appendChild(div);
-  });
-
-  for (let i = 0; i < Math.max(locked, 4); i++) {
-    const div = document.createElement('div');
-    div.className = 'plot locked';
-    div.innerHTML = `<span style="font-size:1.2rem">🔒</span>`;
-    grid.appendChild(div);
+// ── NAV AUTH ──
+(function(){
+  const skUser=JSON.parse(localStorage.getItem('sk_user')||'null');
+  if(skUser?.loggedIn){
+    const btn=document.getElementById('navAuthBtn');
+    btn.innerHTML=`<a href="/pages/profile.html" style="font-weight:800;color:#2f3d20;text-decoration:none">${skUser.name.split(' ')[0]}</a><a href="#" onclick="doLogout()" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
   }
-}
+})();
+function doLogout(){localStorage.removeItem('sk_user');localStorage.removeItem('sk_first_login');window.location.href='../index.html';}
 
-// ── RENDER SUBJECTS ──
-function renderSubjects() {
-  const wrap = document.getElementById('subjectProgress');
-  wrap.innerHTML = '';
-  subjects.forEach(s => {
-    const row = document.createElement('div');
-    row.className = 'subj-row';
-    row.innerHTML = `
-      <div class="subj-icon">${s.icon}</div>
-      <div class="subj-info">
-        <div class="subj-name">
-          <span>${s.name}</span>
-          <span style="color:var(--green-dark)">${s.pct}%</span>
-        </div>
-        <div class="subj-bar">
-          <div class="subj-fill" style="width:0%;background:${s.color}" data-target="${s.pct}"></div>
-        </div>
-      </div>
-    `;
-    wrap.appendChild(row);
-  });
-  setTimeout(() => {
-    document.querySelectorAll('.subj-fill').forEach(el => {
-      el.style.transition = 'width 1s ease';
-      el.style.width = el.dataset.target + '%';
-    });
-  }, 200);
-}
-
-// ── RENDER BADGES ──
-function renderBadges() {
-  const grid = document.getElementById('badgesGrid');
-  grid.innerHTML = '';
-  badges.forEach(b => {
-    const div = document.createElement('div');
-    div.className = `badge-item ${b.earned ? 'earned' : 'locked-badge'}`;
-    div.innerHTML = `
-      <div class="badge-emoji">${b.earned ? b.emoji : '🔒'}</div>
-      <div class="badge-name">${b.name}</div>
-      <div class="badge-desc">${b.desc}</div>
-    `;
-    grid.appendChild(div);
-  });
-}
-
-// ── RENDER CALENDAR ──
-function renderCalendar() {
-  const grid = document.getElementById('calGrid');
-  grid.innerHTML = '';
-  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d => {
-    const el = document.createElement('div');
-    el.className = 'cal-day-label';
-    el.textContent = d;
-    grid.appendChild(el);
-  });
-  const today = new Date().getDate();
-  const streakLen = saved.streak || 0;
-  for (let d = 1; d <= 31; d++) {
-    const el = document.createElement('div');
-    el.className = 'cal-day';
-    el.textContent = d;
-    if (d === today)                              el.classList.add('today');
-    else if (d > today - streakLen && d < today)  el.classList.add('done');
-    else if (d < today)                           el.classList.add('missed');
-    else                                          el.classList.add('future');
-    grid.appendChild(el);
-  }
-}
-
-// ── RENDER LEADERBOARD ──
-function renderLeaderboard() {
-  const wrap = document.getElementById('leaderboard');
-  wrap.innerHTML = '';
-  leaderboard.forEach(p => {
-    const row = document.createElement('div');
-    row.className = `lb-row ${p.you ? 'lb-you' : ''}`;
-    const medal = p.rank===1?'🥇': p.rank===2?'🥈': p.rank===3?'🥉': p.rank;
-    row.innerHTML = `
-      <div class="lb-rank">${medal}</div>
-      <div class="lb-avatar">${p.avatar}</div>
-      <div class="lb-info">
-        <div class="lb-name">${p.name}${p.you?' (You)':''}</div>
-        <div class="lb-score">${p.score}</div>
-      </div>
-    `;
-    wrap.appendChild(row);
-  });
-}
-
-// ── TOOLTIP ──
-function openTooltip(plant) {
-  document.getElementById('ttPlant').textContent = plant.emoji;
-  document.getElementById('ttName').textContent  = plant.name;
-  document.getElementById('ttMeta').textContent  = `Grown through: ${plant.subject}`;
-  document.getElementById('ttFact').textContent  = '🌿 Fun Fact: ' + plant.fact;
-  document.getElementById('tooltipOverlay').style.display = 'flex';
-}
-function closeTooltip() {
-  document.getElementById('tooltipOverlay').style.display = 'none';
-}
-document.getElementById('tooltipOverlay').addEventListener('click', function(e) {
-  if (e.target === this) closeTooltip();
-});
-
-// ── BOOT ──
-renderGarden();
-renderSubjects();
-renderBadges();
-renderCalendar();
-renderLeaderboard();
+const saved=window.SK.get();
+const totalXP=saved.correct*12+saved.plantsGrown*50;
+document.getElementById('hPlants').textContent=saved.plantsGrown||0;
+document.getElementById('hStreak').textContent=saved.streak||0;
+document.getElementById('hXP').textContent=totalXP||0;
+const total=(saved.correct||0)+(saved.wrong||0);
+document.getElementById('hAccuracy').textContent=total?Math.round((saved.correct/total)*100)+'%':'—';
+const levelThresholds=[{name:'Seedling Explorer',emoji:'🌱',min:0},{name:'Sprouting Learner',emoji:'🌿',min:100},{name:'Growing Scholar',emoji:'🪴',min:300},{name:'Blooming Scholar',emoji:'🌸',min:600},{name:'Knowledge Champion',emoji:'🌻',min:1000}];
+const level=([...levelThresholds].reverse().find(l=>totalXP>=l.min))||levelThresholds[0];
+const nextLevel=levelThresholds[levelThresholds.indexOf(level)+1];
+document.getElementById('levelPlant').textContent=level.emoji;
+document.getElementById('levelName').textContent=level.name;
+document.getElementById('levelSub').textContent=`${totalXP} XP`;
+if(nextLevel){const pct=Math.min(((totalXP-level.min)/(nextLevel.min-level.min))*100,100);setTimeout(()=>document.getElementById('levelFill').style.width=pct+'%',300);document.getElementById('levelPct').textContent=`${nextLevel.min-totalXP} XP to next level`;}
+const unlockPct=Math.min((totalXP/1000)*100,100);
+setTimeout(()=>document.getElementById('unlockBar').style.width=unlockPct+'%',400);
+document.getElementById('unlockPct').textContent=`${Math.min(totalXP,1000)} / 1000 XP`;
+const gardenPlants=[
+  {emoji:'🌻',name:'Sunflower',subject:'Maths',fact:'Sunflower seeds follow the Fibonacci sequence — a famous maths pattern found in nature!'},
+  {emoji:'🌿',name:'Fern',subject:'Reading',fact:'Ferns have been on Earth for over 360 million years — older than the dinosaurs!'},
+  {emoji:'🌸',name:'Cherry Blossom',subject:'Writing',fact:'In Japan, cherry blossoms symbolise new beginnings — perfect for a writer!'},
+  {emoji:'🍀',name:'Clover',subject:'Reasoning',fact:'The chance of finding a four-leaf clover is 1 in 10,000 — can you work out the probability?'},
+  {emoji:'🌺',name:'Hibiscus',subject:'Science',fact:'Hibiscus flowers can be used as a natural pH indicator!'},
+  {emoji:'🌱',name:'Seedling',subject:'Vocabulary',fact:'"Vocabulary" comes from the Latin "vocabulum" meaning a word or name.'},
+  {emoji:'🪴',name:'Potted Plant',subject:'Maths',fact:'The spiral pattern of leaves follows a mathematical ratio called phyllotaxis!'},
+  {emoji:'🌵',name:'Cactus',subject:'Science',fact:'A cactus can survive for 2 years without rain by storing water in its stem.'},
+  {emoji:'🌾',name:'Wheat',subject:'Reading',fact:"The world's oldest story was written where wheat was first farmed — Mesopotamia."},
+  {emoji:'🍃',name:'Leaf',subject:'Reasoning',fact:'Leaves look green because chlorophyll reflects green light back to your eyes.'},
+  {emoji:'🌼',name:'Daisy',subject:'Writing',fact:'"Daisy" means "day\'s eye" in Old English — it opens at dawn, closes at dusk.'},
+  {emoji:'🎋',name:'Bamboo',subject:'Vocabulary',fact:'Bamboo is the fastest-growing plant on Earth — up to 91 cm in one day!'},
+];
+function var_(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+const subjects=[
+  {icon:'🔢',name:'Maths',pct:Math.min((saved.subjects?.maths||0)*5,100),color:var_('--forest')},
+  {icon:'📖',name:'Reading',pct:Math.min((saved.subjects?.reading||0)*5,100),color:var_('--hunter')},
+  {icon:'🧠',name:'Reasoning',pct:Math.min((saved.subjects?.reasoning||0)*5,100),color:var_('--bistre')},
+  {icon:'✍️',name:'Writing',pct:Math.min((saved.subjects?.writing||0)*5,100),color:var_('--raw-umber')},
+  {icon:'🔤',name:'Vocabulary',pct:Math.min((saved.subjects?.vocabulary||0)*5,100),color:var_('--sage')},
+  {icon:'🔬',name:'Science',pct:Math.min((saved.subjects?.science||0)*5,100),color:var_('--moss')},
+];
+const badges=[
+  {emoji:'🌱',name:'First Sprout',desc:'Answer your first question',earned:saved.correct>=1},
+  {emoji:'🔥',name:'On Fire',desc:'5 correct in a row',earned:saved.streak>=5},
+  {emoji:'📚',name:'Bookworm',desc:'Answer 10 questions',earned:saved.correct>=10},
+  {emoji:'🌻',name:'Full Bloom',desc:'Grow 3 plants',earned:saved.plantsGrown>=3},
+  {emoji:'⭐',name:'Star Student',desc:'Reach 200 XP',earned:totalXP>=200},
+  {emoji:'🏆',name:'Champion',desc:'Reach 1000 XP',earned:totalXP>=1000},
+  {emoji:'🌴',name:'Tropical',desc:'Grow 10 plants',earned:saved.plantsGrown>=10},
+  {emoji:'🎯',name:'Sharpshooter',desc:'90%+ accuracy (20+ Qs)',earned:total>=20&&saved.correct/total>=0.9},
+  {emoji:'🚀',name:'Rocket Start',desc:'7-day streak',earned:saved.streak>=7},
+];
+const leaderboard=[
+  {rank:1,avatar:'🧑‍🌾',name:'Alex T.',score:'1,240 XP',you:false},
+  {rank:2,avatar:'👩‍🎓',name:'Sarah M.',score:'1,100 XP',you:false},
+  {rank:3,avatar:'🧒',name:'Jordan K.',score:'980 XP',you:false},
+  {rank:4,avatar:'🌱',name:'You',score:totalXP+' XP',you:true},
+  {rank:5,avatar:'👦',name:'Priya S.',score:'720 XP',you:false},
+];
+function renderGarden(){const grid=document.getElementById('gardenGrid');grid.innerHTML='';const grown=Math.max(saved.plantsGrown||0,1);const show=Math.min(grown,gardenPlants.length);gardenPlants.slice(0,show).forEach((p,i)=>{const div=document.createElement('div');div.className='plot grown';div.style.animationDelay=(i*.04)+'s';div.style.animation='popIn .4s ease both';div.innerHTML=`<span>${p.emoji}</span><span class="plot-label">${p.name}</span>${i===show-1?'<span class="plot-new">NEW</span>':''}`;div.onclick=()=>openTooltip(p);grid.appendChild(div);});for(let i=0;i<Math.max(24-show,4);i++){const div=document.createElement('div');div.className='plot locked';div.innerHTML='<span style="font-size:1rem">🔒</span>';grid.appendChild(div);}}
+function renderSubjects(){const wrap=document.getElementById('subjectProgress');wrap.innerHTML='';subjects.forEach((s,i)=>{const row=document.createElement('div');row.className='subj-row';row.style.animationDelay=(i*.06)+'s';row.style.animation='fadeUp .4s ease both';row.innerHTML=`<div class="subj-icon">${s.icon}</div><div class="subj-info"><div class="subj-name"><span>${s.name}</span><span style="color:var(--forest)">${s.pct}%</span></div><div class="subj-bar"><div class="subj-fill" style="width:0%;background:${s.color}" data-target="${s.pct}"></div></div></div>`;wrap.appendChild(row);});setTimeout(()=>{document.querySelectorAll('.subj-fill').forEach(el=>{el.style.width=el.dataset.target+'%';});},300);}
+function renderBadges(){const grid=document.getElementById('badgesGrid');grid.innerHTML='';badges.forEach((b,i)=>{const div=document.createElement('div');div.className=`badge-item ${b.earned?'earned':'locked-badge'}`;div.style.animationDelay=(i*.05)+'s';div.innerHTML=`<div class="badge-emoji">${b.earned?b.emoji:'🔒'}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;grid.appendChild(div);});}
+function renderCalendar(){const grid=document.getElementById('calGrid');grid.innerHTML='';['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>{const el=document.createElement('div');el.className='cal-day-label';el.textContent=d;grid.appendChild(el);});const today=new Date().getDate();const streakLen=saved.streak||0;for(let d=1;d<=31;d++){const el=document.createElement('div');el.className='cal-day';el.textContent=d;if(d===today)el.classList.add('today');else if(d>today-streakLen&&d<today)el.classList.add('done');else if(d<today)el.classList.add('missed');else el.classList.add('future');grid.appendChild(el);}}
+function renderLeaderboard(){const wrap=document.getElementById('leaderboard');wrap.innerHTML='';leaderboard.forEach(p=>{const row=document.createElement('div');row.className=`lb-row${p.you?' lb-you':''}`;const medal=p.rank===1?'🥇':p.rank===2?'🥈':p.rank===3?'🥉':p.rank;row.innerHTML=`<div class="lb-rank">${medal}</div><div class="lb-avatar">${p.avatar}</div><div class="lb-info"><div class="lb-name">${p.name}${p.you?' (You)':''}</div><div class="lb-score">${p.score}</div></div>`;wrap.appendChild(row);});}
+function openTooltip(plant){document.getElementById('ttPlant').textContent=plant.emoji;document.getElementById('ttName').textContent=plant.name;document.getElementById('ttMeta').textContent='Grown through: '+plant.subject;document.getElementById('ttFact').textContent='🌿 Fun Fact: '+plant.fact;document.getElementById('tooltipOverlay').style.display='flex';}
+function closeTooltip(){document.getElementById('tooltipOverlay').style.display='none';}
+document.getElementById('tooltipOverlay').addEventListener('click',function(e){if(e.target===this)closeTooltip();});
+renderGarden();renderSubjects();renderBadges();renderCalendar();renderLeaderboard();
 </script>
 </body>
 </html>

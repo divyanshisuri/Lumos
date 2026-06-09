@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartKart — Profile</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <style>
+    :root {
+      --c-forest:   #1e2d1a;
+      --c-green:    #2e4a27;
+      --c-sage:     #4a6741;
+      --c-tan:      #c9a96e;
+      --c-offwhite: #f4f1eb;
+      --c-mid:      #4a4842;
+      --c-light:    #7a766a;
+      --c-white:    #ffffff;
+      --c-border:   #ddd9d0;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans:  'Inter', -apple-system, sans-serif;
+    }
+    /* ── NAV ── */
+    .navbar {
+      background: #ffffff !important; border-bottom: 1px solid var(--c-border) !important;
+      backdrop-filter: none !important; padding: 0 60px !important; height: 60px !important;
+    }
+    .nav-logo {
+      font-family: var(--font-serif) !important; font-size: 1.18rem !important;
+      color: var(--c-forest) !important; display: flex !important; align-items: center !important; gap: 9px !important;
+    }
+    .nav-links a:not(.btn-nav) { color: var(--c-mid) !important; font-size: .83rem !important; font-weight: 500 !important; }
+    .nav-links a:not(.btn-nav):hover { color: var(--c-forest) !important; }
+    .btn-nav { background: #1e2d1a !important; color: #ffffff !important; font-weight: 600 !important; opacity: 1 !important; font-size: .83rem !important; }
+    .btn-nav:hover { background: #2e4a27 !important; color: #ffffff !important; }
+    .hamburger { font-size: 0 !important; line-height: 0 !important; display: none !important; }
+
+    body {
+      background: var(--c-offwhite);
+      font-family: var(--font-sans);
+      color: #1a1a14;
+      min-height: 100vh;
+    }
+
+    /* ── LAYOUT ── */
+    .profile-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 52px 40px 80px;
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ── */
+    .profile-sidebar { position: sticky; top: 76px; }
+    .sidebar-eyebrow {
+      font-size: .68rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--c-light);
+      padding: 0 14px; margin-bottom: 10px;
+    }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 2px; }
+    .sidebar-link {
+      display: block; width: 100%; text-align: left;
+      padding: 9px 14px; border-radius: 8px;
+      font-family: var(--font-sans); font-size: .875rem; font-weight: 500;
+      color: var(--c-mid); text-decoration: none;
+      background: none; border: none; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .sidebar-link:hover { background: rgba(30,45,26,0.06); color: var(--c-forest); }
+    .sidebar-link.active { background: var(--c-forest); color: white; font-weight: 600; }
+
+    /* ── SECTIONS ── */
+    .profile-section { display: none; }
+    .profile-section.active { display: block; }
+
+    .section-card {
+      background: white; border-radius: 16px;
+      padding: 32px 36px; margin-bottom: 20px;
+      border: 1px solid var(--c-border);
+    }
+    .section-card h2 {
+      font-family: var(--font-serif); font-size: 1.25rem;
+      font-weight: 600; color: var(--c-forest); margin-bottom: 4px;
+    }
+    .section-desc { font-size: .84rem; color: var(--c-light); margin-bottom: 24px; }
+
+    /* ── AVATAR ── */
+    .avatar-row { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+    .avatar-circle {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: var(--c-forest); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .avatar-name { font-size: 1.05rem; font-weight: 700; color: var(--c-forest); }
+    .avatar-role { font-size: .82rem; color: var(--c-light); margin-top: 3px; text-transform: capitalize; }
+
+    /* ── FORM ── */
+    .field-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 18px; }
+    .field-group label {
+      font-size: .72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; color: #555;
+    }
+    .field-group input {
+      padding: 11px 14px; border: 1.5px solid #e4e0da;
+      border-radius: 10px; font-family: var(--font-sans);
+      font-size: .92rem; color: #333; outline: none;
+      transition: border .18s; background: white;
+    }
+    .field-group input:focus { border-color: var(--c-forest); }
+    .field-group input[readonly] { background: #f7f5f1; color: var(--c-mid); cursor: default; }
+    .field-note { font-size: .76rem; color: #aaa; margin-top: 3px; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: var(--c-forest); color: white; border: none;
+      padding: 10px 22px; border-radius: 50px;
+      font-family: var(--font-sans); font-weight: 600; font-size: .875rem;
+      cursor: pointer; transition: background .18s; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-primary:hover { background: var(--c-green); }
+    .btn-outline {
+      background: transparent; color: var(--c-forest);
+      border: 1.5px solid var(--c-forest); padding: 9px 20px; border-radius: 50px;
+      font-family: var(--font-sans); font-weight: 600; font-size: .875rem;
+      cursor: pointer; transition: all .18s;
+    }
+    .btn-outline:hover { background: var(--c-forest); color: white; }
+    .btn-danger {
+      background: transparent; color: #c62828; border: 1.5px solid #e53935;
+      padding: 9px 20px; border-radius: 50px;
+      font-family: var(--font-sans); font-weight: 600; font-size: .875rem;
+      cursor: pointer; transition: all .18s;
+    }
+    .btn-danger:hover { background: #ffebee; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+
+    .status-ok { font-size: .84rem; font-weight: 600; color: #2e7d32; display: none; }
+    .status-err { font-size: .84rem; font-weight: 600; color: #c62828; display: none; }
+
+    /* ── DANGER ZONE ── */
+    .danger-zone {
+      border: 1px solid #ffcdd2; border-radius: 12px;
+      padding: 18px 22px; background: #fff8f8;
+    }
+    .danger-zone h3 { font-size: .92rem; font-weight: 700; color: #c62828; margin-bottom: 5px; }
+    .danger-zone p { font-size: .82rem; color: #888; margin-bottom: 14px; line-height: 1.5; }
+
+    /* ── PLAN ── */
+    .plan-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--c-offwhite); border: 1.5px solid var(--c-border);
+      padding: 7px 16px; border-radius: 50px;
+      font-weight: 700; font-size: .875rem; color: var(--c-forest);
+      margin-bottom: 20px;
+    }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
+    .plan-features li { display: flex; align-items: center; gap: 10px; font-size: .875rem; color: #444; }
+
+    /* ── PREFERENCES ── */
+    .pref-row { margin-bottom: 28px; }
+    .pref-label {
+      font-size: .72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; color: #555; margin-bottom: 10px;
+    }
+    .pill-toggle {
+      display: inline-flex; background: #ede9e3;
+      border-radius: 50px; padding: 3px; gap: 2px;
+    }
+    .pill-toggle button {
+      padding: 7px 18px; border-radius: 50px; border: none;
+      background: transparent; font-family: var(--font-sans);
+      font-size: .84rem; font-weight: 500; color: var(--c-mid);
+      cursor: pointer; transition: all .18s;
+    }
+    .pill-toggle button.active { background: var(--c-forest); color: white; font-weight: 600; }
+
+    /* ── TOGGLES ── */
+    .toggle-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 0; border-bottom: 1px solid var(--c-border);
+    }
+    .toggle-row:last-of-type { border-bottom: none; }
+    .toggle-label { font-size: .875rem; font-weight: 500; color: #333; }
+    .toggle-sub { font-size: .76rem; color: #aaa; margin-top: 2px; }
+    .toggle-switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track {
+      position: absolute; inset: 0; background: #d0ccc8;
+      border-radius: 50px; cursor: pointer; transition: background .2s;
+    }
+    .toggle-track::after {
+      content: ''; position: absolute; left: 3px; top: 3px;
+      width: 18px; height: 18px; background: white; border-radius: 50%;
+      transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.18);
+    }
+    .toggle-switch input:checked + .toggle-track { background: var(--c-forest); }
+    .toggle-switch input:checked + .toggle-track::after { transform: translateX(18px); }
+
+    /* ── DIVIDER ── */
+    .section-divider { height: 1px; background: var(--c-border); margin: 24px 0; }
+
+    @media (max-width: 768px) {
+      .profile-wrap { grid-template-columns: 1fr; padding: 24px 20px 60px; gap: 24px; }
+      .profile-sidebar { position: static; }
+      .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+      .navbar { padding: 0 24px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+      SmartKart
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="books.html">Books</a></li>
+      <li><a href="practice.html">Practice</a></li>
+      <li><a href="plans.html">Pricing</a></li>
+      <li id="navAuthBtn"><a href="login.html" class="btn-nav">Log In</a></li>
+    </ul>
+    <div class="hamburger">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </div>
+  </nav>
+
+  <div class="profile-wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="profile-sidebar">
+      <div class="sidebar-eyebrow">Settings</div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" onclick="showSection('account')">Account</button>
+        <button class="sidebar-link" onclick="showSection('plan')">Plan</button>
+        <button class="sidebar-link" onclick="showSection('preferences')">Preferences</button>
+        <button class="sidebar-link" onclick="showSection('notifications')">Notifications</button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- ── ACCOUNT ── -->
+      <section id="sec-account" class="profile-section active">
+
+        <div class="section-card">
+          <h2>Account</h2>
+          <p class="section-desc">Your personal information</p>
+          <div class="avatar-row">
+            <div class="avatar-circle" id="avatarCircle">
+              <span id="avatarInitials">?</span>
+            </div>
+            <div>
+              <div class="avatar-name" id="avatarName">Loading...</div>
+              <div class="avatar-role" id="avatarRole"></div>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Display Name</label>
+            <input type="text" id="fieldName" placeholder="Your name" />
+          </div>
+          <div class="field-group">
+            <label>Email</label>
+            <input type="email" id="fieldEmail" readonly />
+            <div class="field-note">Contact support to change your email address.</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="saveAccount()">Save Changes</button>
+            <span class="status-ok" id="accountOk">Saved</span>
+            <span class="status-err" id="accountErr"></span>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h2>Password</h2>
+          <p class="section-desc">We'll email you a secure link to reset your password.</p>
+          <div class="btn-row">
+            <button class="btn-outline" onclick="sendPasswordReset()">Send Reset Link</button>
+            <span class="status-ok" id="pwOk">Check your email for a reset link</span>
+            <span class="status-err" id="pwErr"></span>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h2>Danger Zone</h2>
+          <p class="section-desc"></p>
+          <div class="danger-zone">
+            <h3>Delete Account</h3>
+            <p>Permanently remove your SmartKart account and all associated data. This action cannot be undone.</p>
+            <button class="btn-danger" onclick="deleteAccount()">Delete My Account</button>
+            <span class="status-err" id="deleteErr" style="margin-left:12px"></span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── PLAN ── -->
+      <section id="sec-plan" class="profile-section">
+
+        <div class="section-card">
+          <h2>Your Plan</h2>
+          <p class="section-desc">Current subscription and what's included.</p>
+
+          <div class="plan-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span id="planName">Free</span>
+          </div>
+
+          <ul class="plan-features" id="planFeatures"></ul>
+
+          <div id="planUpgradeCta">
+            <a href="plans.html" class="btn-primary">Upgrade Plan
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+
+          <div id="planManage" style="display:none">
+            <p class="section-desc" id="planExpiry"></p>
+            <button class="btn-outline">Manage Billing</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── PREFERENCES ── -->
+      <section id="sec-preferences" class="profile-section">
+
+        <div class="section-card">
+          <h2>Preferences</h2>
+          <p class="section-desc">Customize your experience across all SmartKart pages.</p>
+
+          <div class="pref-row">
+            <div class="pref-label">Theme</div>
+            <div class="pill-toggle" id="themeToggle">
+              <button data-val="light" onclick="setTheme('light')">Light</button>
+              <button data-val="system" onclick="setTheme('system')">System</button>
+              <button data-val="dark" onclick="setTheme('dark')">Dark</button>
+            </div>
+          </div>
+
+          <div class="pref-row">
+            <div class="pref-label">Font Size</div>
+            <div class="pill-toggle" id="fontToggle">
+              <button data-val="small" onclick="setFontSize('small')">Small</button>
+              <button data-val="medium" onclick="setFontSize('medium')">Medium</button>
+              <button data-val="large" onclick="setFontSize('large')">Large</button>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Reduce Animations</div>
+              <div class="toggle-sub">Disables transitions and animations sitewide</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="reduceMotionToggle" onchange="setReduceMotion(this.checked)" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── NOTIFICATIONS ── -->
+      <section id="sec-notifications" class="profile-section">
+
+        <div class="section-card">
+          <h2>Notifications</h2>
+          <p class="section-desc">Choose how SmartKart keeps you updated.</p>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Weekly Progress Report</div>
+              <div class="toggle-sub">Email summary of your activity each week</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notifWeekly" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Daily Practice Reminder</div>
+              <div class="toggle-sub">Browser notification to keep your streak going</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notifDaily" onchange="handleDailyToggle(this.checked)" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">New Book Announcements</div>
+              <div class="toggle-sub">Be first to know when new books are added</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notifBooks" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+
+          <div style="margin-top:24px" class="btn-row">
+            <button class="btn-primary" onclick="saveNotifications()">Save Preferences</button>
+            <span class="status-ok" id="notifOk">Saved</span>
+            <span class="status-err" id="notifErr"></span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let sb, currentUser;
+
+    // ── INIT ──
+    (async function() {
+      try {
+        sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
+        window._sb = sb;
+      } catch(e) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      const { data } = await sb.auth.getSession();
+      if (!data.session) {
+        sessionStorage.setItem('sk_redirect', window.location.href);
+        window.location.replace('login.html');
+        return;
+      }
+
+      currentUser = data.session.user;
+      populatePage(currentUser);
+    })();
+
+    // ── POPULATE PAGE ──
+    function populatePage(user) {
+      const name = user.user_metadata?.name || 'Student';
+      const role = user.user_metadata?.role || 'student';
+      const email = user.email;
+
+      // Navbar
+      const navBtn = document.getElementById('navAuthBtn');
+      navBtn.innerHTML = `<a href="/pages/profile.html" style="font-weight:700;color:#1e2d1a;font-size:.83rem;text-decoration:none">${name.split(' ')[0]}</a><a href="#" onclick="logout()" style="margin-left:10px;font-size:.78rem;color:#999;text-decoration:none">Log out</a>`;
+
+      // Avatar
+      const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture;
+      if (avatarUrl) {
+        document.getElementById('avatarCircle').innerHTML = `<img src="${avatarUrl}" alt="Avatar" />`;
+      } else {
+        document.getElementById('avatarInitials').textContent = getInitials(name);
+      }
+      document.getElementById('avatarName').textContent = name;
+      document.getElementById('avatarRole').textContent = role;
+
+      // Account form
+      document.getElementById('fieldName').value = name;
+      document.getElementById('fieldEmail').value = email;
+
+      // Plan
+      renderPlan(user);
+
+      // Preferences
+      const savedTheme = localStorage.getItem('sk-theme') || 'system';
+      const savedFont  = localStorage.getItem('sk-fontsize') || 'medium';
+      const savedMotion = localStorage.getItem('sk-reducemotion') === 'true';
+      setToggleActive('themeToggle', savedTheme);
+      setToggleActive('fontToggle', savedFont);
+      document.getElementById('reduceMotionToggle').checked = savedMotion;
+
+      // Notifications
+      const notif = user.user_metadata?.notifications || {};
+      document.getElementById('notifWeekly').checked = notif.weekly ?? false;
+      document.getElementById('notifDaily').checked  = notif.daily  ?? false;
+      document.getElementById('notifBooks').checked  = notif.books  ?? false;
+    }
+
+    // ── SECTION NAVIGATION ──
+    function showSection(name) {
+      document.querySelectorAll('.profile-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+      document.getElementById('sec-' + name).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    // ── HELPERS ──
+    function getInitials(name) {
+      const parts = (name || '').trim().split(/\s+/);
+      if (!parts[0]) return '?';
+      return parts.length === 1
+        ? parts[0][0].toUpperCase()
+        : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function showStatus(id, msg, isErr) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = 'inline';
+      setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+
+    function setToggleActive(groupId, val) {
+      document.querySelectorAll(`#${groupId} button`).forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === val);
+      });
+    }
+
+    // ── ACCOUNT: SAVE ──
+    async function saveAccount() {
+      const name = document.getElementById('fieldName').value.trim();
+      if (!name) { showStatus('accountErr', 'Name cannot be empty.', true); return; }
+      const { error } = await sb.auth.updateUser({ data: { name } });
+      if (error) { showStatus('accountErr', error.message, true); return; }
+      document.getElementById('avatarName').textContent = name;
+      document.getElementById('avatarInitials').textContent = getInitials(name);
+      localStorage.setItem('sk_user', JSON.stringify({
+        ...JSON.parse(localStorage.getItem('sk_user') || '{}'),
+        name
+      }));
+      showStatus('accountOk', 'Saved');
+    }
+
+    // ── ACCOUNT: PASSWORD RESET ──
+    async function sendPasswordReset() {
+      const email = currentUser.email;
+      const { error } = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + '/pages/reset-password.html'
+      });
+      if (error) { showStatus('pwErr', error.message, true); return; }
+      showStatus('pwOk', 'Check your email for a reset link');
+    }
+
+    // ── ACCOUNT: DELETE ──
+    async function deleteAccount() {
+      const confirmed = confirm(
+        'Delete your account? This permanently removes all your data and cannot be undone.'
+      );
+      if (!confirmed) return;
+
+      // Supabase client SDK does not expose deleteUser for regular users.
+      // Route through a server function if one is set up; otherwise surface a support message.
+      try {
+        const { error } = await sb.rpc('delete_user');
+        if (error) throw error;
+        await sb.auth.signOut();
+        localStorage.clear();
+        window.location.replace('../index.html');
+      } catch(e) {
+        showStatus('deleteErr',
+          'To delete your account please email support@smartkart.com.au', true);
+        document.getElementById('deleteErr').style.display = 'inline';
+      }
+    }
+
+    // ── PLAN ──
+    const PLAN_FEATURES = {
+      free: [
+        'Access to all free practice questions',
+        'Track your progress across sessions',
+        'Subject practice: Maths, Reading, Writing, Reasoning',
+        'Adaptive difficulty mode',
+      ],
+      pro: [
+        'Everything in Free',
+        'Full question bank — 50,000+ questions',
+        'GATE and ASET preparation packs',
+        'Detailed performance analytics',
+        'Priority support',
+      ],
+    };
+
+    function renderPlan(user) {
+      const plan = (user.user_metadata?.plan || 'free').toLowerCase();
+      const isPaid = plan !== 'free';
+      document.getElementById('planName').textContent = isPaid ? 'Pro' : 'Free';
+      const features = PLAN_FEATURES[isPaid ? 'pro' : 'free'];
+      document.getElementById('planFeatures').innerHTML = features.map(f => `
+        <li>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          ${f}
+        </li>`).join('');
+      document.getElementById('planUpgradeCta').style.display = isPaid ? 'none' : '';
+      document.getElementById('planManage').style.display = isPaid ? '' : 'none';
+      if (isPaid && user.user_metadata?.plan_expiry) {
+        document.getElementById('planExpiry').textContent =
+          'Renews ' + new Date(user.user_metadata.plan_expiry).toLocaleDateString('en-AU', { dateStyle: 'long' });
+      }
+    }
+
+    // ── PREFERENCES ──
+    function setTheme(val) {
+      localStorage.setItem('sk-theme', val);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = val === 'dark' || (val === 'system' && prefersDark);
+      document.documentElement.classList.toggle('theme-dark', isDark);
+      document.documentElement.classList.toggle('theme-light', !isDark);
+      setToggleActive('themeToggle', val);
+    }
+
+    function setFontSize(val) {
+      localStorage.setItem('sk-fontsize', val);
+      document.documentElement.classList.remove('fontsize-small', 'fontsize-medium', 'fontsize-large');
+      document.documentElement.classList.add('fontsize-' + val);
+      setToggleActive('fontToggle', val);
+    }
+
+    function setReduceMotion(checked) {
+      localStorage.setItem('sk-reducemotion', checked ? 'true' : 'false');
+      document.documentElement.classList.toggle('reduce-motion', checked);
+    }
+
+    // ── NOTIFICATIONS ──
+    async function handleDailyToggle(checked) {
+      if (!checked) return;
+      if (Notification.permission === 'default') {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') {
+          document.getElementById('notifDaily').checked = false;
+        }
+      } else if (Notification.permission === 'denied') {
+        document.getElementById('notifDaily').checked = false;
+        showStatus('notifErr', 'Browser notifications are blocked. Enable them in your browser settings.', true);
+      }
+    }
+
+    async function saveNotifications() {
+      const notifications = {
+        weekly: document.getElementById('notifWeekly').checked,
+        daily:  document.getElementById('notifDaily').checked,
+        books:  document.getElementById('notifBooks').checked,
+      };
+      const { error } = await sb.auth.updateUser({ data: { notifications } });
+      if (error) { showStatus('notifErr', error.message, true); return; }
+      showStatus('notifOk', 'Saved');
+    }
+
+    // ── LOGOUT ──
+    window.logout = async function() {
+      if (sb) await sb.auth.signOut();
+      localStorage.removeItem('sk_user');
+      localStorage.removeItem('sk_first_login');
+      window.location.href = '../index.html';
+    };
+  </script>
+</body>
+</html>

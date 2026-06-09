@@ -1,459 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SmartKart — Books 📚</title>
-  <link rel="stylesheet" href="../css/style.css"/>
-  <link rel="stylesheet" href="../css/animations.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <style>
-    .books-hero {
-      background: linear-gradient(135deg, #e8f5e9, #fff9e6);
-      padding: 60px 40px 40px;
-      text-align: center;
-    }
-    .books-hero h1 { font-size: 2.8rem; font-weight: 900; margin-bottom: 12px; }
-    .books-hero p { color: var(--gray); font-size: 1.1rem; max-width: 560px; margin: 0 auto 32px; }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartKart — Books 📚</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+@keyframes fadeUp   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes slideIn  { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:translateX(0); } }
+@keyframes popIn    { from { opacity:0; transform:scale(.88); } to { opacity:1; transform:scale(1); } }
+@keyframes shimmer  { 0%,100% { opacity:.6; } 50% { opacity:1; } }
 
-    .filter-bar {
-      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px;
-    }
-    .filter-btn {
-      padding: 10px 22px; border-radius: 50px; border: 2px solid var(--green-mid);
-      background: white; color: var(--green-dark); font-weight: 700; font-size: .9rem;
-      cursor: pointer; transition: all .2s; font-family: 'Nunito', sans-serif;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--green-dark); color: white; border-color: var(--green-dark);
-    }
+.books-hero {
+  background: linear-gradient(150deg, var(--forest) 0%, var(--forest-mid) 60%, var(--bistre) 100%);
+  padding: 72px 40px 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.books-hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(76,100,68,0.3) 0%, transparent 60%);
+  pointer-events:none;
+}
+.books-hero .badge {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.9);
+  border-color: rgba(255,255,255,0.2);
+  animation: fadeUp .5s ease both;
+}
+.books-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 3rem; font-weight:400;
+  color: var(--white);
+  margin-bottom: 14px;
+  animation: fadeUp .5s .1s ease both;
+}
+.books-hero h1 .highlight { color: var(--gold); font-style: italic; }
+.books-hero p {
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem; max-width: 520px;
+  margin: 0 auto 36px;
+  line-height: 1.75;
+  animation: fadeUp .5s .2s ease both;
+}
+.filter-bar {
+  display: flex; gap: 10px; justify-content: center;
+  flex-wrap: wrap; margin-bottom: 0;
+  animation: fadeUp .5s .3s ease both;
+}
+.filter-btn {
+  padding: 9px 22px; border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  font-weight: 600; font-size: .84rem;
+  cursor: pointer; transition: all .2s;
+  font-family: var(--font-sans);
+  backdrop-filter: blur(8px);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--white); color: var(--forest);
+  border-color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
 
-    .books-section { padding: 20px 40px 80px; max-width: 1200px; margin: 0 auto; }
-    .section-title {
-      font-size: 1.5rem; font-weight: 900; margin-bottom: 24px;
-      display: flex; align-items: center; gap: 10px; color: var(--green-dark);
-    }
-    .section-title::after {
-      content: ''; flex: 1; height: 2px; background: var(--green-light); border-radius: 2px;
-    }
+.books-section { padding: 40px 48px 80px; max-width: 1200px; margin: 0 auto; }
 
-    .books-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px;
-      margin-bottom: 60px;
-    }
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem; font-weight: 400;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--forest);
+  animation: slideIn .4s ease both;
+}
+.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
 
-    .book-card {
-      background: white; border-radius: 20px; overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07); transition: transform .25s, box-shadow .25s;
-      display: flex; flex-direction: column;
-    }
-    .book-card:hover { transform: translateY(-8px); box-shadow: 0 12px 32px rgba(0,0,0,0.13); }
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px,1fr));
+  gap: 20px; margin-bottom: 52px;
+}
+.book-card {
+  background: var(--white);
+  border-radius: 18px; overflow: hidden;
+  border: 1.5px solid var(--border);
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+  display: flex; flex-direction: column;
+  animation: popIn .4s ease both;
+}
+.book-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 48px rgba(47,61,32,0.16);
+  border-color: var(--hunter);
+}
+.book-cover {
+  height: 156px; display: flex; align-items: center;
+  justify-content: center; font-size: 3.8rem;
+  position: relative;
+}
+.book-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--gold); color: var(--bistre);
+  padding: 3px 10px; border-radius: 50px;
+  font-size: .68rem; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.book-badge.new     { background: var(--hunter); color: white; }
+.book-badge.popular { background: var(--raw-umber); color: white; }
+.book-info { padding: 18px; flex:1; display:flex; flex-direction:column; }
+.book-subject {
+  font-size: .68rem; font-weight: 700; color: var(--hunter);
+  text-transform: uppercase; letter-spacing: .1em; margin-bottom: 5px;
+}
+.book-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem; font-weight: 400;
+  color: var(--forest); margin-bottom: 8px; line-height: 1.35;
+}
+.book-desc { font-size: .83rem; color: var(--text-light); line-height: 1.65; flex:1; margin-bottom: 14px; }
+.book-meta { display:flex; align-items:center; justify-content:space-between; margin-bottom: 12px; }
+.book-price { font-family: var(--font-serif); font-size: 1.35rem; color: var(--forest); }
+.book-pages { font-size: .75rem; color: var(--text-light); }
+.stars { color: var(--gold); font-size: .85rem; margin-bottom: 4px; }
+.book-btns { display:flex; gap:8px; }
+.btn-buy {
+  flex:1; background: var(--forest); color: white; border: none;
+  padding: 10px; border-radius: 50px;
+  font-weight: 600; font-size: .84rem;
+  cursor: pointer; transition: all .2s;
+  font-family: var(--font-sans);
+}
+.btn-buy:hover { background: var(--hunter); transform: translateY(-1px); }
+.btn-preview {
+  background: var(--cream); color: var(--forest);
+  border: 1.5px solid var(--border);
+  padding: 10px 14px; border-radius: 50px;
+  font-weight: 600; font-size: .84rem;
+  cursor: pointer; transition: all .2s;
+  font-family: var(--font-sans);
+}
+.btn-preview:hover { background: var(--cream-dark); }
 
-    .book-cover {
-      height: 180px; display: flex; align-items: center; justify-content: center;
-      font-size: 5rem; position: relative;
-    }
-    .book-badge {
-      position: absolute; top: 12px; right: 12px; background: var(--yellow);
-      color: #333; padding: 4px 10px; border-radius: 50px; font-size: .75rem; font-weight: 800;
-    }
-    .book-badge.new { background: #4caf50; color: white; }
-    .book-badge.popular { background: var(--orange); color: white; }
+/* Bundle */
+.bundle-banner {
+  background: var(--forest);
+  border-radius: 20px; padding: 40px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 28px; margin-bottom: 52px;
+  border: 1.5px solid var(--hunter);
+  position: relative; overflow: hidden;
+  animation: fadeUp .5s .2s ease both;
+}
+.bundle-banner::before {
+  content:'';
+  position:absolute; top:-40px; right:-40px;
+  width:200px; height:200px;
+  background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  pointer-events:none;
+}
+.bundle-banner h3 {
+  font-family: var(--font-serif);
+  font-size: 1.9rem; font-weight:400;
+  color: var(--white); margin-bottom: 10px;
+}
+.bundle-banner p { color: rgba(255,255,255,0.65); max-width: 420px; line-height:1.75; font-size:.95rem; }
+.bundle-price { text-align:center; }
+.bundle-price .was { font-size:.9rem; color:rgba(255,255,255,0.4); text-decoration:line-through; margin-bottom:4px; }
+.bundle-price .now { font-family:var(--font-serif); font-size:3rem; color:var(--gold); line-height:1; }
+.btn-bundle {
+  background: var(--gold); color: var(--bistre);
+  padding: 13px 32px; border-radius: 50px;
+  font-weight: 700; font-size:.95rem; border:none;
+  cursor:pointer; font-family:var(--font-sans);
+  transition: all .2s; display:inline-block;
+  text-decoration:none; margin-top:14px;
+}
+.btn-bundle:hover { transform:translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
 
-    .book-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-    .book-subject {
-      font-size: .78rem; font-weight: 800; color: var(--green-mid);
-      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px;
-    }
-    .book-title { font-size: 1rem; font-weight: 900; margin-bottom: 8px; line-height: 1.35; }
-    .book-desc { font-size: .88rem; color: var(--gray); line-height: 1.55; flex: 1; margin-bottom: 16px; }
+/* Toast */
+.toast {
+  position:fixed; bottom:30px; right:30px;
+  background: var(--forest); color:white; padding:13px 24px;
+  border-radius:50px; font-weight:600; font-size:.88rem;
+  box-shadow:var(--shadow-lg); opacity:0;
+  transform:translateY(20px); transition:all .3s;
+  pointer-events:none; z-index:999;
+}
+.toast.show { opacity:1; transform:translateY(0); }
 
-    .book-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .book-price { font-size: 1.3rem; font-weight: 900; color: var(--green-dark); }
-    .book-pages { font-size: .8rem; color: var(--gray); }
+/* Modal */
+.modal-overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(30,20,10,0.7);
+  z-index:200; align-items:center; justify-content:center;
+  backdrop-filter: blur(4px);
+}
+.modal-box {
+  background:var(--cream); border-radius:22px; padding:36px;
+  max-width:480px; width:90%;
+  text-align:center; position:relative;
+  border:1.5px solid var(--border);
+  animation: popIn .3s ease;
+}
+.modal-close {
+  position:absolute; top:14px; right:18px;
+  background:none; border:none; font-size:1.3rem;
+  cursor:pointer; color:var(--text-light);
+}
+.modal-emoji { font-size:3.5rem; margin-bottom:12px; }
+.modal-title {
+  font-family:var(--font-serif); font-size:1.35rem; font-weight:400;
+  color:var(--forest); margin-bottom:10px;
+}
+.modal-text { color:var(--text-light); line-height:1.7; margin-bottom:18px; font-size:.9rem; }
+.modal-sample {
+  background:var(--cream-dark); border-radius:12px; padding:16px;
+  text-align:left; margin-bottom:20px; border:1px solid var(--border);
+}
+.modal-sample-label {
+  font-size:.65rem; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--raw-umber); margin-bottom:8px;
+}
+.modal-sample-q { font-size:.9rem; line-height:1.65; color:var(--text-mid); }
 
-    .stars { color: var(--yellow); font-size: .9rem; margin-bottom: 4px; }
-
-    .book-btns { display: flex; gap: 8px; }
-    .btn-buy {
-      flex: 1; background: var(--green-dark); color: white; border: none;
-      padding: 11px; border-radius: 50px; font-weight: 700; font-size: .9rem;
-      cursor: pointer; transition: background .2s; font-family: 'Nunito', sans-serif;
-    }
-    .btn-buy:hover { background: var(--green-mid); }
-    .btn-preview {
-      background: var(--green-light); color: var(--green-dark); border: none;
-      padding: 11px 14px; border-radius: 50px; font-weight: 700; font-size: .9rem;
-      cursor: pointer; transition: background .2s; font-family: 'Nunito', sans-serif;
-    }
-    .btn-preview:hover { background: #a5d6a7; }
-
-    /* Bundle banner */
-    .bundle-banner {
-      background: linear-gradient(135deg, var(--green-dark), #1b5e20);
-      border-radius: 24px; padding: 40px; display: flex;
-      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;
-      margin-bottom: 60px; color: white;
-    }
-    .bundle-banner h3 { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
-    .bundle-banner p { opacity: .85; max-width: 460px; line-height: 1.6; }
-    .bundle-price { text-align: center; }
-    .bundle-price .was { font-size: 1rem; opacity: .6; text-decoration: line-through; }
-    .bundle-price .now { font-size: 2.4rem; font-weight: 900; color: var(--yellow); }
-    .btn-bundle {
-      background: var(--yellow); color: #333; padding: 14px 32px;
-      border-radius: 50px; font-weight: 900; font-size: 1rem; border: none;
-      cursor: pointer; font-family: 'Nunito', sans-serif; transition: transform .2s;
-      display: inline-block; text-decoration: none; margin-top: 10px;
-    }
-    .btn-bundle:hover { transform: scale(1.05); }
-
-    /* Cart toast */
-    .toast {
-      position: fixed; bottom: 30px; right: 30px;
-      background: var(--green-dark); color: white; padding: 14px 24px;
-      border-radius: 50px; font-weight: 700; font-size: .95rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2); opacity: 0;
-      transform: translateY(20px); transition: all .35s; pointer-events: none; z-index: 999;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 768px) {
-      .books-hero { padding: 40px 20px 30px; }
-      .books-hero h1 { font-size: 2rem; }
-      .books-section { padding: 20px 20px 60px; }
-      .bundle-banner { text-align: center; justify-content: center; }
-    }
-  </style>
+@media (max-width:768px) {
+  .books-hero { padding:48px 20px 36px; }
+  .books-hero h1 { font-size:2.2rem; }
+  .books-section { padding:28px 20px 60px; }
+  .bundle-banner { text-align:center; justify-content:center; padding:28px 24px; }
+}
+</style>
 </head>
 <body>
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="books.html" style="color:var(--forest);font-weight:700;">Books</a></li>
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="progress.html">My Garden</a></li>
+    <li><a href="../index.html#pricing">Pricing</a></li>
+    <li id="navAuthBtn"><a href="login.html" class="btn-nav">Get Started</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
 
-  <!-- NAV -->
-  <nav class="navbar">
-    <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
-    <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="books.html" style="color:var(--green-dark)">Books</a></li>
-      <li><a href="practice.html">Practice</a></li>
-      <li><a href="progress.html">My Garden</a></li>
-      <li><a href="../index.html#pricing">Pricing</a></li>
-      <li><a href="#" class="btn-nav">Get Started</a></li>
-    </ul>
-    <div class="hamburger" onclick="toggleMenu()">☰</div>
-  </nav>
+<div class="books-hero">
+  <span class="badge">📚 SmartKart Books</span>
+  <h1>Books That Actually <span class="highlight">Work</span> 🌱</h1>
+  <p>Written for Australian students. Every book links to practice questions inside the platform — so the learning never stops.</p>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterBooks('all',this)">All Books</button>
+    <button class="filter-btn" onclick="filterBooks('naplan',this)">NAPLAN</button>
+    <button class="filter-btn" onclick="filterBooks('gate',this)">GATE / ASET</button>
+    <button class="filter-btn" onclick="filterBooks('maths',this)">Maths</button>
+    <button class="filter-btn" onclick="filterBooks('english',this)">English</button>
+    <button class="filter-btn" onclick="filterBooks('writing',this)">Writing</button>
+  </div>
+</div>
 
-  <!-- HERO -->
-  <div class="books-hero">
-    <span class="badge">📚 SmartKart Books</span>
-    <h1>Books That Actually <span class="highlight">Work</span> 🌱</h1>
-    <p>Written for Australian students. Every book links to practice questions inside the platform — so the learning never stops.</p>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterBooks('all', this)">All Books</button>
-      <button class="filter-btn" onclick="filterBooks('naplan', this)">NAPLAN</button>
-      <button class="filter-btn" onclick="filterBooks('gate', this)">GATE / ASET</button>
-      <button class="filter-btn" onclick="filterBooks('maths', this)">Maths</button>
-      <button class="filter-btn" onclick="filterBooks('english', this)">English</button>
-      <button class="filter-btn" onclick="filterBooks('writing', this)">Writing</button>
+<div class="books-section">
+  <div class="bundle-banner">
+    <div>
+      <h3>🌟 Ultimate SmartKart Bundle</h3>
+      <p>Get every book + 365-day platform access with unlimited adaptive practice questions. The complete prep package for Australian exams.</p>
+    </div>
+    <div class="bundle-price">
+      <div class="was">Was $499</div>
+      <div class="now">$299</div>
+      <a href="#" class="btn-bundle">🛒 Get the Bundle</a>
     </div>
   </div>
 
-  <div class="books-section">
-
-    <!-- BUNDLE BANNER -->
-    <div class="bundle-banner">
-      <div>
-        <h3>🌟 Ultimate SmartKart Bundle</h3>
-        <p>Get every book + 365-day platform access with unlimited adaptive practice questions. The complete prep package for Australian exams.</p>
+  <div class="section-title">⭐ GATE / ASET Books</div>
+  <div class="books-grid">
+    <div class="book-card" data-category="gate" style="animation-delay:.05s">
+      <div class="book-cover" style="background:linear-gradient(135deg,#2c4a35,#3a6244)">🧠
+        <span class="book-badge popular">Popular</span>
       </div>
-      <div class="bundle-price">
-        <div class="was">Was $499</div>
-        <div class="now">$299</div>
-        <a href="#" class="btn-bundle">🛒 Get the Bundle</a>
-      </div>
-    </div>
-
-    <!-- GATE / ASET -->
-    <div class="section-title">⭐ GATE / ASET Books</div>
-    <div class="books-grid" id="booksGrid">
-
-      <div class="book-card" data-category="gate">
-        <div class="book-cover" style="background: linear-gradient(135deg,#e8f5e9,#c8e6c9)">
-          🧠
-          <span class="book-badge popular">Popular</span>
-        </div>
-        <div class="book-info">
-          <div class="book-subject">GATE / ASET</div>
-          <div class="book-title">Quantitative Reasoning Practice Pack</div>
-          <div class="stars">★★★★★</div>
-          <div class="book-desc">Master number patterns, problem solving and mathematical reasoning with 200+ practice questions and full explanations.</div>
-          <div class="book-meta">
-            <div class="book-price">$34.99</div>
-            <div class="book-pages">📄 180 pages</div>
-          </div>
-          <div class="book-btns">
-            <button class="btn-buy" onclick="addToCart('Quantitative Reasoning Pack')">🛒 Buy Now</button>
-            <button class="btn-preview" onclick="previewBook('gate-qr')">👁</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="book-card" data-category="gate">
-        <div class="book-cover" style="background: linear-gradient(135deg,#fff9e6,#ffe082)">
-          📖
-          <span class="book-badge new">New</span>
-        </div>
-        <div class="book-info">
-          <div class="book-subject">GATE / ASET</div>
-          <div class="book-title">Reading Comprehension Mastery</div>
-          <div class="stars">★★★★★</div>
-          <div class="book-desc">Improve speed and accuracy in comprehension with real exam-style passages, question breakdowns, and timed practice.</div>
-          <div class="book-meta">
-            <div class="book-price">$34.99</div>
-            <div class="book-pages">📄 160 pages</div>
-          </div>
-          <div class="book-btns">
-            <button class="btn-buy" onclick="addToCart('Reading Comprehension Mastery')">🛒 Buy Now</button>
-            <button class="btn-preview" onclick="previewBook('gate-rc')">👁</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="book-card" data-category="gate">
-        <div class="book-cover" style="background: linear-gradient(135deg,#fce4ec,#f8bbd9)">
-          🔷
-        </div>
-        <div class="book-info">
-          <div class="book-subject">GATE / ASET</div>
-          <div class="book-title">Abstract Reasoning Complete Guide</div>
-          <div class="stars">★★★★☆</div>
-          <div class="book-desc">Patterns, sequences, shapes and spatial reasoning — every type of abstract question with step-by-step strategies.</div>
-          <div class="book-meta">
-            <div class="book-price">$29.99</div>
-            <div class="book-pages">📄 140 pages</div>
-          </div>
-          <div class="book-btns">
-            <button class="btn-buy" onclick="addToCart('Abstract Reasoning Guide')">🛒 Buy Now</button>
-            <button class="btn-preview" onclick="previewBook('gate-ar')">👁</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="book-card" data-category="gate writing">
-        <div class="book-cover" style="background: linear-gradient(135deg,#e3f2fd,#bbdefb)">
-          ✍️
-          <span class="book-badge popular">Popular</span>
-        </div>
-        <div class="book-info">
-          <div class="book-subject">GATE / ASET — Writing</div>
-          <div class="book-title">GATE Writing Course: All Genres</div>
-          <div class="stars">★★★★★</div>
-          <div class="book-desc">Creative, persuasive and informative writing. 55 lessons, 15 prompts and marked responses with teacher feedback.</div>
-          <div class="book-meta">
-            <div class="book-price">$49.99</div>
-            <div class="book-pages">📄 220 pages</div>
-          </div>
-          <div class="book-btns">
-            <button class="btn-buy" onclick="addToCart('GATE Writing Course')">🛒 Buy Now</button>
-            <button class="btn-preview" onclick="previewBook('gate-writing')">👁</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- NAPLAN -->
-    <div class="section-title">📝 NAPLAN Books</div>
-    <div class="books-grid">
-
-      <div class="book-card" data-category="naplan maths">
-        <div class="book-cover" style="background: linear-gradient(135deg,#f3e5f5,#e1bee7)">
-          🔢
-          <span class="book-badge new">New</span>
-        </div>
-        <div class="book-info">
-          <div class="book-subject">NAPLAN — Maths</div>
-          <div class="book-title">NAPLAN Numeracy Year 5 & 7</div>
-          <div class="stars">★★★★★</div>
-          <div class="book-desc">Covers every numeracy strand tested in NAPLAN — number, algebra, measurement, geometry and statistics.</div>
-          <div class="book-meta">
-            <div class="book-price">$29.99</div>
-            <div class="book-pages">📄 150 pages</div>
-          </div>
-          <div class="book-btns">
-            <button class="btn-buy" onclick="addToCart('NAPLAN Numeracy Y5&7')">🛒 Buy Now</button>
-            <button class="btn-preview" onclick="previewBook('naplan-num')">👁</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="book-card" data-category="naplan english">
-        <div class="book-cover" style="background: linear-gradient(135deg,#e0f7fa,#b2ebf2)">
-          📚
-        </div>
-        <div class="book-info">
-          <div class="book-subject">NAPLAN — English</div>
-          <div class="book-title">NAPLAN Reading & Language Conventions</div>
-          <div class="stars">★★★★☆</div>
-          <div class="book-desc">Spelling, grammar, punctuation and reading comprehension — everything tested in NAPLAN English sections.</div>
-          <div class="book-meta">
-            <div class="book-price">$29.99</div>
-            <div class="book-pages">📄 145 pages</div>
-          </div>
-          <div class="book-btns">
-            <button class="btn-buy" onclick="addToCart('NAPLAN Reading & Language')">🛒 Buy Now</button>
-            <button class="btn-preview" onclick="previewBook('naplan-eng')">👁</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="book-card" data-category="naplan writing english">
-        <div class="book-cover" style="background: linear-gradient(135deg,#fff3e0,#ffe0b2)">
-          ✏️
-          <span class="book-badge popular">Popular</span>
-        </div>
-        <div class="book-info">
-          <div class="book-subject">NAPLAN — Writing</div>
-          <div class="book-title">NAPLAN Writing: Narrative & Persuasive</div>
-          <div class="stars">★★★★★</div>
-          <div class="book-desc">Master both NAPLAN writing genres with scaffolds, model answers and examiner tips to maximise your score.</div>
-          <div class="book-meta">
-            <div class="book-price">$24.99</div>
-            <div class="book-pages">📄 120 pages</div>
-          </div>
-          <div class="book-btns">
-            <button class="btn-buy" onclick="addToCart('NAPLAN Writing Book')">🛒 Buy Now</button>
-            <button class="btn-preview" onclick="previewBook('naplan-writing')">👁</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- VOCAB -->
-    <div class="section-title">📖 Vocabulary & English</div>
-    <div class="books-grid">
-      <div class="book-card" data-category="english">
-        <div class="book-cover" style="background: linear-gradient(135deg,#e8eaf6,#c5cae9)">
-          🔤
-          <span class="book-badge" style="background:#7c4dff;color:white">Free with plan</span>
-        </div>
-        <div class="book-info">
-          <div class="book-subject">Vocabulary</div>
-          <div class="book-title">SmartKart Vocabulary Builder</div>
-          <div class="stars">★★★★★</div>
-          <div class="book-desc">500+ words tested in GATE and NAPLAN exams. Definitions, usage examples and quizzes included.</div>
-          <div class="book-meta">
-            <div class="book-price">$19.99</div>
-            <div class="book-pages">📄 100 pages</div>
-          </div>
-          <div class="book-btns">
-            <button class="btn-buy" onclick="addToCart('Vocabulary Builder')">🛒 Buy Now</button>
-            <button class="btn-preview" onclick="previewBook('vocab')">👁</button>
-          </div>
+      <div class="book-info">
+        <div class="book-subject">GATE / ASET</div>
+        <div class="book-title">Quantitative Reasoning Practice Pack</div>
+        <div class="stars">★★★★★</div>
+        <div class="book-desc">Master number patterns, problem solving and mathematical reasoning with 200+ practice questions and full explanations.</div>
+        <div class="book-meta"><div class="book-price">$34.99</div><div class="book-pages">📄 180 pages</div></div>
+        <div class="book-btns">
+          <button class="btn-buy" onclick="addToCart('Quantitative Reasoning Pack')">🛒 Buy Now</button>
+          <button class="btn-preview" onclick="previewBook('gate-qr')">👁</button>
         </div>
       </div>
     </div>
-
-  </div>
-
-  <!-- TOAST -->
-  <div class="toast" id="toast">✅ Added to cart!</div>
-
-  <!-- PREVIEW MODAL -->
-  <div id="previewModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6);
-    z-index:200; align-items:center; justify-content:center;">
-    <div style="background:white; border-radius:24px; padding:40px; max-width:500px; width:90%;
-      text-align:center; position:relative;">
-      <button onclick="closePreview()" style="position:absolute;top:16px;right:20px;background:none;
-        border:none;font-size:1.5rem;cursor:pointer;">✕</button>
-      <div style="font-size:4rem;margin-bottom:16px" id="previewEmoji">📖</div>
-      <h3 style="font-size:1.3rem;font-weight:900;margin-bottom:12px" id="previewTitle">Book Preview</h3>
-      <p style="color:var(--gray);line-height:1.6;margin-bottom:24px" id="previewText"></p>
-      <div style="background:#f0faf3;border-radius:12px;padding:16px;text-align:left;margin-bottom:24px">
-        <div style="font-weight:800;color:var(--green-dark);margin-bottom:8px">Sample Question:</div>
-        <div id="sampleQuestion" style="font-size:.95rem;line-height:1.6"></div>
+    <div class="book-card" data-category="gate" style="animation-delay:.1s">
+      <div class="book-cover" style="background:linear-gradient(135deg,#5c3d1e,#8a6240)">📖
+        <span class="book-badge new">New</span>
       </div>
-      <a href="practice.html" class="btn-primary">Try Practice Questions 🌱</a>
+      <div class="book-info">
+        <div class="book-subject">GATE / ASET</div>
+        <div class="book-title">Reading Comprehension Mastery</div>
+        <div class="stars">★★★★★</div>
+        <div class="book-desc">Improve speed and accuracy in comprehension with real exam-style passages, question breakdowns, and timed practice.</div>
+        <div class="book-meta"><div class="book-price">$34.99</div><div class="book-pages">📄 160 pages</div></div>
+        <div class="book-btns">
+          <button class="btn-buy" onclick="addToCart('Reading Comprehension Mastery')">🛒 Buy Now</button>
+          <button class="btn-preview" onclick="previewBook('gate-rc')">👁</button>
+        </div>
+      </div>
+    </div>
+    <div class="book-card" data-category="gate" style="animation-delay:.15s">
+      <div class="book-cover" style="background:linear-gradient(135deg,#3b2c20,#6a4f38)">🔷</div>
+      <div class="book-info">
+        <div class="book-subject">GATE / ASET</div>
+        <div class="book-title">Abstract Reasoning Complete Guide</div>
+        <div class="stars">★★★★☆</div>
+        <div class="book-desc">Patterns, sequences, shapes and spatial reasoning — every type of abstract question with step-by-step strategies.</div>
+        <div class="book-meta"><div class="book-price">$29.99</div><div class="book-pages">📄 140 pages</div></div>
+        <div class="book-btns">
+          <button class="btn-buy" onclick="addToCart('Abstract Reasoning Guide')">🛒 Buy Now</button>
+          <button class="btn-preview" onclick="previewBook('gate-ar')">👁</button>
+        </div>
+      </div>
+    </div>
+    <div class="book-card" data-category="gate writing" style="animation-delay:.2s">
+      <div class="book-cover" style="background:linear-gradient(135deg,#4a6741,#2d4a28)">✍️
+        <span class="book-badge popular">Popular</span>
+      </div>
+      <div class="book-info">
+        <div class="book-subject">GATE / ASET — Writing</div>
+        <div class="book-title">GATE Writing Course: All Genres</div>
+        <div class="stars">★★★★★</div>
+        <div class="book-desc">Creative, persuasive and informative writing. 55 lessons, 15 prompts and marked responses with teacher feedback.</div>
+        <div class="book-meta"><div class="book-price">$49.99</div><div class="book-pages">📄 220 pages</div></div>
+        <div class="book-btns">
+          <button class="btn-buy" onclick="addToCart('GATE Writing Course')">🛒 Buy Now</button>
+          <button class="btn-preview" onclick="previewBook('gate-writing')">👁</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <script src="../js/main.js"></script>
-  <script>
-    function addToCart(bookName) {
-      const toast = document.getElementById('toast');
-      toast.textContent = `✅ "${bookName}" added to cart!`;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 3000);
-    }
+  <div class="section-title">📝 NAPLAN Books</div>
+  <div class="books-grid">
+    <div class="book-card" data-category="naplan maths" style="animation-delay:.05s">
+      <div class="book-cover" style="background:linear-gradient(135deg,#2c4a35,#4c6444)">🔢
+        <span class="book-badge new">New</span>
+      </div>
+      <div class="book-info">
+        <div class="book-subject">NAPLAN — Maths</div>
+        <div class="book-title">NAPLAN Numeracy Year 5 & 7</div>
+        <div class="stars">★★★★★</div>
+        <div class="book-desc">Covers every numeracy strand tested in NAPLAN — number, algebra, measurement, geometry and statistics.</div>
+        <div class="book-meta"><div class="book-price">$29.99</div><div class="book-pages">📄 150 pages</div></div>
+        <div class="book-btns">
+          <button class="btn-buy" onclick="addToCart('NAPLAN Numeracy Y5&7')">🛒 Buy Now</button>
+          <button class="btn-preview" onclick="previewBook('naplan-num')">👁</button>
+        </div>
+      </div>
+    </div>
+    <div class="book-card" data-category="naplan english" style="animation-delay:.1s">
+      <div class="book-cover" style="background:linear-gradient(135deg,#1e3a5c,#2a5a8a)">📚</div>
+      <div class="book-info">
+        <div class="book-subject">NAPLAN — English</div>
+        <div class="book-title">NAPLAN Reading & Language Conventions</div>
+        <div class="stars">★★★★☆</div>
+        <div class="book-desc">Spelling, grammar, punctuation and reading comprehension — everything tested in NAPLAN English sections.</div>
+        <div class="book-meta"><div class="book-price">$29.99</div><div class="book-pages">📄 145 pages</div></div>
+        <div class="book-btns">
+          <button class="btn-buy" onclick="addToCart('NAPLAN Reading & Language')">🛒 Buy Now</button>
+          <button class="btn-preview" onclick="previewBook('naplan-eng')">👁</button>
+        </div>
+      </div>
+    </div>
+    <div class="book-card" data-category="naplan writing english" style="animation-delay:.15s">
+      <div class="book-cover" style="background:linear-gradient(135deg,#8a6240,#c9a84c)">✏️
+        <span class="book-badge popular">Popular</span>
+      </div>
+      <div class="book-info">
+        <div class="book-subject">NAPLAN — Writing</div>
+        <div class="book-title">NAPLAN Writing: Narrative & Persuasive</div>
+        <div class="stars">★★★★★</div>
+        <div class="book-desc">Master both NAPLAN writing genres with scaffolds, model answers and examiner tips to maximise your score.</div>
+        <div class="book-meta"><div class="book-price">$24.99</div><div class="book-pages">📄 120 pages</div></div>
+        <div class="book-btns">
+          <button class="btn-buy" onclick="addToCart('NAPLAN Writing Book')">🛒 Buy Now</button>
+          <button class="btn-preview" onclick="previewBook('naplan-writing')">👁</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    const previews = {
-      'gate-qr': {
-        emoji: '🧠', title: 'Quantitative Reasoning Pack',
-        text: 'This book teaches students to tackle number patterns, word problems and data interpretation under timed conditions.',
-        question: 'If 3 pens cost $4.50, how much would 7 pens cost? Explain how you worked it out.'
-      },
-      'gate-rc': {
-        emoji: '📖', title: 'Reading Comprehension Mastery',
-        text: 'Students learn to extract meaning, identify tone, and answer inference questions from complex exam passages.',
-        question: 'Read the passage. Why did the author use the word "crumbled" to describe the old building? What does this suggest?'
-      },
-      'gate-ar': {
-        emoji: '🔷', title: 'Abstract Reasoning Guide',
-        text: 'Pattern recognition and spatial thinking — the two skills that determine GATE abstract reasoning scores.',
-        question: 'The sequence shows: ▲ ▲▲ ▲▲▲ ___ What comes next? (A) ▲▲▲▲ (B) ▲▲ (C) ▲▲▲▲▲'
-      },
-      'gate-writing': {
-        emoji: '✍️', title: 'GATE Writing Course',
-        text: 'Covers all 12 writing genres tested in GATE/ASET exams with video lessons, quizzes and marked writing samples.',
-        question: 'Prompt: "The best inventions are simple ones." Write a persuasive essay agreeing or disagreeing with this statement.'
-      },
-      'naplan-num': {
-        emoji: '🔢', title: 'NAPLAN Numeracy',
-        text: 'Every strand of NAPLAN numeracy — number, measurement, geometry, statistics — with worked solutions.',
-        question: 'A rectangle has a perimeter of 36cm. If the length is 10cm, what is the width?'
-      },
-      'naplan-eng': {
-        emoji: '📚', title: 'NAPLAN Reading & Language',
-        text: 'Reading comprehension passages and language conventions (spelling, grammar, punctuation) in one book.',
-        question: 'Choose the correctly punctuated sentence: (A) Its a lovely day. (B) It\'s a lovely day. (C) Its\' a lovely day.'
-      },
-      'naplan-writing': {
-        emoji: '✏️', title: 'NAPLAN Writing',
-        text: 'Narrative and persuasive writing techniques with real NAPLAN prompts and marked model answers.',
-        question: 'Prompt: Write a story that begins with "No one believed me when I said I had found it..."'
-      },
-      'vocab': {
-        emoji: '🔤', title: 'Vocabulary Builder',
-        text: '500+ words organised by difficulty, topic and exam relevance. Includes memory tricks and example sentences.',
-        question: 'What does "benevolent" mean? Use it in a sentence that shows you understand its meaning.'
-      }
-    };
+  <div class="section-title">📖 Vocabulary & English</div>
+  <div class="books-grid">
+    <div class="book-card" data-category="english" style="animation-delay:.05s">
+      <div class="book-cover" style="background:linear-gradient(135deg,#4a3a6a,#6a4a8a)">🔤
+        <span class="book-badge" style="background:var(--hunter);color:white;">Free with plan</span>
+      </div>
+      <div class="book-info">
+        <div class="book-subject">Vocabulary</div>
+        <div class="book-title">SmartKart Vocabulary Builder</div>
+        <div class="stars">★★★★★</div>
+        <div class="book-desc">500+ words tested in GATE and NAPLAN exams. Definitions, usage examples and quizzes included.</div>
+        <div class="book-meta"><div class="book-price">$19.99</div><div class="book-pages">📄 100 pages</div></div>
+        <div class="book-btns">
+          <button class="btn-buy" onclick="addToCart('Vocabulary Builder')">🛒 Buy Now</button>
+          <button class="btn-preview" onclick="previewBook('vocab')">👁</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-    function previewBook(id) {
-      const p = previews[id];
-      document.getElementById('previewEmoji').textContent = p.emoji;
-      document.getElementById('previewTitle').textContent = p.title;
-      document.getElementById('previewText').textContent = p.text;
-      document.getElementById('sampleQuestion').textContent = p.question;
-      const modal = document.getElementById('previewModal');
-      modal.style.display = 'flex';
-    }
-    function closePreview() {
-      document.getElementById('previewModal').style.display = 'none';
-    }
+<div class="toast" id="toast"></div>
 
-    function filterBooks(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.book-card').forEach(card => {
-        if (category === 'all' || card.dataset.category?.includes(category)) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
+<div class="modal-overlay" id="previewModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePreview()">✕</button>
+    <div class="modal-emoji" id="previewEmoji"></div>
+    <div class="modal-title" id="previewTitle"></div>
+    <div class="modal-text" id="previewText"></div>
+    <div class="modal-sample">
+      <div class="modal-sample-label">Sample Question</div>
+      <div class="modal-sample-q" id="sampleQuestion"></div>
+    </div>
+    <a href="practice.html" class="btn-primary">Try Practice Questions 🌱</a>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+function addToCart(name) {
+  const t = document.getElementById('toast');
+  t.textContent = `✅ "${name}" added to cart!`;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+const previews = {
+  'gate-qr':       { emoji:'🧠', title:'Quantitative Reasoning Pack',    text:'Teaches students to tackle number patterns, word problems and data interpretation under timed conditions.', question:'If 3 pens cost $4.50, how much would 7 pens cost? Explain how you worked it out.' },
+  'gate-rc':       { emoji:'📖', title:'Reading Comprehension Mastery',  text:'Students learn to extract meaning, identify tone, and answer inference questions from complex exam passages.', question:'Why did the author use the word "crumbled" to describe the old building? What does this suggest?' },
+  'gate-ar':       { emoji:'🔷', title:'Abstract Reasoning Guide',       text:'Pattern recognition and spatial thinking — the two skills that determine GATE abstract reasoning scores.', question:'The sequence: ▲ ▲▲ ▲▲▲ ___ What comes next? (A) ▲▲▲▲  (B) ▲▲  (C) ▲▲▲▲▲' },
+  'gate-writing':  { emoji:'✍️', title:'GATE Writing Course',            text:'Covers all 12 writing genres tested in GATE/ASET exams with lessons, quizzes and marked writing samples.', question:'"The best inventions are simple ones." Write a persuasive essay agreeing or disagreeing.' },
+  'naplan-num':    { emoji:'🔢', title:'NAPLAN Numeracy',                text:'Every strand of NAPLAN numeracy — number, measurement, geometry, statistics — with worked solutions.', question:'A rectangle has a perimeter of 36cm. If the length is 10cm, what is the width?' },
+  'naplan-eng':    { emoji:'📚', title:'NAPLAN Reading & Language',      text:'Reading comprehension passages and language conventions in one book.', question:"Choose the correctly punctuated sentence: (A) Its a lovely day.  (B) It's a lovely day.  (C) Its' a lovely day." },
+  'naplan-writing':{ emoji:'✏️', title:'NAPLAN Writing',                 text:'Narrative and persuasive writing techniques with real NAPLAN prompts and marked model answers.', question:'Write a story that begins with "No one believed me when I said I had found it..."' },
+  'vocab':         { emoji:'🔤', title:'Vocabulary Builder',             text:'500+ words organised by difficulty, topic and exam relevance. Includes memory tricks and example sentences.', question:'What does "benevolent" mean? Use it in a sentence that shows you understand its meaning.' },
+};
+function previewBook(id) {
+  const p = previews[id];
+  document.getElementById('previewEmoji').textContent   = p.emoji;
+  document.getElementById('previewTitle').textContent   = p.title;
+  document.getElementById('previewText').textContent    = p.text;
+  document.getElementById('sampleQuestion').textContent = p.question;
+  document.getElementById('previewModal').style.display = 'flex';
+}
+function closePreview() { document.getElementById('previewModal').style.display = 'none'; }
+function filterBooks(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.book-card').forEach(card => {
+    const show = cat === 'all' || card.dataset.category?.includes(cat);
+    card.style.display = show ? 'flex' : 'none';
+    if (show) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'popIn .35s ease'; }
+  });
+}
+</script>
+
+<script>
+  const skUser = JSON.parse(localStorage.getItem('sk_user') || 'null');
+  if (skUser?.loggedIn) {
+    const btn = document.getElementById('navAuthBtn');
+    btn.innerHTML = `<a href="/pages/profile.html" style="font-weight:800;color:#2f3d20;text-decoration:none">${skUser.name.split(' ')[0]}</a><a href="#" onclick="logout()" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
+  }
+  function logout() {
+    localStorage.removeItem('sk_user');
+    localStorage.removeItem('sk_first_login');
+    window.location.href = '../index.html';
+  }
+</script>
+
 </body>
 </html>

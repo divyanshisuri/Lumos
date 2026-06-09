@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartKart — Plans 🌱</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/animations.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+@keyframes fadeUp  { from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)} }
+@keyframes popIn   { from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)} }
+@keyframes float   { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+
+.plans-hero {
+  background: linear-gradient(150deg, var(--forest) 0%, var(--forest-mid) 55%, var(--bistre) 100%);
+  padding: 80px 40px 72px; text-align: center; position: relative; overflow: hidden;
+}
+.plans-hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 70% 40%, rgba(76,100,68,0.25) 0%, transparent 60%); pointer-events:none; }
+.plans-hero .badge { background:rgba(255,255,255,0.12); color:rgba(255,255,255,0.9); border-color:rgba(255,255,255,0.2); animation:fadeUp .4s ease both; }
+.plans-hero h1 { font-family:var(--font-serif); font-size:3.2rem; font-weight:400; color:var(--white); margin:16px 0 14px; animation:fadeUp .4s .08s ease both; }
+.plans-hero h1 span { color:var(--gold); font-style:italic; }
+.plans-hero p { color:rgba(255,255,255,0.65); font-size:1rem; max-width:500px; margin:0 auto 32px; line-height:1.8; animation:fadeUp .4s .16s ease both; }
+.billing-toggle { display:inline-flex; align-items:center; gap:12px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:50px; padding:6px 6px 6px 18px; animation:fadeUp .4s .22s ease both; }
+.billing-toggle span { font-size:.88rem; font-weight:600; color:rgba(255,255,255,0.75); }
+.toggle-btn { background:var(--white); color:var(--forest); border:none; border-radius:50px; padding:8px 20px; font-weight:700; font-size:.85rem; cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
+.save-badge { background:var(--gold); color:var(--bistre); font-size:.65rem; font-weight:800; padding:2px 8px; border-radius:50px; letter-spacing:.04em; text-transform:uppercase; }
+
+/* PLANS GRID */
+.plans-wrap { max-width:1100px; margin:0 auto; padding:56px 24px 80px; }
+.plans-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:stretch; }
+.plan-card { background:var(--white); border-radius:22px; border:1.5px solid var(--border); padding:36px 28px; display:flex; flex-direction:column; transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s; animation:popIn .4s ease both; position:relative; overflow:hidden; }
+.plan-card:hover { transform:translateY(-8px); box-shadow:0 24px 56px rgba(47,61,32,0.14); }
+.plan-card.featured { background:var(--forest); border-color:var(--forest); transform:scale(1.03); }
+.plan-card.featured:hover { transform:scale(1.03) translateY(-8px); }
+.plan-card.featured::before { content:'MOST POPULAR'; position:absolute; top:16px; right:-28px; background:var(--gold); color:var(--bistre); font-size:.58rem; font-weight:800; letter-spacing:.12em; padding:5px 40px; transform:rotate(45deg); }
+.plan-icon { font-size:2.2rem; margin-bottom:16px; display:inline-block; animation:float 3s ease-in-out infinite; }
+.plan-name { font-family:var(--font-serif); font-size:1.4rem; font-weight:400; color:var(--forest); margin-bottom:4px; }
+.plan-card.featured .plan-name { color:var(--white); }
+.plan-tagline { font-size:.82rem; color:var(--text-light); margin-bottom:24px; line-height:1.5; }
+.plan-card.featured .plan-tagline { color:rgba(255,255,255,0.6); }
+.plan-price-wrap { margin-bottom:28px; }
+.plan-price { font-family:var(--font-serif); font-size:3.2rem; font-weight:400; color:var(--forest); line-height:1; }
+.plan-card.featured .plan-price { color:var(--white); }
+.plan-price sup { font-size:1.2rem; vertical-align:super; }
+.plan-price sub { font-family:var(--font-sans); font-size:.9rem; font-weight:400; color:var(--text-light); }
+.plan-card.featured .plan-price sub { color:rgba(255,255,255,0.5); }
+.plan-per { font-size:.75rem; color:var(--text-light); margin-top:4px; }
+.plan-card.featured .plan-per { color:rgba(255,255,255,0.5); }
+.plan-annual { font-size:.72rem; color:var(--hunter); font-weight:600; margin-top:4px; }
+.plan-card.featured .plan-annual { color:var(--gold); }
+.plan-divider { height:1px; background:var(--border); margin-bottom:24px; }
+.plan-card.featured .plan-divider { background:rgba(255,255,255,0.15); }
+.plan-features { list-style:none; margin-bottom:32px; flex:1; display:flex; flex-direction:column; gap:10px; }
+.plan-features li { display:flex; align-items:flex-start; gap:10px; font-size:.88rem; color:var(--text-mid); line-height:1.5; }
+.plan-card.featured .plan-features li { color:rgba(255,255,255,0.82); }
+.feat-check { width:18px; height:18px; border-radius:50%; background:rgba(76,100,68,0.1); color:var(--hunter); display:flex; align-items:center; justify-content:center; font-size:.65rem; flex-shrink:0; margin-top:1px; font-weight:800; }
+.plan-card.featured .feat-check { background:rgba(255,255,255,0.15); color:var(--gold); }
+.feat-x { background:rgba(192,57,43,0.08); color:#c0392b; }
+.plan-btn { display:block; text-align:center; padding:14px; border-radius:50px; font-weight:700; font-size:.92rem; text-decoration:none; transition:all .2s; font-family:var(--font-sans); border:none; cursor:pointer; }
+.plan-btn-primary { background:var(--forest); color:white; }
+.plan-btn-primary:hover { background:var(--hunter); transform:translateY(-2px); }
+.plan-btn-outline { background:transparent; color:var(--forest); border:1.5px solid var(--forest); }
+.plan-btn-outline:hover { background:var(--forest); color:white; transform:translateY(-2px); }
+.plan-btn-gold { background:var(--gold); color:var(--bistre); }
+.plan-btn-gold:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(201,168,76,0.3); }
+
+/* COMPARE — table left, key right */
+.compare-section { background:var(--forest); padding:72px 48px; }
+.compare-layout {
+  max-width:1200px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 320px; gap:48px; align-items:start;
+}
+
+/* TABLE (left) */
+.compare-table-wrap { overflow-x:auto; }
+.compare-table { width:100%; border-collapse:collapse; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); box-shadow:0 8px 40px rgba(0,0,0,0.35); min-width:480px; }
+.compare-table th { padding:16px 20px; font-family:var(--font-serif); font-size:.95rem; font-weight:400; border-bottom:1px solid rgba(255,255,255,0.1); white-space:nowrap; }
+.compare-table th:first-child { text-align:left; color:rgba(255,255,255,0.4); font-size:.65rem; font-family:var(--font-sans); font-weight:700; text-transform:uppercase; letter-spacing:.14em; background:rgba(0,0,0,0.28); width:38%; }
+.compare-table th:not(:first-child) { text-align:center; background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.9); width:20%; }
+.compare-table th.th-featured { background:var(--hunter); color:white; }
+.compare-table td { padding:13px 20px; border-bottom:1px solid rgba(255,255,255,0.05); font-size:.86rem; }
+.compare-table td:first-child { color:white; font-weight:500; background:rgba(0,0,0,0.2); }
+.compare-table td:not(:first-child) { text-align:center; background:rgba(255,255,255,0.03); }
+.compare-table tr:last-child td { border:none; }
+.compare-table tr:hover td { background:rgba(255,255,255,0.07); }
+.compare-table tr:hover td:first-child { background:rgba(0,0,0,0.28); }
+.check-y { color:var(--gold); font-weight:800; font-size:1rem; }
+.check-n { color:rgba(255,255,255,0.15); font-size:1rem; }
+.check-val { font-weight:700; color:var(--gold); font-size:.86rem; }
+
+/* KEY (right) */
+.compare-right { position:sticky; top:88px; }
+.compare-eyebrow { font-size:.7rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.compare-title { font-family:var(--font-serif); font-size:2.8rem; font-weight:400; color:var(--white); line-height:1.15; margin-bottom:16px; }
+.compare-sub { color:rgba(255,255,255,0.75); font-size:.95rem; line-height:1.8; margin-bottom:28px; }
+.key-toggle { display:flex; align-items:center; justify-content:space-between; background:var(--white); border:none; border-radius:12px; padding:14px 18px; cursor:pointer; font-size:.9rem; font-weight:700; color:var(--forest); user-select:none; transition:background .2s, box-shadow .2s; width:100%; box-shadow:0 4px 16px rgba(0,0,0,0.2); }
+.key-toggle:hover { background:var(--cream); box-shadow:0 6px 24px rgba(0,0,0,0.25); }
+.key-toggle .key-arrow { font-size:.75rem; color:var(--forest); transition:transform .25s; }
+.key-toggle.open .key-arrow { transform:rotate(180deg); }
+.key-panel { max-height:0; overflow:hidden; transition:max-height .45s ease; }
+.key-panel.open { max-height:900px; }
+.key-inner { padding-top:10px; display:flex; flex-direction:column; gap:8px; }
+.key-item { display:flex; align-items:flex-start; gap:12px; padding:12px 15px; background:var(--white); border-radius:10px; border:none; box-shadow:0 2px 8px rgba(0,0,0,0.15); }
+.key-icon { font-size:1.1rem; flex-shrink:0; margin-top:1px; }
+.key-label { font-size:.8rem; font-weight:700; color:var(--forest); margin-bottom:3px; }
+.key-desc { font-size:.74rem; color:var(--text-mid); line-height:1.55; }
+
+/* FAQ */
+.faq-section { background:var(--cream); padding:72px 24px; }
+.faq-inner { max-width:680px; margin:0 auto; }
+.faq-title { font-family:var(--font-serif); font-size:2rem; font-weight:400; color:var(--forest); text-align:center; margin-bottom:32px; }
+.faq-item { border:1.5px solid var(--border); border-radius:14px; margin-bottom:10px; overflow:hidden; transition:box-shadow .2s; }
+.faq-item:hover { box-shadow:var(--shadow-sm); }
+.faq-q { padding:18px 22px; font-weight:600; font-size:.92rem; color:var(--forest); cursor:pointer; display:flex; justify-content:space-between; align-items:center; background:var(--white); transition:background .2s; user-select:none; }
+.faq-q:hover { background:var(--cream-dark); }
+.faq-q.open { background:var(--forest); color:white; }
+.faq-q .arrow { font-size:.75rem; color:var(--text-light); transition:transform .25s; }
+.faq-q.open .arrow { transform:rotate(180deg); color:rgba(255,255,255,0.5); }
+.faq-a { max-height:0; overflow:hidden; transition:max-height .35s ease, padding .35s ease; background:var(--cream-dark); }
+.faq-a.open { max-height:200px; padding:16px 22px; }
+.faq-a p { font-size:.88rem; color:var(--text-mid); line-height:1.75; }
+
+/* CTA */
+.cta-strip { background:var(--bistre); padding:56px 40px; text-align:center; }
+.cta-strip h2 { font-family:var(--font-serif); font-size:2.2rem; font-weight:400; color:white; margin-bottom:12px; }
+.cta-strip p { color:rgba(255,255,255,0.55); font-size:.95rem; margin-bottom:28px; max-width:440px; margin-left:auto; margin-right:auto; line-height:1.75; }
+.cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.btn-white { background:white; color:var(--forest); padding:13px 30px; border-radius:50px; font-weight:700; font-size:.92rem; text-decoration:none; transition:all .2s; display:inline-block; font-family:var(--font-sans); }
+.btn-white:hover { background:var(--cream); transform:translateY(-2px); }
+.btn-gold { background:var(--gold); color:var(--bistre); padding:13px 30px; border-radius:50px; font-weight:700; font-size:.92rem; text-decoration:none; transition:all .2s; display:inline-block; font-family:var(--font-sans); }
+.btn-gold:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(201,168,76,0.35); }
+
+@media(max-width:1000px){
+  .compare-layout { grid-template-columns:1fr; }
+  .compare-right { position:static; }
+  .compare-title { font-size:1.7rem; }
+  .compare-section { padding:56px 24px; }
+}
+@media(max-width:900px){
+  .plans-grid { grid-template-columns:1fr; max-width:420px; margin:0 auto; }
+  .plan-card.featured { transform:scale(1); }
+  .plan-card.featured:hover { transform:translateY(-8px); }
+  .plans-hero h1 { font-size:2.4rem; }
+  .plans-hero { padding:56px 24px 56px; }
+}
+@media(max-width:600px){ .plans-hero h1 { font-size:2rem; } }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="books.html">Books</a></li>
+    <li><a href="practice.html">Practice</a></li>
+    <li><a href="progress.html">My Garden</a></li>
+    <li><a href="plans.html" style="color:var(--forest);font-weight:700;">Plans</a></li>
+    <li id="navAuthBtn"><a href="login.html" class="btn-nav">Get Started</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+
+<div class="plans-hero">
+  <span class="badge">🌱 Simple Pricing</span>
+  <h1>Grow smarter with <span>the right plan</span></h1>
+  <p>Every plan includes adaptive practice questions from real SmartKart books. Cancel anytime.</p>
+
+</div>
+
+<div style="background:linear-gradient(180deg,#eef5ee 0%,#f2ede4 100%); padding:8px 0 0;">
+<div class="plans-wrap">
+
+  <!-- BILLING TOGGLE -->
+  <div style="text-align:center; margin-bottom:40px;">
+    <div style="display:inline-flex; align-items:center; gap:0; background:var(--cream-dark); border:1.5px solid var(--border); border-radius:50px; padding:4px;">
+      <button id="btnMonthly" onclick="setBilling('monthly')" style="padding:10px 24px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s; background:var(--forest); color:white;">Monthly</button>
+      <button id="btnAnnual" onclick="setBilling('annual')" style="padding:10px 24px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s; background:transparent; color:var(--text-mid);">Annual <span style="background:var(--gold); color:var(--bistre); font-size:.62rem; font-weight:800; padding:2px 7px; border-radius:50px; margin-left:4px; letter-spacing:.04em;">SAVE 20%</span></button>
+    </div>
+    <p style="font-size:.8rem; color:var(--text-light); margin-top:10px;">Switch to annual billing and save up to $120/year</p>
+  </div>
+
+  <div class="plans-grid">
+    <div class="plan-card" style="animation-delay:.05s">
+      <span class="plan-icon">🌱</span>
+      <div class="plan-name">Seedling</div>
+      <div class="plan-tagline">Perfect for getting started — dip your toes in with core subjects.</div>
+      <div class="plan-price-wrap">
+        <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="20" data-annual="16">20</span><sub>/mo</sub></div>
+        <div class="plan-per">billed monthly</div>
+        <div class="plan-annual" id="annual-seedling" style="display:none">$192/year — save $48</div>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-check">✓</span>3 subjects (Maths, Reading, Writing)</li>
+        <li><span class="feat-check">✓</span>50 adaptive questions per month</li>
+        <li><span class="feat-check">✓</span>Basic garden with 3 plant slots</li>
+        <li><span class="feat-check">✓</span>XP tracking & streaks</li>
+        <li><span class="feat-check">✓</span>Progress dashboard</li>
+        <li><span class="feat-check feat-x">✗</span>Reasoning & Science</li>
+        <li><span class="feat-check feat-x">✗</span>Vocabulary builder</li>
+        <li><span class="feat-check feat-x">✗</span>Marked writing feedback</li>
+      </ul>
+      <a href="login.html?tab=signup&plan=seedling" class="plan-btn plan-btn-outline">Start Seedling</a>
+    </div>
+
+    <div class="plan-card featured" style="animation-delay:.1s">
+      <span class="plan-icon">🌸</span>
+      <div class="plan-name">Blooming</div>
+      <div class="plan-tagline">Our most popular plan — full access to every subject and feature.</div>
+      <div class="plan-price-wrap">
+        <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="35" data-annual="28">35</span><sub>/mo</sub></div>
+        <div class="plan-per">billed monthly</div>
+        <div class="plan-annual" id="annual-blooming" style="display:none">$336/year — save $84</div>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-check">✓</span>All 6 subjects unlocked</li>
+        <li><span class="feat-check">✓</span>Unlimited adaptive questions</li>
+        <li><span class="feat-check">✓</span>Full garden — 12 plant slots</li>
+        <li><span class="feat-check">✓</span>XP, streaks & achievements</li>
+        <li><span class="feat-check">✓</span>Detailed progress by subject</li>
+        <li><span class="feat-check">✓</span>Vocabulary builder included</li>
+        <li><span class="feat-check">✓</span>2 marked writing tests/month</li>
+        <li><span class="feat-check feat-x">✗</span>1:1 tutor sessions</li>
+      </ul>
+      <a href="login.html?tab=signup&plan=blooming" class="plan-btn plan-btn-gold">Start Blooming</a>
+    </div>
+
+    <div class="plan-card" style="animation-delay:.15s">
+      <span class="plan-icon">🌻</span>
+      <div class="plan-name">Champion</div>
+      <div class="plan-tagline">For serious exam prep — everything plus expert tutor sessions.</div>
+      <div class="plan-price-wrap">
+        <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="50" data-annual="40">50</span><sub>/mo</sub></div>
+        <div class="plan-per">billed monthly</div>
+        <div class="plan-annual" id="annual-champion" style="display:none">$480/year — save $120</div>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-check">✓</span>Everything in Blooming</li>
+        <li><span class="feat-check">✓</span>Priority new content access</li>
+        <li><span class="feat-check">✓</span>Unlimited marked writing tests</li>
+        <li><span class="feat-check">✓</span>Full garden — 24 plant slots</li>
+        <li><span class="feat-check">✓</span>Detailed exam readiness report</li>
+        <li><span class="feat-check">✓</span>1 x 30min tutor session/month</li>
+        <li><span class="feat-check">✓</span>GATE & NAPLAN mock exams</li>
+        <li><span class="feat-check">✓</span>Parent progress dashboard</li>
+      </ul>
+      <a href="login.html?tab=signup&plan=champion" class="plan-btn plan-btn-primary">Start Champion</a>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<!-- COMPARISON: table LEFT, key RIGHT -->
+<div class="compare-section">
+  <div class="compare-layout">
+
+    <!-- LEFT: table -->
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>🌱 Seedling</th>
+            <th class="th-featured">🌸 Blooming</th>
+            <th>🌻 Champion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Subjects</td><td><span class="check-val">3</span></td><td><span class="check-val">6</span></td><td><span class="check-val">6</span></td></tr>
+          <tr><td>Questions per month</td><td><span class="check-val">50</span></td><td><span class="check-val">Unlimited</span></td><td><span class="check-val">Unlimited</span></td></tr>
+          <tr><td>Garden plant slots</td><td><span class="check-val">3</span></td><td><span class="check-val">12</span></td><td><span class="check-val">24</span></td></tr>
+          <tr><td>XP & streaks</td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td></tr>
+          <tr><td>Achievements & badges</td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td></tr>
+          <tr><td>Vocabulary builder</td><td><span class="check-n">—</span></td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td></tr>
+          <tr><td>Marked writing tests</td><td><span class="check-n">—</span></td><td><span class="check-val">2/month</span></td><td><span class="check-val">Unlimited</span></td></tr>
+          <tr><td>GATE & NAPLAN mock exams</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-y">✓</span></td></tr>
+          <tr><td>Tutor sessions</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-val">1/month</span></td></tr>
+          <tr><td>Parent dashboard</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-y">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RIGHT: title + glossary key -->
+    <div class="compare-right">
+      <div class="compare-eyebrow">Feature Breakdown</div>
+      <div class="compare-title">What's actually included</div>
+      <div class="compare-sub">Every feature explained — tap below to understand what each row means before you choose.</div>
+      <div class="key-toggle" onclick="toggleKey(this)">
+        <span>📖 Feature key & glossary</span>
+        <span class="key-arrow">▼</span>
+      </div>
+      <div class="key-panel">
+        <div class="key-inner">
+          <div class="key-item"><div class="key-icon">📚</div><div><div class="key-label">Subjects</div><div class="key-desc">Curriculum areas — Maths, Reading, Writing, Reasoning, Vocabulary, Science.</div></div></div>
+          <div class="key-item"><div class="key-icon">❓</div><div><div class="key-label">Questions per month</div><div class="key-desc">How many adaptive questions you can attempt. Unlimited = no cap.</div></div></div>
+          <div class="key-item"><div class="key-icon">🌱</div><div><div class="key-label">Garden plant slots</div><div class="key-desc">Unique plants you can grow. Each correct answer waters your plant.</div></div></div>
+          <div class="key-item"><div class="key-icon">⭐</div><div><div class="key-label">XP & streaks</div><div class="key-desc">Earn XP for correct answers. Build daily streaks to level up faster.</div></div></div>
+          <div class="key-item"><div class="key-icon">🏆</div><div><div class="key-label">Achievements & badges</div><div class="key-desc">Unlock badges for milestones — first question, streaks, plants grown.</div></div></div>
+          <div class="key-item"><div class="key-icon">🔤</div><div><div class="key-label">Vocabulary builder</div><div class="key-desc">500+ GATE & NAPLAN words with definitions, examples and quizzes.</div></div></div>
+          <div class="key-item"><div class="key-icon">✍️</div><div><div class="key-label">Marked writing tests</div><div class="key-desc">Submit writing, get expert feedback within 5 business days.</div></div></div>
+          <div class="key-item"><div class="key-icon">📝</div><div><div class="key-label">GATE & NAPLAN mock exams</div><div class="key-desc">Full-length timed mocks mirroring the real exam, with score breakdown.</div></div></div>
+          <div class="key-item"><div class="key-icon">👩‍🏫</div><div><div class="key-label">Tutor sessions</div><div class="key-desc">30-min 1:1 online session with a qualified tutor, tailored to weak areas.</div></div></div>
+          <div class="key-item"><div class="key-icon">👨‍👩‍👧</div><div><div class="key-label">Parent dashboard</div><div class="key-desc">Separate parent view: progress, time spent, accuracy by subject.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-title">Frequently asked questions</div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I cancel anytime? <span class="arrow">▼</span></div>
+      <div class="faq-a"><p>Yes — cancel anytime with no lock-in contracts. Your access continues until the end of your billing period.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I switch plans? <span class="arrow">▼</span></div>
+      <div class="faq-a"><p>Absolutely. Upgrade or downgrade at any time. Upgrades take effect immediately; downgrades take effect at your next billing date.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are the books included? <span class="arrow">▼</span></div>
+      <div class="faq-a"><p>The practice platform is separate from the physical books. All plans include digital practice questions drawn from SmartKart books. Physical books can be purchased separately from our Books page.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is there a free trial? <span class="arrow">▼</span></div>
+      <div class="faq-a"><p>Yes — create a free account and get access to a limited set of questions across all subjects before choosing a plan.</p></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What exams does SmartKart cover? <span class="arrow">▼</span></div>
+      <div class="faq-a"><p>SmartKart covers NAPLAN (Years 3–9), GATE, ASET, and general curriculum Maths, Reading, Writing, Reasoning, Vocabulary and Science for Australian students.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-strip">
+  <h2>Start growing today 🌱</h2>
+  <p>Join thousands of Australian students practising smarter with SmartKart. No lock-in, cancel anytime.</p>
+  <div class="cta-btns">
+    <a href="login.html?tab=signup" class="btn-gold">🌻 Get Started Free</a>
+    <a href="practice.html" class="btn-white">Try a Question First</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-logo">🌿 SmartKart</div>
+  <p>Helping Australian students grow, one question at a time.</p>
+  <p>© 2025 SmartKart. All rights reserved.</p>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+(function(){
+  const skUser=JSON.parse(localStorage.getItem('sk_user')||'null');
+  if(skUser?.loggedIn){
+    const btn=document.getElementById('navAuthBtn');
+    btn.innerHTML=`<a href="/pages/profile.html" style="font-weight:800;color:#2f3d20;text-decoration:none">${skUser.name.split(' ')[0]}</a><a href="#" onclick="doLogout()" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
+  }
+})();
+function doLogout(){localStorage.removeItem('sk_user');localStorage.removeItem('sk_first_login');window.location.href='../index.html';}
+
+let isAnnual=false;
+function setBilling(mode){
+  isAnnual = mode === 'annual';
+  const btnM = document.getElementById('btnMonthly');
+  const btnA = document.getElementById('btnAnnual');
+  btnM.style.background = isAnnual ? 'transparent' : 'var(--forest)';
+  btnM.style.color = isAnnual ? 'var(--text-mid)' : 'white';
+  btnA.style.background = isAnnual ? 'var(--forest)' : 'transparent';
+  btnA.style.color = isAnnual ? 'white' : 'var(--text-mid)';
+  document.querySelectorAll('.price-val').forEach(el=>{el.textContent=isAnnual?el.dataset.annual:el.dataset.monthly;});
+  document.querySelectorAll('.plan-per').forEach(el=>{el.textContent=isAnnual?'billed annually':'billed monthly';});
+  ['seedling','blooming','champion'].forEach(id=>{
+    const el=document.getElementById('annual-'+id);
+    if(el) el.style.display=isAnnual?'block':'none';
+  });
+}
+function toggleKey(el){
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+function toggleFaq(el){
+  const answer=el.nextElementSibling;
+  const isOpen=el.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q=>{q.classList.remove('open');q.nextElementSibling.classList.remove('open');});
+  if(!isOpen){el.classList.add('open');answer.classList.add('open');}
+}
+</script>
+</body>
+</html>

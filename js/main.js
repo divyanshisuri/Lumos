@@ -3,6 +3,22 @@
 //  Global nav, transitions, localStorage XP
 // ═══════════════════════════════════════════
 
+// ── THEME / FONT / MOTION: apply immediately on every page load ──
+(function() {
+  const theme = localStorage.getItem('sk-theme') || 'system';
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = theme === 'dark' || (theme === 'system' && prefersDark);
+  document.documentElement.classList.toggle('theme-dark', isDark);
+  document.documentElement.classList.toggle('theme-light', !isDark);
+
+  const fs = localStorage.getItem('sk-fontsize') || 'medium';
+  document.documentElement.classList.add('fontsize-' + fs);
+
+  if (localStorage.getItem('sk-reducemotion') === 'true') {
+    document.documentElement.classList.add('reduce-motion');
+  }
+})();
+
 // ── MOBILE MENU ──
 function toggleMenu() {
   const nav = document.querySelector('.nav-links');
@@ -100,9 +116,38 @@ const currentPage = window.location.pathname.split('/').pop();
 document.querySelectorAll('.nav-links a').forEach(a => {
   const aPage = a.getAttribute('href').split('/').pop().split('#')[0];
   if (aPage === currentPage) {
-    a.style.color = '#2d6a4f';
+    a.style.color = '#2c4a35';
     a.style.fontWeight = '900';
   }
+});
+
+// ── NAV: FIRST-LOGIN ADJUSTMENTS (runs on all pages) ──
+document.addEventListener('DOMContentLoaded', function() {
+  const skUser = JSON.parse(localStorage.getItem('sk_user') || 'null');
+  if (!skUser?.loggedIn) return;
+
+  const isFirstLogin = localStorage.getItem('sk_first_login') === 'true';
+  if (!isFirstLogin) return;
+
+  document.querySelectorAll('.nav-links li').forEach(li => {
+    const a = li.querySelector('a');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const text = a.textContent.trim();
+
+    // Hide "Try a Sample"
+    if (href.includes('sample') || text === 'Try a Sample') {
+      li.style.display = 'none';
+    }
+
+    // Rename "Pricing" → "Plans" and update href
+    if (href.includes('pricing') || href.includes('plans') || text === 'Pricing') {
+      a.textContent = 'Plans';
+      if (href.includes('pricing')) {
+        a.setAttribute('href', href.replace('index.html#pricing', 'pages/plans.html').replace('#pricing', 'pages/plans.html'));
+      }
+    }
+  });
 });
 
 // ══════════════════════════════════════════════
@@ -148,6 +193,7 @@ async function logout() {
     await window._sb.auth.signOut();
   }
   localStorage.removeItem('sk_user');
+  localStorage.removeItem('sk_first_login');
   window.location.href = '/index.html';
 }
 window.logout = logout;
