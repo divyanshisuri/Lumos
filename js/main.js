@@ -111,41 +111,26 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// ── ACTIVE NAV HIGHLIGHT ──
-const currentPage = window.location.pathname.split('/').pop();
-document.querySelectorAll('.nav-links a').forEach(a => {
-  const aPage = a.getAttribute('href').split('/').pop().split('#')[0];
-  if (aPage === currentPage) {
-    a.style.color = '#2c4a35';
-    a.style.fontWeight = '900';
-  }
-});
-
-// ── NAV: FIRST-LOGIN ADJUSTMENTS (runs on all pages) ──
+// ── NAVBAR: AUTH STATE + ACTIVE PAGE ──
 document.addEventListener('DOMContentLoaded', function() {
+  // Auth: render logged-in state from localStorage
   const skUser = JSON.parse(localStorage.getItem('sk_user') || 'null');
-  if (!skUser?.loggedIn) return;
+  const navBtn = document.getElementById('navAuthBtn');
+  if (navBtn && skUser?.loggedIn) {
+    const firstName = skUser.name.split(' ')[0];
+    navBtn.innerHTML = `<a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;">🌱 ${firstName}</a><a href="#" onclick="logout();return false;" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
+  }
 
-  const isFirstLogin = localStorage.getItem('sk_first_login') === 'true';
-  if (!isFirstLogin) return;
-
-  document.querySelectorAll('.nav-links li').forEach(li => {
-    const a = li.querySelector('a');
-    if (!a) return;
+  // Active state: highlight current page link using absolute paths
+  const path = window.location.pathname;
+  document.querySelectorAll('.nav-links a:not(.btn-nav)').forEach(a => {
     const href = a.getAttribute('href') || '';
-    const text = a.textContent.trim();
-
-    // Hide "Try a Sample"
-    if (href.includes('sample') || text === 'Try a Sample') {
-      li.style.display = 'none';
-    }
-
-    // Rename "Pricing" → "Plans" and update href
-    if (href.includes('pricing') || href.includes('plans') || text === 'Pricing') {
-      a.textContent = 'Plans';
-      if (href.includes('pricing')) {
-        a.setAttribute('href', href.replace('index.html#pricing', 'pages/plans.html').replace('#pricing', 'pages/plans.html'));
-      }
+    if (!href || href === '#') return;
+    const isHome = href === '/index.html' && (path === '/' || path === '/index.html');
+    const isMatch = path === href || path.endsWith(href);
+    if (isHome || isMatch) {
+      a.style.color = '#c9a96e';
+      a.style.fontWeight = '700';
     }
   });
 });

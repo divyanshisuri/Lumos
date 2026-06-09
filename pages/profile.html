@@ -227,11 +227,12 @@
       SmartKart
     </div>
     <ul class="nav-links">
-      <li><a href="../index.html">Home</a></li>
-      <li><a href="books.html">Books</a></li>
-      <li><a href="practice.html">Practice</a></li>
-      <li><a href="plans.html">Pricing</a></li>
-      <li id="navAuthBtn"><a href="login.html" class="btn-nav">Log In</a></li>
+      <li><a href="/index.html">Home</a></li>
+      <li><a href="/pages/books.html">Books</a></li>
+      <li><a href="/pages/practice.html">Practice</a></li>
+      <li><a href="/pages/progress.html">My Progress</a></li>
+      <li><a href="/pages/plans.html">Plans</a></li>
+      <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
     </ul>
     <div class="hamburger">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -465,7 +466,7 @@
 
       // Navbar
       const navBtn = document.getElementById('navAuthBtn');
-      navBtn.innerHTML = `<a href="/pages/profile.html" style="font-weight:700;color:#1e2d1a;font-size:.83rem;text-decoration:none">${name.split(' ')[0]}</a><a href="#" onclick="logout()" style="margin-left:10px;font-size:.78rem;color:#999;text-decoration:none">Log out</a>`;
+      navBtn.innerHTML = `<a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;">🌱 ${name.split(' ')[0]}</a><a href="#" onclick="logout();return false;" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
 
       // Avatar
       const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture;
@@ -666,5 +667,6 @@
       window.location.href = '../index.html';
     };
   </script>
+<script src="../js/main.js"></script>
 </body>
 </html>

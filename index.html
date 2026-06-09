@@ -546,13 +546,12 @@
     SmartKart
   </div>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="pages/books.html">Books</a></li>
-    <li><a href="pages/sample.html">Try a Sample</a></li>
-    <li><a href="pages/practice.html">Practice</a></li>
-    <li><a href="pages/progress.html">My Progress</a></li>
-    <li><a href="pages/plans.html">Pricing</a></li>
-    <li id="navAuthBtn"><a href="pages/login.html" class="btn-nav">Log In</a></li>
+    <li><a href="/index.html">Home</a></li>
+    <li><a href="/pages/books.html">Books</a></li>
+    <li><a href="/pages/practice.html">Practice</a></li>
+    <li><a href="/pages/progress.html">My Progress</a></li>
+    <li><a href="/pages/plans.html">Plans</a></li>
+    <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
   </ul>
   <div class="hamburger" onclick="toggleMenu()">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1029,7 +1028,7 @@
 
     if (skUser?.loggedIn) {
       const btn = document.getElementById('navAuthBtn');
-      btn.innerHTML = `<a href="/pages/profile.html" style="font-weight:800;color:#1e2d1a;text-decoration:none">${skUser.name.split(' ')[0]}</a><a href="#" onclick="logout()" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
+      btn.innerHTML = `<a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;">🌱 ${skUser.name.split(' ')[0]}</a><a href="#" onclick="logout();return false;" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
       if (isFirstLogin) {
         document.querySelectorAll('.nav-links li').forEach(li => {
           const a = li.querySelector('a'); if(!a) return;

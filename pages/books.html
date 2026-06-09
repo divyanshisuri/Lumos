@@ -240,16 +240,28 @@
 </head>
 <body>
 <nav class="navbar">
-  <a href="../index.html" class="nav-logo" style="text-decoration:none">🌿 SmartKart</a>
+  <div class="nav-logo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+    </svg>
+    SmartKart
+  </div>
   <ul class="nav-links">
-    <li><a href="../index.html">Home</a></li>
-    <li><a href="books.html" style="color:var(--forest);font-weight:700;">Books</a></li>
-    <li><a href="practice.html">Practice</a></li>
-    <li><a href="progress.html">My Garden</a></li>
-    <li><a href="../index.html#pricing">Pricing</a></li>
-    <li id="navAuthBtn"><a href="login.html" class="btn-nav">Get Started</a></li>
+    <li><a href="/index.html">Home</a></li>
+    <li><a href="/pages/books.html">Books</a></li>
+    <li><a href="/pages/practice.html">Practice</a></li>
+    <li><a href="/pages/progress.html">My Progress</a></li>
+    <li><a href="/pages/plans.html">Plans</a></li>
+    <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
   </ul>
-  <div class="hamburger" onclick="toggleMenu()">☰</div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </div>
 </nav>
 
 <div class="books-hero">
@@ -470,18 +482,6 @@ function filterBooks(cat, btn) {
 }
 </script>
 
-<script>
-  const skUser = JSON.parse(localStorage.getItem('sk_user') || 'null');
-  if (skUser?.loggedIn) {
-    const btn = document.getElementById('navAuthBtn');
-    btn.innerHTML = `<a href="/pages/profile.html" style="font-weight:800;color:#2f3d20;text-decoration:none">${skUser.name.split(' ')[0]}</a><a href="#" onclick="logout()" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
-  }
-  function logout() {
-    localStorage.removeItem('sk_user');
-    localStorage.removeItem('sk_first_login');
-    window.location.href = '../index.html';
-  }
-</script>
 
 </body>
 </html>
