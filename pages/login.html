@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 
     <!-- Supabase CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="/js/supabase.js"></script>
 
     <style>
         /* ── NAV OVERRIDES (match index.html) ── */
@@ -404,6 +404,85 @@
             border-color: #ccc;
             transform: translateY(-1px);
         }
+
+        /* ── PORTAL CHOOSER ── */
+        .portal-heading {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e2d1a;
+            margin-bottom: 18px;
+        }
+        .portal-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .portal-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all .2s;
+            background: #fff;
+            text-align: left;
+        }
+        .portal-card:hover {
+            border-color: #1e2d1a;
+            background: #f7f9f5;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(30,45,26,.1);
+        }
+        .portal-card.teacher-card:hover {
+            border-color: #4a6741;
+        }
+        .portal-icon { font-size: 2.2rem; line-height: 1; }
+        .portal-label {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #1e2d1a;
+            font-family: 'Inter', sans-serif;
+        }
+        .portal-sub { font-size: .81rem; color: #888; margin-top: 2px; }
+        .portal-arrow {
+            margin-left: auto;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+        .portal-card:hover .portal-arrow { color: #1e2d1a; }
+
+        /* back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: .83rem;
+            color: #888;
+            cursor: pointer;
+            margin-bottom: 14px;
+            transition: color .15s;
+        }
+        .back-link:hover { color: #1e2d1a; }
+
+        /* inline field errors */
+        .field-err {
+            font-size: .78rem;
+            color: #c62828;
+            margin-top: 3px;
+            display: none;
+        }
+        .field-err.show { display: block; }
+        input.input-err { border-color: #c62828 !important; }
+        .pw-hint {
+            font-size: .77rem;
+            color: #aaa;
+            margin-top: 3px;
+        }
     </style>
 </head>
 
@@ -443,6 +522,32 @@
                 </a>
                 <div class="auth-logo-sub">Grow your knowledge, one question at a time</div>
             </div>
+
+            <!-- PORTAL CHOOSER (shown first) -->
+            <div id="formPortal">
+                <div class="portal-heading">Welcome to SmartKart</div>
+                <div class="portal-cards">
+                    <div class="portal-card" onclick="choosePortal('family')">
+                        <div class="portal-icon">🎓</div>
+                        <div>
+                            <div class="portal-label">I'm a Student or Parent</div>
+                            <div class="portal-sub">Log in or sign up for a family account</div>
+                        </div>
+                        <div class="portal-arrow">›</div>
+                    </div>
+                    <div class="portal-card teacher-card" onclick="choosePortal('teacher')">
+                        <div class="portal-icon">👩‍🏫</div>
+                        <div>
+                            <div class="portal-label">I'm a Teacher</div>
+                            <div class="portal-sub">Manage your class and track student progress</div>
+                        </div>
+                        <div class="portal-arrow">›</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="authMain" style="display:none">
+                <span class="back-link" onclick="showPortal()">← Back</span>
 
             <div class="auth-tabs">
                 <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Log In</button>
@@ -504,14 +609,22 @@
                     </div>
                     <div class="form-group">
                         <label>Password</label>
-                        <input type="password" id="signupPass" placeholder="Min. 6 characters" />
+                        <input type="password" id="signupPass" placeholder="Letters + numbers, min. 6 chars"
+                            oninput="onPassInput()" />
+                        <div class="pw-hint">Must contain at least one letter and one number.</div>
+                        <div class="field-err" id="signupPassErr"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="signupPassConfirm" placeholder="Re-enter your password"
+                            oninput="onConfirmInput()" onkeydown="if(event.key==='Enter') doSignup()" />
+                        <div class="field-err" id="signupConfirmErr"></div>
                     </div>
                     <div class="form-group">
                         <label>I am a...</label>
                         <select id="signupRole">
                             <option value="student">Student 🎓</option>
                             <option value="parent">Parent 👨‍👩‍👧</option>
-                            <option value="teacher">Teacher 👩‍🏫</option>
                         </select>
                     </div>
                     <div class="error-msg" id="signupError"></div>
@@ -570,6 +683,8 @@
                 </div>
             </div>
 
+            </div><!-- /authMain -->
+
             <div class="auth-perks">
                 <div class="perk-row">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -613,6 +728,23 @@
             });
         }
 
+        // ── PORTAL CHOOSER ──
+        function choosePortal(type) {
+            if (type === 'teacher') {
+                window.location.href = '/pages/teacher-login.html';
+                return;
+            }
+            document.getElementById('formPortal').style.display = 'none';
+            document.getElementById('authMain').style.display = 'block';
+            const tab = new URLSearchParams(location.search).get('tab');
+            if (tab === 'signup') switchTab('signup');
+        }
+
+        function showPortal() {
+            document.getElementById('authMain').style.display = 'none';
+            document.getElementById('formPortal').style.display = 'block';
+        }
+
         // ── TAB SWITCH ──
         function switchTab(tab) {
             document.getElementById('formLogin').style.display = tab === 'login' ? 'block' : 'none';
@@ -621,7 +753,7 @@
             document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
             document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
         }
-        if (new URLSearchParams(location.search).get('tab') === 'signup') switchTab('signup');
+        // Don't auto-show based on query param here — portal chooser handles it
 
         // ── HELPERS ──
         function setLoading(btnId, loading, label) {
@@ -674,6 +806,43 @@
             setLoading('loginBtn', false, 'Log In 🌱');
         }
 
+        // ── PASSWORD VALIDATION HELPERS ──
+        function isAlphanumeric(pw) {
+            return pw.length >= 6 && /[a-zA-Z]/.test(pw) && /[0-9]/.test(pw);
+        }
+        function setFieldErr(errId, inputId, msg) {
+            const err = document.getElementById(errId);
+            const inp = document.getElementById(inputId);
+            if (msg) {
+                err.textContent = msg;
+                err.classList.add('show');
+                inp && inp.classList.add('input-err');
+            } else {
+                err.classList.remove('show');
+                inp && inp.classList.remove('input-err');
+            }
+        }
+        function onPassInput() {
+            const pw = document.getElementById('signupPass').value;
+            if (pw.length === 0) { setFieldErr('signupPassErr', 'signupPass', ''); return; }
+            if (!isAlphanumeric(pw)) {
+                setFieldErr('signupPassErr', 'signupPass', 'Password must be at least 6 characters with at least one letter and one number.');
+            } else {
+                setFieldErr('signupPassErr', 'signupPass', '');
+            }
+            onConfirmInput();
+        }
+        function onConfirmInput() {
+            const pw = document.getElementById('signupPass').value;
+            const cpw = document.getElementById('signupPassConfirm').value;
+            if (cpw.length === 0) { setFieldErr('signupConfirmErr', 'signupPassConfirm', ''); return; }
+            if (cpw !== pw) {
+                setFieldErr('signupConfirmErr', 'signupPassConfirm', 'Passwords do not match.');
+            } else {
+                setFieldErr('signupConfirmErr', 'signupPassConfirm', '');
+            }
+        }
+
         // ── SIGN UP → sends OTP ──
         async function doSignup() {
             if (!sb) { alert('Connection error. Check js/supabase.js'); return; }
@@ -681,14 +850,24 @@
             const name = document.getElementById('signupName').value.trim();
             const email = document.getElementById('signupEmail').value.trim();
             const pass = document.getElementById('signupPass').value;
+            const confirm = document.getElementById('signupPassConfirm').value;
             const role = document.getElementById('signupRole').value;
 
             if (!name) { showErr('signupError', 'Please enter your name.'); return; }
             if (!email) { showErr('signupError', 'Please enter your email.'); return; }
-            if (pass.length < 6) { showErr('signupError', 'Password must be at least 6 characters.'); return; }
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email)) {
                 showErr('signupError', 'Please enter a valid email (e.g. name@gmail.com)');
+                return;
+            }
+            if (!isAlphanumeric(pass)) {
+                setFieldErr('signupPassErr', 'signupPass', 'Password must be at least 6 characters with at least one letter and one number.');
+                document.getElementById('signupPass').focus();
+                return;
+            }
+            if (confirm !== pass) {
+                setFieldErr('signupConfirmErr', 'signupPassConfirm', 'Passwords do not match.');
+                document.getElementById('signupPassConfirm').focus();
                 return;
             }
 
@@ -762,11 +941,7 @@
         // ── RESEND OTP ──
         async function resendOTP() {
             if (!sb || !pendingEmail) return;
-            const { data, error } = await sb.auth.verifyOtp({
-                email: pendingEmail,
-                token: code,
-                type: 'signup'   // ← change this line
-            });
+            const { error } = await sb.auth.signInWithOtp({ email: pendingEmail });
             if (error) { showErr('otpError', error.message); return; }
             showOk('otpSuccess', '📧 New code sent! Check your inbox.');
             document.getElementById('otpCode').value = '';
@@ -774,7 +949,7 @@
                 document.getElementById('otpSuccess').style.display = 'none';
             }, 4000);
         }
-
+2
         // ── FORGOT PASSWORD ──
         function showForgot() {
             const prefill = document.getElementById('loginEmail').value.trim();
@@ -825,13 +1000,23 @@
         }
 
         // ── REDIRECT AFTER LOGIN ──
-        function goHome(user) {
+        async function goHome(user) {
             localStorage.setItem('sk_user', JSON.stringify({
                 name: user.user_metadata?.name || 'Student',
                 email: user.email,
                 role: user.user_metadata?.role || 'student',
                 loggedIn: true
             }));
+            // Route new users to onboarding
+            if (sb) {
+                try {
+                    const { data: prof } = await sb.from('profiles').select('onboarding_complete').eq('user_id', user.id).maybeSingle();
+                    if (!prof || !prof.onboarding_complete) {
+                        window.location.href = '/pages/onboarding.html';
+                        return;
+                    }
+                } catch(e) {}
+            }
             const redirect = sessionStorage.getItem('sk_redirect') || 'practice.html';
             sessionStorage.removeItem('sk_redirect');
             window.location.href = redirect;
@@ -852,7 +1037,7 @@
             if (error) showErr('loginError', error.message);
         }
     </script>
-<script src="../js/main.js"></script>
+<script src="/js/main.js"></script>
 </body>
 
 </html>

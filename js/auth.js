@@ -15,11 +15,7 @@
   const { createClient } = supabase;
   const sb = createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
   const { data } = await sb.auth.getSession();
-  if (!data.session) {
-    sessionStorage.setItem('sk_redirect', window.location.href);
-    window.location.replace('../pages/login.html');
-    return;
-  }
+  if (!data.session) return;
 
   const user = data.session.user;
 

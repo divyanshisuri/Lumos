@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SmartKart — Practice 🌱</title>
 <link rel="stylesheet" href="../css/style.css"/>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../js/supabase.js"></script>
-<script src="../js/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/js/supabase.js"></script>
 <link rel="stylesheet" href="../css/animations.css"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
@@ -17,66 +16,102 @@
 @keyframes float    { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
 @keyframes confetti { 0%{transform:translateY(-20px) rotate(0);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
 @keyframes floatUp  { 0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)} }
+
 body { background: var(--cream); }
-.practice-wrap { display:grid; grid-template-columns:240px 1fr 210px; gap:20px; max-width:1200px; margin:0 auto; padding:28px 24px 60px; }
-.subject-panel { display:flex; flex-direction:column; gap:8px; }
+
+/* ── Announcement Banner ── */
+#annBanner { display:none; align-items:center; gap:10px; padding:9px 24px; font-size:.85rem; font-weight:500; font-family:var(--font-sans); border-bottom:1px solid transparent; }
+#annBanner span { flex:1; }
+#annBanner button { background:none; border:none; cursor:pointer; font-size:1rem; color:inherit; opacity:.65; padding:0; line-height:1; }
+
+/* ── Selection Screen ── */
+.sel-wrap { min-height:calc(100vh - 64px); display:flex; align-items:center; justify-content:center; padding:32px 20px; }
+.sel-card { background:var(--white); border-radius:24px; padding:48px 52px; max-width:740px; width:100%; border:1.5px solid var(--border); box-shadow:var(--shadow-md); animation:fadeUp .4s ease; }
+.sel-heading { font-family:var(--font-serif); font-size:2rem; font-weight:400; color:var(--forest); margin-bottom:36px; line-height:1.35; }
+.sel-heading em { font-style:italic; color:var(--hunter); }
+.sel-group { margin-bottom:26px; }
+.sel-label { font-weight:700; font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; color:var(--text-light); margin-bottom:11px; }
+.sel-optional { font-weight:400; text-transform:none; letter-spacing:0; opacity:.7; }
+.sel-pills { display:flex; flex-wrap:wrap; gap:8px; }
+.sel-pill { padding:9px 18px; border-radius:50px; border:1.5px solid var(--border); background:var(--white); font-family:var(--font-sans); font-weight:600; font-size:.87rem; cursor:pointer; transition:all .16s; color:var(--text-mid); }
+.sel-pill:hover { border-color:var(--hunter); color:var(--forest); }
+.sel-pill.active { background:var(--forest); color:white; border-color:var(--forest); }
+.btn-start { margin-top:20px; background:var(--forest); color:white; padding:15px 40px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:1rem; cursor:pointer; transition:all .2s; opacity:.35; pointer-events:none; }
+.btn-start.ready { opacity:1; pointer-events:auto; }
+.btn-start.ready:hover { background:var(--hunter); transform:translateY(-2px); box-shadow:0 8px 24px rgba(47,61,32,0.2); }
+
+/* ── Topic Bar ── */
+.topic-bar { display:flex; align-items:center; gap:8px; padding:8px 24px; background:var(--white); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.topic-tag { background:rgba(47,61,32,0.08); color:var(--forest); padding:3px 12px; border-radius:50px; font-weight:700; font-size:.78rem; }
+.btn-change-topic { margin-left:auto; background:none; border:none; color:var(--text-light); font-family:var(--font-sans); font-size:.82rem; cursor:pointer; text-decoration:underline; }
+.btn-change-topic:hover { color:var(--forest); }
+
+/* ── Practice Layout ── */
+.practice-wrap { display:grid; grid-template-columns:220px 1fr 210px; gap:20px; max-width:1200px; margin:0 auto; padding:24px 20px 60px; }
+.subject-panel { display:flex; flex-direction:column; gap:7px; }
 .panel-title { font-size:.65rem; font-weight:700; color:var(--raw-umber); text-transform:uppercase; letter-spacing:.14em; margin-bottom:4px; }
-.subject-btn { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; border:1.5px solid var(--border); background:var(--white); cursor:pointer; font-family:var(--font-sans); font-weight:600; font-size:.88rem; transition:all .2s; text-align:left; animation: slideIn .3s ease both; }
+.subject-btn { display:flex; align-items:center; gap:10px; padding:11px 13px; border-radius:12px; border:1.5px solid var(--border); background:var(--white); cursor:pointer; font-family:var(--font-sans); font-weight:600; font-size:.86rem; transition:all .2s; text-align:left; animation:slideIn .3s ease both; }
 .subject-btn:hover { border-color:var(--hunter); background:var(--cream); transform:translateX(3px); }
 .subject-btn.active { background:var(--forest); color:white; border-color:var(--forest); }
-.subject-btn .icon { font-size:1.2rem; }
-.subject-btn .count { margin-left:auto; font-size:.7rem; background:rgba(47,61,32,0.08); color:var(--forest); padding:2px 8px; border-radius:50px; font-weight:700; }
+.subject-btn .icon { font-size:1.1rem; }
+.subject-btn .count { margin-left:auto; font-size:.68rem; background:rgba(47,61,32,0.08); color:var(--forest); padding:2px 7px; border-radius:50px; font-weight:700; }
 .subject-btn.active .count { background:rgba(255,255,255,0.2); color:white; }
+.sidebar-divider { height:1px; background:var(--border); margin:12px 0 10px; }
+.year-btn-group { display:flex; flex-direction:column; gap:5px; }
+.year-btn { display:flex; align-items:center; padding:8px 11px; border-radius:10px; border:1.5px solid var(--border); background:var(--white); cursor:pointer; font-family:var(--font-sans); font-weight:600; font-size:.8rem; transition:all .2s; text-align:left; color:var(--text-mid); }
+.year-btn:hover { border-color:var(--hunter); background:var(--cream); transform:translateX(3px); }
+.year-btn.active { background:var(--hunter); color:white; border-color:var(--hunter); }
 .question-area { display:flex; flex-direction:column; gap:16px; }
-.xp-bar-wrap { background:var(--white); border-radius:14px; padding:14px 18px; box-shadow:var(--shadow-sm); border:1.5px solid var(--border); display:flex; align-items:center; gap:14px; animation: fadeUp .4s ease; }
+.xp-bar-wrap { background:var(--white); border-radius:14px; padding:13px 18px; box-shadow:var(--shadow-sm); border:1.5px solid var(--border); display:flex; align-items:center; gap:13px; animation:fadeUp .4s ease; }
 .xp-label { font-weight:700; font-size:.85rem; color:var(--forest); white-space:nowrap; }
-.xp-bar { flex:1; height:12px; background:var(--cream-dark); border-radius:50px; overflow:hidden; }
+.xp-bar { flex:1; height:11px; background:var(--cream-dark); border-radius:50px; overflow:hidden; }
 .xp-fill { height:100%; background:linear-gradient(90deg,var(--hunter),var(--forest)); border-radius:50px; transition:width .6s cubic-bezier(.34,1.56,.64,1); }
-.xp-score { font-weight:700; font-size:.9rem; color:var(--forest); white-space:nowrap; }
+.xp-score { font-weight:700; font-size:.88rem; color:var(--forest); white-space:nowrap; }
 .streak-badge { background:var(--gold); color:var(--bistre); padding:4px 12px; border-radius:50px; font-weight:700; font-size:.8rem; white-space:nowrap; }
-.q-card { background:var(--white); border-radius:20px; padding:32px; box-shadow:var(--shadow-md); border:1.5px solid var(--border); position:relative; overflow:hidden; animation: popIn .4s ease; }
+.q-card { background:var(--white); border-radius:20px; padding:32px; box-shadow:var(--shadow-md); border:1.5px solid var(--border); position:relative; overflow:hidden; animation:popIn .4s ease; }
 .q-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--hunter),var(--gold)); }
 .q-meta { display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
-.q-subject-tag { background:rgba(47,61,32,0.08); color:var(--forest); padding:4px 14px; border-radius:50px; font-weight:700; font-size:.75rem; letter-spacing:.05em; }
+.q-subject-tag { background:rgba(47,61,32,0.08); color:var(--forest); padding:4px 14px; border-radius:50px; font-weight:700; font-size:.75rem; }
 .q-difficulty { padding:4px 14px; border-radius:50px; font-weight:700; font-size:.75rem; color:white; }
 .diff-easy { background:var(--hunter); }
 .diff-medium { background:var(--raw-umber); }
 .diff-hard { background:var(--bistre); }
 .q-number { color:var(--text-light); font-size:.82rem; margin-left:auto; font-weight:600; }
-.q-text { font-family:var(--font-serif); font-size:1.25rem; font-weight:400; line-height:1.65; margin-bottom:24px; color:var(--forest); }
-.q-passage { background:var(--cream); border-left:3px solid var(--hunter); padding:14px 18px; border-radius:0 12px 12px 0; margin-bottom:18px; font-size:.92rem; line-height:1.75; color:var(--text-mid); font-style:italic; }
-.options-grid { display:flex; flex-direction:column; gap:10px; margin-bottom:24px; }
-.option-btn { display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:12px; border:1.5px solid var(--border); background:var(--white); cursor:pointer; font-family:var(--font-sans); font-weight:500; font-size:.95rem; transition:all .2s; text-align:left; }
+.q-progress { color:var(--text-light); font-size:.78rem; font-weight:600; }
+.q-text { font-family:var(--font-serif); font-size:1.22rem; font-weight:400; line-height:1.65; margin-bottom:22px; color:var(--forest); }
+.q-passage { background:var(--cream); border-left:3px solid var(--hunter); padding:13px 18px; border-radius:0 12px 12px 0; margin-bottom:16px; font-size:.92rem; line-height:1.75; color:var(--text-mid); font-style:italic; }
+.options-grid { display:flex; flex-direction:column; gap:9px; margin-bottom:22px; }
+.option-btn { display:flex; align-items:center; gap:12px; padding:13px 17px; border-radius:12px; border:1.5px solid var(--border); background:var(--white); cursor:pointer; font-family:var(--font-sans); font-weight:500; font-size:.94rem; transition:all .2s; text-align:left; }
 .option-btn:hover:not(:disabled) { border-color:var(--hunter); background:var(--cream); transform:translateX(4px); }
-.option-btn .opt-letter { width:30px; height:30px; border-radius:50%; background:var(--cream-dark); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .2s; }
+.option-btn .opt-letter { width:29px; height:29px; border-radius:50%; background:var(--cream-dark); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.84rem; flex-shrink:0; transition:all .2s; }
 .option-btn.correct { border-color:var(--hunter); background:rgba(76,100,68,0.06); }
 .option-btn.correct .opt-letter { background:var(--hunter); color:white; }
 .option-btn.wrong { border-color:#c0392b; background:#fff0f0; }
 .option-btn.wrong .opt-letter { background:#c0392b; color:white; }
 .option-btn.selected { border-color:var(--forest); }
 .option-btn:disabled { cursor:default; }
-.text-answer-wrap { margin-bottom:24px; }
-.text-answer-wrap textarea { width:100%; border:1.5px solid var(--border); border-radius:12px; padding:14px; font-family:var(--font-sans); font-size:.95rem; resize:vertical; min-height:96px; transition:border .2s; outline:none; background:var(--white); color:var(--text); }
+.text-answer-wrap { margin-bottom:22px; }
+.text-answer-wrap textarea { width:100%; border:1.5px solid var(--border); border-radius:12px; padding:14px; font-family:var(--font-sans); font-size:.94rem; resize:vertical; min-height:96px; transition:border .2s; outline:none; background:var(--white); color:var(--text); }
 .text-answer-wrap textarea:focus { border-color:var(--hunter); }
 .action-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-.btn-submit { background:var(--forest); color:white; padding:13px 28px; border-radius:50px; font-weight:700; font-size:.9rem; border:none; cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
+.btn-submit { background:var(--forest); color:white; padding:12px 26px; border-radius:50px; font-weight:700; font-size:.9rem; border:none; cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
 .btn-submit:hover { background:var(--hunter); transform:translateY(-2px); box-shadow:0 6px 20px rgba(47,61,32,0.2); }
 .btn-submit:disabled { background:var(--border); cursor:default; transform:none; box-shadow:none; }
-.btn-skip { background:transparent; color:var(--text-light); padding:13px 18px; border-radius:50px; font-weight:600; font-size:.88rem; border:1.5px solid var(--border); cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
+.btn-skip { background:transparent; color:var(--text-light); padding:12px 17px; border-radius:50px; font-weight:600; font-size:.87rem; border:1.5px solid var(--border); cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
 .btn-skip:hover { border-color:var(--text-light); }
-.btn-hint { background:rgba(201,168,76,0.1); color:var(--raw-umber); padding:13px 18px; border-radius:50px; font-weight:600; font-size:.88rem; border:1.5px solid rgba(201,168,76,0.3); cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
+.btn-hint { background:rgba(201,168,76,0.1); color:var(--raw-umber); padding:12px 17px; border-radius:50px; font-weight:600; font-size:.87rem; border:1.5px solid rgba(201,168,76,0.3); cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
 .btn-hint:hover { background:rgba(201,168,76,0.2); }
-.feedback-box { border-radius:14px; padding:18px 22px; margin-top:18px; display:none; animation:fadeUp .3s ease; }
+.feedback-box { border-radius:14px; padding:17px 20px; margin-top:16px; display:none; animation:fadeUp .3s ease; }
 .feedback-box.correct-fb { background:rgba(76,100,68,0.07); border:1.5px solid var(--hunter); }
 .feedback-box.wrong-fb { background:#fff0f0; border:1.5px solid #e0a0a0; }
 .feedback-title { font-family:var(--font-serif); font-size:1.05rem; font-weight:400; margin-bottom:6px; }
 .feedback-box.correct-fb .feedback-title { color:var(--forest); }
 .feedback-box.wrong-fb .feedback-title { color:#c0392b; }
 .feedback-explain { font-size:.88rem; line-height:1.65; color:var(--text-mid); }
-.hint-box { background:rgba(201,168,76,0.08); border:1.5px solid rgba(201,168,76,0.3); border-radius:12px; padding:14px 18px; margin-bottom:14px; display:none; font-size:.88rem; line-height:1.65; color:var(--raw-umber); animation:fadeUp .3s ease; }
-.garden-panel { background:var(--white); border-radius:18px; padding:18px; box-shadow:var(--shadow-sm); border:1.5px solid var(--border); display:flex; flex-direction:column; align-items:center; gap:12px; position:sticky; top:88px; height:fit-content; animation: fadeUp .4s .2s ease both; }
+.hint-box { background:rgba(201,168,76,0.08); border:1.5px solid rgba(201,168,76,0.3); border-radius:12px; padding:13px 17px; margin-bottom:13px; display:none; font-size:.88rem; line-height:1.65; color:var(--raw-umber); animation:fadeUp .3s ease; }
+.garden-panel { background:var(--white); border-radius:18px; padding:18px; box-shadow:var(--shadow-sm); border:1.5px solid var(--border); display:flex; flex-direction:column; align-items:center; gap:11px; position:sticky; top:88px; height:fit-content; animation:fadeUp .4s .2s ease both; }
 .garden-panel h3 { font-family:var(--font-serif); font-size:1.05rem; font-weight:400; color:var(--forest); }
-.live-plant { font-size:3.5rem; animation:float 3s ease-in-out infinite; filter:drop-shadow(0 4px 8px rgba(0,0,0,.1)); }
+.live-plant { font-size:3.3rem; animation:float 3s ease-in-out infinite; filter:drop-shadow(0 4px 8px rgba(0,0,0,.1)); }
 .plant-name { font-weight:700; font-size:.88rem; color:var(--forest); }
 .plant-stage { font-size:.75rem; color:var(--text-light); }
 .watering-bar-wrap { width:100%; }
@@ -84,19 +119,161 @@ body { background: var(--cream); }
 .watering-bar { height:8px; background:var(--cream-dark); border-radius:50px; overflow:hidden; }
 .watering-fill { height:100%; background:linear-gradient(90deg,var(--sage),var(--forest)); border-radius:50px; transition:width .5s ease; }
 .stats-mini { width:100%; }
-.stat-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--cream-dark); font-size:.84rem; }
+.stat-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--cream-dark); font-size:.83rem; }
 .stat-row:last-child { border:none; }
 .stat-label { color:var(--text-light); font-weight:500; }
 .stat-val { font-weight:700; color:var(--forest); }
-.garden-btn { width:100%; background:var(--cream-dark); color:var(--forest); border:1.5px solid var(--border); padding:10px; border-radius:50px; font-weight:600; font-size:.84rem; cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
+.garden-btn { width:100%; background:var(--cream-dark); color:var(--forest); border:1.5px solid var(--border); padding:10px; border-radius:50px; font-weight:600; font-size:.83rem; cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
 .garden-btn:hover { background:var(--border); }
+
+/* ── Completion Card ── */
+.completion-card { background:var(--white); border-radius:20px; padding:48px 32px; text-align:center; border:1.5px solid var(--border); box-shadow:var(--shadow-md); animation:popIn .4s ease; }
+.comp-icon { font-size:4rem; margin-bottom:14px; display:inline-block; animation:float 2s ease-in-out infinite; }
+.comp-title { font-family:var(--font-serif); font-size:1.8rem; font-weight:400; color:var(--forest); margin-bottom:6px; }
+.comp-sub { color:var(--text-light); font-size:.9rem; margin-bottom:22px; }
+.comp-stats { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:26px; }
+.comp-stat { background:var(--cream); border-radius:14px; padding:14px 20px; border:1.5px solid var(--border); min-width:80px; }
+.comp-stat-val { font-family:var(--font-serif); font-size:1.8rem; color:var(--forest); line-height:1; }
+.comp-stat-label { font-size:.68rem; color:var(--text-light); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin-top:4px; }
+.comp-actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.btn-retry { background:var(--forest); color:white; padding:12px 26px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; cursor:pointer; transition:all .2s; font-size:.9rem; }
+.btn-retry:hover { background:var(--hunter); transform:translateY(-2px); }
+.btn-new-topic { background:var(--white); color:var(--forest); padding:12px 26px; border-radius:50px; border:1.5px solid var(--border); font-family:var(--font-sans); font-weight:600; cursor:pointer; transition:all .2s; font-size:.9rem; }
+.btn-new-topic:hover { border-color:var(--forest); }
+
 .confetti-wrap { position:fixed; inset:0; pointer-events:none; z-index:500; overflow:hidden; }
 .confetti-piece { position:absolute; width:9px; height:9px; border-radius:2px; animation:confetti 1.2s ease forwards; }
-@media(max-width:900px){ .practice-wrap{grid-template-columns:1fr;} .subject-panel{flex-direction:row;flex-wrap:wrap;} .subject-btn{flex:1;min-width:110px;} .garden-panel{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;} }
-@media(max-width:600px){ .q-card{padding:22px 16px;} .q-text{font-size:1.1rem;} }
+
+/* ── Returning User Dashboard ── */
+.ret-card { background:var(--white); border-radius:24px; padding:0; max-width:540px; width:100%; border:1.5px solid var(--border); box-shadow:var(--shadow-md); animation:fadeUp .4s ease; overflow:hidden; }
+.ret-stat-bar { display:flex; align-items:center; gap:20px; padding:14px 28px; background:var(--forest); color:white; }
+.ret-stat { display:flex; align-items:baseline; gap:5px; }
+.ret-stat-num { font-family:var(--font-serif); font-size:1.5rem; font-weight:400; line-height:1; }
+.ret-stat-label { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; opacity:.75; }
+.ret-stat-div { width:1px; height:20px; background:rgba(255,255,255,.2); }
+.ret-progress-link { margin-left:auto; font-size:.78rem; font-weight:600; color:rgba(255,255,255,.7); text-decoration:none; white-space:nowrap; }
+.ret-progress-link:hover { color:white; }
+.ret-body { padding:32px 28px 28px; }
+.ret-heading { font-family:var(--font-serif); font-size:1.7rem; font-weight:400; color:var(--forest); line-height:1.3; margin-bottom:4px; }
+.ret-heading em { font-style:italic; }
+.ret-sub { font-size:.88rem; color:var(--text-light); margin-bottom:26px; }
+.ret-section-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.13em; color:var(--text-light); margin-bottom:10px; }
+.ret-last-card { border:1.5px solid var(--border); border-radius:14px; overflow:hidden; cursor:pointer; transition:all .2s; border-left:4px solid var(--forest); }
+.ret-last-card:hover { border-color:var(--hunter); box-shadow:var(--shadow-sm); transform:translateX(3px); }
+.ret-last-inner { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; gap:12px; }
+.ret-last-info { flex:1; }
+.ret-last-subject { font-weight:700; font-size:1rem; color:var(--forest); margin-bottom:3px; }
+.ret-last-year { font-size:.82rem; font-weight:600; color:var(--text-mid); margin-bottom:3px; }
+.ret-last-time { font-size:.75rem; color:var(--text-light); }
+.ret-last-arrow { font-size:1.3rem; color:var(--hunter); flex-shrink:0; transition:transform .2s; }
+.ret-last-card:hover .ret-last-arrow { transform:translateX(4px); }
+.ret-pills { display:flex; flex-wrap:wrap; gap:8px; }
+.ret-recent-pill { padding:8px 16px; border-radius:50px; border:1.5px solid var(--border); background:var(--cream); font-family:var(--font-sans); font-weight:600; font-size:.84rem; cursor:pointer; transition:all .16s; color:var(--text-mid); }
+.ret-recent-pill:hover { border-color:var(--hunter); background:var(--white); color:var(--forest); transform:translateY(-1px); }
+.ret-expand-btn { background:none; border:none; cursor:pointer; font-family:var(--font-sans); font-size:.85rem; font-weight:700; color:var(--hunter); text-decoration:underline; text-underline-offset:3px; padding:0; }
+.ret-expand-btn:hover { color:var(--forest); }
+.ret-divider { margin:20px 0 0; border:none; border-top:1px solid var(--border); }
+.ret-new-section { padding-top:18px; }
+
+@media(max-width:900px){ .practice-wrap{grid-template-columns:1fr;} .subject-panel{flex-direction:row;flex-wrap:wrap;} .subject-btn{flex:1;min-width:100px;} .year-btn-group{flex-direction:row;flex-wrap:wrap;display:flex;} .year-btn{flex:1;min-width:80px;} .sidebar-divider{width:100%;} .garden-panel{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center;} }
+@media(max-width:600px){ .q-card{padding:22px 16px;} .q-text{font-size:1.1rem;} .sel-card{padding:32px 20px;} .sel-heading{font-size:1.5rem;} .ret-body{padding:24px 20px 20px;} .ret-stat-bar{padding:12px 20px;gap:14px;} }
+
+/* ── Writing Rubric ── */
+@keyframes spin { to{transform:rotate(360deg)} }
+.writing-meta { display:flex; align-items:center; gap:12px; margin-top:7px; font-size:.76rem; color:var(--text-light); flex-wrap:wrap; }
+.writing-meta .wc-num { font-weight:700; color:var(--forest); }
+.writing-meta .wc-target { margin-left:auto; }
+.rubric-panel { border:1.5px solid rgba(47,61,32,0.18); border-radius:16px; padding:20px 22px; margin-top:16px; background:rgba(47,61,32,0.02); animation:fadeUp .3s ease; }
+.rubric-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:12px; }
+.rubric-title { font-family:var(--font-serif); font-size:1rem; color:var(--forest); }
+.rubric-overall-score { display:flex; align-items:baseline; gap:4px; font-family:var(--font-serif); font-size:1.5rem; color:var(--forest); }
+.rubric-overall-score .rubric-pct-badge { font-family:var(--font-sans); font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:50px; margin-left:6px; }
+.rubric-feedback-text { font-size:.86rem; color:var(--text-mid); line-height:1.65; background:var(--white); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:14px; }
+.rubric-api-note { font-size:.74rem; color:var(--raw-umber); background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.25); border-radius:8px; padding:7px 12px; margin-bottom:12px; }
+.rubric-criteria { display:flex; flex-direction:column; gap:11px; margin-bottom:14px; }
+.rubric-crit { display:flex; flex-direction:column; gap:3px; }
+.rubric-crit-row { display:flex; align-items:center; gap:8px; }
+.rubric-crit-icon { font-size:.9rem; width:18px; text-align:center; flex-shrink:0; }
+.rubric-crit-name { font-weight:700; font-size:.81rem; color:var(--text-mid); flex:1; }
+.rubric-crit-score { font-weight:700; font-size:.81rem; color:var(--forest); }
+.rubric-crit-bar { height:5px; background:var(--border); border-radius:50px; overflow:hidden; margin-left:26px; }
+.rubric-crit-fill { height:5px; border-radius:50px; transition:width .9s ease; }
+.rubric-crit-note { font-size:.73rem; color:var(--text-light); line-height:1.5; margin-left:26px; }
+.rubric-xp-row { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.rubric-xp-badge { background:var(--gold); color:var(--bistre); font-weight:700; font-size:.8rem; padding:4px 14px; border-radius:50px; }
+.rubric-xp-note { font-size:.76rem; color:var(--text-light); }
+.rubric-spinner { display:inline-block; width:16px; height:16px; border:2.5px solid var(--border); border-top-color:var(--forest); border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; margin-right:8px; }
+
+/* ── Placement Gate Overlay ── */
+.placement-gate {
+  position:fixed; inset:0; z-index:800;
+  background:rgba(244,241,235,.97);
+  display:flex; align-items:center; justify-content:center;
+  padding:20px; animation:fadeUp .35s ease;
+}
+.placement-gate-card {
+  background:var(--white); border-radius:24px; padding:44px 40px;
+  max-width:480px; width:100%; text-align:center;
+  box-shadow:0 20px 60px rgba(47,61,32,.12); border:1.5px solid var(--border);
+}
+.placement-gate-icon { font-size:3.2rem; margin-bottom:18px; }
+.placement-gate-heading { font-family:var(--font-serif); font-size:1.7rem; color:var(--forest); margin-bottom:10px; line-height:1.3; }
+.placement-gate-sub { font-size:.91rem; color:var(--text-light); line-height:1.6; margin-bottom:24px; }
+.placement-gate-features {
+  display:flex; flex-direction:column; gap:8px;
+  background:rgba(47,61,32,.04); border-radius:14px;
+  padding:16px 20px; margin-bottom:26px; text-align:left;
+}
+.placement-gate-feature { display:flex; align-items:center; gap:10px; font-size:.86rem; color:var(--text-mid); font-weight:500; }
+.placement-gate-feature::before { content:'→'; color:var(--hunter); font-weight:700; flex-shrink:0; }
+.btn-gate-primary {
+  display:block; width:100%; background:var(--forest); color:white;
+  padding:15px; border-radius:50px; border:none;
+  font-family:var(--font-sans); font-weight:800; font-size:1rem;
+  cursor:pointer; transition:all .2s; margin-bottom:14px;
+}
+.btn-gate-primary:hover { background:var(--hunter); transform:translateY(-2px); box-shadow:0 10px 28px rgba(47,61,32,.2); }
+.btn-gate-skip {
+  background:none; border:none; font-family:var(--font-sans);
+  font-size:.83rem; color:var(--text-light); cursor:pointer;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.btn-gate-skip:hover { color:var(--forest); }
+/* Parent link banner */
+.parent-link-banner {
+  display:flex; align-items:center; gap:12px; padding:11px 24px;
+  background:#fffde7; border-bottom:1.5px solid #ffe082;
+  font-family:var(--font-sans); font-size:.85rem; color:#5c4200;
+}
+.parent-link-banner-text { flex:1; font-weight:500; }
+.parent-link-banner-btn {
+  background:var(--forest); color:#fff; border:none; border-radius:50px;
+  padding:7px 16px; font-family:var(--font-sans); font-weight:700; font-size:.8rem;
+  cursor:pointer; text-decoration:none; white-space:nowrap; transition:background .2s;
+}
+.parent-link-banner-btn:hover { background:var(--hunter); }
+.parent-link-banner-close {
+  background:none; border:none; cursor:pointer; font-size:1rem;
+  color:#a08030; opacity:.7; padding:0 2px; line-height:1;
+}
+.parent-link-banner-close:hover { opacity:1; }
 </style>
 </head>
 <body>
+
+<!-- Announcement Banner -->
+<div id="annBanner" style="display:none;align-items:center;gap:10px;padding:9px 24px;font-size:.85rem;font-weight:500;font-family:var(--font-sans);border-bottom:1px solid transparent">
+  <span id="annText" style="flex:1"></span>
+  <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1">✕</button>
+</div>
+
+<!-- Parent Link Banner (soft notice, not a gate) -->
+<div id="parentLinkBanner" style="display:none" class="parent-link-banner">
+  <span class="parent-link-banner-text">👨‍👩‍👧 Your account isn't linked to a parent yet — a parent needs to be linked so you can access all exercises.</span>
+  <a href="/pages/profile.html" class="parent-link-banner-btn">Link a parent</a>
+  <button onclick="dismissParentBanner()" class="parent-link-banner-close" title="Dismiss">✕</button>
+</div>
+
 <nav class="navbar">
   <div class="nav-logo">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
@@ -113,6 +290,7 @@ body { background: var(--cream); }
     <li><a href="/pages/plans.html">Plans</a></li>
     <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
   </ul>
+  <span id="navXpBadge" style="font-size:.8rem;font-weight:700;color:var(--forest);background:rgba(47,61,32,0.08);padding:5px 12px;border-radius:50px;display:none;white-space:nowrap">⭐ 0</span>
   <div class="hamburger" onclick="toggleMenu()">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
       <line x1="3" y1="6" x2="21" y2="6"/>
@@ -121,125 +299,1158 @@ body { background: var(--cream); }
     </svg>
   </div>
 </nav>
-<div class="practice-wrap">
-  <aside class="subject-panel">
-    <div class="panel-title">📚 Subjects</div>
-    <button class="subject-btn active" onclick="setSubject('maths',this)" style="animation-delay:.05s"><span class="icon">🔢</span>Maths<span class="count">42</span></button>
-    <button class="subject-btn" onclick="setSubject('reading',this)" style="animation-delay:.1s"><span class="icon">📖</span>Reading<span class="count">38</span></button>
-    <button class="subject-btn" onclick="setSubject('reasoning',this)" style="animation-delay:.15s"><span class="icon">🧠</span>Reasoning<span class="count">30</span></button>
-    <button class="subject-btn" onclick="setSubject('writing',this)" style="animation-delay:.2s"><span class="icon">✍️</span>Writing<span class="count">24</span></button>
-    <button class="subject-btn" onclick="setSubject('vocabulary',this)" style="animation-delay:.25s"><span class="icon">🔤</span>Vocabulary<span class="count">50</span></button>
-    <button class="subject-btn" onclick="setSubject('science',this)" style="animation-delay:.3s"><span class="icon">🔬</span>Science<span class="count">20</span></button>
-  </aside>
-  <main class="question-area">
-    <div class="xp-bar-wrap">
-      <span class="xp-label">🌱 XP</span>
-      <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
-      <span class="xp-score" id="xpScore">0 / 100</span>
-      <span class="streak-badge" id="streakBadge">🔥 0</span>
-    </div>
-    <div class="q-card" id="questionCard">
-      <div class="q-meta">
-        <span class="q-subject-tag" id="qSubjectTag">🔢 Maths</span>
-        <span class="q-difficulty diff-easy" id="qDiff">Easy</span>
-        <span class="q-number" id="qNumber">Q 1</span>
+
+<!-- ── Returning User Dashboard ── -->
+<div id="returningScreen" style="display:none" class="sel-wrap">
+  <div class="ret-card">
+    <div class="ret-stat-bar">
+      <div class="ret-stat">
+        <span style="font-size:1.1rem">🔥</span>
+        <span class="ret-stat-num" id="retStreak">0</span>
+        <span class="ret-stat-label">day streak</span>
       </div>
-      <div class="q-passage" id="qPassage" style="display:none"></div>
-      <div class="q-text" id="qText">Loading question...</div>
-      <div class="hint-box" id="hintBox"></div>
-      <div class="options-grid" id="optionsGrid"></div>
-      <div class="text-answer-wrap" id="textAnswerWrap" style="display:none">
-        <textarea id="textAnswer" placeholder="Write your answer here..."></textarea>
+      <div class="ret-stat-div"></div>
+      <div class="ret-stat">
+        <span style="font-size:1rem">⭐</span>
+        <span class="ret-stat-num" id="retXp">0</span>
+        <span class="ret-stat-label">XP</span>
       </div>
-      <div class="action-row">
-        <button class="btn-submit" id="submitBtn" onclick="submitAnswer()">Check Answer ✅</button>
-        <button class="btn-hint" onclick="showHint()">💡 Hint</button>
-        <button class="btn-skip" onclick="nextQuestion()">Skip →</button>
+      <a href="progress.html" class="ret-progress-link">Full Progress →</a>
+    </div>
+    <div class="ret-body">
+      <h1 class="ret-heading">Welcome back, <em id="retName">there</em></h1>
+      <p class="ret-sub">Ready to keep your streak going?</p>
+
+      <div class="ret-section-label">Continue where you left off</div>
+      <div id="retLastCard" class="ret-last-card">
+        <div class="ret-last-inner">
+          <div class="ret-last-info">
+            <div class="ret-last-subject" id="retLastSubject">Loading…</div>
+            <div class="ret-last-year"   id="retLastYear"></div>
+            <div class="ret-last-time"   id="retLastTime"></div>
+          </div>
+          <div class="ret-last-arrow">→</div>
+        </div>
       </div>
-      <div class="feedback-box" id="feedbackBox">
-        <div class="feedback-title" id="feedbackTitle"></div>
-        <div class="feedback-explain" id="feedbackExplain"></div>
-        <button class="btn-submit" onclick="nextQuestion()" style="margin-top:14px">Next Question →</button>
+
+      <div id="retRecentWrap" style="display:none">
+        <div class="ret-section-label" style="margin-top:22px">Recent Subjects</div>
+        <div class="ret-pills" id="retRecentPills"></div>
+      </div>
+
+      <hr class="ret-divider"/>
+      <div class="ret-new-section">
+        <button class="ret-expand-btn" id="retExpandBtn" onclick="toggleNewTopic()">+ Try something new</button>
+        <div id="retNewTopic" style="display:none;margin-top:16px">
+          <div class="sel-group">
+            <div class="sel-label">Subject</div>
+            <div class="sel-pills" id="retSubjectPills"></div>
+          </div>
+          <div class="sel-group" style="margin-top:14px">
+            <div class="sel-label">Year Level</div>
+            <div class="sel-pills" id="retYearPills"></div>
+          </div>
+          <div class="sel-group" style="margin-top:14px">
+            <div class="sel-label">Exam Type <span class="sel-optional">(optional)</span></div>
+            <div class="sel-pills" id="retExamPills"></div>
+          </div>
+          <button class="btn-start" id="retStartBtn" onclick="startPractice()">Start Practice →</button>
+        </div>
       </div>
     </div>
-  </main>
-  <aside class="garden-panel">
-    <h3>🌱 Your Garden</h3>
-    <div class="live-plant" id="livePlant">🌱</div>
-    <div class="plant-name" id="plantName">Seedling</div>
-    <div class="plant-stage" id="plantStage">Stage 1 of 5</div>
-    <div class="watering-bar-wrap">
-      <div class="watering-label"><span>Water 💧</span><span id="waterPct">0%</span></div>
-      <div class="watering-bar"><div class="watering-fill" id="waterFill" style="width:0%"></div></div>
-    </div>
-    <div class="stats-mini">
-      <div class="stat-row"><span class="stat-label">✅ Correct</span><span class="stat-val" id="statCorrect">0</span></div>
-      <div class="stat-row"><span class="stat-label">❌ Wrong</span><span class="stat-val" id="statWrong">0</span></div>
-      <div class="stat-row"><span class="stat-label">🎯 Accuracy</span><span class="stat-val" id="statAcc">—</span></div>
-      <div class="stat-row"><span class="stat-label">⭐ Plants</span><span class="stat-val" id="statPlants">0</span></div>
-    </div>
-    <button class="garden-btn" onclick="window.location='progress.html'">🌻 Full Garden →</button>
-  </aside>
+  </div>
 </div>
+
+<!-- ── Selection Screen ── -->
+<div id="selectionScreen" class="sel-wrap">
+  <div class="sel-card">
+    <h1 class="sel-heading">What would you like to<br><em>practise today?</em></h1>
+
+    <div class="sel-group">
+      <div class="sel-label">Subject</div>
+      <div class="sel-pills" id="subjectPills"></div>
+    </div>
+
+    <div class="sel-group">
+      <div class="sel-label">Year Level</div>
+      <div class="sel-pills" id="yearPills"></div>
+    </div>
+
+    <div class="sel-group">
+      <div class="sel-label">Exam Type <span class="sel-optional">(optional)</span></div>
+      <div class="sel-pills" id="examPills"></div>
+    </div>
+
+    <button class="btn-start" id="startBtn" onclick="startPractice()">Start Practice →</button>
+  </div>
+</div>
+
+<!-- ── Practice Area ── -->
+<div id="practiceArea" style="display:none">
+  <div class="topic-bar">
+    <span class="topic-tag" id="topicSubject"></span>
+    <span class="topic-tag" id="topicYear"></span>
+    <span class="topic-tag" id="topicExam" style="display:none"></span>
+    <button class="btn-change-topic" onclick="goBack()">← Change Topic</button>
+  </div>
+
+  <div class="practice-wrap">
+    <!-- Subject + Year Sidebar -->
+    <aside class="subject-panel">
+      <div class="panel-title">📚 Subjects</div>
+      <button class="subject-btn active" data-subject="Reading" onclick="setSubject('Reading',this)" style="animation-delay:.05s"><span class="icon">📖</span>Reading<span class="count">—</span></button>
+      <button class="subject-btn" data-subject="Writing" onclick="setSubject('Writing',this)" style="animation-delay:.1s"><span class="icon">✍️</span>Writing<span class="count">—</span></button>
+      <button class="subject-btn" data-subject="Numeracy" onclick="setSubject('Numeracy',this)" style="animation-delay:.15s"><span class="icon">🔢</span>Numeracy<span class="count">—</span></button>
+      <button class="subject-btn" data-subject="Language Conventions" onclick="setSubject('Language Conventions',this)" style="animation-delay:.2s"><span class="icon">🔤</span>Lang. Conv.<span class="count">—</span></button>
+      <button class="subject-btn" data-subject="Science" onclick="setSubject('Science',this)" style="animation-delay:.25s"><span class="icon">🔬</span>Science<span class="count">—</span></button>
+      <button class="subject-btn" data-subject="Reasoning" onclick="setSubject('Reasoning',this)" style="animation-delay:.3s"><span class="icon">🧠</span>Reasoning<span class="count">—</span></button>
+      <button class="subject-btn" data-subject="Vocabulary" onclick="setSubject('Vocabulary',this)" style="animation-delay:.35s"><span class="icon">📝</span>Vocabulary<span class="count">—</span></button>
+
+      <div class="sidebar-divider"></div>
+      <div class="panel-title">📅 Year Level</div>
+      <div class="year-btn-group" id="yearBtnGroup"></div>
+    </aside>
+
+    <!-- Question Area -->
+    <main class="question-area">
+      <div class="xp-bar-wrap">
+        <span class="xp-label">🌱 XP</span>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+        <span class="xp-score" id="xpScore">0 XP</span>
+        <span class="streak-badge" id="streakBadge">🔥 0</span>
+      </div>
+
+      <!-- Question Card -->
+      <div class="q-card" id="questionCard">
+        <div class="q-meta">
+          <span class="q-subject-tag" id="qSubjectTag">Reading</span>
+          <span class="q-difficulty diff-easy" id="qDiff">Easy</span>
+          <span class="q-number" id="qNumber">Q 1</span>
+          <span class="q-progress" id="qProgress"></span>
+        </div>
+        <div class="q-passage" id="qPassage" style="display:none"></div>
+        <div class="q-text" id="qText">Loading question…</div>
+        <div class="hint-box" id="hintBox"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="text-answer-wrap" id="textAnswerWrap" style="display:none">
+          <textarea id="textAnswer" placeholder="Write your answer here…" oninput="onWritingInput(this)"></textarea>
+          <div class="writing-meta" id="writingMeta" style="display:none">
+            <span>📝 <span class="wc-num" id="wordCountNum">0</span> words</span>
+            <span class="wc-target">Aim for 80–150 words for a strong response</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="btn-submit" id="submitBtn" onclick="submitAnswer()">Check Answer ✅</button>
+          <button class="btn-hint" id="hintBtn" onclick="showHint()">💡 Hint</button>
+          <button class="btn-skip" onclick="nextQuestion()">Skip →</button>
+        </div>
+        <div class="feedback-box" id="feedbackBox">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="feedback-explain" id="feedbackExplain"></div>
+          <button class="btn-submit" onclick="nextQuestion()" style="margin-top:14px">Next Question →</button>
+        </div>
+        <div class="rubric-panel" id="writingRubric" style="display:none"></div>
+      </div>
+
+      <!-- Completion Card -->
+      <div class="completion-card" id="completionCard" style="display:none">
+        <div class="comp-icon">🌻</div>
+        <div class="comp-title">Topic Complete!</div>
+        <div class="comp-sub">You've answered all questions for this topic. Excellent work!</div>
+        <div class="comp-stats">
+          <div class="comp-stat"><div class="comp-stat-val" id="compCorrect">0</div><div class="comp-stat-label">Correct</div></div>
+          <div class="comp-stat"><div class="comp-stat-val" id="compWrong">0</div><div class="comp-stat-label">Wrong</div></div>
+          <div class="comp-stat"><div class="comp-stat-val" id="compAcc">—</div><div class="comp-stat-label">Accuracy</div></div>
+          <div class="comp-stat"><div class="comp-stat-val" id="compXP">0</div><div class="comp-stat-label">XP Earned</div></div>
+        </div>
+        <div class="comp-actions">
+          <button class="btn-retry" onclick="retrySession()">Try Again 🔁</button>
+          <button class="btn-new-topic" onclick="goBack()">New Topic →</button>
+        </div>
+      </div>
+
+      <!-- Sample Mode Signup Wall -->
+      <div class="completion-card" id="sampleSignupWall" style="display:none">
+        <div class="comp-icon">🎉</div>
+        <div class="comp-title">5 Free Questions Done!</div>
+        <div class="comp-sub">You scored <strong><span id="wallCorrectStat">0</span> out of 5</strong> — nice work! Create a free account to unlock unlimited practice across all subjects and year levels.</div>
+        <div class="comp-stats">
+          <div class="comp-stat"><div class="comp-stat-val" id="wallCorrect">0</div><div class="comp-stat-label">Correct</div></div>
+          <div class="comp-stat"><div class="comp-stat-val" id="wallWrong">0</div><div class="comp-stat-label">Wrong</div></div>
+          <div class="comp-stat"><div class="comp-stat-val" id="wallAcc">—</div><div class="comp-stat-label">Accuracy</div></div>
+        </div>
+        <div style="background:rgba(47,61,32,.04);border-radius:14px;padding:16px 20px;margin:0 auto 24px;max-width:320px;text-align:left;">
+          <div style="font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;">Unlock with a free account</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:.86rem;color:var(--text-mid);">
+            <div>→ Unlimited questions across 7 subjects</div>
+            <div>→ NAPLAN, ASET &amp; HAST-P exam prep</div>
+            <div>→ Garden &amp; XP to keep you motivated</div>
+            <div>→ Subject-by-subject progress tracking</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+          <a href="/pages/login.html?mode=signup" style="display:block;width:100%;max-width:280px;background:var(--forest);color:white;padding:15px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1rem;text-align:center;transition:background .2s;" onmouseover="this.style.background='var(--hunter)'" onmouseout="this.style.background='var(--forest)'">Create Free Account →</a>
+          <a href="/pages/login.html" style="font-size:.84rem;color:var(--text-light);text-decoration:underline;text-underline-offset:3px;">Already have an account? Log in</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Garden Panel -->
+    <aside class="garden-panel">
+      <h3>🌱 Your Garden</h3>
+      <div class="live-plant" id="livePlant">🌱</div>
+      <div class="plant-name" id="plantName">Seedling</div>
+      <div class="plant-stage" id="plantStage">Stage 1 of 5</div>
+      <div class="watering-bar-wrap">
+        <div class="watering-label"><span>Water 💧</span><span id="waterPct">0%</span></div>
+        <div class="watering-bar"><div class="watering-fill" id="waterFill" style="width:0%"></div></div>
+      </div>
+      <div class="stats-mini">
+        <div class="stat-row"><span class="stat-label">✅ Correct</span><span class="stat-val" id="statCorrect">0</span></div>
+        <div class="stat-row"><span class="stat-label">❌ Wrong</span><span class="stat-val" id="statWrong">0</span></div>
+        <div class="stat-row"><span class="stat-label">🎯 Accuracy</span><span class="stat-val" id="statAcc">—</span></div>
+        <div class="stat-row"><span class="stat-label">⭐ Plants</span><span class="stat-val" id="statPlants">0</span></div>
+      </div>
+      <button class="garden-btn" onclick="window.location='progress.html'">🌻 Full Garden →</button>
+    </aside>
+  </div>
+</div>
+
 <div class="confetti-wrap" id="confettiWrap"></div>
-<script src="../js/main.js"></script>
+<script src="/js/main.js"></script>
+<!-- Question bank — initialiser then one file per subject/grade -->
+<script src="/data/questions.js"></script>
+<script src="/data/questions/reading/year-3.js"></script>
+<script src="/data/questions/reading/year-5.js"></script>
+<script src="/data/questions/reading/year-7.js"></script>
+<script src="/data/questions/reading/year-9.js"></script>
+<script src="/data/questions/writing/year-3.js"></script>
+<script src="/data/questions/writing/year-5.js"></script>
+<script src="/data/questions/writing/year-7.js"></script>
+<script src="/data/questions/writing/year-9.js"></script>
+<script src="/data/questions/numeracy/year-3.js"></script>
+<script src="/data/questions/numeracy/year-5.js"></script>
+<script src="/data/questions/numeracy/year-7.js"></script>
+<script src="/data/questions/numeracy/year-9.js"></script>
+<script src="/data/questions/language-conventions/year-3.js"></script>
+<script src="/data/questions/language-conventions/year-5.js"></script>
+<script src="/data/questions/language-conventions/year-7.js"></script>
+<script src="/data/questions/language-conventions/year-9.js"></script>
+<script src="/data/questions/science/year-3.js"></script>
+<script src="/data/questions/science/year-5.js"></script>
+<script src="/data/questions/reasoning/year-3.js"></script>
+<script src="/data/questions/reasoning/year-5.js"></script>
+<script src="/data/questions/reasoning/year-7.js"></script>
+<script src="/data/questions/vocabulary/year-3.js"></script>
+<script src="/data/questions/vocabulary/year-7.js"></script>
 <script>
-const questionBank={
-  maths:[
-    {text:"If 3 pens cost $4.50, how much do 7 pens cost?",type:"mcq",options:["$9.00","$10.50","$12.00","$8.50"],answer:1,difficulty:"Easy",hint:"Find cost of 1 pen first: $4.50 ÷ 3, then × 7.",explain:"$4.50 ÷ 3 = $1.50 per pen. 7 × $1.50 = $10.50 ✅"},
-    {text:"A rectangle has perimeter 36 cm and length 10 cm. What is its width?",type:"mcq",options:["6 cm","7 cm","8 cm","9 cm"],answer:2,difficulty:"Easy",hint:"P = 2(l + w). So l + w = 18.",explain:"36 = 2(10 + w) → w = 8 cm ✅"},
-    {text:"What is 15% of 240?",type:"mcq",options:["30","36","40","24"],answer:1,difficulty:"Medium",hint:"10% = 24. 5% = 12. Add them.",explain:"10% + 5% = 24 + 12 = 36 ✅"},
-    {text:"The sequence is: 3, 7, 15, 31, ___. What is the next number?",type:"mcq",options:["47","55","63","67"],answer:2,difficulty:"Hard",hint:"Each term is doubled then +1.",explain:"31 × 2 + 1 = 63 ✅"},
-    {text:"If a train travels 180 km in 2.5 hours, what is its average speed?",type:"mcq",options:["60 km/h","70 km/h","72 km/h","75 km/h"],answer:2,difficulty:"Medium",hint:"Speed = Distance ÷ Time.",explain:"180 ÷ 2.5 = 72 km/h ✅"},
-  ],
-  reading:[
-    {passage:'"The old lighthouse stood at the edge of the cliffs, its light sweeping the dark sea like a slow, patient eye."',text:"What does the author compare the lighthouse light to?",type:"mcq",options:["A slow, patient eye","A sweeping sword","A bright star","A lantern"],answer:0,difficulty:"Easy",hint:"Look for a simile using 'like'.",explain:"The simile is 'like a slow, patient eye'. ✅"},
-    {passage:'"Despite the heavy rain, Amara went ahead with the outdoor science fair. She had spent three months on her solar-powered water filter."',text:"What does this tell us about Amara's character?",type:"mcq",options:["Careless","Determined","Fearful","Impatient"],answer:1,difficulty:"Easy",hint:"Why would someone continue despite bad conditions?",explain:"Continuing despite rain after 3 months of work shows determination. ✅"},
-    {passage:'"The new shopping centre was praised by developers. Local residents, however, felt it erased the character of the historic town square."',text:"Which word best describes the residents' attitude?",type:"mcq",options:["Admiring","Indifferent","Critical","Confused"],answer:2,difficulty:"Medium",hint:"They say it 'erased' something they valued.",explain:"Feeling that something important was destroyed is a critical attitude. ✅"},
-  ],
-  reasoning:[
-    {text:"The sequence: ▲ ▲▲ ▲▲▲ ___. What comes next?",type:"mcq",options:["▲▲▲▲","▲▲","▲▲▲▲▲","▲"],answer:0,difficulty:"Easy",hint:"How many triangles added each time?",explain:"1 → 2 → 3 → 4 ✅"},
-    {text:"If CAT = 3+1+20 = 24, what does DOG equal?",type:"mcq",options:["24","26","27","28"],answer:1,difficulty:"Medium",hint:"A=1, B=2... D=4, O=15, G=7.",explain:"4 + 15 + 7 = 26 ✅"},
-    {text:"All Blooms are Flowers. All Flowers are Plants. Therefore, all Blooms are ___.",type:"mcq",options:["Animals","Flowers only","Plants","Neither"],answer:2,difficulty:"Medium",hint:"A→B and B→C means A→C.",explain:"Blooms → Flowers → Plants ✅"},
-    {text:"Which number does NOT belong: 4, 9, 16, 25, 35, 49?",type:"mcq",options:["16","25","35","49"],answer:2,difficulty:"Hard",hint:"Think about square numbers.",explain:"All others are perfect squares. 35 is not. ✅"},
-  ],
-  writing:[
-    {text:"Write 2–3 sentences persuading someone why reading every day is important.",type:"text",difficulty:"Easy",hint:"Strong claim + a reason + example.",explain:"Great persuasive writing has a claim, a reason and evidence. Well done! ✅"},
-    {text:"Write the opening paragraph of a story: 'No one believed me when I said I had found it...'",type:"text",difficulty:"Medium",hint:"Hook the reader. Build mystery immediately.",explain:"Strong openings create curiosity and hint at conflict. ✅"},
-  ],
-  vocabulary:[
-    {text:"What does 'BENEVOLENT' mean?",type:"mcq",options:["Mean-spirited","Well-meaning and kind","Extremely brave","Deeply curious"],answer:1,difficulty:"Medium",hint:"'Bene' = good (benefit, beneficial).",explain:"Benevolent = well-meaning and kind. ✅"},
-    {text:"Which sentence uses 'ELABORATE' correctly?",type:"mcq",options:["She elaborate the answer.","He gave an elaborate explanation with many details.","They were elaborate quickly.","The elaborate was finished."],answer:1,difficulty:"Easy",hint:"Elaborate as adjective = detailed and complex.",explain:"Option B uses elaborate correctly as an adjective. ✅"},
-    {text:"'AMBIGUOUS' most closely means:",type:"mcq",options:["Very clear","Open to more than one interpretation","Extremely difficult","Easy to understand"],answer:1,difficulty:"Hard",hint:"'Ambi' = both sides.",explain:"Ambiguous = open to more than one meaning. ✅"},
-  ],
-  science:[
-    {text:"What process do plants use to make food using sunlight?",type:"mcq",options:["Respiration","Germination","Photosynthesis","Pollination"],answer:2,difficulty:"Easy",hint:"Photo = light. Synthesis = making.",explain:"Photosynthesis converts sunlight + CO₂ + water into glucose. ✅"},
-    {text:"Which is NOT a property of metals?",type:"mcq",options:["Conducts electricity","Malleable","Transparent","Lustrous"],answer:2,difficulty:"Medium",hint:"What can you see through?",explain:"Metals are NOT transparent. ✅"},
-  ],
+// ── Constants ──
+const SUBJECTS   = ['Reading','Writing','Numeracy','Language Conventions','Science','Reasoning','Vocabulary'];
+const YEARS      = ['Year 3','Year 5','Year 7','Year 9','Years 4-5 (HAST-P)','Years 5-6','Years 7-8','Years 9-10'];
+const EXAM_TYPES = ['NAPLAN','ASET','HAST-P','General'];
+const YEAR_MAP   = {
+  'Year 3':             ['Year 3'],
+  'Year 5':             ['Year 5'],
+  'Year 7':             ['Year 7'],
+  'Year 9':             ['Year 9'],
+  'Years 4-5 (HAST-P)': ['Year 4','Year 5','Years 4-5 (HAST-P)','Years 4-5'],
+  'Years 5-6':          ['Year 5','Year 6','Years 5-6'],
+  'Years 7-8':          ['Year 7','Year 8','Years 7-8'],
+  'Years 9-10':         ['Year 9','Year 10','Years 9-10'],
 };
-let saved=window.SK.get();
-let state={subject:'maths',qIndex:0,xp:saved.xp%100,streak:saved.streak,correct:saved.correct,wrong:saved.wrong,plantsGrown:saved.plantsGrown,waterPct:saved.waterPct,plantLevel:saved.plantLevel,answered:false,selectedOption:null,shuffled:[]};
-const plantStages=[{emoji:'🌱',name:'Seedling',stage:'Stage 1 of 5'},{emoji:'🌿',name:'Sprout',stage:'Stage 2 of 5'},{emoji:'🪴',name:'Young Plant',stage:'Stage 3 of 5'},{emoji:'🌸',name:'Blooming',stage:'Stage 4 of 5'},{emoji:'🌻',name:'Full Bloom',stage:'Stage 5 of 5 🎉'}];
-function persist(){window.SK.update({xp:state.xp,streak:state.streak,correct:state.correct,wrong:state.wrong,plantsGrown:state.plantsGrown,waterPct:state.waterPct,plantLevel:state.plantLevel,lastSeen:new Date().toDateString()});}
-function shuffle(arr){return[...arr].sort(()=>Math.random()-.5);}
-function setSubject(subject,btn){document.querySelectorAll('.subject-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');state.subject=subject;state.qIndex=0;state.answered=false;state.shuffled=shuffle(questionBank[subject]);const card=document.getElementById('questionCard');card.style.animation='none';void card.offsetWidth;card.style.animation='popIn .35s ease';loadQuestion();}
-function loadQuestion(){if(!state.shuffled.length)state.shuffled=shuffle(questionBank[state.subject]);const q=state.shuffled[state.qIndex%state.shuffled.length];const icons={maths:'🔢',reading:'📖',reasoning:'🧠',writing:'✍️',vocabulary:'🔤',science:'🔬'};document.getElementById('qSubjectTag').textContent=`${icons[state.subject]} ${cap(state.subject)}`;document.getElementById('qDiff').textContent=q.difficulty;document.getElementById('qDiff').className=`q-difficulty diff-${q.difficulty.toLowerCase()}`;document.getElementById('qNumber').textContent=`Q ${state.qIndex+1}`;document.getElementById('qText').textContent=q.text;const passEl=document.getElementById('qPassage');if(q.passage){passEl.textContent=q.passage;passEl.style.display='block';}else passEl.style.display='none';const optGrid=document.getElementById('optionsGrid');const textWrap=document.getElementById('textAnswerWrap');optGrid.innerHTML='';if(q.type==='mcq'){textWrap.style.display='none';optGrid.style.display='flex';q.options.forEach((opt,i)=>{const btn=document.createElement('button');btn.className='option-btn';btn.onclick=()=>selectOption(i);btn.innerHTML=`<span class="opt-letter">${'ABCD'[i]}</span>${opt}`;btn.style.animationDelay=(i*.06)+'s';btn.style.animation='slideIn .3s ease both';optGrid.appendChild(btn);});}else{optGrid.style.display='none';textWrap.style.display='block';document.getElementById('textAnswer').value='';}document.getElementById('feedbackBox').style.display='none';document.getElementById('hintBox').style.display='none';document.getElementById('submitBtn').disabled=false;document.getElementById('submitBtn').textContent='Check Answer ✅';state.answered=false;state.selectedOption=null;updateUI();}
-function selectOption(i){if(state.answered)return;state.selectedOption=i;document.querySelectorAll('.option-btn').forEach((b,idx)=>b.classList.toggle('selected',idx===i));}
-function submitAnswer(){if(state.answered)return;const q=state.shuffled[state.qIndex%state.shuffled.length];if(q.type==='mcq'&&state.selectedOption===null){pulse(document.getElementById('submitBtn'),'Pick an option!');return;}if(q.type==='text'&&!document.getElementById('textAnswer').value.trim()){pulse(document.getElementById('submitBtn'),'Write something!');return;}state.answered=true;document.getElementById('submitBtn').disabled=true;const fb=document.getElementById('feedbackBox');const isCorrect=q.type==='text'?true:state.selectedOption===q.answer;if(q.type==='mcq'){document.querySelectorAll('.option-btn').forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('correct');else if(i===state.selectedOption&&!isCorrect)b.classList.add('wrong');});}if(isCorrect){state.correct++;state.streak++;const gain=q.difficulty==='Hard'?20:q.difficulty==='Medium'?15:10;state.xp=Math.min(state.xp+gain,100);state.waterPct=Math.min(state.waterPct+20,100);fb.className='feedback-box correct-fb';document.getElementById('feedbackTitle').textContent=`✅ Correct! +${gain} XP`;document.getElementById('feedbackExplain').textContent=q.explain;if(state.waterPct>=100)growPlant();if(state.xp>=100)state.xp=5;confettiBurst();showFloatingXP(`+${gain} XP`);}else{state.wrong++;state.streak=0;fb.className='feedback-box wrong-fb';document.getElementById('feedbackTitle').textContent='❌ Not quite!';document.getElementById('feedbackExplain').textContent=q.explain;}fb.style.display='block';persist();updateUI();}
-function nextQuestion(){state.qIndex++;state.answered=false;state.selectedOption=null;loadQuestion();}
-function showHint(){const q=state.shuffled[state.qIndex%state.shuffled.length];const el=document.getElementById('hintBox');el.textContent='💡 '+q.hint;el.style.display='block';}
-function growPlant(){state.waterPct=0;if(state.plantLevel<4){state.plantLevel++;}else{state.plantLevel=0;state.plantsGrown++;showLevelUpBanner();}const s=plantStages[state.plantLevel];document.getElementById('livePlant').textContent=s.emoji;document.getElementById('plantName').textContent=s.name;document.getElementById('plantStage').textContent=s.stage;document.getElementById('statPlants').textContent=state.plantsGrown;}
-function updateUI(){document.getElementById('xpFill').style.width=state.xp+'%';document.getElementById('xpScore').textContent=`${state.xp} / 100`;document.getElementById('streakBadge').textContent=`🔥 ${state.streak}`;document.getElementById('waterFill').style.width=state.waterPct+'%';document.getElementById('waterPct').textContent=state.waterPct+'%';document.getElementById('statCorrect').textContent=state.correct;document.getElementById('statWrong').textContent=state.wrong;const total=state.correct+state.wrong;document.getElementById('statAcc').textContent=total?Math.round(state.correct/total*100)+'%':'—';const s=plantStages[state.plantLevel];document.getElementById('livePlant').textContent=s.emoji;document.getElementById('plantName').textContent=s.name;document.getElementById('plantStage').textContent=s.stage;}
-function showFloatingXP(text){const el=document.createElement('div');el.textContent=text;el.style.cssText=`position:fixed;right:60px;bottom:120px;background:var(--forest);color:white;font-family:var(--font-sans);font-weight:700;font-size:1rem;padding:8px 18px;border-radius:50px;box-shadow:var(--shadow-md);animation:floatUp .9s ease forwards;pointer-events:none;z-index:400;`;document.body.appendChild(el);setTimeout(()=>el.remove(),900);}
-function showLevelUpBanner(){const el=document.createElement('div');el.innerHTML='🌻 New Plant Grown! Your garden expanded!';el.style.cssText=`position:fixed;top:88px;left:50%;transform:translateX(-50%);background:var(--forest);color:white;font-family:var(--font-sans);font-weight:700;font-size:.95rem;padding:14px 32px;border-radius:50px;box-shadow:var(--shadow-lg);animation:fadeUp .4s ease;z-index:400;`;document.body.appendChild(el);setTimeout(()=>el.remove(),3000);}
-function confettiBurst(){const wrap=document.getElementById('confettiWrap');const colors=['#4C6444','#c9a84c','#8A6240','#3b2c20','#758956','#2f3d20'];for(let i=0;i<32;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.cssText=`left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*.4}s;animation-duration:${.9+Math.random()*.6}s;border-radius:${Math.random()>.5?'50%':'3px'};`;wrap.appendChild(el);setTimeout(()=>el.remove(),1600);}}
-function pulse(btn,msg){const orig=btn.textContent;btn.textContent=msg;setTimeout(()=>btn.textContent=orig,1400);}
-function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
-const style=document.createElement('style');
-style.textContent=`@keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}`;
-document.head.appendChild(style);
-state.shuffled=shuffle(questionBank['maths']);
-loadQuestion();updateUI();
+const plantStages = [
+  {emoji:'🌱',name:'Seedling',stage:'Stage 1 of 5'},
+  {emoji:'🌿',name:'Sprout',stage:'Stage 2 of 5'},
+  {emoji:'🪴',name:'Young Plant',stage:'Stage 3 of 5'},
+  {emoji:'🌸',name:'Blooming',stage:'Stage 4 of 5'},
+  {emoji:'🌻',name:'Full Bloom',stage:'Stage 5 of 5 🎉'},
+];
+const subjectIcons = {'Reading':'📖','Writing':'✍️','Numeracy':'🔢','Language Conventions':'🔤','Science':'🔬','Reasoning':'🧠','Vocabulary':'📝'};
+
+// ── 5 hardcoded sample questions (always the same, for logged-out users) ──
+const SAMPLE_QUESTIONS = [
+  {
+    _id:'sample-1', _subject:'Reading', _isDb:false,
+    text:'Which word best describes how Mia feels when she visits the rock pools?',
+    passage:'Mia loved exploring the rock pools near her house. Each visit revealed something new — darting crabs, waving anemones, and tiny silver fish. She could spend hours there, completely losing track of time.',
+    type:'mcq', options:['Bored','Curious','Frightened','Impatient'],
+    answer:1, difficulty:'Easy',
+    hint:'Look at what Mia does at the rock pools — and for how long.',
+    explain:'"Loved exploring" and "each visit revealed something new" both show she is curious and fully engaged. She is not bored, frightened, or impatient.',
+  },
+  {
+    _id:'sample-2', _subject:'Numeracy', _isDb:false,
+    text:'A box of pencils costs $3.50. How much would 4 boxes cost?',
+    type:'mcq', options:['$12.00','$13.00','$14.00','$14.50'],
+    answer:2, difficulty:'Easy',
+    hint:'Multiply the price by the number of boxes.',
+    explain:'4 × $3.50 = $14.00. Multiplying 3.50 by 4 gives exactly $14.00.',
+  },
+  {
+    _id:'sample-3', _subject:'Language Conventions', _isDb:false,
+    text:'Choose the correctly punctuated sentence.',
+    type:'mcq', options:['The dog, barked loudly at the postman.','The dog barked loudly at the postman.','The dog barked, loudly at the postman.','The dog barked loudly, at the postman.'],
+    answer:1, difficulty:'Easy',
+    hint:'A comma should not separate a subject from its verb.',
+    explain:'"The dog" is the subject and "barked" is the verb — no comma belongs between them. Options A, C and D all place commas where they disrupt the natural sentence flow.',
+  },
+  {
+    _id:'sample-4', _subject:'Reasoning', _isDb:false,
+    text:'If all Blips are Blops, and all Blops are Blings, which statement must be true?',
+    type:'mcq', options:['All Blings are Blips','All Blips are Blings','No Blings are Blops','Some Blops are not Blings'],
+    answer:1, difficulty:'Medium',
+    hint:'Follow the chain step by step: Blips → Blops → Blings.',
+    explain:'All Blips are Blops, and all Blops are Blings, so all Blips must also be Blings. The chain is Blips → Blops → Blings. We cannot reverse the chain, so we cannot say all Blings are Blips.',
+  },
+  {
+    _id:'sample-5', _subject:'Vocabulary', _isDb:false,
+    text:'What does the word "reluctant" mean in this sentence?\n"Jake was reluctant to speak in front of the whole class."',
+    type:'mcq', options:['Excited and eager','Unwilling or hesitant','Confident and ready','Loud and enthusiastic'],
+    answer:1, difficulty:'Medium',
+    hint:'Think about how someone might feel before doing something scary in public.',
+    explain:'"Reluctant" means unwilling or hesitant. Jake did not want to speak in front of the class — he was hesitant about it. This is the opposite of excited or confident.',
+  },
+];
+
+// Questions loaded from /data/questions.js as QUESTION_BANK (subject → year → questions[])
+function getFallbackQuestions(subject, year) {
+  const byYear = QUESTION_BANK[subject];
+  if (!byYear) return [];
+  const yearVals = YEAR_MAP[year] || [year];
+  const matched = yearVals.flatMap(y => byYear[y] || []);
+  const universal = byYear['All'] || [];
+  const combined = [...matched, ...universal];
+  return combined.length ? combined : Object.values(byYear).flat();
+}
+
+// ── Session State ──
+let selectedSubject = null, selectedYear = null, selectedExam = null;
+let allQuestions = [], sessionAnsweredIndices = new Set();
+let sessionCorrect = 0, sessionWrong = 0, sessionXP = 0;
+let currentQIdx = 0;
+let currentUser = null, currentUserStats = null;
+let isReturningUser = false;
+let isSampleMode = false;
+const _questionCache = {}; // subject+year → questions[], populated on first fetch
+let state = { xp:0, totalXp:0, streak:0, correct:0, wrong:0, plantsGrown:0, waterPct:0, plantLevel:0, answered:false, selectedOption:null, subject:'Reading' };
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+// ── Announcement Banner ──
+async function loadAnnouncements() {
+  if (!window._supabase) return;
+  try {
+    const now = new Date().toISOString();
+    const { data } = await window._supabase.from('announcements').select('*').eq('active', true).order('created_at', {ascending:false});
+    if (!data) return;
+    for (const a of data) {
+      if (a.expires_at && a.expires_at < now) continue;
+      if (sessionStorage.getItem('ann_' + a.id)) continue;
+      const el = document.getElementById('annBanner');
+      const bg  = {info:'#e4ede0', warning:'#fef3c7', success:'#dcfce7'};
+      const col = {info:'#2e4a27', warning:'#92400e', success:'#14532d'};
+      el.style.cssText = `display:flex;align-items:center;gap:10px;padding:9px 24px;font-size:.85rem;font-weight:500;font-family:var(--font-sans);background:${bg[a.type]||bg.info};color:${col[a.type]||col.info};border-bottom:1px solid currentColor`;
+      document.getElementById('annText').innerHTML = `<strong>${a.title}</strong> — ${a.message}`;
+      el.dataset.annId = a.id;
+      break;
+    }
+  } catch(e) {}
+}
+function dismissAnn() {
+  const el = document.getElementById('annBanner');
+  if (el.dataset.annId) sessionStorage.setItem('ann_' + el.dataset.annId, '1');
+  el.style.display = 'none';
+}
+
+// ── Selection Screen ──
+function initSelectionScreen() {
+  function makePills(containerId, items, type) {
+    const wrap = document.getElementById(containerId);
+    items.forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'sel-pill';
+      btn.dataset.type = type;
+      btn.textContent = val;
+      btn.onclick = () => selectPill(type, val, btn);
+      wrap.appendChild(btn);
+    });
+  }
+  makePills('subjectPills', SUBJECTS, 'subject');
+  makePills('yearPills',    YEARS,    'year');
+  makePills('examPills',    EXAM_TYPES,'exam');
+}
+
+function selectPill(type, val, el) {
+  if (type === 'exam') {
+    if (selectedExam === val) {
+      selectedExam = null;
+      el.classList.remove('active');
+      return;
+    }
+    selectedExam = val;
+  } else if (type === 'subject') {
+    selectedSubject = val;
+  } else {
+    selectedYear = val;
+  }
+  document.querySelectorAll(`.sel-pill[data-type="${type}"]`).forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  checkStartReady();
+}
+
+function checkStartReady() {
+  const ready = !!(selectedSubject && selectedYear);
+  ['startBtn','retStartBtn'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.classList.toggle('ready', ready);
+  });
+}
+
+async function startPractice() {
+  if (!selectedSubject || !selectedYear) return;
+  document.getElementById('selectionScreen').style.display  = 'none';
+  document.getElementById('returningScreen').style.display  = 'none';
+  document.getElementById('practiceArea').style.display = 'block';
+  document.getElementById('topicSubject').textContent = selectedSubject;
+  document.getElementById('topicYear').textContent    = selectedYear;
+  const examEl = document.getElementById('topicExam');
+  if (selectedExam) { examEl.textContent = selectedExam; examEl.style.display = 'inline'; }
+  else examEl.style.display = 'none';
+  // Sync sidebar active state
+  state.subject = selectedSubject;
+  document.querySelectorAll('.subject-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.subject === selectedSubject));
+  buildYearButtons();
+  document.querySelectorAll('.year-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.year === selectedYear));
+  await loadSessionQuestions();
+  document.getElementById('questionCard').style.display = 'block';
+  document.getElementById('completionCard').style.display = 'none';
+  loadQuestion();
+}
+
+// ── Question Loading ──
+function normalizeQuestion(q) {
+  if (!q.question_text) return q;
+  return {
+    _id: q.id, _subject: q.subject, _isDb: true,
+    text: q.question_text, type: 'mcq',
+    options: ['A','B','C','D'].map(k => q.options[k]),
+    answer: ['A','B','C','D'].indexOf(q.correct_answer),
+    difficulty: cap(q.difficulty), hint: '', explain: q.explanation,
+  };
+}
+
+async function loadSessionQuestions() {
+  sessionAnsweredIndices.clear();
+  sessionCorrect = 0; sessionWrong = 0; sessionXP = 0;
+  allQuestions   = [];
+
+  const cacheKey = `${selectedSubject}||${selectedYear}`;
+
+  // Serve from cache instantly if already fetched this session
+  if (_questionCache[cacheKey]) {
+    allQuestions = shuffle(_questionCache[cacheKey]);
+    updateSubjectCount(selectedSubject, allQuestions.length);
+    return;
+  }
+
+  if (window._supabase) {
+    try {
+      const yearVals = YEAR_MAP[selectedYear] || [selectedYear];
+      let q = window._supabase.from('questions').select('*').eq('subject', selectedSubject);
+      q = yearVals.length === 1 ? q.eq('year_level', yearVals[0]) : q.in('year_level', yearVals);
+      const { data, error } = await q.limit(100);
+      if (!error && data && data.length) {
+        _questionCache[cacheKey] = data.map(normalizeQuestion);
+        allQuestions = shuffle(_questionCache[cacheKey]);
+        updateSubjectCount(selectedSubject, data.length);
+        return;
+      }
+    } catch(e) {}
+  }
+
+  const fallback = getFallbackQuestions(selectedSubject, selectedYear);
+  _questionCache[cacheKey] = fallback;
+  allQuestions = shuffle(fallback);
+}
+
+function updateSubjectCount(subject, count) {
+  document.querySelectorAll('.subject-btn').forEach(btn => {
+    if (btn.dataset.subject === subject) {
+      const c = btn.querySelector('.count'); if (c) c.textContent = count;
+    }
+  });
+}
+
+function getNextUnansweredIndex() {
+  for (let i = 0; i < allQuestions.length; i++) {
+    if (!sessionAnsweredIndices.has(i)) return i;
+  }
+  return -1;
+}
+
+function loadQuestion() {
+  if (!allQuestions.length) {
+    document.getElementById('qText').textContent = 'No questions available for this topic yet. Upload questions via the admin page or try another subject.';
+    document.getElementById('optionsGrid').innerHTML = '';
+    return;
+  }
+  const idx = getNextUnansweredIndex();
+  if (idx === -1) { showCompletion(); return; }
+  currentQIdx = idx;
+  const q    = allQuestions[idx];
+  if (isSampleMode && q._subject) state.subject = q._subject;
+  const icon = subjectIcons[state.subject] || '📚';
+  const remaining = allQuestions.length - sessionAnsweredIndices.size;
+  document.getElementById('qSubjectTag').textContent  = `${icon} ${state.subject}`;
+  document.getElementById('qDiff').textContent        = q.difficulty;
+  document.getElementById('qDiff').className          = `q-difficulty diff-${q.difficulty.toLowerCase()}`;
+  document.getElementById('qNumber').textContent      = `Q ${sessionAnsweredIndices.size + 1}`;
+  document.getElementById('qProgress').textContent    = `${remaining} left`;
+  document.getElementById('qText').textContent        = q.text;
+  const passEl = document.getElementById('qPassage');
+  if (q.passage) { passEl.textContent = q.passage; passEl.style.display = 'block'; } else passEl.style.display = 'none';
+  const optGrid  = document.getElementById('optionsGrid');
+  const textWrap = document.getElementById('textAnswerWrap');
+  optGrid.innerHTML = '';
+  const isWriting = (state.subject === 'Writing' && q.type !== 'mcq');
+  if (q.type === 'mcq') {
+    textWrap.style.display = 'none'; optGrid.style.display = 'flex';
+    q.options.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'option-btn'; b.onclick = () => selectOption(i);
+      b.innerHTML = `<span class="opt-letter">${'ABCD'[i]}</span>${opt}`;
+      b.style.animationDelay = (i * .06) + 's'; b.style.animation = 'slideIn .3s ease both';
+      optGrid.appendChild(b);
+    });
+  } else {
+    optGrid.style.display = 'none'; textWrap.style.display = 'block';
+    const ta = document.getElementById('textAnswer');
+    ta.value = '';
+    if (isWriting) {
+      ta.style.minHeight = '200px';
+      ta.placeholder = 'Write your response here…';
+      document.getElementById('writingMeta').style.display = 'flex';
+      document.getElementById('wordCountNum').textContent = '0';
+    } else {
+      ta.style.minHeight = '96px';
+      ta.placeholder = 'Write your answer here…';
+      document.getElementById('writingMeta').style.display = 'none';
+    }
+  }
+  document.getElementById('feedbackBox').style.display   = 'none';
+  document.getElementById('writingRubric').style.display = 'none';
+  document.getElementById('hintBox').style.display       = 'none';
+  document.getElementById('hintBtn').style.display       = isWriting ? 'none' : '';
+  document.getElementById('submitBtn').disabled    = false;
+  document.getElementById('submitBtn').textContent = isWriting ? 'Submit Writing ✍️' : 'Check Answer ✅';
+  state.answered = false; state.selectedOption = null;
+  updateUI();
+}
+
+function selectOption(i) {
+  if (state.answered) return;
+  state.selectedOption = i;
+  document.querySelectorAll('.option-btn').forEach((b, idx) => b.classList.toggle('selected', idx === i));
+}
+
+async function submitAnswer() {
+  if (state.answered) return;
+  const q = allQuestions[currentQIdx];
+  if (q.type === 'mcq' && state.selectedOption === null) { pulse(document.getElementById('submitBtn'), 'Pick an option!'); return; }
+  if (q.type !== 'mcq' && !document.getElementById('textAnswer').value.trim()) { pulse(document.getElementById('submitBtn'), 'Write something!'); return; }
+
+  // ── Writing rubric path ──
+  if (state.subject === 'Writing' && q.type !== 'mcq') {
+    state.answered = true;
+    sessionAnsweredIndices.add(currentQIdx);
+    const writingText = document.getElementById('textAnswer').value.trim();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="rubric-spinner"></span>Assessing…';
+    const result = assessWriting(q.text, writingText);
+    const CRIT_MAX = { text_structure:4, ideas:5, vocabulary:5, sentence_structure:6, punctuation:5, spelling:6 };
+    const total    = Object.keys(CRIT_MAX).reduce((s, k) => s + (result[k]?.score || 0), 0);
+    const max      = Object.values(CRIT_MAX).reduce((s, v) => s + v, 0);
+    const pct      = max > 0 ? total / max : 0;
+    const xpGain   = Math.max(5, Math.round(pct * 30));
+    state.correct++; state.streak++; sessionCorrect++;
+    state.totalXp += xpGain; state.xp = state.totalXp % 100; sessionXP += xpGain;
+    state.waterPct = Math.min(state.waterPct + 20, 100);
+    if (state.waterPct >= 100) growPlant();
+    showFloatingXP(`+${xpGain} XP`);
+    displayRubric(result, xpGain, total, max);
+    updateUI(); updateNavXP(state.totalXp);
+    if (currentUser) await recordAnswer(q, true, xpGain);
+    else window.SK.update({ xp:state.totalXp, streak:state.streak, correct:state.correct, wrong:state.wrong, plantsGrown:state.plantsGrown, waterPct:state.waterPct, plantLevel:state.plantLevel, lastSeen:new Date().toDateString() });
+    return;
+  }
+
+  state.answered = true;
+  document.getElementById('submitBtn').disabled = true;
+  sessionAnsweredIndices.add(currentQIdx);
+  const isCorrect = q.type === 'text' ? true : state.selectedOption === q.answer;
+  const xpGain   = q.difficulty === 'Hard' ? 20 : q.difficulty === 'Medium' ? 15 : 10;
+  if (q.type === 'mcq') {
+    document.querySelectorAll('.option-btn').forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.answer) b.classList.add('correct');
+      else if (i === state.selectedOption && !isCorrect) b.classList.add('wrong');
+    });
+  }
+  const fb = document.getElementById('feedbackBox');
+  if (isCorrect) {
+    state.correct++; state.streak++; sessionCorrect++;
+    state.totalXp += xpGain; state.xp = state.totalXp % 100; sessionXP += xpGain;
+    state.waterPct = Math.min(state.waterPct + 20, 100);
+    fb.className = 'feedback-box correct-fb';
+    document.getElementById('feedbackTitle').textContent   = `✅ Correct! +${xpGain} XP`;
+    document.getElementById('feedbackExplain').textContent = q.explain;
+    if (state.waterPct >= 100) growPlant();
+    confettiBurst(); showFloatingXP(`+${xpGain} XP`);
+  } else {
+    state.wrong++; state.streak = 0; sessionWrong++;
+    fb.className = 'feedback-box wrong-fb';
+    document.getElementById('feedbackTitle').textContent   = '❌ Not quite!';
+    document.getElementById('feedbackExplain').textContent = q.explain;
+  }
+  fb.style.display = 'block';
+  updateUI(); updateNavXP(state.totalXp);
+  if (currentUser) {
+    await recordAnswer(q, isCorrect, isCorrect ? xpGain : 0);
+  } else {
+    window.SK.update({ xp:state.totalXp, streak:state.streak, correct:state.correct, wrong:state.wrong, plantsGrown:state.plantsGrown, waterPct:state.waterPct, plantLevel:state.plantLevel, lastSeen:new Date().toDateString() });
+  }
+}
+
+async function recordAnswer(q, isCorrect, xpGained) {
+  try {
+    await window._supabase.from('user_progress').insert({ user_id:currentUser.id, question_id:q._isDb?q._id:null, answer_given:q.type==='text'?'text':('ABCD'[state.selectedOption]||''), is_correct:isCorrect, xp_earned:xpGained });
+  } catch(e) {}
+  await upsertUserStats(isCorrect, xpGained, q._subject || state.subject);
+}
+
+async function upsertUserStats(isCorrect, xpGained, subject) {
+  try {
+    const today = new Date().toISOString().split('T')[0];
+    const prev  = currentUserStats || {};
+    const newTotal = (prev.total_xp || 0) + xpGained;
+    let newStreak = 1;
+    if (prev.last_active) {
+      if (prev.last_active === today) { newStreak = prev.day_streak || 1; }
+      else { const yest = new Date(); yest.setDate(yest.getDate()-1); newStreak = prev.last_active === yest.toISOString().split('T')[0] ? (prev.day_streak||0)+1 : 1; }
+    }
+    const newPlants = Math.floor(newTotal / 100);
+    const acc = {...(prev.accuracy_by_subject||{})};
+    const sub = acc[subject]||{correct:0,total:0};
+    acc[subject] = {correct:sub.correct+(isCorrect?1:0), total:sub.total+1};
+    const newStats = { user_id:currentUser.id, total_xp:newTotal, day_streak:newStreak, last_active:today, plants_unlocked:newPlants, correct_answers:(prev.correct_answers||0)+(isCorrect?1:0), total_answers:(prev.total_answers||0)+1, accuracy_by_subject:acc, updated_at:new Date().toISOString() };
+    const { data } = await window._supabase.from('user_stats').upsert(newStats, {onConflict:'user_id'}).select().single();
+    if (data) currentUserStats = data;
+    state.streak = newStreak;
+    if (newPlants > (prev.plants_unlocked||0)) { state.plantsGrown = newPlants; state.plantLevel = newPlants % plantStages.length; showLevelUpBanner(); }
+  } catch(e) {}
+}
+
+function nextQuestion() { state.answered = false; state.selectedOption = null; loadQuestion(); }
+
+function onWritingInput(ta) {
+  const words = ta.value.trim().split(/\s+/).filter(w => w).length;
+  const el = document.getElementById('wordCountNum');
+  if (el) { el.textContent = words; el.style.color = words >= 80 ? 'var(--forest)' : 'var(--text-mid)'; }
+}
+
+const RUBRIC_CRITERIA = [
+  { key:'text_structure',    label:'Text Structure',    icon:'🏗️', max:4 },
+  { key:'ideas',             label:'Ideas & Content',   icon:'💡', max:5 },
+  { key:'vocabulary',        label:'Vocabulary',        icon:'📝', max:5 },
+  { key:'sentence_structure',label:'Sentence Structure',icon:'📐', max:6 },
+  { key:'punctuation',       label:'Punctuation',       icon:'❗', max:5 },
+  { key:'spelling',          label:'Spelling',          icon:'🔤', max:6 },
+];
+
+function assessWriting(prompt, response) {
+  return scoreWriting(response);
+}
+
+function scoreWriting(response) {
+  const words = response.trim().split(/\s+/).filter(w => w).length;
+  const sentences = (response.match(/[.!?]+/g) || []).length;
+  const uniqueLong = new Set((response.toLowerCase().match(/\b[a-z]{6,}\b/g) || [])).size;
+  const punctCount = (response.match(/[,;:'"()—]/g) || []).length;
+  return {
+    text_structure:     { score: Math.min(4, words >= 120 ? 4 : words >= 80 ? 3 : words >= 40 ? 2 : 1), max:4, feedback:'Consider organising your writing with a clear introduction, body, and conclusion.' },
+    ideas:              { score: Math.min(5, words >= 100 ? 4 : words >= 60 ? 3 : 2), max:5, feedback:'Develop your ideas with more specific details and examples.' },
+    vocabulary:         { score: Math.min(5, uniqueLong >= 15 ? 5 : uniqueLong >= 10 ? 4 : uniqueLong >= 6 ? 3 : 2), max:5, feedback:'Try to use more varied and precise vocabulary to enhance your writing.' },
+    sentence_structure: { score: Math.min(6, sentences >= 8 ? 5 : sentences >= 5 ? 4 : sentences >= 3 ? 3 : 2), max:6, feedback:'Mix short punchy sentences with longer ones for better rhythm and flow.' },
+    punctuation:        { score: Math.min(5, punctCount >= 6 ? 4 : punctCount >= 3 ? 3 : 2), max:5, feedback:'Check that all sentences end correctly and use commas where needed.' },
+    spelling:           { score: 4, max:6, feedback:'Read your work carefully to catch any spelling errors.' },
+    overall_feedback:   'Good effort on your writing! Keep practising — regular writing builds stronger skills over time. Focus on developing your ideas in more depth and varying your sentence structure.',
+  };
+}
+
+function displayRubric(result, xpGain, totalScore, maxScore) {
+  const pct = maxScore > 0 ? Math.round(totalScore / maxScore * 100) : 0;
+  const pctColor = pct >= 70 ? '#27ae60' : pct >= 40 ? '#e67e22' : '#c0392b';
+  const pctBg    = pct >= 70 ? 'rgba(39,174,96,.1)' : pct >= 40 ? 'rgba(230,126,34,.1)' : 'rgba(192,57,43,.1)';
+
+  const panel = document.getElementById('writingRubric');
+  panel.style.display = 'block';
+  panel.innerHTML = `
+    <div class="rubric-hdr">
+      <div class="rubric-title">✍️ Writing Assessment</div>
+      <div class="rubric-overall-score">
+        ${totalScore}<span style="font-size:.85rem;color:var(--text-light)">/${maxScore}</span>
+        <span class="rubric-pct-badge" style="background:${pctBg};color:${pctColor}">${pct}%</span>
+      </div>
+    </div>
+    <div class="rubric-feedback-text">${result.overall_feedback || ''}</div>
+    <div class="rubric-criteria">
+      ${RUBRIC_CRITERIA.map(c => {
+        const d   = result[c.key] || { score:0, max:c.max, feedback:'' };
+        const bp  = c.max > 0 ? (d.score / c.max * 100) : 0;
+        const bc  = bp >= 70 ? '#27ae60' : bp >= 40 ? '#e67e22' : '#c0392b';
+        return `<div class="rubric-crit">
+          <div class="rubric-crit-row">
+            <span class="rubric-crit-icon">${c.icon}</span>
+            <span class="rubric-crit-name">${c.label}</span>
+            <span class="rubric-crit-score">${d.score}/${d.max}</span>
+          </div>
+          <div class="rubric-crit-bar"><div class="rubric-crit-fill" style="width:${bp}%;background:${bc}"></div></div>
+          ${d.feedback ? `<div class="rubric-crit-note">${d.feedback}</div>` : ''}
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="rubric-xp-row">
+      <span class="rubric-xp-badge">+${xpGain} XP</span>
+      <span class="rubric-xp-note">earned for this response</span>
+    </div>
+    <button class="btn-submit" onclick="nextQuestion()" style="margin-top:4px">Next Question →</button>
+  `;
+  // Animate bars after render
+  requestAnimationFrame(() => {
+    panel.querySelectorAll('.rubric-crit-fill').forEach(el => {
+      const w = el.style.width; el.style.width = '0'; requestAnimationFrame(() => { el.style.width = w; });
+    });
+  });
+}
+
+function showHint() {
+  const q = allQuestions[currentQIdx];
+  const el = document.getElementById('hintBox');
+  el.textContent = '💡 ' + (q.hint || 'Think carefully about each option!');
+  el.style.display = 'block';
+}
+
+function showCompletion() {
+  if (isSampleMode) { showSampleSignupWall(); return; }
+  document.getElementById('questionCard').style.display  = 'none';
+  document.getElementById('completionCard').style.display = 'block';
+  document.getElementById('compCorrect').textContent = sessionCorrect;
+  document.getElementById('compWrong').textContent   = sessionWrong;
+  const tot = sessionCorrect + sessionWrong;
+  document.getElementById('compAcc').textContent = tot ? Math.round(sessionCorrect/tot*100)+'%' : '—';
+  document.getElementById('compXP').textContent  = sessionXP;
+  confettiBurst();
+}
+
+function showSampleSignupWall() {
+  document.getElementById('questionCard').style.display   = 'none';
+  document.getElementById('completionCard').style.display = 'none';
+  const wall = document.getElementById('sampleSignupWall');
+  wall.style.display = 'block';
+  const tot = sessionCorrect + sessionWrong;
+  document.getElementById('wallCorrect').textContent     = sessionCorrect;
+  document.getElementById('wallWrong').textContent       = sessionWrong;
+  document.getElementById('wallAcc').textContent         = tot ? Math.round(sessionCorrect/tot*100)+'%' : '—';
+  document.getElementById('wallCorrectStat').textContent = sessionCorrect;
+  confettiBurst();
+}
+
+function startSampleMode() {
+  isSampleMode = true;
+  document.getElementById('selectionScreen').style.display  = 'none';
+  document.getElementById('returningScreen').style.display  = 'none';
+  document.getElementById('practiceArea').style.display = 'block';
+  document.getElementById('topicSubject').textContent = 'Sample Questions';
+  document.getElementById('topicYear').style.display  = 'none';
+  document.getElementById('topicExam').style.display  = 'none';
+
+  // Sample mode label in the topic bar
+  const sampleTag = document.createElement('span');
+  sampleTag.style.cssText = 'font-size:.78rem;color:var(--text-light);margin-left:4px;';
+  sampleTag.innerHTML = '— 5 free questions &nbsp;·&nbsp; <a href="/pages/login.html" style="color:var(--hunter);font-weight:700;text-decoration:none;">Sign up</a> for full access';
+  document.querySelector('.topic-bar').appendChild(sampleTag);
+
+  // Overlay subject panel so sidebar buttons can't be clicked
+  const subjectPanel = document.querySelector('.subject-panel');
+  subjectPanel.style.position = 'relative';
+  const subOverlay = document.createElement('div');
+  subOverlay.style.cssText = 'position:absolute;inset:0;background:rgba(244,241,235,.93);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;z-index:10;gap:10px;';
+  subOverlay.innerHTML = `
+    <div style="font-size:1.5rem;">📚</div>
+    <div style="font-family:var(--font-serif);font-size:.95rem;color:var(--forest);">7 Subjects Available</div>
+    <p style="font-size:.79rem;color:var(--text-light);line-height:1.6;margin:0;">Reading · Writing · Numeracy · Language Conventions · Science · Reasoning · Vocabulary</p>
+    <a href="/pages/login.html" style="background:var(--forest);color:white;padding:9px 18px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.8rem;">Sign Up Free →</a>
+  `;
+  subjectPanel.appendChild(subOverlay);
+
+  // Overlay garden panel so stats are hidden but DOM elements still exist for updateUI()
+  const gardenPanel = document.querySelector('.garden-panel');
+  gardenPanel.style.position = 'relative';
+  const gardenOverlay = document.createElement('div');
+  gardenOverlay.style.cssText = 'position:absolute;inset:0;background:rgba(244,241,235,.93);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;z-index:10;gap:10px;';
+  gardenOverlay.innerHTML = `
+    <div style="font-size:2.6rem;filter:grayscale(1);opacity:.4;">🌻</div>
+    <div style="font-family:var(--font-serif);font-size:1rem;color:var(--forest);">Your Garden</div>
+    <p style="font-size:.8rem;color:var(--text-light);line-height:1.6;margin:0;">Sign up to grow plants, earn XP and track your progress across every subject!</p>
+    <a href="/pages/login.html" style="display:block;width:100%;background:var(--forest);color:white;padding:10px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.82rem;text-align:center;box-sizing:border-box;">Create Free Account →</a>
+  `;
+  gardenPanel.appendChild(gardenOverlay);
+
+  allQuestions = SAMPLE_QUESTIONS;
+  sessionAnsweredIndices.clear();
+  sessionCorrect = 0; sessionWrong = 0; sessionXP = 0;
+  document.getElementById('questionCard').style.display    = 'block';
+  document.getElementById('completionCard').style.display  = 'none';
+  document.getElementById('sampleSignupWall').style.display = 'none';
+  loadQuestion();
+}
+
+function retrySession() {
+  sessionAnsweredIndices.clear();
+  sessionCorrect = 0; sessionWrong = 0; sessionXP = 0;
+  allQuestions = shuffle(allQuestions);
+  document.getElementById('completionCard').style.display = 'none';
+  document.getElementById('questionCard').style.display   = 'block';
+  loadQuestion();
+}
+
+function clearQuestionCard() {
+  document.getElementById('qText').textContent        = '';
+  document.getElementById('optionsGrid').innerHTML    = '';
+  document.getElementById('feedbackBox').style.display = 'none';
+  document.getElementById('hintBox').style.display    = 'none';
+  document.getElementById('writingRubric').style.display = 'none';
+  document.getElementById('textAnswerWrap').style.display = 'none';
+}
+
+async function setSubject(subject, btn) {
+  document.querySelectorAll('.subject-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedSubject = subject; state.subject = subject;
+  document.getElementById('topicSubject').textContent = subject;
+  document.getElementById('completionCard').style.display  = 'none';
+  document.getElementById('questionCard').style.display    = 'block';
+  clearQuestionCard();
+  const card = document.getElementById('questionCard');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'popIn .35s ease';
+  await loadSessionQuestions();
+  loadQuestion();
+}
+
+async function setYear(year, btn) {
+  document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedYear = year;
+  document.getElementById('topicYear').textContent = year;
+  document.getElementById('completionCard').style.display  = 'none';
+  document.getElementById('questionCard').style.display    = 'block';
+  clearQuestionCard();
+  const card = document.getElementById('questionCard');
+  card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'popIn .35s ease';
+  await loadSessionQuestions();
+  loadQuestion();
+}
+
+function buildYearButtons() {
+  const group = document.getElementById('yearBtnGroup');
+  group.innerHTML = '';
+  YEARS.forEach(y => {
+    const btn = document.createElement('button');
+    btn.className = 'year-btn';
+    btn.dataset.year = y;
+    btn.textContent = y;
+    btn.onclick = () => setYear(y, btn);
+    group.appendChild(btn);
+  });
+}
+
+function goBack() {
+  document.getElementById('practiceArea').style.display    = 'none';
+  if (isReturningUser) {
+    document.getElementById('returningScreen').style.display = 'flex';
+  } else {
+    document.getElementById('selectionScreen').style.display = 'flex';
+  }
+  sessionAnsweredIndices.clear(); sessionCorrect = 0; sessionWrong = 0; sessionXP = 0;
+  allQuestions = [];
+}
+
+// ── UI ──
+function growPlant() {
+  state.waterPct = 0;
+  if (state.plantLevel < 4) state.plantLevel++; else { state.plantLevel = 0; state.plantsGrown++; showLevelUpBanner(); }
+  const s = plantStages[state.plantLevel];
+  document.getElementById('livePlant').textContent  = s.emoji;
+  document.getElementById('plantName').textContent  = s.name;
+  document.getElementById('plantStage').textContent = s.stage;
+  document.getElementById('statPlants').textContent = state.plantsGrown;
+}
+function updateUI() {
+  document.getElementById('xpFill').style.width      = state.xp + '%';
+  document.getElementById('xpScore').textContent     = `${state.totalXp} XP`;
+  document.getElementById('streakBadge').textContent = `🔥 ${state.streak}`;
+  document.getElementById('waterFill').style.width   = state.waterPct + '%';
+  document.getElementById('waterPct').textContent    = state.waterPct + '%';
+  document.getElementById('statCorrect').textContent = state.correct;
+  document.getElementById('statWrong').textContent   = state.wrong;
+  const tot = state.correct + state.wrong;
+  document.getElementById('statAcc').textContent    = tot ? Math.round(state.correct/tot*100)+'%' : '—';
+  document.getElementById('statPlants').textContent = state.plantsGrown;
+  const s = plantStages[state.plantLevel];
+  document.getElementById('livePlant').textContent  = s.emoji;
+  document.getElementById('plantName').textContent  = s.name;
+  document.getElementById('plantStage').textContent = s.stage;
+}
+function updateNavXP(totalXp) {
+  const b = document.getElementById('navXpBadge');
+  if (b) { b.textContent = `⭐ ${totalXp}`; b.style.display = 'inline-block'; }
+}
+function showFloatingXP(text) {
+  const el = document.createElement('div'); el.textContent = text;
+  el.style.cssText = 'position:fixed;right:60px;bottom:120px;background:var(--forest);color:white;font-family:var(--font-sans);font-weight:700;font-size:1rem;padding:8px 18px;border-radius:50px;box-shadow:var(--shadow-md);animation:floatUp .9s ease forwards;pointer-events:none;z-index:400;';
+  document.body.appendChild(el); setTimeout(() => el.remove(), 900);
+}
+function showLevelUpBanner() {
+  const el = document.createElement('div'); el.textContent = '🌻 New Plant Grown! Your garden expanded!';
+  el.style.cssText = 'position:fixed;top:88px;left:50%;transform:translateX(-50%);background:var(--forest);color:white;font-family:var(--font-sans);font-weight:700;font-size:.95rem;padding:14px 32px;border-radius:50px;box-shadow:var(--shadow-lg);animation:fadeUp .4s ease;z-index:400;';
+  document.body.appendChild(el); setTimeout(() => el.remove(), 3000);
+}
+function confettiBurst() {
+  const wrap = document.getElementById('confettiWrap');
+  const colors = ['#4C6444','#c9a84c','#8A6240','#3b2c20','#758956','#2f3d20'];
+  for (let i = 0; i < 32; i++) {
+    const el = document.createElement('div'); el.className = 'confetti-piece';
+    el.style.cssText = `left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*.4}s;animation-duration:${.9+Math.random()*.6}s;border-radius:${Math.random()>.5?'50%':'3px'};`;
+    wrap.appendChild(el); setTimeout(() => el.remove(), 1600);
+  }
+}
+function pulse(btn, msg) { const o = btn.textContent; btn.textContent = msg; setTimeout(() => btn.textContent = o, 1400); }
+
+const _s = document.createElement('style');
+_s.textContent = '@keyframes floatUp{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}';
+document.head.appendChild(_s);
+
+// ── Returning User ──
+function formatTimeAgo(isoStr) {
+  if (!isoStr) return 'previously';
+  const diff  = Date.now() - new Date(isoStr).getTime();
+  const mins  = Math.floor(diff / 60000);
+  const hours = Math.floor(diff / 3600000);
+  const days  = Math.floor(diff / 86400000);
+  if (mins < 2)   return 'just now';
+  if (mins < 60)  return `${mins} minute${mins!==1?'s':''} ago`;
+  if (hours < 24) return `${hours} hour${hours!==1?'s':''} ago`;
+  if (days === 1) return 'yesterday';
+  return `${days} days ago`;
+}
+
+async function fetchPracticeHistory(userId) {
+  try {
+    const { data } = await window._supabase
+      .from('user_progress')
+      .select('answered_at, questions(subject, year_level)')
+      .eq('user_id', userId)
+      .not('question_id', 'is', null)
+      .order('answered_at', { ascending: false })
+      .limit(30);
+    if (data && data.length) {
+      const seen = new Set(), history = [];
+      for (const row of data) {
+        if (!row.questions) continue;
+        const key = `${row.questions.subject}|${row.questions.year_level}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          history.push({ subject: row.questions.subject, year: row.questions.year_level, answered_at: row.answered_at });
+        }
+        if (history.length >= 3) break;
+      }
+      if (history.length) return history;
+    }
+  } catch(e) {}
+  // Fallback: derive from accuracy_by_subject in user_stats
+  if (currentUserStats?.accuracy_by_subject) {
+    return Object.keys(currentUserStats.accuracy_by_subject).slice(0, 3).map(s => ({ subject: s, year: null, answered_at: null }));
+  }
+  return [];
+}
+
+function buildReturningDashboard(history, stats, userName) {
+  isReturningUser = true;
+  document.getElementById('retStreak').textContent = stats.day_streak || 0;
+  document.getElementById('retXp').textContent     = (stats.total_xp || 0).toLocaleString();
+  document.getElementById('retName').textContent   = userName;
+
+  const last = history[0];
+  if (last) {
+    const icon = subjectIcons[last.subject] || '📚';
+    document.getElementById('retLastSubject').textContent = `${icon} ${last.subject}`;
+    document.getElementById('retLastYear').textContent    = last.year || 'All year levels';
+    document.getElementById('retLastTime').textContent    = last.answered_at ? `Last practiced ${formatTimeAgo(last.answered_at)}` : '';
+    document.getElementById('retLastCard').onclick = () => quickStart(last.subject, last.year);
+  } else {
+    document.getElementById('retLastCard').style.display = 'none';
+  }
+
+  const recent = history.slice(1, 3);
+  if (recent.length) {
+    document.getElementById('retRecentWrap').style.display = 'block';
+    document.getElementById('retRecentPills').innerHTML = recent.map(h => {
+      const icon = subjectIcons[h.subject] || '📚';
+      const label = h.year ? `${icon} ${h.subject} · ${h.year}` : `${icon} ${h.subject}`;
+      return `<button class="ret-recent-pill" onclick="quickStart('${h.subject}','${h.year||''}')">${label}</button>`;
+    }).join('');
+  }
+
+  initRetSelectors();
+  document.getElementById('returningScreen').style.display = 'flex';
+  document.getElementById('selectionScreen').style.display = 'none';
+}
+
+function initRetSelectors() {
+  if (document.getElementById('retSubjectPills').children.length) return;
+  function makePills(containerId, items, type) {
+    const wrap = document.getElementById(containerId);
+    if (!wrap) return;
+    items.forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'sel-pill'; btn.dataset.type = type; btn.textContent = val;
+      btn.onclick = () => selectPill(type, val, btn);
+      wrap.appendChild(btn);
+    });
+  }
+  makePills('retSubjectPills', SUBJECTS,    'subject');
+  makePills('retYearPills',    YEARS,       'year');
+  makePills('retExamPills',    EXAM_TYPES,  'exam');
+}
+
+async function quickStart(subject, year) {
+  selectedSubject = subject;
+  if (year) {
+    selectedYear = year;
+    await startPractice();
+  } else {
+    // Year unknown — expand selector with subject pre-selected
+    document.getElementById('returningScreen').style.display = 'none';
+    document.getElementById('selectionScreen').style.display = 'flex';
+    document.querySelectorAll('#subjectPills .sel-pill').forEach(p => {
+      p.classList.toggle('active', p.textContent === subject);
+    });
+    checkStartReady();
+  }
+}
+
+function toggleNewTopic() {
+  const el  = document.getElementById('retNewTopic');
+  const btn = document.getElementById('retExpandBtn');
+  const open = el.style.display === 'none';
+  el.style.display  = open ? 'block' : 'none';
+  btn.textContent   = open ? '− Hide selector' : '+ Try something new';
+}
+
+// ── Init ──
+async function initPage() {
+  loadAnnouncements();
+  initSelectionScreen();
+  if (window._supabase) {
+    try {
+      const { data: { session } } = await window._supabase.auth.getSession();
+      currentUser = session?.user || null;
+    } catch(e) {}
+  }
+  if (currentUser) {
+    try {
+      const { data } = await window._supabase.from('user_stats').select('*').eq('user_id', currentUser.id).maybeSingle();
+      currentUserStats = data;
+      if (data) { state.totalXp = data.total_xp||0; state.xp = state.totalXp%100; state.streak = data.day_streak||0; state.correct = data.correct_answers||0; state.wrong = (data.total_answers||0)-(data.correct_answers||0); state.plantsGrown = data.plants_unlocked||0; state.waterPct = state.totalXp%100; state.plantLevel = state.plantsGrown%plantStages.length; }
+    } catch(e) {}
+    updateNavXP(state.totalXp);
+
+    // Route: returning vs first-time
+    const history = await fetchPracticeHistory(currentUser.id);
+    if (history.length > 0) {
+      const rawName = currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email?.split('@')[0] || 'there';
+      const firstName = rawName.split(' ')[0];
+      buildReturningDashboard(history, currentUserStats || {}, firstName);
+    }
+    // else: first-time selection screen is already visible by default
+
+    // ── Placement gate ──
+    const skipped = sessionStorage.getItem('placement_gate_skipped');
+    const hasPlacement = currentUserStats && (currentUserStats.placement_total > 0 || Object.keys(currentUserStats.accuracy_by_subject || {}).some(k => currentUserStats.accuracy_by_subject[k]?.placement_correct != null));
+    if (!skipped && !hasPlacement) {
+      document.getElementById('placementGate').style.display = 'flex';
+    }
+
+    // ── Parent link banner (soft notice) ──
+    if (!sessionStorage.getItem('parent_banner_dismissed')) {
+      try {
+        const { data: pLinks } = await window._supabase
+          .from('parent_student_links')
+          .select('id')
+          .eq('student_id', currentUser.id)
+          .eq('status', 'approved')
+          .limit(1);
+        if (!pLinks || !pLinks.length) {
+          document.getElementById('parentLinkBanner').style.display = 'flex';
+        }
+      } catch(e) { /* non-critical */ }
+    }
+  } else {
+    const saved = window.SK.get();
+    state.totalXp = saved.xp||0; state.xp = state.totalXp%100; state.streak = saved.streak||0;
+    state.correct = saved.correct||0; state.wrong = saved.wrong||0; state.plantsGrown = saved.plantsGrown||0;
+    state.waterPct = saved.waterPct||0; state.plantLevel = saved.plantLevel||0;
+    updateUI();
+    startSampleMode();
+    return;
+  }
+  updateUI();
+}
+
+function dismissPlacementGate() {
+  sessionStorage.setItem('placement_gate_skipped', '1');
+  document.getElementById('placementGate').style.display = 'none';
+}
+
+function dismissParentBanner() {
+  sessionStorage.setItem('parent_banner_dismissed', '1');
+  document.getElementById('parentLinkBanner').style.display = 'none';
+}
+
+initPage();
 </script>
+
+<!-- ── Placement Gate Overlay ── -->
+<div id="placementGate" style="display:none" class="placement-gate">
+  <div class="placement-gate-card">
+    <div class="placement-gate-icon">🎯</div>
+    <h2 class="placement-gate-heading">First, let's find<br><em>your starting level</em></h2>
+    <p class="placement-gate-sub">A short placement test helps us match every question to exactly the right difficulty for you. It only takes about 10 minutes.</p>
+    <div class="placement-gate-features">
+      <div class="placement-gate-feature">10 questions per subject, 60 seconds each</div>
+      <div class="placement-gate-feature">Results shown immediately with subject breakdown</div>
+      <div class="placement-gate-feature">Practice difficulty auto-adjusts from your results</div>
+      <div class="placement-gate-feature">Your teacher can also view your placement results</div>
+    </div>
+    <button class="btn-gate-primary" onclick="window.location.href='/pages/placement.html'">
+      Start Placement Test →
+    </button>
+    <button class="btn-gate-skip" onclick="dismissPlacementGate()">
+      Skip for now — I'll do it later
+    </button>
+  </div>
+</div>
 </body>
 </html>

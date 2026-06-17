@@ -7,6 +7,9 @@
   <link rel="stylesheet" href="css/style.css"/>
   <link rel="stylesheet" href="css/animations.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="/js/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
   <style>
     /* ══════════════════════════════
        TOKENS
@@ -271,6 +274,62 @@
     .feat-check-anim { display: none !important; }
 
     /* ══════════════════════════════
+       WHO IT'S FOR
+    ══════════════════════════════ */
+    .audience {
+      background: white; padding: 100px 60px;
+    }
+    .audience-inner { max-width: 1240px; margin: 0 auto; }
+    .audience-hd {
+      max-width: 580px; margin-bottom: 56px;
+    }
+    .aud-eyebrow {
+      font-size: .6rem; font-weight: 700; letter-spacing: .24em;
+      text-transform: uppercase; color: var(--c-sage); margin-bottom: 14px; display: block;
+    }
+    .audience-hd h2 {
+      font-family: var(--font-serif); font-size: clamp(2rem, 3vw, 3.1rem); font-weight: 400;
+      color: var(--c-forest); line-height: 1.08; margin-bottom: 14px; letter-spacing: -.4px;
+    }
+    .audience-hd p { color: var(--c-light); font-size: .88rem; line-height: 1.85; }
+    .audience-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .aud-card {
+      border: 1px solid var(--c-border); border-radius: var(--r);
+      padding: 36px 32px; display: flex; flex-direction: column; gap: 0;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .aud-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(30,45,26,0.09); }
+    .aud-card-role {
+      font-size: .58rem; font-weight: 700; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--c-sage); margin-bottom: 10px;
+    }
+    .aud-card h3 {
+      font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400;
+      color: var(--c-forest); margin-bottom: 14px; line-height: 1.2;
+    }
+    .aud-card-desc {
+      font-size: .85rem; color: var(--c-light); line-height: 1.8; margin-bottom: 24px;
+    }
+    .aud-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .aud-features li {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: .82rem; color: var(--c-mid); line-height: 1.5;
+    }
+    .aud-features li svg { flex-shrink: 0; margin-top: 2px; color: var(--c-sage); }
+    .aud-link-note {
+      margin-top: auto; padding: 12px 16px;
+      background: rgba(74,103,65,0.06); border-radius: 4px;
+      font-size: .78rem; color: var(--c-sage); line-height: 1.55;
+    }
+    .aud-link-note strong { color: var(--c-forest); }
+    @media (max-width: 880px) {
+      .audience { padding: 72px 32px !important; }
+      .audience-cards { grid-template-columns: 1fr !important; }
+    }
+
+    /* ══════════════════════════════
        LIBRARY
     ══════════════════════════════ */
     .bookshelf-section {
@@ -532,6 +591,27 @@
       .subjects-right { grid-template-columns: 1fr 1fr !important; }
       .lib-grid { grid-template-columns: 1fr !important; }
     }
+
+    /* ══════════════════════════════
+       KNOWLEDGE OVERVIEW
+    ══════════════════════════════ */
+    .ko-grid {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 80px;
+      align-items: center;
+      max-width: 1000px;
+    }
+    .ko-sample-note {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: .75rem;
+      color: var(--c-light);
+    }
+    @media (max-width: 760px) {
+      .ko-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
   </style>
 </head>
 <body>
@@ -561,6 +641,33 @@
     </svg>
   </div>
 </nav>
+
+<!-- Announcement Banner -->
+<div id="annBanner" style="display:none;align-items:center;gap:10px;padding:9px 24px;font-size:.85rem;font-weight:500;border-bottom:1px solid transparent;font-family:Inter,sans-serif">
+  <span id="annText" style="flex:1"></span>
+  <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1">✕</button>
+</div>
+<script>
+(async function(){
+  if(!window._supabase)return;
+  try{
+    const now=new Date().toISOString();
+    const{data}=await window._supabase.from('announcements').select('*').eq('active',true).order('created_at',{ascending:false});
+    if(!data)return;
+    for(const a of data){
+      if(a.expires_at&&a.expires_at<now)continue;
+      if(sessionStorage.getItem('ann_'+a.id))continue;
+      const el=document.getElementById('annBanner');
+      const bg={info:'#e4ede0',warning:'#fef3c7',success:'#dcfce7'};
+      const col={info:'#2e4a27',warning:'#92400e',success:'#14532d'};
+      el.style.background=bg[a.type]||bg.info;el.style.color=col[a.type]||col.info;
+      document.getElementById('annText').innerHTML='<strong>'+a.title+'</strong> — '+a.message;
+      el.style.display='flex';el.dataset.annId=a.id;break;
+    }
+  }catch(e){}
+})();
+function dismissAnn(){const el=document.getElementById('annBanner');if(el.dataset.annId)sessionStorage.setItem('ann_'+el.dataset.annId,'1');el.style.display='none';}
+</script>
 
 <!-- HERO -->
 <section class="hero">
@@ -669,6 +776,104 @@
         <h3>Visual Progress Tracking</h3>
         <p>Earn XP, maintain streaks, and watch accuracy scores climb. Progress that's measurable and motivating.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="audience">
+  <div class="audience-inner">
+    <div class="audience-hd">
+      <span class="aud-eyebrow">Who is SmartKart for?</span>
+      <h2>Built for students, parents &amp; teachers</h2>
+      <p>Every role gets a tailored experience. Here's exactly what SmartKart does for you — and how the linking between accounts works.</p>
+    </div>
+    <div class="audience-cards">
+
+      <!-- Student -->
+      <div class="aud-card">
+        <div class="aud-card-role">For Students</div>
+        <h3>Practice &amp; grow</h3>
+        <p class="aud-card-desc">Pick a subject and year level, answer questions, and watch your skills improve — at your own pace, every day.</p>
+        <ul class="aud-features">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            NAPLAN, ASET &amp; GATE-style questions
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            Instant feedback with explanations after every answer
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            XP, streaks &amp; a visual garden to keep motivation high
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            Accuracy tracking across all subjects
+          </li>
+        </ul>
+        <div class="aud-link-note">
+          <strong>Linking is optional.</strong> If your teacher gives you a class code, you can enter it during setup or later from your profile to connect with their class.
+        </div>
+      </div>
+
+      <!-- Parent -->
+      <div class="aud-card">
+        <div class="aud-card-role">For Parents</div>
+        <h3>Monitor &amp; support</h3>
+        <p class="aud-card-desc">Create a parent account to see exactly how your child is progressing — streaks, accuracy, subjects and time spent.</p>
+        <ul class="aud-features">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            View your child's accuracy, XP and daily streaks
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            See which subjects they're excelling in or struggling with
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            Track multiple children from a single account
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            Manage plans and subjects on behalf of your child
+          </li>
+        </ul>
+        <div class="aud-link-note">
+          <strong>How linking works.</strong> During setup you can add your child's details. If they already have an account, just enter their email — they'll be connected once they confirm. You can always do this later from your dashboard.
+        </div>
+      </div>
+
+      <!-- Teacher -->
+      <div class="aud-card">
+        <div class="aud-card-role">For Teachers</div>
+        <h3>Manage your class</h3>
+        <p class="aud-card-desc">Set up a classroom, generate a class code, and track every student's progress from one teacher dashboard.</p>
+        <ul class="aud-features">
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            Create classes with a shareable access code
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            See each student's accuracy, streak and subject progress
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            View the whole class side-by-side to spot who needs help
+          </li>
+          <li>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+            Post announcements and updates to your students
+          </li>
+        </ul>
+        <div class="aud-link-note">
+          <strong>How linking works.</strong> Sign up via the teacher portal, create a class, and share your unique 6-character code with students. They enter it during signup or from their profile — no manual approval needed.
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -925,41 +1130,71 @@
   </div>
 </section>
 
-<!-- PROGRESS (logged-in users) -->
-<section class="pricing" id="progressSection" style="display:none;">
+<!-- PROGRESS / KNOWLEDGE OVERVIEW (sample for logged-out, real for logged-in) -->
+<section class="pricing" id="progressSection" style="border-top:1px solid var(--c-border);">
   <div class="pricing-inner">
-    <div style="max-width:660px;">
-      <div style="margin-bottom:36px;">
-        <div class="section-label">Your Progress</div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:2.3rem;color:var(--c-forest);margin:8px 0 0;font-weight:400;letter-spacing:-.4px;">Knowledge Overview</h2>
+    <div class="ko-grid">
+
+      <!-- LEFT: stats -->
+      <div>
+        <div class="section-label" id="koLabel">Your Progress</div>
+        <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,2.5vw,2.5rem);color:var(--c-forest);margin:8px 0 10px;font-weight:400;letter-spacing:-.4px;">Knowledge Overview</h2>
+        <p id="koDesc" style="color:var(--c-light);font-size:.88rem;line-height:1.8;margin-bottom:24px;max-width:400px;">See exactly how you're tracking — accuracy, streaks and subject-by-subject breakdown.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--c-border);border-radius:5px;overflow:hidden;margin-bottom:11px;">
+          <div style="padding:22px 18px;background:white;">
+            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-plants">12</div>
+            <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Plants Grown</div>
+          </div>
+          <div style="padding:22px 18px;background:white;border-left:1px solid var(--c-border);border-right:1px solid var(--c-border);">
+            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-streak">7</div>
+            <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Day Streak</div>
+          </div>
+          <div style="padding:22px 18px;background:white;">
+            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-xp">840</div>
+            <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Total XP</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--c-border);border-radius:5px;padding:16px 18px;background:white;margin-bottom:11px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);">Overall Accuracy</span>
+            <span style="font-family:var(--font-serif);font-size:1.25rem;color:var(--c-forest);" id="hp-accuracy">74%</span>
+          </div>
+          <div style="height:3px;background:var(--c-border);border-radius:99px;overflow:hidden;">
+            <div id="hp-accuracy-bar" style="height:100%;width:74%;background:linear-gradient(90deg,#4a6741,#1e2d1a);border-radius:99px;transition:width 1.2s ease;"></div>
+          </div>
+        </div>
+
+        <a href="pages/login.html" id="koCta" style="display:flex;align-items:center;justify-content:space-between;background:var(--c-forest);color:#fff;padding:15px 20px;border-radius:5px;text-decoration:none;font-weight:600;font-size:.86rem;transition:background .2s;margin-bottom:10px;" onmouseover="this.style.background='#2e4a27'" onmouseout="this.style.background='#1e2d1a'">
+          <span id="koCtaText">Start Tracking Free</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+
+        <div id="koSampleNote" class="ko-sample-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Sample data — create a free account to track your own
+        </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--c-border);border-radius:5px;overflow:hidden;margin-bottom:11px;">
-        <div style="padding:26px 20px;background:white;">
-          <div style="font-family:'Playfair Display',serif;font-size:2.3rem;color:var(--c-forest);line-height:1;" id="hp-plants">0</div>
-          <div style="font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Plants Grown</div>
+
+      <!-- RIGHT: donut chart + feedback -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding-left:28px;">
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c-sage);align-self:flex-start;">Accuracy by Subject</div>
+        <div style="position:relative;width:200px;height:200px;flex-shrink:0;">
+          <canvas id="koChart" width="200" height="200"></canvas>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+            <div style="font-family:var(--font-serif);font-size:1.75rem;color:var(--c-forest);line-height:1;" id="koChartCenter">74%</div>
+            <div style="font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-light);margin-top:2px;">accuracy</div>
+          </div>
         </div>
-        <div style="padding:26px 20px;background:white;border-left:1px solid var(--c-border);border-right:1px solid var(--c-border);">
-          <div style="font-family:'Playfair Display',serif;font-size:2.3rem;color:var(--c-forest);line-height:1;" id="hp-streak">0</div>
-          <div style="font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Day Streak</div>
-        </div>
-        <div style="padding:26px 20px;background:white;">
-          <div style="font-family:'Playfair Display',serif;font-size:2.3rem;color:var(--c-forest);line-height:1;" id="hp-xp">0</div>
-          <div style="font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Total XP</div>
-        </div>
-      </div>
-      <div style="border:1px solid var(--c-border);border-radius:5px;padding:20px 22px;margin-bottom:11px;background:white;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span style="font-size:.58rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);">Accuracy</span>
-          <span style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--c-forest);" id="hp-accuracy">0%</span>
-        </div>
-        <div style="height:3px;background:var(--c-border);border-radius:99px;overflow:hidden;">
-          <div id="hp-accuracy-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#4a6741,#1e2d1a);border-radius:99px;transition:width 1.2s ease;"></div>
+        <div id="koLegend" style="display:flex;flex-direction:column;gap:7px;width:200px;"></div>
+        <div style="width:200px;border-top:1px solid var(--c-border);padding-top:14px;margin-top:4px;">
+          <div style="font-size:.59rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c-sage);margin-bottom:8px;">Personalised Feedback</div>
+          <p style="font-size:.8rem;color:var(--c-light);line-height:1.75;margin:0 0 11px;">Every wrong answer explains the concept, not just the answer. Writing tasks are scored on all six NAPLAN criteria — results come back instantly.</p>
+          <a href="pages/practice.html" style="font-size:.77rem;font-weight:600;color:#4a6741;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;">Try a question →</a>
         </div>
       </div>
-      <a href="pages/progress.html" style="display:flex;align-items:center;justify-content:space-between;background:var(--c-forest);color:#fff;padding:17px 22px;border-radius:5px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:600;font-size:.88rem;transition:background .2s;" onmouseover="this.style.background='#2e4a27'" onmouseout="this.style.background='#1e2d1a'">
-        <span>View Full Progress</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
+
     </div>
   </div>
 </section>
@@ -976,18 +1211,46 @@
   <p>© 2025 SmartKart. Helping Australian students grow, one question at a time.</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/garden.js"></script>
-<script src="js/main.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/garden.js"></script>
 <script>
-  // Must be on window so inline onclick="logout()" can reach it
-  window.logout = async function() {
-    if (window._sb) await window._sb.auth.signOut();
-    localStorage.removeItem('sk_user');
-    localStorage.removeItem('sk_first_login');
-    window.location.reload();
-  };
+  const SAMPLE_SUBJ = [
+    { name: 'Reading',    pct: 82 },
+    { name: 'Maths',     pct: 68 },
+    { name: 'Vocabulary',pct: 91 },
+    { name: 'Reasoning', pct: 74 },
+    { name: 'Science',   pct: 63 },
+  ];
+  const KO_COLORS = ['#1e2d1a','#2e4a27','#4a6741','#6d8b60','#c9a96e','#8aad7a'];
+
+  function renderKoChart(subjects, centerPct) {
+    const canvas = document.getElementById('koChart');
+    if (!canvas || !window.Chart) return;
+    if (window._koChart) window._koChart.destroy();
+    const colors = subjects.map((_,i) => KO_COLORS[i % KO_COLORS.length]);
+    window._koChart = new Chart(canvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: subjects.map(s => s.name),
+        datasets: [{ data: subjects.map(s => s.pct), backgroundColor: colors, borderWidth: 0, hoverOffset: 4 }]
+      },
+      options: {
+        cutout: '68%', responsive: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: c => ` ${c.label}: ${c.parsed}%` } }
+        }
+      }
+    });
+    document.getElementById('koChartCenter').textContent = Math.round(centerPct) + '%';
+    document.getElementById('koLegend').innerHTML = subjects.map((s,i) =>
+      `<div style="display:flex;align-items:center;gap:8px;font-size:.77rem;color:#4a4842;">
+        <div style="width:8px;height:8px;border-radius:50%;background:${colors[i]};flex-shrink:0;"></div>
+        <span>${s.name}</span>
+        <span style="margin-left:auto;font-weight:700;color:#1e2d1a;">${s.pct}%</span>
+      </div>`
+    ).join('');
+  }
 
   (async function() {
     let sb;
@@ -1011,82 +1274,90 @@
     }
 
     if (sb) {
-      // Catch Google OAuth redirect: Supabase returns to index.html with #access_token
       sb.auth.onAuthStateChange((event, session) => {
         if (event === 'SIGNED_IN' && session && window.location.hash.includes('access_token')) {
           storeUser(session.user);
           window.location.replace('pages/practice.html');
         }
       });
-
       const { data } = await sb.auth.getSession();
       if (data.session) storeUser(data.session.user);
     }
 
     const skUser = JSON.parse(localStorage.getItem('sk_user') || 'null');
-    const isFirstLogin = localStorage.getItem('sk_first_login') === 'true';
 
     if (skUser?.loggedIn) {
-      const btn = document.getElementById('navAuthBtn');
-      btn.innerHTML = `<a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;">🌱 ${skUser.name.split(' ')[0]}</a><a href="#" onclick="logout();return false;" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
-      if (isFirstLogin) {
-        document.querySelectorAll('.nav-links li').forEach(li => {
-          const a = li.querySelector('a'); if(!a) return;
-          const href = a.getAttribute('href')||'', text = a.textContent.trim();
-          if (href.includes('sample')||text==='Try a Sample') li.style.display='none';
-          if (href.includes('pricing')||href.includes('plans')||text==='Pricing') a.textContent='Plans';
-        });
-      }
-      document.getElementById('pricing').style.display='none';
-      document.getElementById('progressSection').style.display='block';
+      // ── LOGGED IN: real data ──
+      document.getElementById('pricing').style.display = 'none';
+      document.getElementById('koLabel').textContent = 'Your Progress';
+      document.getElementById('koDesc').textContent = 'Your real-time progress across every subject.';
+      document.getElementById('koCta').href = 'pages/progress.html';
+      document.getElementById('koCta').onmouseover = function(){ this.style.background='#2e4a27'; };
+      document.getElementById('koCta').onmouseout  = function(){ this.style.background='#1e2d1a'; };
+      document.getElementById('koCtaText').textContent = 'View Full Progress';
+
       const d = window.SK ? window.SK.get() : null;
-      if (d) {
-        document.getElementById('hp-plants').textContent = d.plantsGrown||0;
-        document.getElementById('hp-streak').textContent = d.streak||0;
-        document.getElementById('hp-xp').textContent = d.xp||0;
-        const total=(d.correct||0)+(d.wrong||0);
-        const acc=total>0?Math.round((d.correct/total)*100):0;
-        document.getElementById('hp-accuracy').textContent=acc+'%';
-        setTimeout(()=>{document.getElementById('hp-accuracy-bar').style.width=acc+'%';},300);
+      const localTotal = (d?.correct || 0) + (d?.wrong || 0);
+      const localAcc   = localTotal > 0 ? Math.round((d.correct / localTotal) * 100) : 0;
+
+      document.getElementById('hp-plants').textContent = d?.plantsGrown || 0;
+      document.getElementById('hp-streak').textContent = d?.streak || 0;
+      document.getElementById('hp-xp').textContent     = d?.xp || 0;
+      document.getElementById('hp-accuracy').textContent = localAcc ? localAcc + '%' : '—';
+      setTimeout(() => { document.getElementById('hp-accuracy-bar').style.width = localAcc + '%'; }, 300);
+
+      // Fetch per-subject accuracy from Supabase
+      let chartSubjects = null, chartAcc = localAcc;
+      if (sb) {
+        try {
+          const { data: sess } = await sb.auth.getSession();
+          if (sess.session) {
+            const { data: stats } = await sb.from('user_stats')
+              .select('accuracy_by_subject')
+              .eq('user_id', sess.session.user.id)
+              .maybeSingle();
+            const bySubj = stats?.accuracy_by_subject || {};
+            const entries = Object.entries(bySubj)
+              .filter(([,v]) => v?.pct != null)
+              .map(([k,v]) => ({ name: k, pct: Math.round(v.pct) }))
+              .slice(0, 6);
+            if (entries.length) chartSubjects = entries;
+          }
+        } catch(e) {}
       }
+      renderKoChart(chartSubjects || SAMPLE_SUBJ, chartSubjects ? chartAcc : 74);
+
     } else {
-      document.querySelectorAll('.nav-links li a').forEach(a=>{
-        const text=a.textContent.trim();
-        if(text==='Practice'||text==='My Garden'||text==='My Progress') a.closest('li').style.display='none';
+      // ── LOGGED OUT: sample data ──
+      document.getElementById('koLabel').textContent = 'Progress Tracking';
+      document.getElementById('koDesc').textContent = 'Sign up free and SmartKart tracks your accuracy, streaks and subject scores automatically.';
+      document.getElementById('koSampleNote').style.display = 'flex';
+      setTimeout(() => { document.getElementById('hp-accuracy-bar').style.width = '74%'; }, 300);
+      renderKoChart(SAMPLE_SUBJ, 74);
+
+      document.querySelectorAll('.nav-links li a').forEach(a => {
+        const text = a.textContent.trim();
+        if (text === 'Practice' || text === 'My Garden' || text === 'My Progress') a.closest('li').style.display = 'none';
       });
     }
   })();
 
+  // ── scroll animations ──
   const cards = document.querySelectorAll('.feature-card');
   const obs = new IntersectionObserver(entries=>{
-    entries.forEach((e,i)=>{
-      if(e.isIntersecting){
-        e.target.style.animation=`fadeUp .5s ${i*0.1}s ease both`;
-        obs.unobserve(e.target);
-      }
-    });
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ e.target.style.animation=`fadeUp .5s ${i*0.1}s ease both`; obs.unobserve(e.target); } });
   },{threshold:0.15});
   cards.forEach(c=>{c.style.opacity='0';obs.observe(c);});
 
   const tiles = document.querySelectorAll('.subject-tile');
   const tileObs = new IntersectionObserver(entries=>{
-    entries.forEach((e,i)=>{
-      if(e.isIntersecting){
-        e.target.style.animation=`fadeUp .4s ${i*0.06}s ease both`;
-        tileObs.unobserve(e.target);
-      }
-    });
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ e.target.style.animation=`fadeUp .4s ${i*0.06}s ease both`; tileObs.unobserve(e.target); } });
   },{threshold:0.1});
   tiles.forEach(t=>{t.style.opacity='0';tileObs.observe(t);});
 
   const steps = document.querySelectorAll('.step-card');
   const stepObs = new IntersectionObserver(entries=>{
-    entries.forEach((e,i)=>{
-      if(e.isIntersecting){
-        e.target.style.animation=`fadeUp .5s ${i*0.15}s ease both`;
-        stepObs.unobserve(e.target);
-      }
-    });
+    entries.forEach((e,i)=>{ if(e.isIntersecting){ e.target.style.animation=`fadeUp .5s ${i*0.15}s ease both`; stepObs.unobserve(e.target); } });
   },{threshold:0.1});
   steps.forEach(s=>{s.style.opacity='0';stepObs.observe(s);});
 </script>

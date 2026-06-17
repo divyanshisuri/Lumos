@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartKart — Placement Test</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="/js/supabase.js"></script>
+<style>
+@keyframes fadeUp  { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+@keyframes spin    { to{transform:rotate(360deg)} }
+@keyframes pulse   { 0%,100%{opacity:1} 50%{opacity:.5} }
+@keyframes slideIn { from{transform:translateX(32px);opacity:0} to{transform:translateX(0);opacity:1} }
+
+body { background:var(--cream); min-height:100vh; }
+
+/* ── Shared screen wrapper ── */
+.screen { display:none; animation:fadeUp .3s ease; }
+.screen.active { display:block; }
+
+/* ── Minimal Nav ── */
+.pl-nav { display:flex; align-items:center; justify-content:space-between; padding:0 28px; height:58px; background:var(--white); border-bottom:1px solid var(--border); }
+.pl-nav-logo { display:flex; align-items:center; gap:8px; font-family:var(--font-serif); font-size:1.05rem; color:var(--forest); text-decoration:none; }
+.pl-nav-exit { font-size:.8rem; color:var(--text-light); text-decoration:none; cursor:pointer; background:none; border:none; font-family:var(--font-sans); }
+.pl-nav-exit:hover { color:var(--forest); }
+
+/* ── Loading Screen ── */
+.loading-wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:60vh; gap:14px; }
+.spinner { width:32px; height:32px; border:3px solid var(--border); border-top-color:var(--forest); border-radius:50%; animation:spin .7s linear infinite; }
+.loading-text { font-size:.9rem; color:var(--text-light); font-weight:500; animation:pulse 1.4s ease infinite; }
+
+/* ── Intro Screen ── */
+.intro-wrap { max-width:600px; margin:0 auto; padding:40px 20px 80px; }
+.intro-heading { font-family:var(--font-serif); font-size:2.1rem; color:var(--forest); margin-bottom:8px; }
+.intro-heading em { font-style:italic; }
+.intro-sub { font-size:.9rem; color:var(--text-light); margin-bottom:32px; line-height:1.6; }
+.intro-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:28px; }
+.intro-stat { background:var(--white); border:1.5px solid var(--border); border-radius:14px; padding:18px 14px; text-align:center; }
+.intro-stat-num { font-family:var(--font-serif); font-size:1.9rem; color:var(--forest); line-height:1; }
+.intro-stat-lbl { font-size:.72rem; color:var(--text-light); font-weight:600; margin-top:3px; }
+.intro-subjects { margin-bottom:28px; }
+.intro-subjects-title { font-weight:700; font-size:.76rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-light); margin-bottom:10px; }
+.intro-subject-rows { display:flex; flex-direction:column; gap:8px; }
+.intro-subject-row { display:flex; align-items:center; gap:10px; background:var(--white); border:1.5px solid var(--border); border-radius:12px; padding:11px 16px; }
+.intro-subject-icon { font-size:1.2rem; }
+.intro-subject-name { font-weight:600; font-size:.9rem; color:var(--forest); flex:1; }
+.intro-subject-count { font-size:.78rem; color:var(--text-light); }
+.tip-box { background:rgba(47,61,32,0.04); border:1.5px solid rgba(47,61,32,0.12); border-radius:12px; padding:14px 18px; font-size:.83rem; color:var(--text-mid); line-height:1.55; margin-bottom:28px; }
+.tip-box strong { color:var(--forest); }
+.btn-begin { width:100%; background:var(--forest); color:white; padding:18px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:1.05rem; cursor:pointer; transition:all .2s; }
+.btn-begin:hover { background:var(--hunter); transform:translateY(-2px); box-shadow:0 10px 30px rgba(47,61,32,0.25); }
+
+/* ── Quiz Screen ── */
+.quiz-outer { display:flex; flex-direction:column; min-height:calc(100vh - 58px); }
+.quiz-progress-bar-wrap { background:var(--border); height:3px; }
+.quiz-progress-bar-fill { height:3px; background:var(--forest); transition:width .4s ease; }
+.quiz-main { flex:1; display:flex; flex-direction:column; max-width:720px; margin:0 auto; width:100%; padding:28px 20px 40px; }
+.quiz-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.quiz-subject-badge { display:flex; align-items:center; gap:7px; background:var(--white); border:1.5px solid var(--border); border-radius:50px; padding:6px 14px; }
+.quiz-subject-icon { font-size:1rem; }
+.quiz-subject-name { font-weight:700; font-size:.82rem; color:var(--forest); }
+.quiz-qcount { font-size:.8rem; color:var(--text-light); font-weight:500; }
+.quiz-timer-wrap { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.quiz-timer-svg { width:56px; height:56px; }
+.timer-bg { fill:none; stroke:var(--border); stroke-width:4; }
+.timer-fg { fill:none; stroke:var(--forest); stroke-width:4; stroke-linecap:round; transition:stroke-dashoffset .9s linear, stroke .3s; }
+.timer-fg.warning { stroke:#e67e22; }
+.timer-fg.danger  { stroke:#c0392b; }
+.quiz-timer-num { font-family:var(--font-sans); font-size:.72rem; font-weight:700; color:var(--text-light); }
+.quiz-question-wrap { animation:slideIn .25s ease; flex:1; }
+.quiz-q-text { font-family:var(--font-serif); font-size:1.35rem; color:var(--forest); line-height:1.55; margin-bottom:28px; }
+.quiz-options { display:flex; flex-direction:column; gap:10px; }
+.quiz-option { display:flex; align-items:center; gap:14px; background:var(--white); border:1.5px solid var(--border); border-radius:14px; padding:16px 20px; cursor:pointer; transition:all .18s; font-family:var(--font-sans); font-size:.93rem; color:var(--text); font-weight:500; text-align:left; }
+.quiz-option:hover:not(.locked) { border-color:var(--hunter); background:rgba(47,61,32,0.02); }
+.quiz-option.selected:not(.locked) { border-color:var(--forest); background:rgba(47,61,32,0.04); }
+.quiz-option.correct { border-color:#27ae60; background:rgba(39,174,96,0.06); color:#1a7940; }
+.quiz-option.wrong   { border-color:#c0392b; background:rgba(192,57,43,0.06); color:#c0392b; }
+.quiz-option.reveal  { border-color:#27ae60; background:rgba(39,174,96,0.06); color:#1a7940; }
+.quiz-option.locked  { cursor:default; }
+.opt-letter { width:28px; height:28px; border-radius:50%; background:var(--border); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.76rem; color:var(--text-light); flex-shrink:0; transition:all .18s; }
+.quiz-option.correct .opt-letter { background:#27ae60; color:white; }
+.quiz-option.wrong   .opt-letter { background:#c0392b; color:white; }
+.quiz-option.reveal  .opt-letter { background:#27ae60; color:white; }
+.quiz-option.selected:not(.locked) .opt-letter { background:var(--forest); color:white; }
+.quiz-feedback { margin-top:18px; min-height:24px; font-size:.85rem; font-weight:600; animation:fadeIn .2s; }
+.quiz-feedback.correct { color:#27ae60; }
+.quiz-feedback.wrong   { color:#c0392b; }
+.quiz-next-btn { margin-top:20px; align-self:flex-end; background:var(--forest); color:white; padding:13px 28px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:.9rem; cursor:pointer; transition:all .18s; display:none; }
+.quiz-next-btn:hover { background:var(--hunter); }
+
+/* ── Subject Transition Screen ── */
+.subj-trans-wrap { max-width:500px; margin:0 auto; padding:60px 20px; text-align:center; animation:fadeUp .35s ease; }
+.subj-trans-check { width:72px; height:72px; background:rgba(39,174,96,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
+.subj-trans-check svg { color:#27ae60; }
+.subj-trans-title { font-family:var(--font-serif); font-size:1.6rem; color:var(--forest); margin-bottom:6px; }
+.subj-trans-subj { font-size:.85rem; color:var(--text-light); margin-bottom:28px; }
+.subj-trans-score-bar-wrap { background:var(--border); border-radius:50px; height:10px; margin:0 auto 8px; max-width:320px; overflow:hidden; }
+.subj-trans-score-bar { height:10px; border-radius:50px; background:var(--forest); transition:width 1s ease; }
+.subj-trans-score-label { font-size:1.5rem; font-family:var(--font-serif); color:var(--forest); margin-bottom:4px; }
+.subj-trans-score-sub { font-size:.8rem; color:var(--text-light); margin-bottom:32px; }
+.subj-trans-next { font-size:.84rem; color:var(--text-light); margin-bottom:18px; }
+.subj-trans-next strong { color:var(--forest); }
+.btn-continue { background:var(--forest); color:white; padding:14px 36px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:.95rem; cursor:pointer; transition:all .2s; }
+.btn-continue:hover { background:var(--hunter); transform:translateY(-2px); }
+
+/* ── Intro: expanded directions ── */
+.intro-section-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.13em; color:var(--text-light); margin-bottom:12px; }
+.intro-what-box { background:var(--white); border:1.5px solid var(--border); border-radius:14px; padding:18px 20px; margin-bottom:22px; }
+.intro-how-steps { display:flex; flex-direction:column; gap:14px; margin-bottom:26px; }
+.intro-how-step { display:flex; align-items:flex-start; gap:14px; }
+.intro-step-num { width:30px; height:30px; border-radius:50%; background:var(--forest); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.82rem; flex-shrink:0; margin-top:1px; }
+.intro-step-title { font-weight:700; font-size:.9rem; color:var(--forest); margin-bottom:3px; }
+.intro-step-desc { font-size:.83rem; color:var(--text-light); line-height:1.55; }
+.tip-box ul { margin:8px 0 0 18px; display:flex; flex-direction:column; gap:5px; font-size:.82rem; line-height:1.55; }
+
+/* ── Results: recommendations + review ── */
+.recommend-heading { font-weight:700; font-size:.76rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-light); margin-bottom:12px; }
+.recommend-cards { display:flex; flex-direction:column; gap:10px; margin-bottom:28px; }
+.recommend-card { background:var(--white); border:1.5px solid var(--border); border-radius:14px; padding:16px 20px; display:flex; align-items:center; gap:16px; }
+.recommend-card.focus { border-left:4px solid #c0392b; }
+.recommend-card.good  { border-left:4px solid #27ae60; }
+.recommend-card.mid   { border-left:4px solid #e67e22; }
+.recommend-icon { font-size:1.6rem; flex-shrink:0; }
+.recommend-info { flex:1; }
+.recommend-subj { font-weight:700; font-size:.95rem; color:var(--forest); margin-bottom:3px; }
+.recommend-note { font-size:.82rem; color:var(--text-light); line-height:1.5; }
+.recommend-btn { background:var(--forest); color:white; border:none; padding:9px 18px; border-radius:50px; font-family:var(--font-sans); font-weight:700; font-size:.8rem; cursor:pointer; white-space:nowrap; transition:background .2s; }
+.recommend-btn:hover { background:var(--hunter); }
+
+.review-heading { font-weight:700; font-size:.76rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-light); margin-bottom:12px; }
+.review-subj-block { background:var(--white); border:1.5px solid var(--border); border-radius:14px; margin-bottom:12px; overflow:hidden; }
+.review-subj-hdr { display:flex; align-items:center; gap:10px; padding:14px 18px; cursor:pointer; user-select:none; border-bottom:1px solid var(--border); }
+.review-subj-hdr:hover { background:rgba(47,61,32,.03); }
+.review-subj-title { font-weight:700; font-size:.9rem; color:var(--forest); flex:1; }
+.review-subj-score { font-size:.82rem; font-weight:700; padding:3px 12px; border-radius:50px; }
+.review-subj-toggle { font-size:.8rem; color:var(--text-light); transition:transform .2s; }
+.review-subj-toggle.open { transform:rotate(180deg); }
+.review-questions { display:none; }
+.review-questions.open { display:block; }
+.review-q-row { display:flex; align-items:flex-start; gap:12px; padding:13px 18px; border-bottom:1px solid var(--border); font-size:.84rem; }
+.review-q-row:last-child { border-bottom:none; }
+.review-q-icon { font-size:1rem; flex-shrink:0; margin-top:1px; line-height:1.4; }
+.review-q-body { flex:1; }
+.review-q-text { color:var(--text); line-height:1.5; margin-bottom:5px; font-weight:500; }
+.review-q-answer { font-size:.78rem; color:var(--text-light); line-height:1.4; }
+.review-q-answer .chosen-wrong { color:#c0392b; font-weight:600; }
+.review-q-answer .correct-ans { color:#27ae60; font-weight:600; }
+
+/* ── Results Screen ── */
+.results-wrap { max-width:720px; margin:0 auto; padding:36px 20px 80px; }
+.results-heading { font-family:var(--font-serif); font-size:2rem; color:var(--forest); margin-bottom:6px; }
+.results-heading em { font-style:italic; }
+.results-sub { font-size:.88rem; color:var(--text-light); margin-bottom:28px; line-height:1.6; }
+.results-overall { background:var(--white); border:1.5px solid var(--border); border-radius:20px; padding:28px; display:flex; align-items:center; gap:28px; margin-bottom:24px; }
+.results-overall-chart { flex-shrink:0; width:110px; height:110px; position:relative; }
+.results-overall-chart canvas { width:110px !important; height:110px !important; }
+.results-overall-pct { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.results-overall-pct span:first-child { font-family:var(--font-serif); font-size:1.6rem; color:var(--forest); line-height:1; }
+.results-overall-pct span:last-child { font-size:.65rem; color:var(--text-light); font-weight:700; }
+.results-overall-info { flex:1; }
+.results-overall-title { font-family:var(--font-serif); font-size:1.2rem; color:var(--forest); margin-bottom:6px; }
+.results-overall-stat { font-size:.85rem; color:var(--text-mid); margin-bottom:4px; }
+.results-diff-badge { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:50px; font-size:.78rem; font-weight:700; margin-top:8px; }
+.results-diff-badge.easy   { background:rgba(39,174,96,0.12); color:#1a7940; }
+.results-diff-badge.medium { background:rgba(230,126,34,0.12); color:#a04000; }
+.results-diff-badge.hard   { background:rgba(47,61,32,0.1); color:var(--forest); }
+.results-section-title { font-weight:700; font-size:.76rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-light); margin-bottom:12px; }
+.results-subject-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:28px; }
+.results-subj-card { background:var(--white); border:1.5px solid var(--border); border-radius:16px; padding:20px; }
+.results-subj-top { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.results-subj-icon { font-size:1.3rem; }
+.results-subj-name { font-weight:700; font-size:.9rem; color:var(--forest); flex:1; }
+.results-subj-chart { width:56px; height:56px; position:relative; flex-shrink:0; }
+.results-subj-chart canvas { width:56px !important; height:56px !important; }
+.results-subj-chart-pct { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-size:.9rem; color:var(--forest); }
+.results-subj-bar-wrap { background:var(--border); border-radius:50px; height:6px; margin-bottom:8px; overflow:hidden; }
+.results-subj-bar { height:6px; border-radius:50px; transition:width 1s ease; }
+.results-subj-stats { display:flex; justify-content:space-between; align-items:center; }
+.results-subj-score { font-size:.8rem; color:var(--text-mid); }
+.results-subj-diff { font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:50px; }
+.diff-easy   { background:rgba(39,174,96,0.12); color:#1a7940; }
+.diff-medium { background:rgba(230,126,34,0.12); color:#a04000; }
+.diff-hard   { background:rgba(47,61,32,0.1);    color:var(--forest); }
+.results-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.btn-go-practice { flex:1; background:var(--forest); color:white; padding:16px 28px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:.95rem; cursor:pointer; transition:all .2s; text-align:center; }
+.btn-go-practice:hover { background:var(--hunter); transform:translateY(-2px); }
+.btn-retake { background:transparent; color:var(--text-mid); padding:16px 24px; border-radius:50px; border:1.5px solid var(--border); font-family:var(--font-sans); font-weight:600; font-size:.9rem; cursor:pointer; transition:all .2s; }
+.btn-retake:hover { border-color:var(--text-mid); }
+.saving-note { font-size:.78rem; color:var(--text-light); text-align:center; margin-top:12px; animation:pulse 1.2s infinite; }
+
+@media(max-width:560px) {
+  .intro-stats{grid-template-columns:1fr 1fr}
+  .results-subject-grid{grid-template-columns:1fr}
+  .results-overall{flex-direction:column; text-align:center}
+  .results-actions{flex-direction:column}
+  .btn-go-practice,.btn-retake{flex:none; width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="pl-nav">
+  <a href="/index.html" class="pl-nav-logo">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+    SmartKart
+  </a>
+  <button class="pl-nav-exit" onclick="if(confirm('Exit the placement test? Your progress will be lost.')) window.location.href='/pages/practice.html'">Exit test</button>
+</nav>
+
+<!-- ══ LOADING ══ -->
+<div class="screen active" id="loadingScreen">
+  <div class="loading-wrap">
+    <div class="spinner"></div>
+    <div class="loading-text">Preparing your placement test…</div>
+  </div>
+</div>
+
+<!-- ══ INTRO ══ -->
+<div class="screen" id="introScreen">
+  <div class="intro-wrap">
+    <h1 class="intro-heading">Placement<br><em>test</em></h1>
+    <p class="intro-sub">Before you start practising, SmartKart needs to find your current level. This short test measures your knowledge across each subject so every practice question is matched to the right difficulty for you — from day one.</p>
+
+    <div class="intro-stats">
+      <div class="intro-stat">
+        <div class="intro-stat-num" id="iStatQCount">—</div>
+        <div class="intro-stat-lbl">Questions per subject</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num" id="iStatSubjects">—</div>
+        <div class="intro-stat-lbl">Subjects</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num" id="iStatTime">—</div>
+        <div class="intro-stat-lbl">Est. minutes</div>
+      </div>
+    </div>
+
+    <div class="intro-what-box">
+      <div class="intro-section-label" style="margin-bottom:12px;">Subjects in this test</div>
+      <div class="intro-subject-rows" id="introSubjectRows"></div>
+    </div>
+
+    <div class="intro-section-label">How it works</div>
+    <div class="intro-how-steps">
+      <div class="intro-how-step">
+        <div class="intro-step-num">1</div>
+        <div>
+          <div class="intro-step-title">Answer each question</div>
+          <div class="intro-step-desc">All questions are multiple choice — select the best answer from four options. Each question has a <strong>60-second timer</strong>. If the timer runs out the test moves on automatically.</div>
+        </div>
+      </div>
+      <div class="intro-how-step">
+        <div class="intro-step-num">2</div>
+        <div>
+          <div class="intro-step-title">Finish each subject in turn</div>
+          <div class="intro-step-desc">After completing all questions in a subject you'll see a brief score summary before the next subject begins. You cannot go back to a previous subject once it's done.</div>
+        </div>
+      </div>
+      <div class="intro-how-step">
+        <div class="intro-step-num">3</div>
+        <div>
+          <div class="intro-step-title">Receive your personalised report</div>
+          <div class="intro-step-desc">At the end you'll get a full subject-by-subject breakdown, a detailed review of every question you missed, and specific recommendations for where to focus your practice first.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>Important to know before you begin:</strong>
+      <ul>
+        <li>There is <strong>no penalty</strong> for wrong answers — guess if you're unsure rather than leaving the timer run out</li>
+        <li>Do not use notes, a calculator, or search the internet — the result is only useful if it reflects your current knowledge</li>
+        <li>Find a quiet spot and set aside about <span id="tipTime">20–30</span> minutes so you can complete it without interruption</li>
+        <li>Your results are saved automatically and used to personalise your SmartKart practice from this point on</li>
+        <li>You can retake the placement test at any time from your profile page</li>
+      </ul>
+    </div>
+
+    <button class="btn-begin" onclick="startTest()">I'm ready — Begin the Placement Test →</button>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="screen" id="quizScreen">
+  <div class="quiz-progress-bar-wrap">
+    <div class="quiz-progress-bar-fill" id="quizProgressBar" style="width:0%"></div>
+  </div>
+  <div class="quiz-main">
+    <div class="quiz-header">
+      <div class="quiz-subject-badge">
+        <span class="quiz-subject-icon" id="quizSubjIcon"></span>
+        <span class="quiz-subject-name" id="quizSubjName"></span>
+      </div>
+      <span class="quiz-qcount" id="quizQCount"></span>
+      <div class="quiz-timer-wrap">
+        <svg class="quiz-timer-svg" viewBox="0 0 64 64">
+          <circle class="timer-bg" cx="32" cy="32" r="26"/>
+          <circle class="timer-fg" id="timerCircle" cx="32" cy="32" r="26"
+            stroke-dasharray="163.4" stroke-dashoffset="0"
+            transform="rotate(-90 32 32)"/>
+        </svg>
+        <span class="quiz-timer-num" id="timerNum">60</span>
+      </div>
+    </div>
+    <div class="quiz-question-wrap" id="quizQuestionWrap">
+      <div class="quiz-q-text" id="quizQText"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next-btn" id="quizNextBtn" onclick="advanceQuestion()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUBJECT TRANSITION ══ -->
+<div class="screen" id="subjectTransScreen">
+  <div class="subj-trans-wrap">
+    <div class="subj-trans-check">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="subj-trans-title" id="transTitle">Subject Complete!</div>
+    <div class="subj-trans-subj" id="transSubj"></div>
+    <div class="subj-trans-score-label" id="transScoreLabel"></div>
+    <div class="subj-trans-score-bar-wrap">
+      <div class="subj-trans-score-bar" id="transScoreBar" style="width:0%"></div>
+    </div>
+    <div class="subj-trans-score-sub" id="transScoreSub"></div>
+    <div class="subj-trans-next" id="transNext"></div>
+    <button class="btn-continue" id="transContinueBtn" onclick="continueAfterTransition()"></button>
+  </div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div class="screen" id="resultsScreen">
+  <div class="results-wrap">
+    <h1 class="results-heading">Your results<br><em>are in</em></h1>
+    <p class="results-sub" id="resultsSub">Here's how you went across each subject. Practice is now tuned to your level.</p>
+
+    <div class="results-overall" id="resultsOverall">
+      <div class="results-overall-chart">
+        <canvas id="overallChart"></canvas>
+        <div class="results-overall-pct">
+          <span id="overallPct">—</span>
+          <span>OVERALL</span>
+        </div>
+      </div>
+      <div class="results-overall-info">
+        <div class="results-overall-title" id="overallTitle">—</div>
+        <div class="results-overall-stat" id="overallStat1">—</div>
+        <div class="results-overall-stat" id="overallStat2">—</div>
+        <div class="results-diff-badge" id="overallDiffBadge">—</div>
+      </div>
+    </div>
+
+    <div class="results-section-title">Subject Breakdown</div>
+    <div class="results-subject-grid" id="resultsSubjectGrid"></div>
+
+    <div id="recommendSection" style="margin-bottom:8px;"></div>
+    <div id="reviewSection" style="margin-bottom:28px;"></div>
+
+    <div class="results-actions">
+      <button class="btn-go-practice" onclick="window.location.href='/pages/practice.html'">Start Practising →</button>
+      <button class="btn-retake" onclick="retakePlacement()">Retake Test</button>
+    </div>
+    <div class="saving-note" id="savingNote" style="display:none">Saving your results…</div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+<script>
+const _sb = window._supabase;
+const QUESTIONS_PER_SUBJECT = 10;
+const TIME_PER_QUESTION = 60;
+const CIRCUMFERENCE = 163.4; // 2π × 26
+
+const SUBJECT_ICONS = { Reading:'📖', Writing:'✍️', Numeracy:'🔢', 'Language Conventions':'🔤', Science:'🔬', Reasoning:'🧠', Vocabulary:'📝' };
+
+// Placement uses MCQ subjects only (Writing is open-ended)
+const MCQ_SUBJECTS = ['Reading','Numeracy','Language Conventions','Science','Reasoning','Vocabulary'];
+
+const FALLBACK_BANK = {
+  Reading: [
+    { text:'What does the word "abundant" most likely mean?', options:['Scarce','Plentiful','Hidden','Difficult'], answer:1 },
+    { text:'Which sentence best summarises a main idea?', options:['A story can have many characters.','The main idea is the most important point of a text.','Stories always have a beginning.','Characters must have names.'], answer:1 },
+    { text:'A text written to persuade the reader would most likely contain:', options:['Made-up characters','Facts and opinions supporting one side','A list of ingredients','Step-by-step instructions'], answer:1 },
+    { text:'What is the purpose of a heading in a non-fiction text?', options:['To entertain the reader','To tell you what the section is about','To confuse the reader','To end the text'], answer:1 },
+    { text:'"The storm howled outside." This is an example of:', options:['Simile','Metaphor','Personification','Alliteration'], answer:2 },
+    { text:'Which word is closest in meaning to "reluctant"?', options:['Eager','Unwilling','Happy','Confident'], answer:1 },
+    { text:'An author writes from a first-person point of view when they use:', options:['"he" and "she"','Formal language','"I" and "me"','Question marks'], answer:2 },
+    { text:'What is a synonym for "enormous"?', options:['Tiny','Huge','Flat','Round'], answer:1 },
+    { text:'A glossary in a textbook is used to:', options:['List chapters','Define key words','Show images','Credit the author'], answer:1 },
+    { text:'The term "inference" means:', options:['A direct quote from the text','A conclusion drawn from evidence','A type of paragraph','An author biography'], answer:1 },
+  ],
+  Numeracy: [
+    { text:'What is 37 + 48?', options:['75','85','74','95'], answer:1 },
+    { text:'A rectangle has length 9 cm and width 4 cm. What is its area?', options:['26 cm²','13 cm²','36 cm²','40 cm²'], answer:2 },
+    { text:'What is 25% of 200?', options:['25','40','50','75'], answer:2 },
+    { text:'Round 3.847 to 2 decimal places.', options:['3.84','3.85','3.80','3.90'], answer:1 },
+    { text:'Which fraction is equivalent to 0.75?', options:['1/4','2/3','3/4','4/5'], answer:2 },
+    { text:'If a = 5, what is 3a − 2?', options:['8','13','17','10'], answer:1 },
+    { text:'What is the next number in the sequence: 3, 7, 11, 15, …?', options:['17','18','19','20'], answer:2 },
+    { text:'A bag has 4 red and 6 blue balls. What is the probability of picking red?', options:['2/5','3/5','1/4','1/2'], answer:0 },
+    { text:'What is the volume of a cube with side 3 cm?', options:['9 cm³','18 cm³','27 cm³','12 cm³'], answer:2 },
+    { text:'Simplify: 18/24', options:['2/3','3/4','4/6','1/2'], answer:1 },
+  ],
+  'Language Conventions': [
+    { text:'Which sentence uses correct punctuation?', options:["Its a sunny day.","It's a sunny day.","Its' a sunny day.","Its, a sunny day."], answer:1 },
+    { text:'Choose the correct word: "The team ___ playing well."', options:['is','are','were','been'], answer:0 },
+    { text:'Which word is spelled correctly?', options:['Recieve','Beleive','Achieve','Acheive'], answer:2 },
+    { text:'"She ran quick." The correct form of the adverb is:', options:['quicker','quickest','quickly','more quick'], answer:2 },
+    { text:'Which is a compound sentence?', options:['She ran.','She ran fast.','She ran and he walked.','Running fast is healthy.'], answer:2 },
+    { text:'Choose the correct homophone: "The horse had a white ___."', options:['mane','main','maine','mein'], answer:0 },
+    { text:'A proper noun requires:', options:['a full stop','a capital letter','an apostrophe','inverted commas'], answer:1 },
+    { text:'Which word is an adjective in: "The tall girl smiled"?', options:['girl','tall','smiled','The'], answer:1 },
+    { text:'The prefix "un-" in "unhappy" means:', options:['very','again','not','before'], answer:2 },
+    { text:'Which sentence is in the past tense?', options:['She runs every day.','She will run tomorrow.','She ran yesterday.','She is running now.'], answer:2 },
+  ],
+  Science: [
+    { text:'What gas do plants absorb during photosynthesis?', options:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'], answer:2 },
+    { text:'Which of these is a conductor of electricity?', options:['Plastic','Rubber','Wood','Copper'], answer:3 },
+    { text:'What force pulls objects towards Earth?', options:['Magnetism','Gravity','Friction','Tension'], answer:1 },
+    { text:'Which organ pumps blood around the body?', options:['Lungs','Liver','Heart','Kidney'], answer:2 },
+    { text:'What state of matter has no fixed shape and expands to fill its container?', options:['Solid','Liquid','Gas','Plasma'], answer:2 },
+    { text:'Which planet is closest to the Sun?', options:['Venus','Earth','Mars','Mercury'], answer:3 },
+    { text:'What is the unit of measurement for force?', options:['Watt','Newton','Joule','Pascal'], answer:1 },
+    { text:'During evaporation, water changes from:', options:['gas to liquid','solid to liquid','liquid to gas','solid to gas'], answer:2 },
+    { text:'Which part of a cell controls its activities?', options:['Cell wall','Cytoplasm','Nucleus','Membrane'], answer:2 },
+    { text:'What type of rock is formed from cooled magma?', options:['Sedimentary','Metamorphic','Igneous','Limestone'], answer:2 },
+  ],
+  Reasoning: [
+    { text:'If all A are B, and all B are C, then:', options:['All C are A','All A are C','Some A are not C','No A are C'], answer:1 },
+    { text:'What comes next: 2, 4, 8, 16, …?', options:['18','24','32','30'], answer:2 },
+    { text:'Which shape is the odd one out: Circle, Triangle, Square, Sphere?', options:['Circle','Triangle','Square','Sphere'], answer:3 },
+    { text:'If RED = 27, what does BLUE equal? (A=1, B=2, ...)', options:['40','44','45','48'], answer:1 },
+    { text:'Tom is taller than Sam. Sam is taller than Jake. Who is shortest?', options:['Tom','Sam','Jake','Cannot tell'], answer:2 },
+    { text:'Which number does not belong: 3, 6, 9, 11, 12?', options:['3','6','11','12'], answer:2 },
+    { text:'Complete the analogy: Dog is to Puppy as Cat is to:', options:['Kitten','Cub','Lamb','Foal'], answer:0 },
+    { text:'Rotate the pattern 90° clockwise: ▲. Result is:', options:['▼','◀','▶','▲'], answer:2 },
+    { text:'If today is Wednesday, what day is it in 10 days?', options:['Saturday','Sunday','Friday','Monday'], answer:0 },
+    { text:'Which of these is always true of a square?', options:['It has curved sides','It has 4 equal sides','It has 3 angles','Its diagonals are unequal'], answer:1 },
+  ],
+  Vocabulary: [
+    { text:'Which word means "very tired"?', options:['Elated','Exhausted','Eager','Energetic'], answer:1 },
+    { text:'The antonym of "ancient" is:', options:['Old','Historic','Modern','Aged'], answer:2 },
+    { text:'Choose the correct meaning of "benevolent":', options:['Cruel','Kind','Lazy','Noisy'], answer:1 },
+    { text:'Which word is a synonym for "brave"?', options:['Timid','Fearful','Courageous','Nervous'], answer:2 },
+    { text:'"The cacophony of sounds was unbearable." Cacophony means:', options:['Soft music','Pleasant melody','Harsh noise','Silence'], answer:2 },
+    { text:'Which word best completes: "The scientist made a ___ discovery."', options:['mundane','trivial','groundbreaking','boring'], answer:2 },
+    { text:'What does "meticulous" mean?', options:['Sloppy','Very careful and precise','Extremely fast','Unusually large'], answer:1 },
+    { text:'The word "transparent" means:', options:['Opaque','Easily seen through','Brightly coloured','Completely dark'], answer:1 },
+    { text:'Which word is closest in meaning to "hostile"?', options:['Friendly','Neutral','Unfriendly','Calm'], answer:2 },
+    { text:'A "novice" is someone who:', options:['Is an expert','Has just started learning','Has retired','Teaches others'], answer:1 },
+  ]
+};
+
+// ── State ──
+let supabaseUser = null;
+let testSubjects  = [];
+let questionBank  = {}; // subject → [question]
+let answers       = {}; // subject → [{ correct:bool, skipped:bool }]
+
+let curSubjIdx   = 0;
+let curQIdx      = 0;
+let timerInterval = null;
+let timeLeft      = TIME_PER_QUESTION;
+let answered      = false;
+let overallChartInst = null;
+
+// ── Helpers ──
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function normalizeQuestion(q) {
+  if (Array.isArray(q.options)) return q;
+  const opts = q.options ? [q.options.A, q.options.B, q.options.C, q.options.D].filter(x => x != null) : [];
+  const ansIdx = q.correct_answer ? ['A','B','C','D'].indexOf(q.correct_answer.toUpperCase()) : 0;
+  return { text: q.question_text || '', options: opts, answer: Math.max(0, ansIdx), difficulty: q.difficulty || 'medium' };
+}
+
+function getDifficultyLabel(pct) {
+  if (pct >= 70) return 'hard';
+  if (pct >= 40) return 'medium';
+  return 'easy';
+}
+
+function getDifficultyText(level) {
+  return level === 'hard' ? 'Hard questions' : level === 'easy' ? 'Easy questions' : 'Medium questions';
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── Init ──
+(async function init() {
+  if (!_sb) { window.location.href = '/pages/login.html'; return; }
+  try {
+    const { data: { session } } = await _sb.auth.getSession();
+    if (!session) { sessionStorage.setItem('sk_redirect','/pages/placement.html'); window.location.href = '/pages/login.html'; return; }
+    supabaseUser = session.user;
+  } catch(e) { window.location.href = '/pages/login.html'; return; }
+
+  // Get enrolled subjects from profiles
+  let enrolled = MCQ_SUBJECTS; // fallback: all MCQ subjects
+  try {
+    const { data: prof } = await _sb.from('profiles').select('subjects_enrolled').eq('user_id', supabaseUser.id).maybeSingle();
+    if (prof?.subjects_enrolled?.length) {
+      enrolled = prof.subjects_enrolled.filter(s => MCQ_SUBJECTS.includes(s));
+      if (!enrolled.length) enrolled = MCQ_SUBJECTS;
+    }
+  } catch(e) {}
+
+  // Fetch questions per subject
+  for (const subj of enrolled) {
+    let qs = [];
+    try {
+      const { data } = await _sb.from('questions').select('*').eq('subject', subj).limit(QUESTIONS_PER_SUBJECT * 3);
+      if (data?.length >= 3) {
+        qs = shuffleArray(data).slice(0, QUESTIONS_PER_SUBJECT).map(normalizeQuestion).filter(q => q.options.length >= 2);
+      }
+    } catch(e) {}
+
+    if (qs.length < 3) {
+      const fb = shuffleArray(FALLBACK_BANK[subj] || []).slice(0, QUESTIONS_PER_SUBJECT);
+      qs = fb;
+    }
+
+    if (qs.length > 0) {
+      questionBank[subj] = qs;
+      answers[subj] = [];
+    }
+  }
+
+  testSubjects = enrolled.filter(s => questionBank[s]?.length > 0);
+
+  if (testSubjects.length === 0) {
+    window.location.href = '/pages/practice.html';
+    return;
+  }
+
+  buildIntroScreen();
+  showScreen('introScreen');
+})();
+
+function buildIntroScreen() {
+  const totalQ   = testSubjects.reduce((n, s) => n + (questionBank[s]?.length || 0), 0);
+  const estMins  = Math.round(totalQ * (TIME_PER_QUESTION / 60) * 0.5);
+  document.getElementById('iStatQCount').textContent   = QUESTIONS_PER_SUBJECT;
+  document.getElementById('iStatSubjects').textContent = testSubjects.length;
+  document.getElementById('iStatTime').textContent     = '~' + estMins;
+  const tipEl = document.getElementById('tipTime');
+  if (tipEl) tipEl.textContent = `${estMins}–${estMins + 10}`;
+
+  const rows = document.getElementById('introSubjectRows');
+  rows.innerHTML = testSubjects.map(s => `
+    <div class="intro-subject-row">
+      <span class="intro-subject-icon">${SUBJECT_ICONS[s] || '📚'}</span>
+      <span class="intro-subject-name">${s}</span>
+      <span class="intro-subject-count">${questionBank[s].length} questions · ~${Math.round(questionBank[s].length * 30 / 60)} min</span>
+    </div>`).join('');
+}
+
+// ── Start test ──
+function startTest() {
+  curSubjIdx = 0; curQIdx = 0;
+  testSubjects.forEach(s => { answers[s] = []; });
+  showScreen('quizScreen');
+  showQuestion();
+}
+
+function showQuestion() {
+  const subj = testSubjects[curSubjIdx];
+  const questions = questionBank[subj];
+  const q = questions[curQIdx];
+  if (!q) { endSubject(); return; }
+
+  // Header
+  document.getElementById('quizSubjIcon').textContent = SUBJECT_ICONS[subj] || '📚';
+  document.getElementById('quizSubjName').textContent = subj;
+  const totalSoFar = testSubjects.slice(0, curSubjIdx).reduce((n,s) => n + questionBank[s].length, 0);
+  const totalAll   = testSubjects.reduce((n,s) => n + questionBank[s].length, 0);
+  document.getElementById('quizQCount').textContent = `Q${curQIdx+1} of ${questions.length}`;
+
+  // Progress bar
+  const done = totalSoFar + curQIdx;
+  document.getElementById('quizProgressBar').style.width = (done / totalAll * 100) + '%';
+
+  // Question
+  const wrap = document.getElementById('quizQuestionWrap');
+  wrap.style.animation = 'none'; void wrap.offsetWidth; wrap.style.animation = '';
+  document.getElementById('quizQText').textContent = q.text;
+
+  const optWrap = document.getElementById('quizOptions');
+  optWrap.innerHTML = q.options.map((opt, i) => `
+    <button class="quiz-option" onclick="selectAnswer(${i})" id="opt${i}">
+      <span class="opt-letter">${'ABCD'[i]}</span>
+      <span>${opt}</span>
+    </button>`).join('');
+
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizNextBtn').style.display = 'none';
+
+  answered = false;
+  startTimer();
+}
+
+// ── Timer ──
+function startTimer() {
+  clearInterval(timerInterval);
+  timeLeft = TIME_PER_QUESTION;
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) { clearInterval(timerInterval); timeoutQuestion(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  document.getElementById('timerNum').textContent = timeLeft;
+  const offset = CIRCUMFERENCE * (1 - timeLeft / TIME_PER_QUESTION);
+  const circle = document.getElementById('timerCircle');
+  circle.style.strokeDashoffset = offset;
+  circle.className = 'timer-fg' + (timeLeft <= 10 ? ' danger' : timeLeft <= 20 ? ' warning' : '');
+}
+
+function timeoutQuestion() {
+  if (answered) return;
+  answered = true;
+  const subj = testSubjects[curSubjIdx];
+  const q = questionBank[subj][curQIdx];
+  answers[subj].push({ correct:false, skipped:true, chosen:-1, q });
+
+  // Lock all options, reveal correct
+  document.querySelectorAll('.quiz-option').forEach((btn, i) => {
+    btn.classList.add('locked');
+    if (i === q.answer) btn.classList.add('reveal');
+  });
+  const fb = document.getElementById('quizFeedback');
+  fb.textContent = "⏱ Time's up! The correct answer was " + 'ABCD'[q.answer] + '.';
+  fb.className = 'quiz-feedback wrong';
+  document.getElementById('quizNextBtn').style.display = 'block';
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+
+  const subj = testSubjects[curSubjIdx];
+  const q = questionBank[subj][curQIdx];
+  const isCorrect = idx === q.answer;
+  answers[subj].push({ correct: isCorrect, skipped: false, chosen: idx, q });
+
+  // Highlight options
+  document.querySelectorAll('.quiz-option').forEach((btn, i) => {
+    btn.classList.add('locked');
+    if (i === idx && isCorrect) btn.classList.add('correct');
+    else if (i === idx && !isCorrect) btn.classList.add('wrong');
+    else if (i === q.answer && !isCorrect) btn.classList.add('reveal');
+  });
+
+  const fb = document.getElementById('quizFeedback');
+  if (isCorrect) {
+    fb.textContent = '✓ Correct!';
+    fb.className = 'quiz-feedback correct';
+  } else {
+    fb.textContent = '✗ Incorrect. The answer was ' + 'ABCD'[q.answer] + '.';
+    fb.className = 'quiz-feedback wrong';
+  }
+
+  document.getElementById('quizNextBtn').style.display = 'block';
+}
+
+function advanceQuestion() {
+  curQIdx++;
+  if (curQIdx >= questionBank[testSubjects[curSubjIdx]].length) {
+    endSubject();
+  } else {
+    showQuestion();
+  }
+}
+
+function endSubject() {
+  clearInterval(timerInterval);
+  const subj = testSubjects[curSubjIdx];
+  const subjAnswers = answers[subj];
+  const correct = subjAnswers.filter(a => a.correct).length;
+  const total   = subjAnswers.length;
+  const pct     = total > 0 ? Math.round(correct / total * 100) : 0;
+  const isLast  = curSubjIdx >= testSubjects.length - 1;
+
+  showScreen('subjectTransScreen');
+  document.getElementById('transTitle').textContent    = isLast ? 'Test Complete!' : 'Subject Complete!';
+  document.getElementById('transSubj').textContent     = subj;
+  document.getElementById('transScoreLabel').textContent = `${pct}%`;
+
+  setTimeout(() => {
+    document.getElementById('transScoreBar').style.width = pct + '%';
+    document.getElementById('transScoreBar').style.background = pct >= 70 ? '#27ae60' : pct >= 40 ? '#e67e22' : '#c0392b';
+  }, 100);
+
+  document.getElementById('transScoreSub').textContent = `${correct} correct out of ${total}`;
+
+  if (isLast) {
+    document.getElementById('transNext').innerHTML = '';
+    document.getElementById('transContinueBtn').textContent = 'See Full Results →';
+  } else {
+    const nextSubj = testSubjects[curSubjIdx + 1];
+    document.getElementById('transNext').innerHTML = `Next up: <strong>${SUBJECT_ICONS[nextSubj]} ${nextSubj}</strong>`;
+    document.getElementById('transContinueBtn').textContent = `Continue to ${nextSubj} →`;
+  }
+}
+
+function continueAfterTransition() {
+  const isLast = curSubjIdx >= testSubjects.length - 1;
+  if (isLast) {
+    showResults();
+  } else {
+    curSubjIdx++;
+    curQIdx = 0;
+    showScreen('quizScreen');
+    showQuestion();
+  }
+}
+
+// ── Results ──
+async function showResults() {
+  showScreen('resultsScreen');
+
+  // Compute per-subject scores
+  const subjectResults = {};
+  let totalCorrect = 0, totalQ = 0;
+  for (const subj of testSubjects) {
+    const subjA = answers[subj] || [];
+    const correct = subjA.filter(a => a.correct).length;
+    const total   = subjA.length;
+    const pct     = total > 0 ? Math.round(correct / total * 100) : 0;
+    totalCorrect += correct; totalQ += total;
+    subjectResults[subj] = { correct, total, pct, difficulty: getDifficultyLabel(pct) };
+  }
+
+  const overallPct = totalQ > 0 ? Math.round(totalCorrect / totalQ * 100) : 0;
+  const overallDiff = getDifficultyLabel(overallPct);
+
+  // Overall panel
+  document.getElementById('overallPct').textContent = overallPct + '%';
+  document.getElementById('overallTitle').textContent = `${totalCorrect} out of ${totalQ} correct`;
+  document.getElementById('overallStat1').textContent = `Across ${testSubjects.length} subject${testSubjects.length > 1 ? 's' : ''}`;
+  document.getElementById('overallStat2').textContent = `Practice set to: ${getDifficultyText(overallDiff)}`;
+
+  const diffBadge = document.getElementById('overallDiffBadge');
+  diffBadge.textContent = overallDiff.charAt(0).toUpperCase() + overallDiff.slice(1) + ' difficulty';
+  diffBadge.className = `results-diff-badge ${overallDiff}`;
+
+  // Overall donut
+  const overallCtx = document.getElementById('overallChart').getContext('2d');
+  if (overallChartInst) overallChartInst.destroy();
+  overallChartInst = new Chart(overallCtx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [totalCorrect, totalQ - totalCorrect],
+        backgroundColor: ['#2f3d20', '#e5e7eb'],
+        borderWidth: 0
+      }]
+    },
+    options: { cutout:'78%', plugins:{ legend:{display:false}, tooltip:{enabled:false} }, animation:{ duration:800 } }
+  });
+
+  // Subject breakdown
+  const grid = document.getElementById('resultsSubjectGrid');
+  grid.innerHTML = testSubjects.map(subj => {
+    const r = subjectResults[subj];
+    const barColor = r.pct >= 70 ? '#27ae60' : r.pct >= 40 ? '#e67e22' : '#c0392b';
+    return `
+      <div class="results-subj-card">
+        <div class="results-subj-top">
+          <span class="results-subj-icon">${SUBJECT_ICONS[subj]||'📚'}</span>
+          <span class="results-subj-name">${subj}</span>
+          <div class="results-subj-chart">
+            <canvas id="chart_${subj.replace(/ /g,'_')}"></canvas>
+            <div class="results-subj-chart-pct">${r.pct}%</div>
+          </div>
+        </div>
+        <div class="results-subj-bar-wrap">
+          <div class="results-subj-bar" id="bar_${subj.replace(/ /g,'_')}" style="width:0%;background:${barColor}"></div>
+        </div>
+        <div class="results-subj-stats">
+          <span class="results-subj-score">${r.correct}/${r.total} correct</span>
+          <span class="results-subj-diff diff-${r.difficulty}">${r.difficulty.charAt(0).toUpperCase()+r.difficulty.slice(1)}</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  // Animate bars + draw subject charts
+  setTimeout(() => {
+    testSubjects.forEach(subj => {
+      const r = subjectResults[subj];
+      const barEl = document.getElementById('bar_' + subj.replace(/ /g,'_'));
+      if (barEl) barEl.style.width = r.pct + '%';
+
+      const canvasEl = document.getElementById('chart_' + subj.replace(/ /g,'_'));
+      if (canvasEl) {
+        new Chart(canvasEl.getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            datasets: [{
+              data: [r.correct, r.total - r.correct],
+              backgroundColor: [r.pct>=70?'#27ae60':r.pct>=40?'#e67e22':'#c0392b', '#e5e7eb'],
+              borderWidth: 0
+            }]
+          },
+          options: { cutout:'70%', plugins:{ legend:{display:false}, tooltip:{enabled:false} }, animation:{duration:700} }
+        });
+      }
+    });
+  }, 150);
+
+  // Recommendations + question review
+  buildRecommendations(subjectResults);
+  buildReviewSection();
+
+  // Save results
+  await saveResults(subjectResults, overallPct, overallDiff);
+}
+
+function buildRecommendations(subjectResults) {
+  const wrap = document.getElementById('recommendSection');
+  const sorted = Object.entries(subjectResults).sort((a, b) => a[1].pct - b[1].pct);
+
+  const cards = sorted.map(([subj, r]) => {
+    const icon = SUBJECT_ICONS[subj] || '📚';
+    let cls, label, note;
+    if (r.pct < 40) {
+      cls = 'focus';
+      label = 'Needs work';
+      note = `You answered ${r.correct}/${r.total} correctly (${r.pct}%). Start here — SmartKart will begin with easier questions to build your confidence.`;
+    } else if (r.pct < 70) {
+      cls = 'mid';
+      label = 'Room to grow';
+      note = `You got ${r.correct}/${r.total} correct (${r.pct}%). Regular practice here will lift your score quickly.`;
+    } else {
+      cls = 'good';
+      label = 'Strong';
+      note = `${r.correct}/${r.total} correct (${r.pct}%). Great work! Keep practising to maintain your edge.`;
+    }
+
+    return `<div class="recommend-card ${cls}">
+      <div class="recommend-icon">${icon}</div>
+      <div class="recommend-info">
+        <div class="recommend-subj">${subj} <span style="font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:50px;margin-left:6px;background:${cls==='focus'?'rgba(192,57,43,.1)':cls==='mid'?'rgba(230,126,34,.1)':'rgba(39,174,96,.1)'};color:${cls==='focus'?'#c0392b':cls==='mid'?'#a04000':'#1a7940'}">${label}</span></div>
+        <div class="recommend-note">${note}</div>
+      </div>
+      <button class="recommend-btn" onclick="window.location.href='/pages/practice.html?subject=${encodeURIComponent(subj)}'">Practise →</button>
+    </div>`;
+  }).join('');
+
+  wrap.innerHTML = `<div class="recommend-heading" style="margin-top:28px;">Your recommended focus</div>
+    <div class="recommend-cards">${cards}</div>`;
+}
+
+function buildReviewSection() {
+  const wrap = document.getElementById('reviewSection');
+  const blocks = testSubjects.map(subj => {
+    const subjAnswers = answers[subj] || [];
+    const correct = subjAnswers.filter(a => a.correct).length;
+    const total   = subjAnswers.length;
+    const pct     = total > 0 ? Math.round(correct / total * 100) : 0;
+    const color   = pct >= 70 ? '#27ae60' : pct >= 40 ? '#e67e22' : '#c0392b';
+    const safeId  = subj.replace(/\s+/g, '_');
+
+    const rows = subjAnswers.map((a, i) => {
+      if (!a.q) return '';
+      const q = a.q;
+      const correctOptText = q.options[q.answer] || '';
+
+      let answerLine;
+      if (a.correct) {
+        answerLine = `<span class="correct-ans">✓ ${correctOptText}</span>`;
+      } else if (a.skipped) {
+        answerLine = `⏱ Timed out — correct answer: <span class="correct-ans">${correctOptText}</span>`;
+      } else {
+        const chosenText = (a.chosen >= 0 && q.options[a.chosen]) ? q.options[a.chosen] : '—';
+        answerLine = `You chose: <span class="chosen-wrong">${chosenText}</span> &nbsp;·&nbsp; Correct: <span class="correct-ans">${correctOptText}</span>`;
+      }
+
+      return `<div class="review-q-row">
+        <div class="review-q-icon">${a.correct ? '✅' : '❌'}</div>
+        <div class="review-q-body">
+          <div class="review-q-text">Q${i+1}. ${q.text}</div>
+          <div class="review-q-answer">${answerLine}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `<div class="review-subj-block">
+      <div class="review-subj-hdr" onclick="toggleReview('${safeId}')">
+        <span style="font-size:1.1rem">${SUBJECT_ICONS[subj]||'📚'}</span>
+        <span class="review-subj-title">${subj}</span>
+        <span class="review-subj-score" style="background:${pct>=70?'rgba(39,174,96,.1)':pct>=40?'rgba(230,126,34,.1)':'rgba(192,57,43,.1)'};color:${color}">${correct}/${total} correct</span>
+        <span class="review-subj-toggle" id="toggle_${safeId}">▾</span>
+      </div>
+      <div class="review-questions" id="review_${safeId}">${rows}</div>
+    </div>`;
+  }).join('');
+
+  wrap.innerHTML = `<div class="review-heading">Question-by-question review</div>${blocks}`;
+}
+
+function toggleReview(safeId) {
+  const panel  = document.getElementById('review_' + safeId);
+  const toggle = document.getElementById('toggle_' + safeId);
+  const open   = panel.classList.toggle('open');
+  toggle.classList.toggle('open', open);
+}
+
+async function saveResults(subjectResults, overallPct, overallDiff) {
+  if (!supabaseUser || !_sb) return;
+  document.getElementById('savingNote').style.display = 'block';
+  try {
+    // Build accuracy_by_subject object for user_stats
+    const accuracyBySub = {};
+    for (const [subj, r] of Object.entries(subjectResults)) {
+      accuracyBySub[subj] = { pct: r.pct, recommended_difficulty: r.difficulty, placement_correct: r.correct, placement_total: r.total };
+    }
+    await _sb.from('user_stats').upsert({
+      user_id: supabaseUser.id,
+      accuracy_by_subject: accuracyBySub
+    }, { onConflict: 'user_id' });
+  } catch(e) { console.warn('Could not save to user_stats:', e.message); }
+  document.getElementById('savingNote').style.display = 'none';
+}
+
+function retakePlacement() {
+  curSubjIdx = 0; curQIdx = 0;
+  testSubjects.forEach(s => { answers[s] = []; });
+  // Reshuffle questions
+  testSubjects.forEach(s => { questionBank[s] = shuffleArray(questionBank[s]); });
+  showScreen('quizScreen');
+  showQuestion();
+}
+</script>
+</body>
+</html>

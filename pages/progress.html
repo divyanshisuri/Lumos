@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SmartKart — My Garden 🌻</title>
 <link rel="stylesheet" href="../css/style.css"/>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../js/supabase.js"></script>
-<script src="../js/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script src="/js/supabase.js"></script>
 <link rel="stylesheet" href="../css/animations.css"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
@@ -85,6 +85,113 @@ body { background: var(--cream); }
 .tooltip-fact { background:var(--cream-dark); border-radius:12px; padding:14px; font-size:.88rem; line-height:1.65; color:var(--text-mid); margin-bottom:18px; border:1px solid var(--border); }
 @media(max-width:900px){ .garden-wrap{grid-template-columns:1fr;} .garden-grid{grid-template-columns:repeat(4,1fr);} .garden-header h1{font-size:2.1rem;} .garden-header{padding:40px 20px 52px;} }
 @media(max-width:520px){ .garden-grid{grid-template-columns:repeat(3,1fr);} .garden-wrap{padding:20px 14px 60px;} }
+
+/* ══ PARENT DASHBOARD ══ */
+@keyframes confettiBurst { 0%{transform:translate(0,0) rotate(0deg);opacity:1} 100%{transform:translate(var(--dx),var(--dy)) rotate(360deg);opacity:0} }
+@keyframes toastIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes toastOut { from{opacity:1} to{opacity:0;transform:translateY(10px)} }
+
+.pd-header { background:linear-gradient(150deg,var(--forest) 0%,var(--bistre) 100%); padding:52px 40px 60px; color:white; position:relative; overflow:hidden; }
+.pd-header::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 30%,rgba(201,168,76,0.15),transparent 60%); pointer-events:none; }
+.pd-header h1 { font-family:var(--font-serif); font-size:2.4rem; font-weight:400; margin-bottom:8px; position:relative; animation:fadeUp .5s ease; }
+.pd-header p { opacity:.7; font-size:.95rem; max-width:480px; margin:0 auto 26px 0; line-height:1.7; position:relative; animation:fadeUp .5s .1s ease both; }
+.pd-header-stats { display:flex; gap:14px; flex-wrap:wrap; position:relative; animation:fadeUp .5s .2s ease both; }
+.pd-hstat { background:rgba(255,255,255,.1); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.15); border-radius:14px; padding:14px 22px; min-width:100px; text-align:center; transition:transform .2s; }
+.pd-hstat:hover { transform:translateY(-2px); }
+.pd-hstat-val { font-family:var(--font-serif); font-size:1.9rem; }
+.pd-hstat-lbl { font-size:.65rem; opacity:.65; margin-top:1px; letter-spacing:.05em; text-transform:uppercase; font-weight:600; }
+.pd-wrap { max-width:1100px; margin:0 auto; padding:32px 24px 80px; display:grid; grid-template-columns:1fr 280px; gap:22px; }
+.pd-main { display:flex; flex-direction:column; gap:18px; }
+.pd-side { display:flex; flex-direction:column; gap:16px; }
+.pd-section-lbl { font-weight:700; font-size:.74rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-light); margin-bottom:10px; }
+
+/* Child cards */
+.pd-child-cards { display:flex; flex-direction:column; gap:14px; }
+.pd-child-card { background:var(--white); border:1.5px solid var(--border); border-radius:20px; padding:22px 24px; animation:fadeUp .35s ease both; }
+.pd-child-hdr { display:flex; align-items:flex-start; gap:14px; margin-bottom:18px; }
+.pd-child-avatar { width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-size:1.2rem; font-weight:400; color:white; flex-shrink:0; }
+.pd-child-info { flex:1; }
+.pd-child-name { font-family:var(--font-serif); font-size:1.1rem; color:var(--forest); margin-bottom:2px; }
+.pd-child-meta { font-size:.78rem; color:var(--text-light); }
+.pd-encourage-btn { background:transparent; border:1.5px solid var(--border); color:var(--text-mid); font-family:var(--font-sans); font-weight:600; font-size:.82rem; padding:9px 18px; border-radius:50px; cursor:pointer; transition:all .18s; white-space:nowrap; }
+.pd-encourage-btn:hover:not(:disabled) { border-color:var(--hunter); color:var(--forest); background:rgba(47,61,32,.04); }
+.pd-encourage-btn:disabled { opacity:.5; cursor:default; }
+.pd-child-subjects-label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text-light); margin-bottom:8px; }
+.pd-subject-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.pd-subj-pill { padding:5px 12px; border-radius:50px; border:1.5px solid var(--border); font-size:.78rem; font-weight:600; color:var(--text-mid); }
+.pd-child-progress { margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
+.pd-progress-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.pd-progress-icon { font-size:1rem; width:22px; text-align:center; flex-shrink:0; }
+.pd-progress-name { font-size:.8rem; font-weight:600; color:var(--text-mid); flex:1; }
+.pd-progress-bar-wrap { width:120px; height:6px; background:var(--border); border-radius:50px; overflow:hidden; }
+.pd-progress-bar-fill { height:6px; border-radius:50px; background:var(--forest); transition:width 1s ease; }
+.pd-progress-pct { font-size:.75rem; color:var(--text-light); width:32px; text-align:right; }
+
+/* Chart card */
+.pd-chart-card { background:var(--white); border:1.5px solid var(--border); border-radius:20px; padding:24px; }
+.pd-chart-card h2 { font-family:var(--font-serif); font-size:1.1rem; color:var(--forest); margin-bottom:18px; display:flex; align-items:center; gap:8px; }
+
+/* Add child button */
+.pd-add-btn { display:flex; align-items:center; justify-content:center; gap:8px; background:none; border:1.5px dashed var(--border); color:var(--text-light); font-family:var(--font-sans); font-weight:600; font-size:.85rem; cursor:pointer; padding:14px; border-radius:16px; width:100%; transition:all .18s; }
+.pd-add-btn:hover { border-color:var(--hunter); color:var(--forest); }
+
+/* Quick actions + tips */
+.pd-quick-links { display:flex; flex-direction:column; gap:8px; }
+.pd-quick-link { display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:12px; border:1.5px solid var(--border); text-decoration:none; font-size:.85rem; font-weight:600; color:var(--text-mid); transition:all .18s; }
+.pd-quick-link:hover { border-color:var(--hunter); color:var(--forest); background:rgba(47,61,32,.02); }
+.pd-quick-link span:first-child { font-size:1.1rem; }
+.pd-tip { background:var(--cream); border-radius:12px; padding:12px 14px; font-size:.82rem; color:var(--text-mid); line-height:1.6; margin-bottom:8px; border:1px solid var(--border); }
+.pd-tip:last-child { margin-bottom:0; }
+.pd-tip strong { color:var(--forest); }
+
+/* Toast */
+.pd-toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%); background:var(--forest); color:white; padding:13px 24px; border-radius:50px; font-size:.88rem; font-weight:600; z-index:9999; white-space:nowrap; box-shadow:0 8px 24px rgba(0,0,0,0.2); animation:toastIn .3s ease; }
+
+/* Avatar colours */
+.av-0{background:#2f3d20}.av-1{background:#6a5acd}.av-2{background:#e67e22}.av-3{background:#27ae60}.av-4{background:#c0392b}.av-5{background:#4a6741}
+
+@media(max-width:900px){ .pd-wrap{grid-template-columns:1fr;} .pd-header h1{font-size:1.9rem;} .pd-header{padding:38px 20px 48px;} }
+
+/* ══ STUDENT CLASS CARD ══ */
+.class-card-hdr { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+.class-name-row { display:flex; align-items:center; gap:10px; }
+.class-icon { font-size:1.6rem; }
+.class-name { font-family:var(--font-serif); font-size:1.1rem; color:var(--forest); }
+.class-teacher { font-size:.8rem; color:var(--text-light); margin-top:1px; }
+.status-pill { display:inline-block; padding:4px 12px; border-radius:50px; font-size:.72rem; font-weight:700; }
+.status-pill.approved { background:#e8f5e9; color:#2d6a4f; }
+.status-pill.pending  { background:#fff3e0; color:#e65100; }
+.status-pill.none     { background:#f5f5f5; color:#888; }
+
+.placement-status-row { display:flex; align-items:center; gap:12px; padding:14px 16px; background:var(--cream); border-radius:12px; border:1px solid var(--border); margin-bottom:16px; }
+.placement-status-icon { font-size:1.4rem; flex-shrink:0; }
+.placement-status-info { flex:1; }
+.placement-status-title { font-weight:700; font-size:.88rem; color:var(--forest); margin-bottom:2px; }
+.placement-status-sub { font-size:.78rem; color:var(--text-light); }
+.btn-placement-cta { background:var(--forest); color:white; padding:8px 18px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:.82rem; cursor:pointer; white-space:nowrap; transition:background .2s; flex-shrink:0; }
+.btn-placement-cta:hover { background:var(--hunter); }
+
+.ann-feed { display:flex; flex-direction:column; gap:10px; }
+.ann-feed-item { border-left:3px solid var(--hunter); padding:10px 14px; background:var(--cream); border-radius:0 10px 10px 0; }
+.ann-feed-date { font-size:.72rem; color:var(--text-light); margin-bottom:3px; }
+.ann-feed-body { font-size:.88rem; color:var(--text-mid); line-height:1.55; }
+.ann-feed-empty { text-align:center; font-size:.85rem; color:var(--text-light); padding:20px; }
+.class-join-cta { text-align:center; padding:20px; }
+.class-join-cta-text { font-size:.88rem; color:var(--text-light); margin-bottom:10px; line-height:1.5; }
+.btn-join { background:var(--forest); color:white; padding:10px 22px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:.88rem; cursor:pointer; transition:background .2s; }
+.btn-join:hover { background:var(--hunter); }
+/* Parent-link invitation cards */
+.pd-invite-card { background:#fff8e1; border:1.5px solid #ffe082; border-radius:16px; padding:18px 20px; display:flex; align-items:center; gap:16px; margin-bottom:10px; animation:fadeUp .35s ease both; }
+.pd-invite-icon { font-size:1.8rem; flex-shrink:0; }
+.pd-invite-body { flex:1; }
+.pd-invite-title { font-weight:700; font-size:.92rem; color:#4a3800; margin-bottom:3px; }
+.pd-invite-sub { font-size:.82rem; color:#7a5c00; line-height:1.5; }
+.pd-invite-actions { display:flex; gap:8px; flex-shrink:0; }
+.pd-invite-accept { background:var(--forest); color:#fff; border:none; border-radius:50px; padding:9px 18px; font-weight:700; font-size:.82rem; cursor:pointer; transition:background .2s; }
+.pd-invite-accept:hover { background:var(--hunter); }
+.pd-invite-decline { background:transparent; border:1.5px solid #ccc; color:#666; border-radius:50px; padding:9px 18px; font-weight:600; font-size:.82rem; cursor:pointer; transition:all .18s; }
+.pd-invite-decline:hover { border-color:#e53935; color:#e53935; }
+.pd-invites-heading { font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.06em; color:var(--text-light); margin-bottom:10px; }
 </style>
 </head>
 <body>
@@ -126,6 +233,37 @@ body { background: var(--cream); }
 
 <div class="garden-wrap">
   <div class="garden-main">
+
+    <!-- My Class card (hidden until loaded) -->
+    <div class="section-card" id="classCard" style="display:none">
+      <div class="class-card-hdr">
+        <div class="class-name-row">
+          <div class="class-icon">🏫</div>
+          <div>
+            <div class="class-name" id="classCardName">Loading...</div>
+            <div class="class-teacher" id="classCardTeacher"></div>
+          </div>
+        </div>
+        <span class="status-pill" id="classStatusPill"></span>
+      </div>
+
+      <!-- Placement status row -->
+      <div class="placement-status-row" id="placementStatusRow">
+        <div class="placement-status-icon" id="placementStatusIcon">⏳</div>
+        <div class="placement-status-info">
+          <div class="placement-status-title" id="placementStatusTitle">Placement test not done</div>
+          <div class="placement-status-sub" id="placementStatusSub">Complete it so your teacher can see your starting level.</div>
+        </div>
+        <button class="btn-placement-cta" id="placementCTA" onclick="window.location.href='/pages/placement.html'">Take Test →</button>
+      </div>
+
+      <!-- Announcements feed -->
+      <div style="font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);margin-bottom:10px">Class Announcements</div>
+      <div class="ann-feed" id="classAnnFeed">
+        <div class="ann-feed-empty">No announcements yet.</div>
+      </div>
+    </div>
+
     <div class="section-card">
       <h2>🏡 My Garden Plots</h2>
       <div class="garden-grid" id="gardenGrid"></div>
@@ -156,6 +294,61 @@ body { background: var(--cream); }
   </div>
 </div>
 
+<!-- ══ PARENT DASHBOARD ══ -->
+<div id="parentDashboard" style="display:none">
+  <div class="pd-header">
+    <h1 id="pdParentHeading">👨‍👩‍👧 Your Dashboard</h1>
+    <p>Track your children's enrolled subjects and keep them motivated.</p>
+    <div class="pd-header-stats">
+      <div class="pd-hstat"><div class="pd-hstat-val" id="pdChildCount">—</div><div class="pd-hstat-lbl">Children</div></div>
+      <div class="pd-hstat"><div class="pd-hstat-val" id="pdTotalSubjects">—</div><div class="pd-hstat-lbl">Subjects enrolled</div></div>
+      <div class="pd-hstat"><div class="pd-hstat-val" id="pdEncouragedCount">0</div><div class="pd-hstat-lbl">Encouragements</div></div>
+    </div>
+  </div>
+
+  <!-- Teacher-sent parent invitations -->
+  <div id="pdInvites" style="display:none;max-width:900px;margin:0 auto 0;padding:0 20px 8px"></div>
+
+  <div class="pd-wrap">
+    <div class="pd-main">
+      <div>
+        <div class="pd-section-lbl">Your Children</div>
+        <div class="pd-child-cards" id="pdChildCards">
+          <div style="color:var(--text-light);font-size:.9rem;padding:20px 0">Loading children…</div>
+        </div>
+        <button class="pd-add-btn" style="margin-top:12px" onclick="window.location.href='/pages/onboarding.html'">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add another child
+        </button>
+      </div>
+
+      <div class="pd-chart-card">
+        <h2>📊 Subjects Per Child</h2>
+        <canvas id="pdSubjectChart" height="100"></canvas>
+      </div>
+    </div>
+
+    <div class="pd-side">
+      <div class="section-card">
+        <h2>⚡ Quick Links</h2>
+        <div class="pd-quick-links">
+          <a href="/pages/practice.html" class="pd-quick-link"><span>🎯</span><span>Go to Practice</span></a>
+          <a href="/pages/placement.html" class="pd-quick-link"><span>📝</span><span>Placement Test</span></a>
+          <a href="/pages/books.html" class="pd-quick-link"><span>📚</span><span>Recommended Books</span></a>
+          <a href="/pages/plans.html" class="pd-quick-link"><span>💳</span><span>Manage Plan</span></a>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>💡 Parent Tips</h2>
+        <div class="pd-tip"><strong>Short sessions work best.</strong> 15–20 minutes of focused practice beats an hour of distracted study.</div>
+        <div class="pd-tip"><strong>Celebrate effort, not just results.</strong> Praising process builds resilience and a growth mindset.</div>
+        <div class="pd-tip"><strong>Mix it up.</strong> Switching between subjects prevents fatigue and strengthens memory consolidation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="tooltip-overlay" id="tooltipOverlay">
   <div class="tooltip-box">
     <button class="tooltip-close" onclick="closeTooltip()">✕</button>
@@ -167,75 +360,509 @@ body { background: var(--cream); }
   </div>
 </div>
 
-<script src="../js/main.js"></script>
+<script src="/js/main.js"></script>
 <script>
-const saved=window.SK.get();
-const totalXP=saved.correct*12+saved.plantsGrown*50;
-document.getElementById('hPlants').textContent=saved.plantsGrown||0;
-document.getElementById('hStreak').textContent=saved.streak||0;
-document.getElementById('hXP').textContent=totalXP||0;
-const total=(saved.correct||0)+(saved.wrong||0);
-document.getElementById('hAccuracy').textContent=total?Math.round((saved.correct/total)*100)+'%':'—';
-const levelThresholds=[{name:'Seedling Explorer',emoji:'🌱',min:0},{name:'Sprouting Learner',emoji:'🌿',min:100},{name:'Growing Scholar',emoji:'🪴',min:300},{name:'Blooming Scholar',emoji:'🌸',min:600},{name:'Knowledge Champion',emoji:'🌻',min:1000}];
-const level=([...levelThresholds].reverse().find(l=>totalXP>=l.min))||levelThresholds[0];
-const nextLevel=levelThresholds[levelThresholds.indexOf(level)+1];
-document.getElementById('levelPlant').textContent=level.emoji;
-document.getElementById('levelName').textContent=level.name;
-document.getElementById('levelSub').textContent=`${totalXP} XP`;
-if(nextLevel){const pct=Math.min(((totalXP-level.min)/(nextLevel.min-level.min))*100,100);setTimeout(()=>document.getElementById('levelFill').style.width=pct+'%',300);document.getElementById('levelPct').textContent=`${nextLevel.min-totalXP} XP to next level`;}
-const unlockPct=Math.min((totalXP/1000)*100,100);
-setTimeout(()=>document.getElementById('unlockBar').style.width=unlockPct+'%',400);
-document.getElementById('unlockPct').textContent=`${Math.min(totalXP,1000)} / 1000 XP`;
-const gardenPlants=[
-  {emoji:'🌻',name:'Sunflower',subject:'Maths',fact:'Sunflower seeds follow the Fibonacci sequence — a famous maths pattern found in nature!'},
-  {emoji:'🌿',name:'Fern',subject:'Reading',fact:'Ferns have been on Earth for over 360 million years — older than the dinosaurs!'},
-  {emoji:'🌸',name:'Cherry Blossom',subject:'Writing',fact:'In Japan, cherry blossoms symbolise new beginnings — perfect for a writer!'},
-  {emoji:'🍀',name:'Clover',subject:'Reasoning',fact:'The chance of finding a four-leaf clover is 1 in 10,000 — can you work out the probability?'},
-  {emoji:'🌺',name:'Hibiscus',subject:'Science',fact:'Hibiscus flowers can be used as a natural pH indicator!'},
-  {emoji:'🌱',name:'Seedling',subject:'Vocabulary',fact:'"Vocabulary" comes from the Latin "vocabulum" meaning a word or name.'},
-  {emoji:'🪴',name:'Potted Plant',subject:'Maths',fact:'The spiral pattern of leaves follows a mathematical ratio called phyllotaxis!'},
-  {emoji:'🌵',name:'Cactus',subject:'Science',fact:'A cactus can survive for 2 years without rain by storing water in its stem.'},
-  {emoji:'🌾',name:'Wheat',subject:'Reading',fact:"The world's oldest story was written where wheat was first farmed — Mesopotamia."},
-  {emoji:'🍃',name:'Leaf',subject:'Reasoning',fact:'Leaves look green because chlorophyll reflects green light back to your eyes.'},
-  {emoji:'🌼',name:'Daisy',subject:'Writing',fact:'"Daisy" means "day\'s eye" in Old English — it opens at dawn, closes at dusk.'},
-  {emoji:'🎋',name:'Bamboo',subject:'Vocabulary',fact:'Bamboo is the fastest-growing plant on Earth — up to 91 cm in one day!'},
-];
-function var_(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
-const subjects=[
-  {icon:'🔢',name:'Maths',pct:Math.min((saved.subjects?.maths||0)*5,100),color:var_('--forest')},
-  {icon:'📖',name:'Reading',pct:Math.min((saved.subjects?.reading||0)*5,100),color:var_('--hunter')},
-  {icon:'🧠',name:'Reasoning',pct:Math.min((saved.subjects?.reasoning||0)*5,100),color:var_('--bistre')},
-  {icon:'✍️',name:'Writing',pct:Math.min((saved.subjects?.writing||0)*5,100),color:var_('--raw-umber')},
-  {icon:'🔤',name:'Vocabulary',pct:Math.min((saved.subjects?.vocabulary||0)*5,100),color:var_('--sage')},
-  {icon:'🔬',name:'Science',pct:Math.min((saved.subjects?.science||0)*5,100),color:var_('--moss')},
-];
-const badges=[
-  {emoji:'🌱',name:'First Sprout',desc:'Answer your first question',earned:saved.correct>=1},
-  {emoji:'🔥',name:'On Fire',desc:'5 correct in a row',earned:saved.streak>=5},
-  {emoji:'📚',name:'Bookworm',desc:'Answer 10 questions',earned:saved.correct>=10},
-  {emoji:'🌻',name:'Full Bloom',desc:'Grow 3 plants',earned:saved.plantsGrown>=3},
-  {emoji:'⭐',name:'Star Student',desc:'Reach 200 XP',earned:totalXP>=200},
-  {emoji:'🏆',name:'Champion',desc:'Reach 1000 XP',earned:totalXP>=1000},
-  {emoji:'🌴',name:'Tropical',desc:'Grow 10 plants',earned:saved.plantsGrown>=10},
-  {emoji:'🎯',name:'Sharpshooter',desc:'90%+ accuracy (20+ Qs)',earned:total>=20&&saved.correct/total>=0.9},
-  {emoji:'🚀',name:'Rocket Start',desc:'7-day streak',earned:saved.streak>=7},
-];
-const leaderboard=[
-  {rank:1,avatar:'🧑‍🌾',name:'Alex T.',score:'1,240 XP',you:false},
-  {rank:2,avatar:'👩‍🎓',name:'Sarah M.',score:'1,100 XP',you:false},
-  {rank:3,avatar:'🧒',name:'Jordan K.',score:'980 XP',you:false},
-  {rank:4,avatar:'🌱',name:'You',score:totalXP+' XP',you:true},
-  {rank:5,avatar:'👦',name:'Priya S.',score:'720 XP',you:false},
-];
-function renderGarden(){const grid=document.getElementById('gardenGrid');grid.innerHTML='';const grown=Math.max(saved.plantsGrown||0,1);const show=Math.min(grown,gardenPlants.length);gardenPlants.slice(0,show).forEach((p,i)=>{const div=document.createElement('div');div.className='plot grown';div.style.animationDelay=(i*.04)+'s';div.style.animation='popIn .4s ease both';div.innerHTML=`<span>${p.emoji}</span><span class="plot-label">${p.name}</span>${i===show-1?'<span class="plot-new">NEW</span>':''}`;div.onclick=()=>openTooltip(p);grid.appendChild(div);});for(let i=0;i<Math.max(24-show,4);i++){const div=document.createElement('div');div.className='plot locked';div.innerHTML='<span style="font-size:1rem">🔒</span>';grid.appendChild(div);}}
-function renderSubjects(){const wrap=document.getElementById('subjectProgress');wrap.innerHTML='';subjects.forEach((s,i)=>{const row=document.createElement('div');row.className='subj-row';row.style.animationDelay=(i*.06)+'s';row.style.animation='fadeUp .4s ease both';row.innerHTML=`<div class="subj-icon">${s.icon}</div><div class="subj-info"><div class="subj-name"><span>${s.name}</span><span style="color:var(--forest)">${s.pct}%</span></div><div class="subj-bar"><div class="subj-fill" style="width:0%;background:${s.color}" data-target="${s.pct}"></div></div></div>`;wrap.appendChild(row);});setTimeout(()=>{document.querySelectorAll('.subj-fill').forEach(el=>{el.style.width=el.dataset.target+'%';});},300);}
-function renderBadges(){const grid=document.getElementById('badgesGrid');grid.innerHTML='';badges.forEach((b,i)=>{const div=document.createElement('div');div.className=`badge-item ${b.earned?'earned':'locked-badge'}`;div.style.animationDelay=(i*.05)+'s';div.innerHTML=`<div class="badge-emoji">${b.earned?b.emoji:'🔒'}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;grid.appendChild(div);});}
-function renderCalendar(){const grid=document.getElementById('calGrid');grid.innerHTML='';['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>{const el=document.createElement('div');el.className='cal-day-label';el.textContent=d;grid.appendChild(el);});const today=new Date().getDate();const streakLen=saved.streak||0;for(let d=1;d<=31;d++){const el=document.createElement('div');el.className='cal-day';el.textContent=d;if(d===today)el.classList.add('today');else if(d>today-streakLen&&d<today)el.classList.add('done');else if(d<today)el.classList.add('missed');else el.classList.add('future');grid.appendChild(el);}}
-function renderLeaderboard(){const wrap=document.getElementById('leaderboard');wrap.innerHTML='';leaderboard.forEach(p=>{const row=document.createElement('div');row.className=`lb-row${p.you?' lb-you':''}`;const medal=p.rank===1?'🥇':p.rank===2?'🥈':p.rank===3?'🥉':p.rank;row.innerHTML=`<div class="lb-rank">${medal}</div><div class="lb-avatar">${p.avatar}</div><div class="lb-info"><div class="lb-name">${p.name}${p.you?' (You)':''}</div><div class="lb-score">${p.score}</div></div>`;wrap.appendChild(row);});}
-function openTooltip(plant){document.getElementById('ttPlant').textContent=plant.emoji;document.getElementById('ttName').textContent=plant.name;document.getElementById('ttMeta').textContent='Grown through: '+plant.subject;document.getElementById('ttFact').textContent='🌿 Fun Fact: '+plant.fact;document.getElementById('tooltipOverlay').style.display='flex';}
-function closeTooltip(){document.getElementById('tooltipOverlay').style.display='none';}
-document.getElementById('tooltipOverlay').addEventListener('click',function(e){if(e.target===this)closeTooltip();});
-renderGarden();renderSubjects();renderBadges();renderCalendar();renderLeaderboard();
+// ── Parent dashboard logic ──
+const SUBJ_ICONS = { Reading:'📖', Writing:'✍️', Numeracy:'🔢', 'Language Conventions':'🔤', Science:'🔬', Reasoning:'🧠', Vocabulary:'📝' };
+const AV_COLORS = ['av-0','av-1','av-2','av-3','av-4','av-5'];
+let _pdChartInst = null;
+
+function calcAge(dob) {
+  if (!dob) return null;
+  const diff = Date.now() - new Date(dob).getTime();
+  return Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'pd-toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.animation = 'toastOut .3s ease forwards'; setTimeout(() => t.remove(), 350); }, 2500);
+}
+
+function burstConfetti(btn) {
+  const colors = ['#2f3d20','#c9a84c','#27ae60','#e67e22','#6a5acd'];
+  const rect = btn.getBoundingClientRect();
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    const dx = (Math.random() - 0.5) * 220, dy = -(Math.random() * 160 + 40);
+    p.style.cssText = `position:fixed;width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;border-radius:${Math.random()>.5?'50%':'3px'};background:${colors[Math.floor(Math.random()*colors.length)]};left:${rect.left+rect.width/2}px;top:${rect.top+rect.height/2}px;pointer-events:none;z-index:9999;--dx:${dx}px;--dy:${dy}px;animation:confettiBurst .8s ease-out forwards`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
+window.encourage = function(childName, btn) {
+  burstConfetti(btn);
+  showToast(`You encouraged ${childName}! 🎉`);
+  btn.disabled = true; btn.textContent = '✓ Sent!';
+  const n = (parseInt(localStorage.getItem('sk_enc_count') || '0')) + 1;
+  localStorage.setItem('sk_enc_count', n);
+  document.getElementById('pdEncouragedCount').textContent = n;
+  setTimeout(() => { btn.disabled = false; btn.textContent = '🎉 Encourage'; }, 3500);
+};
+
+async function loadStudentClassCard(userId, userStats) {
+  const _sb = window._supabase;
+
+  // Find first approved or pending membership
+  const { data: memberships } = await _sb
+    .from('class_memberships')
+    .select('*, classes(name, teacher_id, access_code)')
+    .eq('student_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(1);
+
+  const membership = memberships?.[0];
+  if (!membership) return; // no class — hide card
+
+  const card = document.getElementById('classCard');
+  card.style.display = 'block';
+
+  const cls = membership.classes;
+  document.getElementById('classCardName').textContent = cls?.name || 'My Class';
+
+  // Load teacher name
+  if (cls?.teacher_id) {
+    const { data: tProf } = await _sb.from('profiles').select('display_name,first_name,last_name').eq('user_id', cls.teacher_id).maybeSingle();
+    if (tProf) {
+      const tName = tProf.display_name || `${tProf.first_name || ''} ${tProf.last_name || ''}`.trim() || 'Your Teacher';
+      document.getElementById('classCardTeacher').textContent = 'Teacher: ' + tName;
+    }
+  }
+
+  // Status pill
+  const pill = document.getElementById('classStatusPill');
+  if (membership.status === 'approved') {
+    pill.textContent = 'Enrolled ✓'; pill.className = 'status-pill approved';
+  } else if (membership.status === 'pending') {
+    pill.textContent = 'Pending approval'; pill.className = 'status-pill pending';
+  } else {
+    pill.textContent = membership.status; pill.className = 'status-pill none';
+  }
+
+  // Placement status
+  const hasPlacement = userStats && (
+    (userStats.placement_total > 0) ||
+    Object.values(userStats.accuracy_by_subject || {}).some(s => s?.placement_correct != null)
+  );
+  const pRow = document.getElementById('placementStatusRow');
+  if (hasPlacement) {
+    document.getElementById('placementStatusIcon').textContent = '✅';
+    document.getElementById('placementStatusTitle').textContent = 'Placement test complete';
+    const subjects = Object.keys(userStats?.accuracy_by_subject || {});
+    const avgs = subjects.map(k => userStats.accuracy_by_subject[k]?.pct || 0);
+    const avg = avgs.length ? Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length) : null;
+    document.getElementById('placementStatusSub').textContent = avg != null
+      ? `Overall average: ${avg}% across ${subjects.length} subject${subjects.length!==1?'s':''}`
+      : 'Results saved.';
+    document.getElementById('placementCTA').style.display = 'none';
+  }
+
+  // Load announcements (only if approved)
+  if (membership.status === 'approved' && cls) {
+    const { data: anns } = await _sb
+      .from('teacher_announcements')
+      .select('message, created_at')
+      .eq('class_id', membership.class_id)
+      .order('created_at', { ascending: false })
+      .limit(5);
+
+    const feed = document.getElementById('classAnnFeed');
+    if (anns && anns.length) {
+      feed.innerHTML = anns.map(a => {
+        const d = new Date(a.created_at);
+        const ds = d.toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' });
+        return `<div class="ann-feed-item">
+          <div class="ann-feed-date">${ds}</div>
+          <div class="ann-feed-body">${a.message.replace(/\n/g,'<br/>')}</div>
+        </div>`;
+      }).join('');
+    }
+  } else if (membership.status === 'pending') {
+    document.getElementById('classAnnFeed').innerHTML =
+      `<div class="ann-feed-empty">You'll see class announcements once your teacher approves your request.</div>`;
+  }
+}
+
+async function acceptParentLink(linkId, studentId, btn) {
+  btn.disabled = true;
+  btn.textContent = 'Linking…';
+  const { error } = await window._supabase
+    .from('parent_student_links')
+    .update({ status: 'approved', parent_id: (await window._supabase.auth.getSession()).data?.session?.user?.id })
+    .eq('id', linkId);
+  if (error) { btn.disabled = false; btn.textContent = 'Accept ✓'; alert('Error: ' + error.message); return; }
+  btn.closest('.pd-invite-card').innerHTML = `<div class="pd-invite-icon">✅</div><div class="pd-invite-body"><div class="pd-invite-title">Linked successfully!</div><div class="pd-invite-sub">You can now see this child's progress.</div></div>`;
+}
+
+async function declineParentLink(linkId, btn) {
+  btn.disabled = true;
+  const { error } = await window._supabase
+    .from('parent_student_links')
+    .update({ status: 'declined' })
+    .eq('id', linkId);
+  if (error) { btn.disabled = false; return; }
+  btn.closest('.pd-invite-card').style.opacity = '0.4';
+  btn.closest('.pd-invite-card').style.pointerEvents = 'none';
+  const titleEl = btn.closest('.pd-invite-card').querySelector('.pd-invite-title');
+  if (titleEl) titleEl.textContent = 'Invitation declined.';
+  btn.closest('.pd-invite-actions').style.display = 'none';
+}
+
+async function renderParentDashboard(session) {
+  document.getElementById('parentDashboard').style.display = 'block';
+  // Hide student view elements
+  document.querySelector('.garden-header').style.display = 'none';
+  document.querySelector('.garden-wrap').style.display = 'none';
+
+  // Load profile
+  let parentName = '';
+  try {
+    const { data: prof } = await window._supabase.from('profiles').select('display_name').eq('user_id', session.user.id).maybeSingle();
+    if (prof?.display_name) parentName = prof.display_name;
+  } catch(e) {}
+  document.getElementById('pdParentHeading').textContent = parentName
+    ? `👨‍👩‍👧 ${parentName}'s Dashboard`
+    : '👨‍👩‍👧 Your Dashboard';
+  document.getElementById('pdEncouragedCount').textContent = localStorage.getItem('sk_enc_count') || '0';
+
+  // Load children
+  let children = [];
+  try {
+    const { data } = await window._supabase.from('parent_child').select('*').eq('parent_id', session.user.id).order('created_at', { ascending:true });
+    children = data || [];
+  } catch(e) {}
+
+  document.getElementById('pdChildCount').textContent = children.length;
+  const totalSubjs = children.reduce((n, c) => n + (c.child_subjects?.length || 0), 0);
+  document.getElementById('pdTotalSubjects').textContent = totalSubjs;
+
+  // Teacher-sent parent invitations
+  try {
+    const { data: invites } = await window._supabase
+      .from('parent_student_links')
+      .select('id, student_id, note, created_at')
+      .eq('parent_email', session.user.email)
+      .eq('status', 'teacher_invited')
+      .order('created_at', { ascending: false });
+    if (invites && invites.length) {
+      // Resolve student names separately
+      const studentIds = [...new Set(invites.map(i => i.student_id).filter(Boolean))];
+      const studentMap = {};
+      if (studentIds.length) {
+        const { data: profs } = await window._supabase
+          .from('profiles')
+          .select('user_id, display_name, first_name, last_name, year_level')
+          .in('user_id', studentIds);
+        (profs || []).forEach(p => { studentMap[p.user_id] = p; });
+      }
+
+      const invWrap = document.getElementById('pdInvites');
+      invWrap.style.display = 'block';
+      invWrap.innerHTML = `<div class="pd-invites-heading">📩 Pending Invitations from Teachers</div>` +
+        invites.map(inv => {
+          const p = studentMap[inv.student_id];
+          const studentName = p?.display_name || (p?.first_name ? `${p.first_name} ${p.last_name || ''}`.trim() : 'a student');
+          const yearTxt = p?.year_level ? ` · ${p.year_level}` : '';
+          const noteHtml = inv.note ? `<br/><em style="opacity:.75">"${inv.note}"</em>` : '';
+          return `<div class="pd-invite-card">
+            <div class="pd-invite-icon">🔗</div>
+            <div class="pd-invite-body">
+              <div class="pd-invite-title">A teacher has linked you to ${studentName}${yearTxt}</div>
+              <div class="pd-invite-sub">Accept to track ${studentName}'s progress and receive class updates.${noteHtml}</div>
+            </div>
+            <div class="pd-invite-actions">
+              <button class="pd-invite-decline" onclick="declineParentLink('${inv.id}', this)">Decline</button>
+              <button class="pd-invite-accept" onclick="acceptParentLink('${inv.id}', '${inv.student_id}', this)">Accept ✓</button>
+            </div>
+          </div>`;
+        }).join('');
+    }
+  } catch(e) { console.warn('Invite load error:', e); }
+
+  // Child cards
+  const wrap = document.getElementById('pdChildCards');
+  if (!children.length) {
+    wrap.innerHTML = `<div style="color:var(--text-light);font-size:.88rem;padding:16px 0">No children added yet. <a href="/pages/onboarding.html" style="color:var(--forest);font-weight:700">Add a child →</a></div>`;
+  } else {
+    wrap.innerHTML = children.map((ch, i) => {
+      const age = calcAge(ch.child_dob);
+      const ageTxt = age ? ` · Age ${age}` : '';
+      const initial = (ch.child_name || '?')[0].toUpperCase();
+      const subjs = ch.child_subjects || [];
+      const pillsHtml = subjs.length
+        ? subjs.map(s => `<span class="pd-subj-pill">${SUBJ_ICONS[s]||'📚'} ${s}</span>`).join('')
+        : `<span class="pd-subj-pill" style="opacity:.5">No subjects yet</span>`;
+      return `
+        <div class="pd-child-card" style="animation-delay:${i*.07}s">
+          <div class="pd-child-hdr">
+            <div class="pd-child-avatar ${AV_COLORS[i % AV_COLORS.length]}">${initial}</div>
+            <div class="pd-child-info">
+              <div class="pd-child-name">${ch.child_name}</div>
+              <div class="pd-child-meta">${ch.child_year_level || 'Year level not set'}${ageTxt}</div>
+            </div>
+            <button class="pd-encourage-btn" onclick="encourage('${ch.child_name}', this)">🎉 Encourage</button>
+          </div>
+          <div>
+            <div class="pd-child-subjects-label">Enrolled Subjects</div>
+            <div class="pd-subject-pills">${pillsHtml}</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Chart
+  if (children.length) {
+    const ctx = document.getElementById('pdSubjectChart').getContext('2d');
+    if (_pdChartInst) _pdChartInst.destroy();
+    _pdChartInst = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: children.map(c => c.child_name),
+        datasets: [{
+          label: 'Subjects enrolled',
+          data: children.map(c => c.child_subjects?.length || 0),
+          backgroundColor: children.map((_, i) => ['#2f3d20','#6a5acd','#e67e22','#27ae60','#c0392b','#4a6741'][i % 6]),
+          borderRadius: 8,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive:true,
+        plugins: { legend:{ display:false } },
+        scales: {
+          y: { beginAtZero:true, max: 7, ticks:{ stepSize:1, color:'#999' }, grid:{ color:'#f0ede6' } },
+          x: { ticks:{ color:'#555', font:{ weight:'600', size:13 } }, grid:{ display:false } }
+        }
+      }
+    });
+  } else {
+    document.getElementById('pdSubjectChart').parentElement.style.display = 'none';
+  }
+}
+
+(async function() {
+  // ── Auth gate ──
+  let session = null;
+  if (window._supabase) {
+    const res = await window._supabase.auth.getSession();
+    session = res.data?.session;
+    if (!session) {
+      sessionStorage.setItem('sk_redirect', window.location.href);
+      window.location.replace('/pages/login.html');
+      return;
+    }
+  }
+
+  // ── Check role — parents get their own dashboard ──
+  if (session && window._supabase) {
+    try {
+      const { data: prof } = await window._supabase.from('profiles').select('role').eq('user_id', session.user.id).maybeSingle();
+      if (prof?.role === 'parent') {
+        await renderParentDashboard(session);
+        return;
+      }
+    } catch(e) {}
+  }
+
+  // ── Load user_stats from Supabase ──
+  let userStats = null;
+  if (session && window._supabase) {
+    const { data } = await window._supabase
+      .from('user_stats').select('*')
+      .eq('user_id', session.user.id).maybeSingle();
+    userStats = data;
+  }
+
+  // ── Load class membership and teacher announcements ──
+  if (session && window._supabase) {
+    try {
+      await loadStudentClassCard(session.user.id, userStats);
+    } catch(e) { console.warn('Class card error:', e); }
+  }
+
+  // Merge Supabase data with localStorage fallback
+  const saved        = window.SK.get();
+  const totalXP      = userStats?.total_xp       ?? ((saved.correct || 0) * 12 + (saved.plantsGrown || 0) * 50);
+  const plantsGrown  = userStats?.plants_unlocked ?? saved.plantsGrown ?? 0;
+  const streak       = userStats?.day_streak      ?? saved.streak ?? 0;
+  const correctAns   = userStats?.correct_answers ?? saved.correct ?? 0;
+  const totalAns     = userStats?.total_answers   ?? correctAns + (saved.wrong ?? 0);
+
+  // ── Header stats ──
+  document.getElementById('hPlants').textContent   = plantsGrown;
+  document.getElementById('hStreak').textContent   = streak;
+  document.getElementById('hXP').textContent       = totalXP;
+  document.getElementById('hAccuracy').textContent = totalAns ? Math.round(correctAns / totalAns * 100) + '%' : '—';
+
+  // ── Level card ──
+  const levelThresholds = [
+    {name:'Seedling Explorer',  emoji:'🌱', min:0},
+    {name:'Sprouting Learner',  emoji:'🌿', min:100},
+    {name:'Growing Scholar',    emoji:'🪴', min:300},
+    {name:'Blooming Scholar',   emoji:'🌸', min:600},
+    {name:'Knowledge Champion', emoji:'🌻', min:1000},
+  ];
+  const level     = [...levelThresholds].reverse().find(l => totalXP >= l.min) || levelThresholds[0];
+  const nextLevel = levelThresholds[levelThresholds.indexOf(level) + 1];
+  document.getElementById('levelPlant').textContent = level.emoji;
+  document.getElementById('levelName').textContent  = level.name;
+  document.getElementById('levelSub').textContent   = `${totalXP} XP`;
+  if (nextLevel) {
+    const pct = Math.min(((totalXP - level.min) / (nextLevel.min - level.min)) * 100, 100);
+    setTimeout(() => document.getElementById('levelFill').style.width = pct + '%', 300);
+    document.getElementById('levelPct').textContent = `${nextLevel.min - totalXP} XP to next level`;
+  }
+
+  // ── Next plant unlock bar (every 100 XP) ──
+  const xpInLevel = totalXP % 100;
+  setTimeout(() => document.getElementById('unlockBar').style.width = xpInLevel + '%', 400);
+  document.getElementById('unlockPct').textContent = `${xpInLevel} / 100 XP`;
+
+  // ── Subject accuracy from JSONB ──
+  const acc = userStats?.accuracy_by_subject || {};
+  function accPct(key) {
+    const d = acc[key];
+    return (d && d.total) ? Math.min(Math.round(d.correct / d.total * 100), 100) : 0;
+  }
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  const subjects = [
+    {icon:'🔢', label:'Maths',          key:'Numeracy',            pct: accPct('Numeracy')            || Math.min((saved.subjects?.maths     ||0)*5,100), color:cssVar('--forest')},
+    {icon:'📖', label:'Reading',        key:'Reading',             pct: accPct('Reading')             || Math.min((saved.subjects?.reading   ||0)*5,100), color:cssVar('--hunter')},
+    {icon:'🧠', label:'Reasoning',      key:'Reasoning',           pct: accPct('Reasoning')           || Math.min((saved.subjects?.reasoning ||0)*5,100), color:cssVar('--bistre')},
+    {icon:'✍️', label:'Writing',        key:'Writing',             pct: accPct('Writing')             || Math.min((saved.subjects?.writing   ||0)*5,100), color:cssVar('--raw-umber')},
+    {icon:'🔤', label:'Lang. Conv.',    key:'Language Conventions',pct: accPct('Language Conventions')|| Math.min((saved.subjects?.vocabulary||0)*5,100), color:cssVar('--sage')},
+    {icon:'🔬', label:'Science',        key:'Science',             pct: accPct('Science')             || Math.min((saved.subjects?.science   ||0)*5,100), color:cssVar('--moss')},
+  ];
+
+  const gardenPlants = [
+    {emoji:'🌻',name:'Sunflower',     subject:'Numeracy',            fact:'Sunflower seeds follow the Fibonacci sequence — a famous maths pattern found in nature!'},
+    {emoji:'🌿',name:'Fern',          subject:'Reading',             fact:'Ferns have been on Earth for over 360 million years — older than the dinosaurs!'},
+    {emoji:'🌸',name:'Cherry Blossom',subject:'Writing',             fact:'In Japan, cherry blossoms symbolise new beginnings — perfect for a writer!'},
+    {emoji:'🍀',name:'Clover',        subject:'Reasoning',           fact:'The chance of finding a four-leaf clover is 1 in 10,000 — can you work out the probability?'},
+    {emoji:'🌺',name:'Hibiscus',      subject:'Science',             fact:'Hibiscus flowers can be used as a natural pH indicator!'},
+    {emoji:'🌱',name:'Seedling',      subject:'Language Conventions',fact:'"Vocabulary" comes from the Latin "vocabulum" meaning a word or name.'},
+    {emoji:'🪴',name:'Potted Plant',  subject:'Numeracy',            fact:'The spiral pattern of leaves follows a mathematical ratio called phyllotaxis!'},
+    {emoji:'🌵',name:'Cactus',        subject:'Science',             fact:'A cactus can survive for 2 years without rain by storing water in its stem.'},
+    {emoji:'🌾',name:'Wheat',         subject:'Reading',             fact:"The world's oldest story was written where wheat was first farmed — Mesopotamia."},
+    {emoji:'🍃',name:'Leaf',          subject:'Reasoning',           fact:'Leaves look green because chlorophyll reflects green light back to your eyes.'},
+    {emoji:'🌼',name:'Daisy',         subject:'Writing',             fact:'"Daisy" means "day\'s eye" in Old English — it opens at dawn, closes at dusk.'},
+    {emoji:'🎋',name:'Bamboo',        subject:'Language Conventions',fact:'Bamboo is the fastest-growing plant on Earth — up to 91 cm in one day!'},
+  ];
+
+  const badges = [
+    {emoji:'🌱',name:'First Sprout',  desc:'Answer your first question', earned: correctAns >= 1},
+    {emoji:'🔥',name:'On Fire',       desc:'5-day streak',               earned: streak >= 5},
+    {emoji:'📚',name:'Bookworm',      desc:'Answer 10 questions',        earned: correctAns >= 10},
+    {emoji:'🌻',name:'Full Bloom',    desc:'Grow 3 plants',              earned: plantsGrown >= 3},
+    {emoji:'⭐',name:'Star Student',  desc:'Reach 200 XP',               earned: totalXP >= 200},
+    {emoji:'🏆',name:'Champion',      desc:'Reach 1000 XP',              earned: totalXP >= 1000},
+    {emoji:'🌴',name:'Tropical',      desc:'Grow 10 plants',             earned: plantsGrown >= 10},
+    {emoji:'🎯',name:'Sharpshooter', desc:'90%+ accuracy (20+ Qs)',     earned: totalAns >= 20 && correctAns / totalAns >= 0.9},
+    {emoji:'🚀',name:'Rocket Start',  desc:'7-day streak',               earned: streak >= 7},
+  ];
+
+  const leaderboard = [
+    {rank:1,avatar:'🧑‍🌾',name:'Alex T.',  score:'1,240 XP', you:false},
+    {rank:2,avatar:'👩‍🎓',name:'Sarah M.',  score:'1,100 XP', you:false},
+    {rank:3,avatar:'🧒', name:'Jordan K.', score:'980 XP',   you:false},
+    {rank:4,avatar:'🌱', name:'You',        score:totalXP+' XP', you:true},
+    {rank:5,avatar:'👦', name:'Priya S.',   score:'720 XP',   you:false},
+  ];
+
+  function renderGarden() {
+    const grid  = document.getElementById('gardenGrid');
+    grid.innerHTML = '';
+    const show = Math.max(Math.min(plantsGrown, gardenPlants.length), 1);
+    gardenPlants.slice(0, show).forEach((p, i) => {
+      const div = document.createElement('div');
+      div.className = 'plot grown';
+      div.style.animationDelay = (i * .04) + 's';
+      div.style.animation = 'popIn .4s ease both';
+      div.innerHTML = `<span>${p.emoji}</span><span class="plot-label">${p.name}</span>${i === show - 1 ? '<span class="plot-new">NEW</span>' : ''}`;
+      div.onclick = () => openTooltip(p);
+      grid.appendChild(div);
+    });
+    for (let i = 0; i < Math.max(24 - show, 4); i++) {
+      const div = document.createElement('div');
+      div.className = 'plot locked';
+      div.innerHTML = '<span style="font-size:1rem">🔒</span>';
+      grid.appendChild(div);
+    }
+  }
+
+  function renderSubjects() {
+    const wrap = document.getElementById('subjectProgress');
+    wrap.innerHTML = '';
+    subjects.forEach((s, i) => {
+      const row = document.createElement('div');
+      row.className = 'subj-row';
+      row.style.animationDelay = (i * .06) + 's';
+      row.style.animation = 'fadeUp .4s ease both';
+      row.innerHTML = `<div class="subj-icon">${s.icon}</div><div class="subj-info"><div class="subj-name"><span>${s.label}</span><span style="color:var(--forest)">${s.pct}%</span></div><div class="subj-bar"><div class="subj-fill" style="width:0%;background:${s.color}" data-target="${s.pct}"></div></div></div>`;
+      wrap.appendChild(row);
+    });
+    setTimeout(() => document.querySelectorAll('.subj-fill').forEach(el => el.style.width = el.dataset.target + '%'), 300);
+  }
+
+  function renderBadges() {
+    const grid = document.getElementById('badgesGrid');
+    grid.innerHTML = '';
+    badges.forEach((b, i) => {
+      const div = document.createElement('div');
+      div.className = `badge-item ${b.earned ? 'earned' : 'locked-badge'}`;
+      div.style.animationDelay = (i * .05) + 's';
+      div.innerHTML = `<div class="badge-emoji">${b.earned ? b.emoji : '🔒'}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;
+      grid.appendChild(div);
+    });
+  }
+
+  function renderCalendar() {
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d => {
+      const el = document.createElement('div'); el.className = 'cal-day-label'; el.textContent = d; grid.appendChild(el);
+    });
+    const today = new Date().getDate();
+    for (let d = 1; d <= 31; d++) {
+      const el = document.createElement('div'); el.className = 'cal-day'; el.textContent = d;
+      if (d === today) el.classList.add('today');
+      else if (d > today - streak && d < today) el.classList.add('done');
+      else if (d < today) el.classList.add('missed');
+      else el.classList.add('future');
+      grid.appendChild(el);
+    }
+  }
+
+  function renderLeaderboard() {
+    const wrap = document.getElementById('leaderboard');
+    wrap.innerHTML = '';
+    leaderboard.forEach(p => {
+      const row = document.createElement('div');
+      row.className = `lb-row${p.you ? ' lb-you' : ''}`;
+      const medal = p.rank === 1 ? '🥇' : p.rank === 2 ? '🥈' : p.rank === 3 ? '🥉' : p.rank;
+      row.innerHTML = `<div class="lb-rank">${medal}</div><div class="lb-avatar">${p.avatar}</div><div class="lb-info"><div class="lb-name">${p.name}${p.you ? ' (You)' : ''}</div><div class="lb-score">${p.score}</div></div>`;
+      wrap.appendChild(row);
+    });
+  }
+
+  function openTooltip(plant) {
+    document.getElementById('ttPlant').textContent = plant.emoji;
+    document.getElementById('ttName').textContent  = plant.name;
+    document.getElementById('ttMeta').textContent  = 'Grown through: ' + plant.subject;
+    document.getElementById('ttFact').textContent  = '🌿 Fun Fact: ' + plant.fact;
+    document.getElementById('tooltipOverlay').style.display = 'flex';
+  }
+  window.closeTooltip = function() {
+    document.getElementById('tooltipOverlay').style.display = 'none';
+  };
+  document.getElementById('tooltipOverlay').addEventListener('click', function(e) {
+    if (e.target === this) window.closeTooltip();
+  });
+
+  renderGarden(); renderSubjects(); renderBadges(); renderCalendar(); renderLeaderboard();
+})();
 </script>
 </body>
 </html>

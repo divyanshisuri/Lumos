@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Portal — SmartKart</title>
+    <script src="/js/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--cream, #f4f1eb);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ── PAGE LAYOUT ── */
+        .tl-page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 480px;
+        }
+
+        /* ── LEFT PANEL ── */
+        .tl-left {
+            background: linear-gradient(150deg, #1e2d1a 0%, #2e4a27 55%, #3a5c32 100%);
+            padding: 60px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tl-left::before {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 360px; height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201,168,76,.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .tl-left::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; left: -40px;
+            width: 280px; height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .tl-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,.9);
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.3rem;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tl-left-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tl-portal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            color: rgba(255,255,255,.85);
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+
+        .tl-hero-heading {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .tl-hero-heading em { font-style: italic; color: rgba(201,168,76,.9); }
+
+        .tl-hero-sub {
+            font-size: .95rem;
+            color: rgba(255,255,255,.65);
+            line-height: 1.7;
+            max-width: 380px;
+            margin-bottom: 40px;
+        }
+
+        .tl-features {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tl-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .tl-feature-icon {
+            width: 36px; height: 36px;
+            background: rgba(255,255,255,.1);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .tl-feature-title {
+            font-weight: 700;
+            font-size: .88rem;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+        .tl-feature-sub {
+            font-size: .79rem;
+            color: rgba(255,255,255,.55);
+            line-height: 1.5;
+        }
+
+        .tl-left-footer {
+            position: relative; z-index: 1;
+        }
+        .tl-family-link {
+            font-size: .83rem;
+            color: rgba(255,255,255,.45);
+        }
+        .tl-family-link a {
+            color: rgba(255,255,255,.75);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: 600;
+        }
+        .tl-family-link a:hover { color: #fff; }
+
+        /* ── RIGHT PANEL (form) ── */
+        .tl-right {
+            background: var(--cream, #f4f1eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 40px;
+        }
+
+        .auth-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 44px 40px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 8px 40px rgba(30,45,26,.1);
+            border: 1px solid #e8e4de;
+            position: relative;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            border-radius: 20px 20px 0 0;
+            background: linear-gradient(90deg, #1e2d1a, #4a6741, #8aad7a);
+        }
+
+        .auth-logo-text {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: 1.5rem;
+            color: #1e2d1a;
+            margin-bottom: 2px;
+        }
+        .auth-logo-sub {
+            font-size: .8rem;
+            color: #a09a92;
+            margin-bottom: 24px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: #f2ede6;
+            border-radius: 10px;
+            padding: 4px;
+            gap: 2px;
+            margin-bottom: 22px;
+        }
+        .auth-tab {
+            flex: 1; padding: 9px;
+            border: none; background: transparent;
+            border-radius: 7px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700; font-size: .86rem;
+            color: #a09a92; cursor: pointer; transition: all .2s;
+        }
+        .auth-tab.active {
+            background: #fff;
+            color: #1e2d1a;
+            box-shadow: 0 2px 8px rgba(0,0,0,.07);
+        }
+
+        .auth-form { display: flex; flex-direction: column; gap: 14px; }
+
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label {
+            font-size: .74rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: .07em; color: #666;
+        }
+        .form-group input {
+            padding: 11px 14px;
+            border: 1.5px solid #e4e0da;
+            border-radius: 10px;
+            font-size: .92rem;
+            font-family: 'Inter', sans-serif;
+            outline: none; transition: border .2s;
+            background: #fff; color: #222;
+        }
+        .form-group input:focus { border-color: #2e4a27; }
+
+        .btn-auth {
+            width: 100%; padding: 13px;
+            background: #1e2d1a; color: #fff;
+            border: none; border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800; font-size: .95rem;
+            cursor: pointer; transition: all .2s; margin-top: 4px;
+        }
+        .btn-auth:hover { background: #2e4a27; transform: translateY(-1px); }
+        .btn-auth:disabled { opacity: .55; cursor: default; transform: none; }
+
+        .error-msg {
+            color: #c62828; font-size: .82rem; font-weight: 600;
+            display: none; background: #fde8e8;
+            padding: 9px 12px; border-radius: 8px;
+        }
+        .success-msg {
+            color: #2d6a4f; font-size: .82rem; font-weight: 600;
+            display: none; background: #e8f5e9;
+            padding: 9px 12px; border-radius: 8px;
+        }
+
+        .field-err { font-size: .76rem; color: #c62828; margin-top: 2px; display: none; }
+        .field-err.show { display: block; }
+        input.input-err { border-color: #c62828 !important; }
+        .pw-hint { font-size: .75rem; color: #b0a99a; margin-top: 3px; }
+
+        .forgot { font-size: .77rem; color: #4a6741; cursor: pointer; text-align: right; text-decoration: underline; text-underline-offset: 3px; }
+        .forgot-row { display: none; flex-direction: column; gap: 8px; margin-top: 4px; }
+        .forgot-row.visible { display: flex; }
+        .forgot-row-inputs { display: flex; gap: 8px; align-items: center; }
+        .forgot-row input[type="email"] {
+            flex: 1; padding: 9px 12px; border: 1.5px solid #e4e0da;
+            border-radius: 8px; font-size: .85rem; font-family: 'Inter', sans-serif;
+            outline: none; transition: border .2s; background: #fff;
+        }
+        .forgot-row input[type="email"]:focus { border-color: #2e4a27; }
+        .btn-reset {
+            padding: 9px 14px; background: #1e2d1a; color: #fff;
+            border: none; border-radius: 8px; font-size: .82rem;
+            font-weight: 700; font-family: 'Inter', sans-serif;
+            cursor: pointer; white-space: nowrap;
+        }
+        .btn-reset:hover { background: #2e4a27; }
+        .forgot-cancel { font-size: .76rem; color: #aaa; cursor: pointer; text-align: right; }
+        .forgot-cancel:hover { color: #666; }
+
+        .toast {
+            position: fixed; top: 24px; left: 50%;
+            transform: translateX(-50%) translateY(-80px);
+            background: #1e2d1a; color: white;
+            padding: 11px 26px; border-radius: 50px;
+            font-weight: 700; font-size: .9rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,.2);
+            transition: transform .35s ease; z-index: 999;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 860px) {
+            .tl-page { grid-template-columns: 1fr; }
+            .tl-left { display: none; }
+            .tl-right { padding: 40px 20px; min-height: 100vh; background: var(--cream, #f4f1eb); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="tl-page">
+
+    <!-- LEFT: hero panel -->
+    <div class="tl-left">
+        <a href="/index.html" class="tl-brand">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            SmartKart
+        </a>
+
+        <div class="tl-left-body">
+            <div class="tl-portal-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Teacher Portal
+            </div>
+
+            <h1 class="tl-hero-heading">Your classroom,<br><em>organised</em></h1>
+            <p class="tl-hero-sub">Manage your students, track placement results, post announcements, and connect with parents — all from one place.</p>
+
+            <div class="tl-features">
+                <div class="tl-feature">
+                    <div class="tl-feature-icon">🎯</div>
+                    <div>
+                        <div class="tl-feature-title">Placement Test Results</div>
+                        <div class="tl-feature-sub">See every student's starting level and track their progress over time.</div>
+                    </div>
+                </div>
+                <div class="tl-feature">
+                    <div class="tl-feature-icon">🔑</div>
+                    <div>
+                        <div class="tl-feature-title">Class Access Codes</div>
+                        <div class="tl-feature-sub">Share a 6-character code and students join your class instantly.</div>
+                    </div>
+                </div>
+                <div class="tl-feature">
+                    <div class="tl-feature-icon">📢</div>
+                    <div>
+                        <div class="tl-feature-title">Announcements & Messaging</div>
+                        <div class="tl-feature-sub">Post class updates and message parents directly from your dashboard.</div>
+                    </div>
+                </div>
+                <div class="tl-feature">
+                    <div class="tl-feature-icon">📊</div>
+                    <div>
+                        <div class="tl-feature-title">Subject Progress Reports</div>
+                        <div class="tl-feature-sub">Compare class averages across all NAPLAN subjects at a glance.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tl-left-footer">
+            <div class="tl-family-link">Not a teacher? <a href="/pages/login.html">← Student / Parent login</a></div>
+        </div>
+    </div>
+
+    <!-- RIGHT: form -->
+    <div class="tl-right">
+        <div class="auth-card">
+            <div class="auth-logo-text">SmartKart</div>
+            <div class="auth-logo-sub">Teacher portal — sign in to your classroom</div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Log In</button>
+                <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- LOGIN -->
+            <div id="formLogin">
+                <div class="auth-form">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="teacher@school.edu.au"
+                            onkeydown="if(event.key==='Enter') doLogin()" />
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPass" placeholder="Your password"
+                            onkeydown="if(event.key==='Enter') doLogin()" />
+                        <a class="forgot" id="forgotLink" onclick="showForgot()">Forgot password?</a>
+                        <div class="forgot-row" id="forgotRow">
+                            <div class="forgot-row-inputs">
+                                <input type="email" id="forgotEmail" placeholder="your@email.com"/>
+                                <button class="btn-reset" onclick="doForgot()">Send Link</button>
+                            </div>
+                            <span class="forgot-cancel" onclick="hideForgot()">Cancel</span>
+                        </div>
+                    </div>
+                    <div class="error-msg" id="loginError"></div>
+                    <div class="success-msg" id="loginSuccess"></div>
+                    <button class="btn-auth" id="loginBtn" onclick="doLogin()">Log In</button>
+                </div>
+            </div>
+
+            <!-- SIGNUP -->
+            <div id="formSignup" style="display:none">
+                <div class="auth-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" placeholder="Your full name" />
+                    </div>
+                    <div class="form-group">
+                        <label>School Email</label>
+                        <input type="email" id="signupEmail" placeholder="teacher@school.edu.au" />
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPass" placeholder="Letters + numbers, min. 6 chars"
+                            oninput="onPassInput()" />
+                        <div class="pw-hint">Must include at least one letter and one number.</div>
+                        <div class="field-err" id="signupPassErr"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="signupPassConfirm" placeholder="Re-enter password"
+                            oninput="onConfirmInput()" onkeydown="if(event.key==='Enter') doSignup()" />
+                        <div class="field-err" id="signupConfirmErr"></div>
+                    </div>
+                    <div class="error-msg" id="signupError"></div>
+                    <div class="success-msg" id="signupSuccess"></div>
+                    <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Teacher Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    let sb;
+    try {
+        const { createClient } = supabase;
+        sb = createClient(window.SUPABASE_URL, window.SUPABASE_KEY);
+    } catch(e) { console.error('Supabase init failed:', e); }
+
+    if (sb) {
+        sb.auth.getSession().then(({ data }) => {
+            if (data.session) goHome(data.session.user);
+        });
+    }
+
+    function switchTab(tab) {
+        document.getElementById('formLogin').style.display = tab === 'login' ? 'block' : 'none';
+        document.getElementById('formSignup').style.display = tab === 'signup' ? 'block' : 'none';
+        document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+        document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+    }
+    if (new URLSearchParams(location.search).get('tab') === 'signup') switchTab('signup');
+
+    function setLoading(btnId, loading, label) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.disabled = loading;
+        btn.innerHTML = loading
+            ? '<span style="display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px"></span>Please wait...'
+            : label;
+    }
+    function showErr(id, msg) {
+        const el = document.getElementById(id);
+        el.textContent = msg; el.style.display = 'block';
+        setTimeout(() => el.style.display = 'none', 6000);
+    }
+    function showOk(id, msg) {
+        const el = document.getElementById(id);
+        el.textContent = msg; el.style.display = 'block';
+    }
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function isAlphanumeric(pw) {
+        return pw.length >= 6 && /[a-zA-Z]/.test(pw) && /[0-9]/.test(pw);
+    }
+    function setFieldErr(errId, inputId, msg) {
+        const err = document.getElementById(errId);
+        const inp = document.getElementById(inputId);
+        if (msg) { err.textContent = msg; err.classList.add('show'); inp?.classList.add('input-err'); }
+        else { err.classList.remove('show'); inp?.classList.remove('input-err'); }
+    }
+    function onPassInput() {
+        const pw = document.getElementById('signupPass').value;
+        if (!pw) { setFieldErr('signupPassErr','signupPass',''); return; }
+        if (!isAlphanumeric(pw)) setFieldErr('signupPassErr','signupPass','At least 6 characters with a letter and a number.');
+        else setFieldErr('signupPassErr','signupPass','');
+        onConfirmInput();
+    }
+    function onConfirmInput() {
+        const pw = document.getElementById('signupPass').value;
+        const cpw = document.getElementById('signupPassConfirm').value;
+        if (!cpw) { setFieldErr('signupConfirmErr','signupPassConfirm',''); return; }
+        if (cpw !== pw) setFieldErr('signupConfirmErr','signupPassConfirm','Passwords do not match.');
+        else setFieldErr('signupConfirmErr','signupPassConfirm','');
+    }
+
+    async function doLogin() {
+        if (!sb) return;
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass  = document.getElementById('loginPass').value;
+        if (!email || !pass) { showErr('loginError','Please enter your email and password.'); return; }
+        setLoading('loginBtn', true, 'Log In');
+        try {
+            const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+            if (error) throw error;
+            const { data: prof } = await sb.from('profiles').select('role').eq('user_id', data.user.id).maybeSingle();
+            if (prof?.role && prof.role !== 'teacher') {
+                await sb.auth.signOut();
+                showErr('loginError', 'This is not a teacher account. Please use the student/parent login.');
+                setLoading('loginBtn', false, 'Log In'); return;
+            }
+            showToast('Welcome back, ' + (data.user.user_metadata?.name?.split(' ')[0] || 'Teacher') + '!');
+            setTimeout(() => goHome(data.user), 900);
+        } catch(e) {
+            showErr('loginError', e.message.includes('Invalid') ? 'Incorrect email or password.' : e.message);
+        }
+        setLoading('loginBtn', false, 'Log In');
+    }
+
+    async function doSignup() {
+        if (!sb) return;
+        const name    = document.getElementById('signupName').value.trim();
+        const email   = document.getElementById('signupEmail').value.trim();
+        const pass    = document.getElementById('signupPass').value;
+        const confirm = document.getElementById('signupPassConfirm').value;
+        if (!name)  { showErr('signupError','Please enter your full name.'); return; }
+        if (!email) { showErr('signupError','Please enter your school email.'); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('signupError','Please enter a valid email.'); return; }
+        if (!isAlphanumeric(pass)) { setFieldErr('signupPassErr','signupPass','At least 6 characters with a letter and a number.'); document.getElementById('signupPass').focus(); return; }
+        if (confirm !== pass) { setFieldErr('signupConfirmErr','signupPassConfirm','Passwords do not match.'); document.getElementById('signupPassConfirm').focus(); return; }
+        setLoading('signupBtn', true, 'Create Teacher Account');
+        try {
+            const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name, role: 'teacher' } } });
+            if (error) throw error;
+            if (data.session) {
+                showToast('Welcome, ' + name.split(' ')[0] + '! Let\'s set up your classroom.');
+                setTimeout(() => goHome(data.user), 900);
+            } else {
+                showOk('signupSuccess','📧 Check your email for a confirmation link, then log in here.');
+            }
+        } catch(e) { showErr('signupError', e.message); }
+        setLoading('signupBtn', false, 'Create Teacher Account');
+    }
+
+    async function goHome(user) {
+        localStorage.setItem('sk_user', JSON.stringify({ name: user.user_metadata?.name || 'Teacher', email: user.email, role: 'teacher', loggedIn: true }));
+        if (sb) {
+            try {
+                const { data: prof } = await sb.from('profiles').select('onboarding_complete').eq('user_id', user.id).maybeSingle();
+                if (!prof?.onboarding_complete) { window.location.href = '/pages/teacher-onboarding.html'; return; }
+            } catch(e) {}
+        }
+        window.location.href = '/pages/teacher-dashboard.html';
+    }
+
+    function showForgot() {
+        const prefill = document.getElementById('loginEmail').value.trim();
+        if (prefill) document.getElementById('forgotEmail').value = prefill;
+        document.getElementById('forgotLink').style.display = 'none';
+        document.getElementById('forgotRow').classList.add('visible');
+        document.getElementById('forgotEmail').focus();
+    }
+    function hideForgot() {
+        document.getElementById('forgotRow').classList.remove('visible');
+        document.getElementById('forgotLink').style.display = '';
+    }
+    async function doForgot() {
+        if (!sb) return;
+        const email = document.getElementById('forgotEmail').value.trim();
+        if (!email) return;
+        const btn = document.querySelector('#forgotRow .btn-reset');
+        btn.textContent = 'Sending...'; btn.disabled = true;
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/pages/reset-password.html' });
+        btn.textContent = 'Send Link'; btn.disabled = false;
+        hideForgot();
+        if (error) showErr('loginError', error.message);
+        else showOk('loginSuccess','Check your email for a reset link.');
+    }
+
+    function toggleMenu() {}
+</script>
+<script src="/js/main.js"></script>
+</body>
+</html>

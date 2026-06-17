@@ -6,8 +6,8 @@
   <title>SmartKart — Profile</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="/js/supabase.js"></script>
   <style>
     :root {
       --c-forest:   #1e2d1a;
@@ -208,11 +208,79 @@
     /* ── DIVIDER ── */
     .section-divider { height: 1px; background: var(--c-border); margin: 24px 0; }
 
+    /* ── ROLE SECTION ── */
+    .role-banner {
+      display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, rgba(30,45,26,.05), rgba(74,103,65,.08));
+      border: 1px solid rgba(30,45,26,.12);
+      border-radius: 14px; padding: 18px 22px; margin-bottom: 20px;
+    }
+    .role-banner-icon { font-size: 2rem; flex-shrink: 0; }
+    .role-banner-title { font-weight: 700; font-size: 1rem; color: var(--c-forest); }
+    .role-banner-sub { font-size: .81rem; color: var(--c-light); margin-top: 2px; }
+    .role-banner-btn {
+      margin-left: auto; background: var(--c-forest); color: white;
+      border: none; padding: 8px 18px; border-radius: 50px;
+      font-family: var(--font-sans); font-weight: 600; font-size: .8rem;
+      cursor: pointer; text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    }
+    .role-banner-btn:hover { background: var(--c-green); }
+
+    .linked-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .linked-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; background: #f9f7f3;
+      border: 1px solid var(--c-border); border-radius: 12px;
+    }
+    .linked-item-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--c-forest); color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: .9rem; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .linked-item-name { font-weight: 700; font-size: .88rem; color: var(--c-forest); }
+    .linked-item-meta { font-size: .76rem; color: var(--c-light); margin-top: 1px; }
+    .linked-item-status {
+      margin-left: auto; font-size: .72rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 50px;
+    }
+    .status-active  { background: #e8f5e9; color: #2d6a4f; }
+    .status-pending { background: #fff3e0; color: #e65100; }
+
+    .role-empty-state {
+      text-align: center; padding: 32px 20px;
+      border: 1.5px dashed var(--c-border); border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .role-empty-icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .role-empty-title { font-weight: 700; font-size: .95rem; color: var(--c-forest); margin-bottom: 5px; }
+    .role-empty-sub { font-size: .82rem; color: var(--c-light); line-height: 1.5; margin-bottom: 16px; }
+
+    .code-display-box {
+      display: flex; align-items: center; gap: 12px;
+      background: #f2ede6; border: 1.5px dashed var(--c-sage);
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 8px;
+    }
+    .code-display-val {
+      font-size: 1.6rem; font-weight: 900; letter-spacing: 6px;
+      color: var(--c-forest); font-family: monospace; flex: 1;
+    }
+    .btn-copy {
+      padding: 7px 14px; background: white;
+      border: 1.5px solid var(--c-sage); color: var(--c-sage);
+      border-radius: 8px; font-size: .78rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; font-family: var(--font-sans);
+    }
+    .btn-copy:hover { background: #f2ede6; }
+
     @media (max-width: 768px) {
       .profile-wrap { grid-template-columns: 1fr; padding: 24px 20px 60px; gap: 24px; }
       .profile-sidebar { position: static; }
       .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
       .navbar { padding: 0 24px !important; }
+      .role-banner { flex-wrap: wrap; }
+      .role-banner-btn { margin-left: 0; }
     }
   </style>
 </head>
@@ -250,6 +318,7 @@
       <div class="sidebar-eyebrow">Settings</div>
       <nav class="sidebar-nav">
         <button class="sidebar-link active" onclick="showSection('account')">Account</button>
+        <button class="sidebar-link" id="roleNavBtn" onclick="showSection('role')" style="display:none">My Role</button>
         <button class="sidebar-link" onclick="showSection('plan')">Plan</button>
         <button class="sidebar-link" onclick="showSection('preferences')">Preferences</button>
         <button class="sidebar-link" onclick="showSection('notifications')">Notifications</button>
@@ -311,6 +380,16 @@
           </div>
         </div>
 
+      </section>
+
+      <!-- ── MY ROLE ── -->
+      <section id="sec-role" class="profile-section">
+        <div id="roleContent">
+          <div class="section-card">
+            <h2>My Role</h2>
+            <p class="section-desc">Loading your role information...</p>
+          </div>
+        </div>
       </section>
 
       <!-- ── PLAN ── -->
@@ -434,6 +513,7 @@
     </main>
   </div>
 
+  <script src="/js/main.js"></script>
   <script>
     let sb, currentUser;
 
@@ -455,18 +535,21 @@
       }
 
       currentUser = data.session.user;
-      populatePage(currentUser);
+      await populatePage(currentUser);
     })();
 
     // ── POPULATE PAGE ──
-    function populatePage(user) {
-      const name = user.user_metadata?.name || 'Student';
-      const role = user.user_metadata?.role || 'student';
-      const email = user.email;
+    async function populatePage(user) {
+      // load profile from DB (role is authoritative here)
+      let prof = null;
+      try {
+        const { data } = await sb.from('profiles').select('*').eq('user_id', user.id).maybeSingle();
+        prof = data;
+      } catch(e) {}
 
-      // Navbar
-      const navBtn = document.getElementById('navAuthBtn');
-      navBtn.innerHTML = `<a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;">🌱 ${name.split(' ')[0]}</a><a href="#" onclick="logout();return false;" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
+      const name  = prof?.display_name || user.user_metadata?.name || 'Student';
+      const role  = prof?.role || user.user_metadata?.role || 'student';
+      const email = user.email;
 
       // Avatar
       const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture;
@@ -476,18 +559,23 @@
         document.getElementById('avatarInitials').textContent = getInitials(name);
       }
       document.getElementById('avatarName').textContent = name;
-      document.getElementById('avatarRole').textContent = role;
+      const roleLabel = { student: 'Student 🎓', parent: 'Parent 👨‍👩‍👧', teacher: 'Teacher 👩‍🏫' }[role] || role;
+      document.getElementById('avatarRole').textContent = roleLabel;
 
       // Account form
       document.getElementById('fieldName').value = name;
       document.getElementById('fieldEmail').value = email;
 
+      // Show My Role nav item and populate role section
+      document.getElementById('roleNavBtn').style.display = '';
+      await renderRoleSection(user, prof, role);
+
       // Plan
       renderPlan(user);
 
       // Preferences
-      const savedTheme = localStorage.getItem('sk-theme') || 'system';
-      const savedFont  = localStorage.getItem('sk-fontsize') || 'medium';
+      const savedTheme  = localStorage.getItem('sk-theme') || 'system';
+      const savedFont   = localStorage.getItem('sk-fontsize') || 'medium';
       const savedMotion = localStorage.getItem('sk-reducemotion') === 'true';
       setToggleActive('themeToggle', savedTheme);
       setToggleActive('fontToggle', savedFont);
@@ -498,6 +586,152 @@
       document.getElementById('notifWeekly').checked = notif.weekly ?? false;
       document.getElementById('notifDaily').checked  = notif.daily  ?? false;
       document.getElementById('notifBooks').checked  = notif.books  ?? false;
+    }
+
+    // ── ROLE SECTION ──
+    async function renderRoleSection(user, prof, role) {
+      const el = document.getElementById('roleContent');
+
+      if (role === 'teacher') {
+        // Load teacher + class data
+        const { data: teacher } = await sb.from('teachers').select('*').eq('user_id', user.id).maybeSingle();
+        const { data: classes } = await sb.from('classes').select('*').eq('teacher_id', user.id);
+        const cls = classes?.[0];
+
+        el.innerHTML = `
+          <div class="section-card">
+            <h2>My Classroom</h2>
+            <p class="section-desc">Your teacher profile and class details.</p>
+            <div class="role-banner">
+              <div class="role-banner-icon">👩‍🏫</div>
+              <div>
+                <div class="role-banner-title">${teacher?.school_name || 'Your School'}</div>
+                <div class="role-banner-sub">${(teacher?.subjects || []).join(' · ') || 'No subjects set'} &nbsp;·&nbsp; Year ${(teacher?.year_levels || []).join(', ') || '—'}</div>
+              </div>
+              <a href="/pages/teacher-dashboard.html" class="role-banner-btn">Open Dashboard →</a>
+            </div>
+            ${cls ? `
+              <div style="font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#888;margin-bottom:10px">Class Access Code</div>
+              <div class="code-display-box">
+                <div class="code-display-val">${cls.access_code}</div>
+                <button class="btn-copy" onclick="navigator.clipboard.writeText('${cls.access_code}').then(()=>showStatus('accountOk','Code copied!'))">📋 Copy</button>
+              </div>
+              <div style="font-size:.78rem;color:#aaa;margin-bottom:20px">Share this with students to join <strong>${cls.name}</strong>.</div>
+            ` : `<div class="role-empty-state"><div class="role-empty-icon">🏫</div><div class="role-empty-title">No class set up yet</div><div class="role-empty-sub">Complete your teacher onboarding to create your first class.</div><a href="/pages/teacher-onboarding.html" class="btn-primary" style="display:inline-flex">Set Up Classroom →</a></div>`}
+          </div>`;
+
+      } else if (role === 'parent') {
+        // Load children
+        const { data: children } = await sb.from('parent_child').select('*').eq('parent_id', user.id).order('created_at');
+        // Also load pending email links
+        const { data: links } = await sb.from('parent_student_links').select('*').eq('parent_id', user.id);
+
+        const childItems = (children || []).map(ch => {
+          const init = (ch.child_name || '?')[0].toUpperCase();
+          return `<div class="linked-item">
+            <div class="linked-item-avatar">${init}</div>
+            <div>
+              <div class="linked-item-name">${ch.child_name}</div>
+              <div class="linked-item-meta">${ch.child_year_level || ''}${ch.child_year_level && ch.child_subjects?.length ? ' · ' : ''}${(ch.child_subjects || []).slice(0,3).join(', ')}</div>
+            </div>
+            <span class="linked-item-status status-active">Active</span>
+          </div>`;
+        }).join('');
+
+        const linkItems = (links || []).map(lk => `
+          <div class="linked-item">
+            <div class="linked-item-avatar">✉️</div>
+            <div>
+              <div class="linked-item-name">${lk.student_email}</div>
+              <div class="linked-item-meta">Linked by email</div>
+            </div>
+            <span class="linked-item-status status-pending">${lk.status === 'pending' ? 'Pending' : 'Linked'}</span>
+          </div>`).join('');
+
+        const hasAny = (children?.length || 0) + (links?.length || 0) > 0;
+
+        el.innerHTML = `
+          <div class="section-card">
+            <h2>My Children</h2>
+            <p class="section-desc">Children linked to your account and their learning activity.</p>
+            <div class="role-banner">
+              <div class="role-banner-icon">👨‍👩‍👧</div>
+              <div>
+                <div class="role-banner-title">Parent Account</div>
+                <div class="role-banner-sub">${(children?.length || 0) + (links?.length || 0)} child${((children?.length||0)+(links?.length||0))!==1?'ren':''} linked</div>
+              </div>
+              <a href="/pages/progress.html" class="role-banner-btn">View Progress →</a>
+            </div>
+            ${hasAny
+              ? `<div class="linked-list">${childItems}${linkItems}</div>`
+              : `<div class="role-empty-state">
+                  <div class="role-empty-icon">👶</div>
+                  <div class="role-empty-title">No children added yet</div>
+                  <div class="role-empty-sub">Add your child's details so you can track their learning progress and receive updates.</div>
+                </div>`
+            }
+            <button class="btn-primary" onclick="window.location.href='/pages/onboarding.html'">
+              + Add a Child
+            </button>
+          </div>`;
+
+      } else {
+        // Student
+        const { data: memberships } = await sb.from('class_memberships')
+          .select('*, classes(name, teacher_id)')
+          .eq('student_id', user.id);
+        const { data: links } = await sb.from('parent_student_links')
+          .select('*').eq('student_email', user.email);
+        const hasParent = links?.some(l => l.status === 'approved');
+        const pendingParent = links?.some(l => l.status === 'pending');
+
+        const classItems = (memberships || []).map(m => {
+          const statusClass = m.status === 'approved' ? 'status-active' : 'status-pending';
+          const statusLabel = m.status === 'approved' ? 'Enrolled' : 'Pending';
+          return `<div class="linked-item">
+            <div class="linked-item-avatar">🏫</div>
+            <div>
+              <div class="linked-item-name">${m.classes?.name || 'Class'}</div>
+              <div class="linked-item-meta">Joined via access code</div>
+            </div>
+            <span class="linked-item-status ${statusClass}">${statusLabel}</span>
+          </div>`;
+        }).join('');
+
+        const parentStatusHtml = hasParent
+          ? `<div class="linked-item"><div class="linked-item-avatar">✅</div><div><div class="linked-item-name">Parent linked</div><div class="linked-item-meta">Your parent/guardian is connected to your account.</div></div></div>`
+          : pendingParent
+          ? `<div class="linked-item"><div class="linked-item-avatar">⏳</div><div><div class="linked-item-name">Parent link pending</div><div class="linked-item-meta">Your parent has requested to link your account. Waiting for confirmation.</div></div><span class="linked-item-status status-pending">Pending</span></div>`
+          : `<div class="role-empty-state">
+              <div class="role-empty-icon">👨‍👩‍👧</div>
+              <div class="role-empty-title">No parent linked yet</div>
+              <div class="role-empty-sub">Ask your parent to sign up for SmartKart and link your account, or ask your teacher to send them an invitation.</div>
+            </div>`;
+
+        el.innerHTML = `
+          <div class="section-card">
+            <h2>My Details</h2>
+            <p class="section-desc">Your student profile and class connections.</p>
+            <div class="role-banner">
+              <div class="role-banner-icon">🎓</div>
+              <div>
+                <div class="role-banner-title">${prof?.display_name || 'Student'}</div>
+                <div class="role-banner-sub">${prof?.year_level || ''}${prof?.year_level && prof?.school ? ' · ' : ''}${prof?.school || ''}</div>
+              </div>
+              <a href="/pages/practice.html" class="role-banner-btn">Practice →</a>
+            </div>
+          </div>
+          <div class="section-card">
+            <h2>My Class</h2>
+            <p class="section-desc">Classes you have joined via access code.</p>
+            ${memberships?.length ? `<div class="linked-list">${classItems}</div>` : `<div class="role-empty-state"><div class="role-empty-icon">🏫</div><div class="role-empty-title">Not in a class yet</div><div class="role-empty-sub">Ask your teacher for their 6-character access code and enter it during onboarding.</div></div>`}
+          </div>
+          <div class="section-card">
+            <h2>Parent / Guardian</h2>
+            <p class="section-desc">Your linked parent or guardian account.</p>
+            <div class="linked-list">${parentStatusHtml}</div>
+          </div>`;
+      }
     }
 
     // ── SECTION NAVIGATION ──
@@ -667,6 +901,5 @@
       window.location.href = '../index.html';
     };
   </script>
-<script src="../js/main.js"></script>
 </body>
 </html>

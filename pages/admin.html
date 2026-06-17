@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartKart Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="/js/supabase.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --sidebar-bg: #1a1a2e;
+  --content-bg: #0f0f1a;
+  --card-bg:    #1e1e2e;
+  --border:     #2e2e44;
+  --text:       #e0e0f0;
+  --text-muted: #7c7c9c;
+  --green:      #4ade80;
+  --green-dim:  #1a3d2a;
+  --green-dark: #22c55e;
+  --red:        #f87171;
+  --red-dim:    #3d1a1a;
+  --amber:      #fbbf24;
+  --blue:       #86efac;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+body { font-family: var(--font); background: var(--content-bg); color: var(--text); min-height: 100vh; }
+
+/* Gate */
+#gate { position: fixed; inset: 0; background: var(--content-bg); display: flex; align-items: center; justify-content: center; z-index: 999; }
+.gate-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 48px; width: 380px; max-width: 95vw; text-align: center; }
+.gate-card h1 { font-size: 1.4rem; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+.gate-card p  { color: var(--text-muted); font-size: .9rem; margin-bottom: 28px; }
+.gate-input { width: 100%; background: #0f0f1a; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; color: var(--text); font-size: .95rem; font-family: var(--font); margin-bottom: 14px; outline: none; transition: border .2s; }
+.gate-input:focus { border-color: var(--green); }
+.gate-btn { width: 100%; background: var(--green); color: #0f0f1a; border: none; border-radius: var(--radius); padding: 13px; font-weight: 700; font-size: .95rem; cursor: pointer; font-family: var(--font); }
+.gate-btn:hover { background: var(--green-dark); }
+.gate-err { color: var(--red); font-size: .82rem; margin-top: 8px; min-height: 18px; }
+
+/* Shell */
+#shell { display: none; height: 100vh; }
+.admin-layout { display: grid; grid-template-columns: 220px 1fr; height: 100vh; overflow: hidden; }
+
+/* Sidebar */
+.sidebar { background: var(--sidebar-bg); display: flex; flex-direction: column; border-right: 1px solid var(--border); overflow-y: auto; }
+.sidebar-logo { padding: 24px 20px 20px; border-bottom: 1px solid var(--border); }
+.sidebar-logo .logo-name { font-weight: 800; font-size: 1.1rem; color: var(--green); }
+.sidebar-logo .logo-sub  { font-size: .72rem; color: var(--text-muted); margin-top: 2px; }
+.sidebar-nav { padding: 14px 12px; flex: 1; }
+.sidebar-section-label { font-size: .62rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .14em; padding: 10px 8px 6px; }
+.sidebar-link { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: .88rem; font-weight: 500; color: var(--text-muted); transition: all .18s; margin-bottom: 2px; text-decoration: none; border: none; background: none; font-family: var(--font); width: 100%; text-align: left; }
+.sidebar-link:hover { background: rgba(74,222,128,0.07); color: var(--text); }
+.sidebar-link.active { background: rgba(74,222,128,0.12); color: var(--green); }
+.sidebar-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+.sidebar-footer { padding: 14px 12px; border-top: 1px solid var(--border); }
+.sidebar-back { color: var(--text-muted); font-size: .82rem; text-decoration: none; display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px; transition: all .18s; }
+.sidebar-back:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+
+/* Content */
+.content-area { overflow-y: auto; padding: 32px; }
+.page-header { margin-bottom: 28px; }
+.page-title { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+.page-sub   { font-size: .88rem; color: var(--text-muted); margin-top: 4px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* Cards */
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 20px; }
+.card-title { font-size: .95rem; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+/* Stats Grid */
+.stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 20px; }
+.stat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.stat-card .val { font-size: 2rem; font-weight: 800; color: var(--green); }
+.stat-card .lbl { font-size: .78rem; color: var(--text-muted); margin-top: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 10px; }
+.subj-card { background: #0f0f1a; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+.subj-card .name { font-size: .82rem; font-weight: 600; color: var(--text-muted); }
+.subj-card .count { font-size: 1.4rem; font-weight: 800; color: var(--green); }
+
+/* Filters */
+.filters { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.filter-select, .filter-input { background: #0f0f1a; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; color: var(--text); font-family: var(--font); font-size: .86rem; outline: none; cursor: pointer; }
+.filter-select:focus, .filter-input:focus { border-color: var(--green); }
+.filter-input { flex: 1; min-width: 140px; }
+
+/* Table */
+.admin-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.admin-table th { padding: 9px 12px; text-align: left; font-size: .72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid var(--border); }
+.admin-table td { padding: 11px 12px; border-bottom: 1px solid rgba(46,46,68,.5); vertical-align: middle; }
+.admin-table tr:hover td { background: rgba(74,222,128,.03); }
+.admin-table input[type="checkbox"] { accent-color: var(--green); width: 14px; height: 14px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 50px; font-weight: 700; font-size: .72rem; }
+.tag-easy    { background: rgba(74,222,128,.15);  color: var(--green); }
+.tag-medium  { background: rgba(251,191,36,.15);  color: var(--amber); }
+.tag-hard    { background: rgba(248,113,113,.15); color: var(--red); }
+.tag-info    { background: rgba(74,222,128,.15);  color: var(--blue); }
+.tag-warning { background: rgba(251,191,36,.15);  color: var(--amber); }
+.tag-success { background: rgba(74,222,128,.15);  color: var(--green); }
+.tag-inactive { background: rgba(255,255,255,.06); color: var(--text-muted); }
+.tbl-actions { display: flex; gap: 6px; }
+.tbl-actions button { padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border); font-family: var(--font); font-size: .78rem; cursor: pointer; transition: all .18s; font-weight: 500; }
+.btn-edit   { background: rgba(74,222,128,.1);  color: var(--blue);  border-color: rgba(74,222,128,.3); }
+.btn-delete { background: rgba(248,113,113,.1); color: var(--red);   border-color: rgba(248,113,113,.3); }
+.btn-toggle { background: rgba(74,222,128,.1);  color: var(--green); border-color: rgba(74,222,128,.3); }
+.btn-edit:hover   { background: rgba(74,222,128,.2); }
+.btn-delete:hover { background: rgba(248,113,113,.2); }
+.btn-toggle:hover { background: rgba(74,222,128,.2); }
+.table-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.table-count { font-size: .82rem; color: var(--text-muted); }
+.empty-state { text-align: center; padding: 48px 0; color: var(--text-muted); font-size: .9rem; }
+
+/* Form */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-full  { grid-column: 1/-1; }
+.form-label { font-size: .76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; display: block; }
+.form-input, .form-select, .form-textarea { width: 100%; background: #0f0f1a; border: 1px solid var(--border); border-radius: 8px; padding: 10px 13px; color: var(--text); font-family: var(--font); font-size: .9rem; outline: none; transition: border .18s; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--green); }
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+/* Buttons */
+.btn-primary { background: var(--green); color: #0f0f1a; border: none; border-radius: 8px; padding: 10px 22px; font-weight: 700; font-size: .88rem; cursor: pointer; font-family: var(--font); transition: background .18s; }
+.btn-primary:hover { background: var(--green-dark); }
+.btn-primary:disabled { opacity: .4; cursor: default; }
+.btn-secondary { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 22px; font-weight: 600; font-size: .88rem; cursor: pointer; font-family: var(--font); transition: all .18s; }
+.btn-secondary:hover { background: rgba(255,255,255,.1); }
+.btn-danger { background: rgba(248,113,113,.1); color: var(--red); border: 1px solid rgba(248,113,113,.3); border-radius: 8px; padding: 10px 22px; font-weight: 600; font-size: .88rem; cursor: pointer; font-family: var(--font); transition: all .18s; }
+.btn-danger:hover { background: rgba(248,113,113,.2); }
+
+/* Toast */
+#toast { position: fixed; bottom: 24px; right: 24px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 20px; font-size: .87rem; box-shadow: var(--shadow); opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 300; max-width: 320px; }
+#toast.show { opacity: 1; }
+#toast.toast-success { border-color: var(--green); color: var(--green); }
+#toast.toast-error   { border-color: var(--red);   color: var(--red); }
+
+/* Modal */
+#modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; }
+#modal-overlay.open { display: flex; }
+.modal-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 30px; width: 620px; max-width: 95vw; max-height: 90vh; overflow-y: auto; }
+.modal-title { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 22px; }
+.preview-text { max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: .83rem; }
+
+/* Toggle */
+.toggle-wrap { display: flex; align-items: center; gap: 10px; }
+.toggle { position: relative; width: 40px; height: 22px; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; cursor: pointer; inset: 0; background: var(--border); border-radius: 22px; transition: .2s; }
+.toggle-slider:before { content:''; position: absolute; width: 16px; height: 16px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: .2s; }
+.toggle input:checked + .toggle-slider { background: var(--green); }
+.toggle input:checked + .toggle-slider:before { transform: translateX(18px); }
+
+/* Loading bar */
+.loading-bar { height: 3px; background: var(--green); width: 0%; border-radius: 3px; transition: width .3s; margin-bottom: 10px; }
+
+@media(max-width:768px){ .admin-layout{grid-template-columns:1fr;} .sidebar{display:none;} .stats-grid{grid-template-columns:1fr 1fr;} }
+
+/* ── Generation Wizard ── */
+@keyframes spin { to{transform:rotate(360deg)} }
+.gen-steps { display:flex; align-items:center; margin-bottom:6px; }
+.gen-step-dot { width:26px; height:26px; border-radius:50%; border:2px solid var(--border); background:var(--card-bg); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.72rem; color:var(--text-muted); flex-shrink:0; transition:all .25s; z-index:1; }
+.gen-step-dot.active { border-color:var(--green); background:var(--green); color:#0f0f1a; }
+.gen-step-dot.done   { border-color:var(--green-dim); background:var(--green-dim); color:var(--green); }
+.gen-step-line { flex:1; height:2px; background:var(--border); transition:background .25s; }
+.gen-step-line.done { background:var(--green-dim); }
+.gen-step-lbls { display:flex; justify-content:space-between; margin-bottom:20px; }
+.gen-step-lbl { font-size:.62rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; width:26px; text-align:center; transition:color .25s; }
+.gen-step-lbl.active { color:var(--green); }
+.gen-pane { display:none; }
+.gen-pane.active { display:block; }
+.gen-actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; align-items:center; }
+
+/* PDF dropzone */
+.pdf-dz { border:2px dashed var(--border); border-radius:10px; padding:36px 20px; text-align:center; cursor:pointer; transition:all .18s; color:var(--text-muted); font-size:.9rem; }
+.pdf-dz:hover,.pdf-dz.drag-over { border-color:var(--green); color:var(--text); background:rgba(74,222,128,.04); }
+.pdf-dz-icon { font-size:2rem; margin-bottom:10px; }
+.pdf-preview-wrap { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
+.pdf-canvas-box { flex-shrink:0; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#0f0f1a; max-width:160px; }
+.pdf-canvas-box canvas { display:block; width:160px; height:auto; }
+.pdf-meta { flex:1; min-width:160px; }
+.pdf-meta-name { font-weight:700; font-size:.88rem; color:var(--text); margin-bottom:4px; word-break:break-all; }
+.pdf-meta-size { font-size:.76rem; color:var(--text-muted); margin-bottom:12px; }
+.detect-result { background:#0f0f1a; border:1px solid var(--border); border-radius:8px; padding:11px 14px; font-size:.83rem; margin-top:10px; }
+.detect-row { display:flex; gap:8px; align-items:center; margin-bottom:5px; }
+.detect-row:last-child { margin-bottom:0; }
+.detect-lbl { color:var(--text-muted); font-size:.73rem; width:72px; flex-shrink:0; }
+.detect-val { color:var(--green); font-weight:700; }
+.detect-conf { font-size:.62rem; font-weight:700; padding:2px 7px; border-radius:50px; background:rgba(74,222,128,.1); color:var(--green); border:1px solid rgba(74,222,128,.25); margin-left:auto; }
+
+/* Progress steps */
+.gen-progress { display:flex; flex-direction:column; gap:14px; padding:8px 0 12px; }
+.gen-prog-item { display:flex; align-items:center; gap:12px; font-size:.88rem; }
+.gen-prog-icon { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; flex-shrink:0; transition:all .25s; }
+.gen-prog-icon.waiting { background:var(--border); color:var(--text-muted); }
+.gen-prog-icon.running { background:rgba(74,222,128,.15); color:var(--green); animation:spin .8s linear infinite; }
+.gen-prog-icon.done    { background:var(--green-dim); color:var(--green); }
+.gen-prog-icon.error   { background:var(--red-dim); color:var(--red); }
+.gen-prog-lbl { color:var(--text-muted); transition:color .2s; }
+.gen-prog-item.running .gen-prog-lbl,.gen-prog-item.done .gen-prog-lbl { color:var(--text); }
+
+/* Editable question cards */
+.edit-q-cards { display:flex; flex-direction:column; gap:12px; margin-bottom:14px; max-height:560px; overflow-y:auto; padding-right:4px; }
+.edit-q-card { background:#0f0f1a; border:1px solid var(--border); border-radius:10px; transition:opacity .2s; }
+.edit-q-card.removed { opacity:.25; pointer-events:none; }
+.edit-q-hdr { display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid var(--border); }
+.edit-q-num { font-weight:700; font-size:.78rem; color:var(--text-muted); }
+.edit-q-hdr-btns { margin-left:auto; display:flex; gap:6px; }
+.eq-btn { padding:4px 10px; border-radius:6px; border:1px solid var(--border); background:none; font-size:.74rem; cursor:pointer; font-family:var(--font); font-weight:600; transition:all .15s; }
+.eq-btn-edit { color:var(--blue); border-color:rgba(74,222,128,.3); background:rgba(74,222,128,.07); }
+.eq-btn-rm   { color:var(--red);  border-color:rgba(248,113,113,.3); background:rgba(248,113,113,.07); }
+.eq-btn:hover { opacity:.75; }
+.edit-q-preview { padding:12px 14px; font-size:.86rem; color:var(--text); cursor:pointer; line-height:1.5; }
+.edit-q-preview:hover { color:var(--green); }
+.edit-q-fields { padding:0 14px 14px; display:none; }
+.eq-lbl { font-size:.67rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.08em; display:block; margin-bottom:5px; margin-top:12px; }
+.eq-lbl:first-child { margin-top:0; }
+.eq-inp,.eq-sel,.eq-ta { width:100%; background:#1e1e2e; border:1px solid var(--border); border-radius:7px; padding:9px 12px; color:var(--text); font-family:var(--font); font-size:.86rem; outline:none; transition:border .15s; }
+.eq-inp:focus,.eq-sel:focus,.eq-ta:focus { border-color:var(--green); }
+.eq-ta { resize:vertical; min-height:62px; }
+.eq-opts-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.eq-opt-row { display:flex; gap:7px; align-items:center; }
+.eq-opt-letter { font-weight:700; font-size:.76rem; color:var(--text-muted); width:12px; flex-shrink:0; }
+.save-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:12px; border-top:1px solid var(--border); }
+.save-footer-count { font-size:.83rem; color:var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- Password Gate -->
+<div id="gate">
+  <div class="gate-card">
+    <h1>SmartKart Admin</h1>
+    <p>Enter your administrator password to continue.</p>
+    <input id="gateInput" type="password" class="gate-input" placeholder="Password"/>
+    <button class="gate-btn" onclick="checkGate()">Access Dashboard</button>
+    <div class="gate-err" id="gateErr"></div>
+  </div>
+</div>
+
+<!-- Admin Shell -->
+<div id="shell">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-name">SmartKart</div>
+        <div class="logo-sub">Administration</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Overview</div>
+        <button class="sidebar-link active" data-section="dashboard" onclick="showSection('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <div class="sidebar-section-label">Content</div>
+        <button class="sidebar-link" data-section="questions" onclick="showSection('questions')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3"/></svg>
+          Questions
+        </button>
+        <button class="sidebar-link" data-section="announcements" onclick="showSection('announcements')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Announcements
+        </button>
+        <button class="sidebar-link" data-section="books" onclick="showSection('books')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Books
+        </button>
+        <div class="sidebar-section-label">Management</div>
+        <button class="sidebar-link" data-section="users" onclick="showSection('users')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Users
+        </button>
+        <button class="sidebar-link" data-section="settings" onclick="showSection('settings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/index.html" class="sidebar-back">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to Site
+        </a>
+      </div>
+    </aside>
+
+    <div class="content-area">
+
+      <!-- Dashboard -->
+      <div id="dashboard" class="section active">
+        <div class="page-header">
+          <div class="page-title">Dashboard</div>
+          <div class="page-sub">Platform overview.</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="val" id="totalQ">—</div><div class="lbl">Total Questions</div></div>
+          <div class="stat-card"><div class="val" id="totalUsers">—</div><div class="lbl">Registered Users</div></div>
+          <div class="stat-card"><div class="val" id="activeToday">—</div><div class="lbl">Active Today</div></div>
+          <div class="stat-card"><div class="val" id="totalXpAll">—</div><div class="lbl">Total XP Earned</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Questions by Subject</div>
+          <div class="subject-grid" id="subjGrid"><div class="empty-state">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- Questions -->
+      <div id="questions" class="section">
+        <div class="page-header">
+          <div class="page-title">Questions</div>
+          <div class="page-sub">Browse, edit, and generate practice questions.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Generate Questions with AI</div>
+
+          <!-- Step indicator -->
+          <div class="gen-steps">
+            <div class="gen-step-dot active" id="gsd1">1</div>
+            <div class="gen-step-line" id="gsl1"></div>
+            <div class="gen-step-dot" id="gsd2">2</div>
+            <div class="gen-step-line" id="gsl2"></div>
+            <div class="gen-step-dot" id="gsd3">3</div>
+            <div class="gen-step-line" id="gsl3"></div>
+            <div class="gen-step-dot" id="gsd4">4</div>
+          </div>
+          <div class="gen-step-lbls">
+            <span class="gen-step-lbl active" id="gsLbl1">Upload</span>
+            <span class="gen-step-lbl" id="gsLbl2">Configure</span>
+            <span class="gen-step-lbl" id="gsLbl3">Generate</span>
+            <span class="gen-step-lbl" id="gsLbl4">Review</span>
+          </div>
+
+          <!-- Pane 1: Upload PDF -->
+          <div class="gen-pane active" id="genPane1">
+            <input type="file" id="genPdf" accept=".pdf" style="display:none" onchange="onPdfSelected()"/>
+            <div class="pdf-dz" id="pdfDz"
+              onclick="document.getElementById('genPdf').click()"
+              ondragover="event.preventDefault();this.classList.add('drag-over')"
+              ondragleave="this.classList.remove('drag-over')"
+              ondrop="onPdfDrop(event)">
+              <div class="pdf-dz-icon">📄</div>
+              <div>Drop an exam PDF here or <strong>click to browse</strong></div>
+              <div style="font-size:.76rem;margin-top:5px;opacity:.7">We'll preview it and auto-detect the subject and year level</div>
+            </div>
+            <div id="pdfPreviewWrap" style="display:none;margin-top:14px">
+              <div class="pdf-preview-wrap">
+                <div class="pdf-canvas-box"><canvas id="pdfCanvas"></canvas></div>
+                <div class="pdf-meta">
+                  <div class="pdf-meta-name" id="pdfFileName"></div>
+                  <div class="pdf-meta-size" id="pdfFileSize"></div>
+                  <div id="pdfDetectResult" style="display:none" class="detect-result"></div>
+                </div>
+              </div>
+            </div>
+            <div class="gen-actions" id="pdfActions">
+              <button class="btn-secondary" onclick="skipToManual()">Configure manually →</button>
+            </div>
+          </div>
+
+          <!-- Pane 2: Configure -->
+          <div class="gen-pane" id="genPane2">
+            <div class="form-grid">
+              <div>
+                <label class="form-label">Subject</label>
+                <select id="genSubject" class="form-select">
+                  <option>Reading</option><option>Writing</option><option>Numeracy</option>
+                  <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Year Level</label>
+                <select id="genYear" class="form-select">
+                  <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
+                  <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Difficulty</label>
+                <select id="genDiff" class="form-select"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+              </div>
+              <div>
+                <label class="form-label">Number of Questions</label>
+                <input id="genCount" type="number" value="10" min="1" max="30" class="form-input"/>
+              </div>
+            </div>
+            <div class="gen-actions">
+              <button class="btn-secondary" onclick="goToGenStep(1)">← Back</button>
+              <button class="btn-primary" id="genBtn" onclick="generateQuestions()">Generate Questions →</button>
+            </div>
+          </div>
+
+          <!-- Pane 3: Generating -->
+          <div class="gen-pane" id="genPane3">
+            <div class="gen-progress" id="genProgress"></div>
+          </div>
+
+          <!-- Pane 4: Review & Edit -->
+          <div class="gen-pane" id="genPane4">
+            <div class="edit-q-cards" id="genEditCards"></div>
+            <div class="save-footer">
+              <span class="save-footer-count" id="saveFooterCount"></span>
+              <div class="gen-actions" style="margin-top:0">
+                <button class="btn-secondary" onclick="goToGenStep(1)">Start Over</button>
+                <button class="btn-primary" id="savePendingBtn" onclick="saveGenerated()">Save Questions</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">All Questions</div>
+          <div class="filters">
+            <select id="filterSubject" class="filter-select" onchange="loadQuestions()">
+              <option value="">All Subjects</option>
+              <option>Reading</option><option>Writing</option><option>Numeracy</option>
+              <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
+            </select>
+            <select id="filterYear" class="filter-select" onchange="loadQuestions()">
+              <option value="">All Years</option>
+              <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
+              <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
+            </select>
+            <button class="btn-secondary" onclick="exportQuestions()">Export JSON</button>
+            <button class="btn-danger" id="bulkDeleteBtn" style="display:none" onclick="bulkDelete()">Delete Selected</button>
+          </div>
+          <div class="loading-bar" id="qLoadBar"></div>
+          <div id="qTableWrap"><div class="empty-state">Select filters or wait for questions to load.</div></div>
+          <div class="table-footer"><span class="table-count" id="qCount"></span></div>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div id="announcements" class="section">
+        <div class="page-header">
+          <div class="page-title">Announcements</div>
+          <div class="page-sub">Publish banners shown across the site.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Create Announcement</div>
+          <div class="form-grid">
+            <div>
+              <label class="form-label">Title</label>
+              <input id="annTitle" class="form-input" placeholder="e.g. New NAPLAN questions added!"/>
+            </div>
+            <div>
+              <label class="form-label">Type</label>
+              <select id="annType" class="form-select">
+                <option value="info">Info</option>
+                <option value="warning">Warning (yellow)</option>
+                <option value="success">Success (green)</option>
+              </select>
+            </div>
+            <div class="form-full">
+              <label class="form-label">Message</label>
+              <textarea id="annMsg" class="form-textarea" placeholder="Full announcement text…"></textarea>
+            </div>
+            <div>
+              <label class="form-label">Expires At (optional)</label>
+              <input id="annExpiry" type="datetime-local" class="form-input"/>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="createAnnouncement()">Publish</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">All Announcements</div>
+          <div id="annTableWrap"><div class="empty-state">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div id="users" class="section">
+        <div class="page-header">
+          <div class="page-title">Users</div>
+          <div class="page-sub">Practice activity from user_stats. Full user management requires Supabase dashboard.</div>
+        </div>
+        <div class="card">
+          <div class="filters">
+            <input id="userSearch" class="filter-input" placeholder="Search by user ID…" oninput="filterUsers()"/>
+          </div>
+          <div id="usersTableWrap"><div class="empty-state">Loading…</div></div>
+          <div class="table-footer"><span class="table-count" id="usersCount"></span></div>
+        </div>
+      </div>
+
+      <!-- Books -->
+      <div id="books" class="section">
+        <div class="page-header">
+          <div class="page-title">Books</div>
+          <div class="page-sub">Manage featured status and Amazon URLs. Changes are saved to this browser's localStorage.</div>
+        </div>
+        <div class="card">
+          <div class="filters">
+            <select id="booksFilterSubject" class="filter-select" onchange="renderBooks()">
+              <option value="">All Subjects</option>
+              <option>Reading</option><option>Writing</option><option>Numeracy</option>
+              <option>Language</option><option>Science</option><option>Reasoning</option>
+              <option>Vocabulary</option><option>Maths</option><option>Competition</option>
+            </select>
+          </div>
+          <div id="booksTableWrap"></div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div id="settings" class="section">
+        <div class="page-header">
+          <div class="page-title">Settings</div>
+          <div class="page-sub">Site configuration and administrative options.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">General</div>
+          <div style="max-width:420px">
+            <label class="form-label">Site Name</label>
+            <input id="siteName" class="form-input" value="SmartKart" style="margin-bottom:16px"/>
+            <div class="toggle-wrap" style="margin-bottom:16px">
+              <label class="toggle"><input type="checkbox" id="maintenanceToggle" onchange="toggleMaintenance()"/><span class="toggle-slider"></span></label>
+              <span style="font-size:.9rem">Maintenance Mode</span>
+            </div>
+            <div class="form-actions"><button class="btn-primary" onclick="saveSettings()">Save Settings</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Data Management</div>
+          <div class="form-actions"><button class="btn-danger" onclick="clearAllQuestions()">Clear All Questions</button></div>
+          <p style="font-size:.8rem;color:var(--text-muted);margin-top:10px">Permanently deletes all rows from the questions table. Cannot be undone.</p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center" onclick="toggleApiAcc()">
+            <span>AI API Configuration</span>
+            <span id="apiAccArrow" style="color:var(--text-muted)">+</span>
+          </div>
+          <div id="apiAccBody" style="display:none;padding-top:14px">
+            <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:14px">Your API key is stored only in this browser's localStorage. It is never sent to SmartKart servers.</p>
+            <label class="form-label">Anthropic API Key</label>
+            <input id="apiKeyInput" type="password" class="form-input" placeholder="sk-ant-…" style="margin-bottom:12px;max-width:420px"/>
+            <div class="form-actions">
+              <button class="btn-primary" onclick="saveApiKey()">Save API Key</button>
+              <button class="btn-secondary" onclick="clearApiKey()">Clear</button>
+            </div>
+            <div id="apiKeyStatus" style="font-size:.8rem;color:var(--text-muted);margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Edit Question Modal -->
+<div id="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">Edit Question</div>
+    <input type="hidden" id="editId"/>
+    <div class="form-grid">
+      <div>
+        <label class="form-label">Subject</label>
+        <select id="editSubject" class="form-select">
+          <option>Reading</option><option>Writing</option><option>Numeracy</option>
+          <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Year Level</label>
+        <select id="editYear" class="form-select">
+          <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
+          <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Difficulty</label>
+        <select id="editDiff" class="form-select"><option>easy</option><option>medium</option><option>hard</option></select>
+      </div>
+      <div>
+        <label class="form-label">Correct Answer</label>
+        <select id="editCorrect" class="form-select"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+      </div>
+      <div class="form-full">
+        <label class="form-label">Question Text</label>
+        <textarea id="editText" class="form-textarea"></textarea>
+      </div>
+      <div>
+        <label class="form-label">Option A</label>
+        <input id="editA" class="form-input"/>
+      </div>
+      <div>
+        <label class="form-label">Option B</label>
+        <input id="editB" class="form-input"/>
+      </div>
+      <div>
+        <label class="form-label">Option C</label>
+        <input id="editC" class="form-input"/>
+      </div>
+      <div>
+        <label class="form-label">Option D</label>
+        <input id="editD" class="form-input"/>
+      </div>
+      <div class="form-full">
+        <label class="form-label">Explanation</label>
+        <textarea id="editExplain" class="form-textarea"></textarea>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-primary" onclick="saveEdit()">Save Changes</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const ADMIN_PW = 'smartkart2025';
+const _sb = window._supabase;
+
+// Gate
+function checkGate() {
+  if (document.getElementById('gateInput').value === ADMIN_PW) {
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('shell').style.display = 'block';
+    loadDashboard();
+  } else {
+    document.getElementById('gateErr').textContent = 'Incorrect password.';
+    document.getElementById('gateInput').value = '';
+    document.getElementById('gateInput').focus();
+  }
+}
+document.getElementById('gateInput').addEventListener('keydown', e => { if(e.key==='Enter') checkGate(); });
+
+// Section nav
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  document.querySelector(`[data-section="${id}"]`).classList.add('active');
+  if (id === 'dashboard')     loadDashboard();
+  else if (id === 'questions') loadQuestions();
+  else if (id === 'announcements') loadAnnouncements();
+  else if (id === 'users')    loadUsers();
+  else if (id === 'books')    renderBooks();
+  else if (id === 'settings') loadSettings();
+}
+
+// Toast
+let _tt;
+function toast(msg, type='success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = 'show toast-' + type;
+  clearTimeout(_tt); _tt = setTimeout(() => el.className = '', 3000);
+}
+
+// Modal
+function openModal()  { document.getElementById('modal-overlay').classList.add('open'); }
+function closeModal() { document.getElementById('modal-overlay').classList.remove('open'); }
+document.getElementById('modal-overlay').addEventListener('click', e => { if(e.target === document.getElementById('modal-overlay')) closeModal(); });
+
+// Dashboard
+async function loadDashboard() {
+  if (!_sb) { toast('Supabase not connected.', 'error'); return; }
+  try {
+    const [qRes, uRes, aRes, sRes, xRes] = await Promise.all([
+      _sb.from('questions').select('*', {count:'exact', head:true}),
+      _sb.from('user_stats').select('*', {count:'exact', head:true}),
+      _sb.from('user_stats').select('*', {count:'exact', head:true}).eq('last_active', new Date().toISOString().split('T')[0]),
+      _sb.from('questions').select('subject'),
+      _sb.from('user_stats').select('total_xp'),
+    ]);
+    document.getElementById('totalQ').textContent     = qRes.count || 0;
+    document.getElementById('totalUsers').textContent = uRes.count || 0;
+    document.getElementById('activeToday').textContent = aRes.count || 0;
+    const txp = (xRes.data||[]).reduce((a,r) => a+(r.total_xp||0), 0);
+    document.getElementById('totalXpAll').textContent = txp.toLocaleString();
+    const counts = {};
+    (sRes.data||[]).forEach(r => { counts[r.subject] = (counts[r.subject]||0) + 1; });
+    const subjects = ['Reading','Writing','Numeracy','Language Conventions','Science','Reasoning','Vocabulary'];
+    document.getElementById('subjGrid').innerHTML = subjects.map(s =>
+      `<div class="subj-card"><span class="name">${s}</span><span class="count">${counts[s]||0}</span></div>`
+    ).join('');
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+// Questions
+let qData = [], selectedIds = new Set();
+
+async function loadQuestions() {
+  if (!_sb) return;
+  const subject = document.getElementById('filterSubject').value;
+  const year    = document.getElementById('filterYear').value;
+  const bar = document.getElementById('qLoadBar');
+  bar.style.width = '40%';
+  try {
+    let q = _sb.from('questions').select('*').order('created_at', {ascending:false}).limit(200);
+    if (subject) q = q.eq('subject', subject);
+    if (year)    q = q.eq('year_level', year);
+    const { data, error } = await q;
+    bar.style.width = '100%'; setTimeout(() => bar.style.width = '0%', 400);
+    if (error) { toast(error.message, 'error'); return; }
+    qData = data || []; selectedIds.clear();
+    document.getElementById('bulkDeleteBtn').style.display = 'none';
+    renderQTable(qData);
+    document.getElementById('qCount').textContent = `${qData.length} question${qData.length!==1?'s':''}`;
+  } catch(e) { bar.style.width='0%'; toast(e.message, 'error'); }
+}
+
+function renderQTable(rows) {
+  if (!rows.length) { document.getElementById('qTableWrap').innerHTML = '<div class="empty-state">No questions found.</div>'; return; }
+  document.getElementById('qTableWrap').innerHTML = `
+    <table class="admin-table">
+      <thead><tr>
+        <th><input type="checkbox" id="checkAll" onchange="toggleSelectAll(this.checked)"/></th>
+        <th>Subject</th><th>Year</th><th>Difficulty</th><th>Preview</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(q => `<tr>
+          <td><input type="checkbox" class="q-chk" data-id="${q.id}" onchange="toggleSel('${q.id}',this.checked)"/></td>
+          <td style="font-weight:600">${q.subject}</td>
+          <td style="color:var(--text-muted)">${q.year_level||'—'}</td>
+          <td><span class="tag tag-${(q.difficulty||'easy').toLowerCase()}">${q.difficulty||'—'}</span></td>
+          <td class="preview-text">${(q.question_text||'').substring(0,55)}…</td>
+          <td><div class="tbl-actions">
+            <button class="btn-edit" onclick="openEditModal('${q.id}')">Edit</button>
+            <button class="btn-delete" onclick="deleteQ('${q.id}')">Delete</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+function toggleSelectAll(c) { document.querySelectorAll('.q-chk').forEach(cb => { cb.checked = c; toggleSel(cb.dataset.id, c); }); }
+function toggleSel(id, c) { if(c) selectedIds.add(id); else selectedIds.delete(id); document.getElementById('bulkDeleteBtn').style.display = selectedIds.size?'inline-block':'none'; }
+
+async function bulkDelete() {
+  if (!selectedIds.size || !confirm(`Delete ${selectedIds.size} question(s)?`)) return;
+  try { await _sb.from('questions').delete().in('id', [...selectedIds]); toast('Deleted.'); loadQuestions(); }
+  catch(e) { toast(e.message, 'error'); }
+}
+
+async function deleteQ(id) {
+  if (!confirm('Delete this question?')) return;
+  try { await _sb.from('questions').delete().eq('id', id); toast('Deleted.'); loadQuestions(); }
+  catch(e) { toast(e.message, 'error'); }
+}
+
+function openEditModal(id) {
+  const q = qData.find(x => x.id === id); if (!q) return;
+  document.getElementById('editId').value      = q.id;
+  document.getElementById('editSubject').value = q.subject;
+  document.getElementById('editYear').value    = q.year_level;
+  document.getElementById('editDiff').value    = q.difficulty;
+  document.getElementById('editCorrect').value = q.correct_answer;
+  document.getElementById('editText').value    = q.question_text;
+  document.getElementById('editA').value       = q.options?.A||'';
+  document.getElementById('editB').value       = q.options?.B||'';
+  document.getElementById('editC').value       = q.options?.C||'';
+  document.getElementById('editD').value       = q.options?.D||'';
+  document.getElementById('editExplain').value = q.explanation||'';
+  openModal();
+}
+
+async function saveEdit() {
+  const id = document.getElementById('editId').value;
+  const upd = { subject:document.getElementById('editSubject').value, year_level:document.getElementById('editYear').value, difficulty:document.getElementById('editDiff').value, correct_answer:document.getElementById('editCorrect').value, question_text:document.getElementById('editText').value, options:{A:document.getElementById('editA').value,B:document.getElementById('editB').value,C:document.getElementById('editC').value,D:document.getElementById('editD').value}, explanation:document.getElementById('editExplain').value };
+  try {
+    const { error } = await _sb.from('questions').update(upd).eq('id', id);
+    if (error) { toast(error.message, 'error'); return; }
+    toast('Saved.'); closeModal(); loadQuestions();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+function exportQuestions() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(qData,null,2)],{type:'application/json'}));
+  a.download = 'smartkart-questions.json'; a.click();
+}
+
+// ── Generation Wizard ──
+if (typeof pdfjsLib !== 'undefined') pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let _pending = [];
+let _pdfData = null;
+
+function goToGenStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('gsd'+i).className  = 'gen-step-dot'+(i<n?' done':i===n?' active':'');
+    document.getElementById('gsLbl'+i).className = 'gen-step-lbl'+(i===n?' active':'');
+    document.getElementById('genPane'+i).className = 'gen-pane'+(i===n?' active':'');
+    if (i < 4) document.getElementById('gsl'+i).className = 'gen-step-line'+(i<n?' done':'');
+  }
+}
+
+function onPdfDrop(e) {
+  e.preventDefault();
+  document.getElementById('pdfDz').classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f?.type === 'application/pdf') processPdf(f);
+  else toast('Please drop a PDF file.','error');
+}
+function onPdfSelected() {
+  const f = document.getElementById('genPdf').files[0];
+  if (f) processPdf(f);
+}
+
+async function processPdf(file) {
+  document.getElementById('pdfDz').style.display = 'none';
+  document.getElementById('pdfPreviewWrap').style.display = 'block';
+  document.getElementById('pdfFileName').textContent = file.name;
+  document.getElementById('pdfFileSize').textContent = (file.size/1024).toFixed(0)+' KB';
+  // Render first page
+  try {
+    const url = URL.createObjectURL(file);
+    const doc = await pdfjsLib.getDocument(url).promise;
+    const page = await doc.getPage(1);
+    const vp = page.getViewport({scale:1.4});
+    const canvas = document.getElementById('pdfCanvas');
+    canvas.width = vp.width; canvas.height = vp.height;
+    await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+    URL.revokeObjectURL(url);
+    document.getElementById('pdfFileSize').textContent += ' · '+doc.numPages+' page'+(doc.numPages!==1?'s':'');
+  } catch(e) { document.getElementById('pdfCanvas').style.display='none'; }
+  // Read base64
+  _pdfData = await new Promise((res,rej) => { const fr=new FileReader(); fr.onload=e=>res(e.target.result.split(',')[1]); fr.onerror=rej; fr.readAsDataURL(file); });
+  document.getElementById('pdfActions').innerHTML = `
+    <button class="btn-secondary" onclick="clearPdf()">Change PDF</button>
+    <button class="btn-primary" id="btnDetect" onclick="autoDetect()">Auto-Detect Settings →</button>
+    <button class="btn-secondary" onclick="skipToManual()">Configure Manually →</button>`;
+}
+
+function clearPdf() {
+  _pdfData = null;
+  document.getElementById('genPdf').value = '';
+  document.getElementById('pdfDz').style.display = 'block';
+  document.getElementById('pdfPreviewWrap').style.display = 'none';
+  document.getElementById('pdfDetectResult').style.display = 'none';
+  document.getElementById('pdfActions').innerHTML = `<button class="btn-secondary" onclick="skipToManual()">Configure manually →</button>`;
+}
+function skipToManual() { goToGenStep(2); }
+
+async function autoDetect() {
+  const apiKey = localStorage.getItem('sk_admin_api_key');
+  if (!apiKey) { toast('No API key — go to Settings first.','error'); return; }
+  const btn = document.getElementById('btnDetect');
+  btn.disabled = true; btn.textContent = '⟳ Detecting…';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','anthropic-beta':'pdfs-2024-09-25','content-type':'application/json'},
+      body: JSON.stringify({ model:'claude-haiku-4-5-20251001', max_tokens:200, messages:[{role:'user',content:[
+        {type:'document',source:{type:'base64',media_type:'application/pdf',data:_pdfData}},
+        {type:'text',text:'Identify this Australian exam document. Return ONLY valid JSON with no other text: {"subject":"<Reading|Writing|Numeracy|Language Conventions|Science|Reasoning|Vocabulary>","year_level":"<Year 3|Year 5|Year 7|Year 9|Years 4-5 (HAST-P)|Years 5-6|Years 7-8|Years 9-10>","exam_type":"<NAPLAN|ASET|HAST-P|General>","confidence":"<high|medium|low>"}'}
+      ]}]})
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error?.message||'API error');
+    const text = json.content[0].text;
+    const match = text.match(/\{[\s\S]*?\}/);
+    if (!match) throw new Error('No JSON in response');
+    const d = JSON.parse(match[0]);
+    // Apply detected values
+    const subSel = document.getElementById('genSubject');
+    const yrSel  = document.getElementById('genYear');
+    for (const o of subSel.options) if (o.value === d.subject) { subSel.value = d.subject; break; }
+    for (const o of yrSel.options)  if (o.value === d.year_level) { yrSel.value = d.year_level; break; }
+    document.getElementById('pdfDetectResult').style.display = 'block';
+    document.getElementById('pdfDetectResult').innerHTML = `
+      <div style="font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Auto-detected <span class="detect-conf">${d.confidence||'?'} confidence</span></div>
+      <div class="detect-row"><span class="detect-lbl">Subject</span><span class="detect-val">${d.subject||'—'}</span></div>
+      <div class="detect-row"><span class="detect-lbl">Year Level</span><span class="detect-val">${d.year_level||'—'}</span></div>
+      <div class="detect-row"><span class="detect-lbl">Exam Type</span><span class="detect-val">${d.exam_type||'—'}</span></div>`;
+    goToGenStep(2);
+  } catch(e) {
+    toast('Detection failed: '+e.message,'error');
+    btn.disabled = false; btn.textContent = 'Auto-Detect Settings →';
+    goToGenStep(2);
+  }
+}
+
+const PROG_STEPS = ['Reading PDF content','Analysing document','Generating questions','Formatting & validating'];
+function buildProgress() {
+  document.getElementById('genProgress').innerHTML = PROG_STEPS.map((lbl,i) =>
+    `<div class="gen-prog-item" id="gpi${i}"><div class="gen-prog-icon waiting">○</div><span class="gen-prog-lbl">${lbl}</span></div>`).join('');
+}
+function setProgStep(i, status) {
+  const el = document.getElementById('gpi'+i); if (!el) return;
+  el.querySelector('.gen-prog-icon').className = 'gen-prog-icon '+status;
+  el.querySelector('.gen-prog-icon').textContent = status==='done'?'✓':status==='error'?'✗':'○';
+  el.className = 'gen-prog-item'+(status!=='waiting'?' '+status:'');
+}
+
+async function generateQuestions() {
+  const apiKey = localStorage.getItem('sk_admin_api_key');
+  if (!apiKey) { toast('No API key — go to Settings first.','error'); return; }
+  const subject = document.getElementById('genSubject').value;
+  const year    = document.getElementById('genYear').value;
+  const diff    = document.getElementById('genDiff').value;
+  const count   = parseInt(document.getElementById('genCount').value)||10;
+  goToGenStep(3); buildProgress();
+  setProgStep(0,'running');
+  const sys = `You are an expert Australian exam question generator. Generate exactly ${count} multiple choice questions for ${subject} at ${year} level, difficulty: ${diff}. Return ONLY a JSON array, no markdown or preamble. Each object: question_text (string), options (object with keys A B C D), correct_answer (one of A B C D), explanation (1-2 sentences), difficulty ("${diff}").`;
+  const userContent = [];
+  if (_pdfData) {
+    userContent.push({type:'document',source:{type:'base64',media_type:'application/pdf',data:_pdfData}});
+    setProgStep(0,'done'); setProgStep(1,'running');
+    await new Promise(r=>setTimeout(r,200));
+    setProgStep(1,'done');
+  } else {
+    setProgStep(0,'done'); setProgStep(1,'done');
+  }
+  userContent.push({type:'text',text:`Generate ${count} ${diff} ${subject} questions for ${year}.${_pdfData?' Base them on the uploaded exam document.':''}`});
+  setProgStep(2,'running');
+  try {
+    const headers = {'x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'};
+    if (_pdfData) headers['anthropic-beta'] = 'pdfs-2024-09-25';
+    const res = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers,body:JSON.stringify({model:'claude-opus-4-8',max_tokens:4096,system:sys,messages:[{role:'user',content:userContent}]})});
+    const json = await res.json();
+    if (!res.ok) { toast(json.error?.message||'API error','error'); setProgStep(2,'error'); setTimeout(()=>goToGenStep(2),1500); return; }
+    setProgStep(2,'done'); setProgStep(3,'running');
+    const m = (json.content[0].text||'').match(/\[[\s\S]*\]/);
+    if (!m) { toast('Unexpected response format.','error'); setProgStep(3,'error'); setTimeout(()=>goToGenStep(2),1500); return; }
+    _pending = JSON.parse(m[0]).map(q=>({...q,subject,year_level:year}));
+    setProgStep(3,'done');
+    await new Promise(r=>setTimeout(r,350));
+    renderEditCards();
+    goToGenStep(4);
+  } catch(e) {
+    toast(e.message,'error'); setProgStep(2,'error'); setTimeout(()=>goToGenStep(2),1500);
+  }
+}
+
+function renderEditCards() {
+  document.getElementById('genEditCards').innerHTML = _pending.map((q,i) => `
+    <div class="edit-q-card" id="eqc${i}">
+      <div class="edit-q-hdr">
+        <span class="edit-q-num">Q${i+1}</span>
+        <span class="tag tag-${(q.difficulty||'medium').toLowerCase()}" style="font-size:.65rem;padding:2px 8px">${q.difficulty||'medium'}</span>
+        <div class="edit-q-hdr-btns">
+          <button class="eq-btn eq-btn-edit" onclick="toggleExpand(${i})">Edit ✏️</button>
+          <button class="eq-btn eq-btn-rm"   onclick="removeQ(${i})">Remove</button>
+        </div>
+      </div>
+      <div class="edit-q-preview" onclick="toggleExpand(${i})">${q.question_text}</div>
+      <div class="edit-q-fields" id="eqf${i}">
+        <span class="eq-lbl">Question Text</span>
+        <textarea class="eq-ta" onchange="_pending[${i}].question_text=this.value">${q.question_text||''}</textarea>
+        <span class="eq-lbl">Options</span>
+        <div class="eq-opts-grid">
+          ${['A','B','C','D'].map(k=>`<div class="eq-opt-row"><span class="eq-opt-letter" style="color:${k===q.correct_answer?'var(--green)':'var(--text-muted)'}">${k}</span><input class="eq-inp" value="${(q.options||{})[k]||''}" onchange="_pending[${i}].options['${k}']=this.value"/></div>`).join('')}
+        </div>
+        <span class="eq-lbl">Correct Answer</span>
+        <select class="eq-sel" onchange="_pending[${i}].correct_answer=this.value">
+          ${['A','B','C','D'].map(k=>`<option${k===q.correct_answer?' selected':''}>${k}</option>`).join('')}
+        </select>
+        <span class="eq-lbl">Explanation</span>
+        <textarea class="eq-ta" onchange="_pending[${i}].explanation=this.value">${q.explanation||''}</textarea>
+      </div>
+    </div>`).join('');
+  updateSaveFooter();
+}
+
+function toggleExpand(i) {
+  const f = document.getElementById('eqf'+i);
+  if (f) f.style.display = f.style.display==='block' ? 'none' : 'block';
+}
+function removeQ(i) {
+  _pending[i]._removed = true;
+  const card = document.getElementById('eqc'+i);
+  if (card) card.classList.add('removed');
+  updateSaveFooter();
+}
+function updateSaveFooter() {
+  const n = _pending.filter(q=>!q._removed).length;
+  document.getElementById('saveFooterCount').textContent = n+' question'+(n!==1?'s':'')+' ready to save';
+  document.getElementById('savePendingBtn').textContent = 'Save '+n+' Question'+(n!==1?'s':'');
+}
+
+async function saveGenerated() {
+  const toSave = _pending.filter(q=>!q._removed).map(({_removed,...q})=>q);
+  if (!toSave.length) { toast('No questions to save.','error'); return; }
+  const btn = document.getElementById('savePendingBtn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const { error } = await _sb.from('questions').insert(toSave);
+    if (error) { toast(error.message,'error'); btn.disabled=false; updateSaveFooter(); return; }
+    toast(`Saved ${toSave.length} question${toSave.length!==1?'s':''}.`);
+    _pending=[]; _pdfData=null;
+    clearPdf(); goToGenStep(1); loadQuestions();
+  } catch(e) { toast(e.message,'error'); btn.disabled=false; updateSaveFooter(); }
+}
+
+// Announcements
+async function loadAnnouncements() {
+  if (!_sb) return;
+  try {
+    const { data } = await _sb.from('announcements').select('*').order('created_at',{ascending:false});
+    if (!data?.length) { document.getElementById('annTableWrap').innerHTML='<div class="empty-state">No announcements.</div>'; return; }
+    document.getElementById('annTableWrap').innerHTML = `<table class="admin-table"><thead><tr><th>Title</th><th>Type</th><th>Status</th><th>Expires</th><th>Actions</th></tr></thead><tbody>${data.map(a=>`<tr><td style="font-weight:600">${a.title}</td><td><span class="tag tag-${a.type}">${a.type}</span></td><td><span class="tag ${a.active?'tag-success':'tag-inactive'}">${a.active?'Active':'Inactive'}</span></td><td style="color:var(--text-muted);font-size:.82rem">${a.expires_at?new Date(a.expires_at).toLocaleDateString():'—'}</td><td><div class="tbl-actions"><button class="btn-toggle" onclick="toggleAnn('${a.id}',${!a.active})">${a.active?'Deactivate':'Activate'}</button><button class="btn-delete" onclick="deleteAnn('${a.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table>`;
+  } catch(e) { toast(e.message,'error'); }
+}
+
+async function createAnnouncement() {
+  const title = document.getElementById('annTitle').value.trim();
+  const msg   = document.getElementById('annMsg').value.trim();
+  if (!title||!msg) { toast('Title and message required.','error'); return; }
+  const row = {title,message:msg,type:document.getElementById('annType').value,active:true};
+  const exp = document.getElementById('annExpiry').value;
+  if (exp) row.expires_at = new Date(exp).toISOString();
+  try {
+    const {error} = await _sb.from('announcements').insert([row]);
+    if (error) { toast(error.message,'error'); return; }
+    toast('Published.'); loadAnnouncements();
+    ['annTitle','annMsg','annExpiry'].forEach(id => document.getElementById(id).value='');
+  } catch(e) { toast(e.message,'error'); }
+}
+
+async function toggleAnn(id, active) {
+  try { await _sb.from('announcements').update({active}).eq('id',id); loadAnnouncements(); }
+  catch(e) { toast(e.message,'error'); }
+}
+async function deleteAnn(id) {
+  if (!confirm('Delete this announcement?')) return;
+  try { await _sb.from('announcements').delete().eq('id',id); toast('Deleted.'); loadAnnouncements(); }
+  catch(e) { toast(e.message,'error'); }
+}
+
+// Users
+let _users = [];
+async function loadUsers() {
+  if (!_sb) return;
+  try {
+    const {data} = await _sb.from('user_stats').select('*').order('total_xp',{ascending:false});
+    _users = data||[];
+    document.getElementById('usersCount').textContent = `${_users.length} user${_users.length!==1?'s':''}`;
+    renderUsers(_users);
+  } catch(e) { toast(e.message,'error'); }
+}
+function filterUsers() { const q=document.getElementById('userSearch').value.toLowerCase(); renderUsers(_users.filter(u=>u.user_id.toLowerCase().includes(q))); }
+function renderUsers(rows) {
+  if (!rows.length) { document.getElementById('usersTableWrap').innerHTML='<div class="empty-state">No users found.</div>'; return; }
+  document.getElementById('usersTableWrap').innerHTML = `<table class="admin-table"><thead><tr><th>User ID</th><th>Total XP</th><th>Streak</th><th>Correct</th><th>Total Answers</th><th>Last Active</th></tr></thead><tbody>${rows.map(u=>`<tr><td style="font-family:monospace;font-size:.8rem;color:var(--text-muted)">${u.user_id.substring(0,18)}…</td><td style="font-weight:700;color:var(--green)">${u.total_xp||0}</td><td>${u.day_streak||0}</td><td>${u.correct_answers||0}</td><td>${u.total_answers||0}</td><td style="color:var(--text-muted);font-size:.82rem">${u.last_active||'—'}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// Books
+const BOOKS = [
+  {id:'B0FDQX6D8K',subject:'Reading',level:'Year 3'},
+  {id:'B0G4JKLS2H',subject:'Reading',level:'Year 5'},
+  {id:'B0G6DMNTPR',subject:'Reading',level:'Year 7'},
+  {id:'B0GHXKGY45',subject:'Reading',level:'Year 9'},
+  {id:'B0DVQ37MM3',subject:'Reading',level:'ASET'},
+  {id:'B0GX7DPV8X',subject:'Reading',level:'Years 4-5'},
+  {id:'B0FQPM3G54',subject:'Writing',level:'Year 3'},
+  {id:'B0FRZ5KYVT',subject:'Writing',level:'Year 5'},
+  {id:'B0G19WV4L7',subject:'Writing',level:'Year 7'},
+  {id:'B0G2BDQRLD',subject:'Writing',level:'Year 9'},
+  {id:'B0FXWLDRCG',subject:'Writing',level:'ASET'},
+  {id:'B0GS9855QF',subject:'Writing',level:'Years 4-5'},
+  {id:'B0DTYVC6WL',subject:'Numeracy',level:'Year 3'},
+  {id:'B0DYPF6HCJ',subject:'Numeracy',level:'Year 5'},
+  {id:'B0F5N1BQQN',subject:'Numeracy',level:'Year 7'},
+  {id:'B0FKSVKLFP',subject:'Numeracy',level:'Year 9'},
+  {id:'B0FK2LFDFN',subject:'Language',level:'Year 3'},
+  {id:'B0FGQFCC7H',subject:'Language',level:'Year 5'},
+  {id:'B0GLH5J3KY',subject:'Language',level:'Year 7'},
+  {id:'B0GM6QRYW4',subject:'Language',level:'Year 9'},
+  {id:'B0GQB8DJWD',subject:'Science',level:'Years 5-6'},
+  {id:'B0DPN1W1WR',subject:'Science',level:'Years 5-6 Extended'},
+  {id:'B0F3TN51N5',subject:'Reasoning',level:'Quantitative'},
+  {id:'B0DGXNVXBT',subject:'Reasoning',level:'Abstract'},
+  {id:'B0GS2KV14S',subject:'Maths',level:'Years 4-5'},
+  {id:'B0FC2XYL6M',subject:'Maths',level:'Champions 7-8'},
+  {id:'B0FWBLRDSM',subject:'Maths',level:'Champions 9-10'},
+  {id:'B0DD44ZHVV',subject:'Competition',level:'AMO 7-8'},
+  {id:'B0DGXPTNYX',subject:'Competition',level:'AMC 9-10'},
+  {id:'B0GNGHS47S',subject:'Vocabulary',level:'Spelling Bee'},
+];
+
+function renderBooks() {
+  const f = document.getElementById('booksFilterSubject').value;
+  const rows = f ? BOOKS.filter(b=>b.subject===f) : BOOKS;
+  document.getElementById('booksTableWrap').innerHTML = `<table class="admin-table"><thead><tr><th>Subject</th><th>Level</th><th>ASIN</th><th>Featured</th><th>Custom URL</th><th>Actions</th></tr></thead><tbody>${rows.map(b=>{const feat=!!localStorage.getItem('sk_book_feat_'+b.id);const url=localStorage.getItem('sk_book_url_'+b.id)||'';return `<tr><td style="font-weight:600">${b.subject}</td><td style="color:var(--text-muted)">${b.level}</td><td style="font-family:monospace;font-size:.8rem">${b.id}</td><td><span class="tag ${feat?'tag-success':'tag-inactive'}">${feat?'Featured':'—'}</span></td><td style="font-size:.79rem;color:var(--text-muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${url||'Default'}</td><td><div class="tbl-actions"><button class="btn-toggle" onclick="toggleFeatured('${b.id}')">${feat?'Unfeature':'Feature'}</button><button class="btn-edit" onclick="editUrl('${b.id}')">Edit URL</button></div></td></tr>`;}).join('')}</tbody></table>`;
+}
+
+function toggleFeatured(id) {
+  const k='sk_book_feat_'+id;
+  if(localStorage.getItem(k))localStorage.removeItem(k);else localStorage.setItem(k,'1');
+  renderBooks(); toast('Updated.');
+}
+function editUrl(id) {
+  const cur=localStorage.getItem('sk_book_url_'+id)||'';
+  const val=prompt('Amazon URL (blank to reset):',cur);
+  if(val===null)return;
+  if(val.trim())localStorage.setItem('sk_book_url_'+id,val.trim());else localStorage.removeItem('sk_book_url_'+id);
+  renderBooks(); toast('URL saved.');
+}
+
+// Settings
+function loadSettings() {
+  document.getElementById('siteName').value = localStorage.getItem('sk_site_name')||'SmartKart';
+  document.getElementById('maintenanceToggle').checked = !!localStorage.getItem('sk_maintenance');
+  loadApiKeyStatus();
+}
+function saveSettings() { localStorage.setItem('sk_site_name',document.getElementById('siteName').value); toast('Saved.'); }
+function toggleMaintenance() { const on=document.getElementById('maintenanceToggle').checked; if(on)localStorage.setItem('sk_maintenance','1');else localStorage.removeItem('sk_maintenance'); toast('Maintenance '+(on?'enabled':'disabled')+'.'); }
+async function clearAllQuestions() {
+  if(!confirm('Delete ALL questions? Cannot be undone.')|| !confirm('Absolutely sure?'))return;
+  try { await _sb.from('questions').delete().neq('id','00000000-0000-0000-0000-000000000000'); toast('Cleared.'); }
+  catch(e){toast(e.message,'error');}
+}
+function toggleApiAcc() { const b=document.getElementById('apiAccBody'); const a=document.getElementById('apiAccArrow'); b.style.display=b.style.display==='none'?'block':'none'; a.textContent=b.style.display==='none'?'+':'−'; }
+function saveApiKey() { const k=document.getElementById('apiKeyInput').value.trim(); if(!k){toast('Key empty.','error');return;} localStorage.setItem('sk_admin_api_key',k); document.getElementById('apiKeyInput').value=''; loadApiKeyStatus(); toast('API key saved.'); }
+function clearApiKey() { localStorage.removeItem('sk_admin_api_key'); loadApiKeyStatus(); toast('Cleared.'); }
+function loadApiKeyStatus() { const k=localStorage.getItem('sk_admin_api_key'); document.getElementById('apiKeyStatus').textContent=k?'Key configured: …'+k.slice(-6):'No API key configured.'; }
+</script>
+</body>
+</html>

@@ -576,6 +576,7 @@ body {
 html.theme-dark {
   --cream:        #1a1a1a;
   --cream-dark:   #242424;
+  --white:        #252523;
   --forest:       #5a9470;
   --forest-mid:   #6aaa80;
   --hunter:       #7aba90;
@@ -585,6 +586,9 @@ html.theme-dark {
   --text-light:   #808070;
   --border:       #383832;
   --gold:         #c9a96e;
+  --raw-umber:    #c09868;
+  --bistre:       #907060;
+  --bistre-light: #a08070;
   /* inline page vars */
   --c-forest:     #5a9470;
   --c-green:      #4a8460;
@@ -592,7 +596,7 @@ html.theme-dark {
   --c-offwhite:   #1a1a1a;
   --c-mid:        #b0b0a0;
   --c-light:      #909080;
-  --c-white:      #1e1e1e;
+  --c-white:      #252523;
   --c-border:     #383832;
   --c-text:       #f0f0ea;
 }
@@ -606,6 +610,85 @@ html.theme-dark .navbar {
 }
 html.theme-dark .nav-logo { color: #f0f0ea !important; }
 html.theme-dark .nav-links a:not(.btn-nav) { color: #b0b0a0 !important; }
+
+/* ── Catch hardcoded inline white backgrounds ── */
+html.theme-dark [style*="background:white"],
+html.theme-dark [style*="background: white"] {
+  background: #2c2c29 !important;
+}
+
+/* ── Practice page: answer option buttons ── */
+html.theme-dark .option-btn:not(.correct):not(.wrong) {
+  background: #2c2c29 !important;
+  border-color: #3e3e38 !important;
+  color: #e0e0d8 !important;
+}
+html.theme-dark .option-btn .opt-letter {
+  background: #3a3a34 !important;
+  color: #c0c0b0 !important;
+}
+html.theme-dark .feedback-box.wrong-fb { background: rgba(192,57,43,.12) !important; }
+html.theme-dark .hint-box { background: rgba(201,168,76,.06) !important; color: #c9a96e !important; }
+html.theme-dark .rubric-panel { background: rgba(47,61,32,.08) !important; border-color: #3e3e38 !important; }
+html.theme-dark .rubric-feedback-text { background: #2c2c29 !important; border-color: #3e3e38 !important; color: #c0c0b0 !important; }
+html.theme-dark .q-passage { background: #2c2c29 !important; border-left-color: var(--hunter) !important; color: #b0b0a0 !important; }
+
+/* ── Placement test: quiz option buttons ── */
+html.theme-dark .quiz-option:not(.correct):not(.wrong):not(.reveal) {
+  background: #2c2c29 !important;
+  border-color: #3e3e38 !important;
+  color: #e0e0d8 !important;
+}
+html.theme-dark .quiz-option .opt-letter {
+  background: #3a3a34 !important;
+  color: #c0c0b0 !important;
+}
+html.theme-dark .intro-stat,
+html.theme-dark .intro-subject-row { background: #2c2c29 !important; border-color: #3e3e38 !important; }
+html.theme-dark .tip-box { background: rgba(47,61,32,.1) !important; border-color: #3e3e38 !important; color: #b8b8a8 !important; }
+html.theme-dark .results-overall,
+html.theme-dark .results-subj-card { background: #2c2c29 !important; border-color: #3e3e38 !important; }
+
+/* ── Selection screen pills & sidebar buttons ── */
+html.theme-dark .sel-pill:not(.active),
+html.theme-dark .ret-recent-pill {
+  background: #2c2c29 !important;
+  border-color: #3e3e38 !important;
+  color: #c0c0b0 !important;
+}
+html.theme-dark .subject-btn:not(.active),
+html.theme-dark .year-btn:not(.active) {
+  background: #2c2c29 !important;
+  border-color: #3e3e38 !important;
+  color: #c0c0b0 !important;
+}
+html.theme-dark .xp-bar { background: #3a3a34 !important; }
+html.theme-dark .watering-bar { background: #3a3a34 !important; }
+
+/* ── Form inputs across all pages ── */
+html.theme-dark input[type="text"],
+html.theme-dark input[type="email"],
+html.theme-dark input[type="password"],
+html.theme-dark input[type="search"],
+html.theme-dark textarea,
+html.theme-dark select {
+  background: #2c2c29 !important;
+  border-color: #3e3e38 !important;
+  color: #e0e0d8 !important;
+}
+html.theme-dark input::placeholder,
+html.theme-dark textarea::placeholder { color: #686860 !important; }
+
+/* ── Stat rows, dividers ── */
+html.theme-dark .stat-row { border-bottom-color: #3a3a34 !important; }
+html.theme-dark .stat-label { color: #808070 !important; }
+html.theme-dark .stat-val { color: #e0e0d8 !important; }
+
+/* ── Garden / completion cards ── */
+html.theme-dark .garden-panel,
+html.theme-dark .completion-card,
+html.theme-dark .sel-card { background: #252523 !important; border-color: #3e3e38 !important; }
+html.theme-dark .garden-btn { background: #3a3a34 !important; border-color: #4a4a42 !important; color: #c0c0b0 !important; }
 
 /* Font size */
 html.fontsize-small  { font-size: 14px; }

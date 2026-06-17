@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartKart — Getting Started</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/js/supabase.js"></script>
+<style>
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)} }
+@keyframes spin   { to{transform:rotate(360deg)} }
+
+body { background:var(--cream); min-height:100vh; }
+
+/* ── Minimal Nav ── */
+.onb-nav { display:flex; align-items:center; justify-content:space-between; padding:0 32px; height:60px; background:var(--white); border-bottom:1px solid var(--border); }
+.onb-nav-logo { display:flex; align-items:center; gap:9px; font-family:var(--font-serif); font-size:1.1rem; color:var(--forest); text-decoration:none; }
+.onb-exit { font-size:.82rem; color:var(--text-light); text-decoration:none; }
+.onb-exit:hover { color:var(--forest); }
+
+/* ── Progress ── */
+.onb-progress { display:flex; flex-direction:column; align-items:center; padding:28px 20px 8px; }
+.onb-dots { display:flex; align-items:center; gap:0; }
+.onb-dot { width:34px; height:34px; border-radius:50%; border:2px solid var(--border); background:var(--white); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.82rem; color:var(--text-light); transition:all .3s; position:relative; z-index:1; }
+.onb-dot.active { border-color:var(--forest); background:var(--forest); color:white; }
+.onb-dot.done { border-color:var(--hunter); background:var(--hunter); color:white; }
+.onb-line { width:64px; height:2px; background:var(--border); transition:background .3s; }
+.onb-line.done { background:var(--hunter); }
+.onb-step-labels { display:flex; gap:0; margin-top:8px; }
+.onb-step-labels span { width:34px; text-align:center; font-size:.65rem; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:.06em; }
+.onb-step-labels span.active { color:var(--forest); }
+.onb-sep { width:64px; }
+
+/* ── Container ── */
+.onb-wrap { max-width:640px; margin:0 auto; padding:24px 20px 80px; }
+.onb-step { display:none; animation:fadeUp .35s ease; }
+.onb-step.active { display:block; }
+
+/* ── Step headings ── */
+.onb-heading { font-family:var(--font-serif); font-size:2rem; font-weight:400; color:var(--forest); margin-bottom:6px; line-height:1.3; }
+.onb-heading em { font-style:italic; }
+.onb-sub { font-size:.9rem; color:var(--text-light); margin-bottom:28px; line-height:1.6; }
+
+/* ── Role Cards (Step 1) ── */
+.role-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:8px; }
+.role-card { background:var(--white); border:2px solid var(--border); border-radius:20px; padding:32px 22px; cursor:pointer; transition:all .2s; text-align:center; }
+.role-card:hover { border-color:var(--hunter); transform:translateY(-3px); box-shadow:var(--shadow-md); }
+.role-card.selected { border-color:var(--forest); background:rgba(47,61,32,0.03); }
+.role-icon { font-size:2.6rem; margin-bottom:14px; }
+.role-title { font-family:var(--font-serif); font-size:1.2rem; color:var(--forest); margin-bottom:6px; }
+.role-desc { font-size:.82rem; color:var(--text-light); line-height:1.5; }
+
+/* ── Form fields ── */
+.onb-form { display:flex; flex-direction:column; gap:18px; }
+.onb-field { display:flex; flex-direction:column; gap:6px; }
+.onb-field-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.onb-label { font-weight:700; font-size:.76rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-light); }
+.onb-optional { font-weight:400; text-transform:none; letter-spacing:0; opacity:.7; }
+.onb-input, .onb-select { width:100%; padding:12px 14px; border:1.5px solid var(--border); border-radius:12px; font-family:var(--font-sans); font-size:.93rem; color:var(--text); background:var(--white); outline:none; transition:border .18s; }
+.onb-input:focus, .onb-select:focus { border-color:var(--hunter); }
+.onb-input::placeholder { color:var(--text-light); }
+
+/* ── Subject Pills ── */
+.onb-pills { display:flex; flex-wrap:wrap; gap:8px; }
+.onb-pill { padding:9px 18px; border-radius:50px; border:1.5px solid var(--border); background:var(--white); font-family:var(--font-sans); font-weight:600; font-size:.86rem; cursor:pointer; transition:all .16s; color:var(--text-mid); user-select:none; }
+.onb-pill:hover { border-color:var(--hunter); color:var(--forest); }
+.onb-pill.selected { background:var(--forest); color:white; border-color:var(--forest); }
+
+/* ── Child Cards (Parent Step 2) ── */
+.child-cards { display:flex; flex-direction:column; gap:14px; margin-bottom:6px; }
+.child-card { background:var(--white); border:1.5px solid var(--border); border-radius:16px; padding:20px 22px; position:relative; }
+.child-card-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+.child-card-title { font-weight:700; font-size:.85rem; color:var(--forest); }
+.btn-remove-child { background:none; border:none; cursor:pointer; font-size:.78rem; color:var(--text-light); font-family:var(--font-sans); padding:3px 8px; border-radius:6px; }
+.btn-remove-child:hover { color:#c0392b; background:#fff0f0; }
+.btn-add-child { display:flex; align-items:center; gap:7px; background:none; border:1.5px dashed var(--border); color:var(--text-light); font-family:var(--font-sans); font-weight:600; font-size:.85rem; cursor:pointer; padding:11px 18px; border-radius:12px; width:100%; justify-content:center; transition:all .18s; margin-top:4px; }
+.btn-add-child:hover { border-color:var(--hunter); color:var(--forest); }
+.verify-check { display:flex; align-items:flex-start; gap:10px; margin-top:4px; }
+.verify-check input[type="checkbox"] { margin-top:3px; width:16px; height:16px; accent-color:var(--forest); flex-shrink:0; cursor:pointer; }
+.verify-check label { font-size:.85rem; color:var(--text-mid); line-height:1.5; cursor:pointer; }
+
+/* ── Subject Activation Cards (Step 3) ── */
+.subject-activation-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.subj-act-card { background:var(--white); border:1.5px solid var(--border); border-radius:14px; padding:16px 18px; cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:12px; }
+.subj-act-card:hover { border-color:var(--hunter); }
+.subj-act-card.selected { border-color:var(--forest); background:rgba(47,61,32,0.04); }
+.subj-act-icon { font-size:1.5rem; flex-shrink:0; }
+.subj-act-info { flex:1; }
+.subj-act-name { font-weight:700; font-size:.9rem; color:var(--forest); }
+.subj-act-tag { font-size:.72rem; color:var(--text-light); margin-top:2px; }
+.subj-act-check { width:20px; height:20px; border-radius:50%; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .2s; }
+.subj-act-card.selected .subj-act-check { background:var(--forest); border-color:var(--forest); }
+.subj-act-card.selected .subj-act-check::after { content:'✓'; color:white; font-size:.7rem; font-weight:700; }
+.trial-notice { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); border-radius:10px; padding:11px 16px; font-size:.82rem; color:var(--raw-umber); margin-top:14px; }
+
+/* ── Placement Intro (Step 4) ── */
+.placement-info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.placement-info-card { background:var(--white); border:1.5px solid var(--border); border-radius:14px; padding:18px 14px; text-align:center; }
+.placement-info-num { font-family:var(--font-serif); font-size:1.9rem; color:var(--forest); line-height:1; margin-bottom:4px; }
+.placement-info-label { font-size:.76rem; color:var(--text-light); font-weight:600; }
+.placement-what { background:var(--white); border:1.5px solid var(--border); border-radius:14px; padding:20px 22px; margin-bottom:24px; }
+.placement-what h3 { font-family:var(--font-serif); font-size:1.1rem; color:var(--forest); margin-bottom:10px; }
+.placement-what ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.placement-what li { display:flex; align-items:center; gap:10px; font-size:.88rem; color:var(--text-mid); }
+.placement-what li::before { content:'→'; color:var(--hunter); font-weight:700; flex-shrink:0; }
+
+/* ── Navigation Buttons ── */
+.onb-nav-btns { display:flex; align-items:center; gap:12px; margin-top:28px; }
+.btn-onb-next { background:var(--forest); color:white; padding:14px 32px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:.95rem; cursor:pointer; transition:all .2s; flex-shrink:0; }
+.btn-onb-next:hover:not(:disabled) { background:var(--hunter); transform:translateY(-2px); box-shadow:0 8px 24px rgba(47,61,32,0.2); }
+.btn-onb-next:disabled { opacity:.35; cursor:default; transform:none; box-shadow:none; }
+.btn-onb-back { background:transparent; color:var(--text-light); padding:14px 20px; border-radius:50px; border:1.5px solid var(--border); font-family:var(--font-sans); font-weight:600; font-size:.9rem; cursor:pointer; transition:all .2s; }
+.btn-onb-back:hover { border-color:var(--text-mid); color:var(--text-mid); }
+.btn-skip-link { margin-left:auto; font-size:.82rem; color:var(--text-light); cursor:pointer; background:none; border:none; font-family:var(--font-sans); text-decoration:underline; text-underline-offset:3px; }
+.btn-skip-link:hover { color:var(--forest); }
+.btn-placement { width:100%; background:var(--forest); color:white; padding:17px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:700; font-size:1.05rem; cursor:pointer; transition:all .2s; }
+.btn-placement:hover:not(:disabled) { background:var(--hunter); transform:translateY(-2px); box-shadow:0 10px 30px rgba(47,61,32,0.25); }
+.btn-placement:disabled { opacity:.4; cursor:default; transform:none; }
+
+/* ── Error / Spinner ── */
+.onb-err { color:#c0392b; font-size:.82rem; margin-top:4px; min-height:18px; }
+.saving-overlay { position:fixed; inset:0; background:rgba(255,255,255,.85); display:none; align-items:center; justify-content:center; z-index:200; flex-direction:column; gap:12px; font-family:var(--font-sans); font-weight:700; color:var(--forest); }
+.saving-overlay.show { display:flex; }
+.spinner { width:28px; height:28px; border:3px solid var(--border); border-top-color:var(--forest); border-radius:50%; animation:spin .7s linear infinite; }
+
+@media(max-width:560px) { .role-grid{grid-template-columns:1fr;} .subject-activation-grid{grid-template-columns:1fr;} .placement-info-grid{grid-template-columns:1fr;} .onb-field-row{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<!-- Minimal Nav -->
+<nav class="onb-nav">
+  <a href="/index.html" class="onb-nav-logo">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+    SmartKart
+  </a>
+  <a href="/pages/practice.html" class="onb-exit">Skip setup →</a>
+</nav>
+
+<!-- Progress Indicator -->
+<div class="onb-progress">
+  <div class="onb-dots">
+    <div class="onb-dot active" id="d1">1</div>
+    <div class="onb-line" id="l1"></div>
+    <div class="onb-dot" id="d2">2</div>
+    <div class="onb-line" id="l2"></div>
+    <div class="onb-dot" id="d3">3</div>
+    <div class="onb-line" id="l3"></div>
+    <div class="onb-dot" id="d4">4</div>
+  </div>
+  <div class="onb-step-labels">
+    <span class="active" id="lbl1">Role</span>
+    <span class="onb-sep"></span>
+    <span id="lbl2">Profile</span>
+    <span class="onb-sep"></span>
+    <span id="lbl3">Subjects</span>
+    <span class="onb-sep"></span>
+    <span id="lbl4">Placement</span>
+  </div>
+</div>
+
+<!-- ═══ STEPS ═══ -->
+<div class="onb-wrap">
+
+  <!-- ── Step 1: Role ── -->
+  <div class="onb-step active" id="step1">
+    <h1 class="onb-heading">Let's get you<br><em>set up</em></h1>
+    <p class="onb-sub">Tell us who you are so we can personalise your experience.</p>
+    <div class="role-grid">
+      <div class="role-card" id="cardStudent" onclick="selectRole('student')">
+        <div class="role-icon">🎓</div>
+        <div class="role-title">I'm a Student</div>
+        <div class="role-desc">Practice questions and track my own learning progress</div>
+      </div>
+      <div class="role-card" id="cardParent" onclick="selectRole('parent')">
+        <div class="role-icon">👨‍👩‍👧</div>
+        <div class="role-title">I'm a Parent</div>
+        <div class="role-desc">Manage my child's learning and monitor their progress</div>
+      </div>
+    </div>
+    <div class="onb-err" id="err1"></div>
+    <div class="onb-nav-btns">
+      <button class="btn-onb-next" id="nextBtn1" onclick="goToStep2()" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ── Step 2s: Student Profile ── -->
+  <div class="onb-step" id="step2s">
+    <h1 class="onb-heading">About <em>you</em></h1>
+    <p class="onb-sub">Just a few details to personalise your practice experience.</p>
+    <div class="onb-form">
+      <div class="onb-field-row">
+        <div class="onb-field">
+          <label class="onb-label">First Name *</label>
+          <input class="onb-input" id="sFirstName" placeholder="e.g. Mia" oninput="checkStep2s()"/>
+        </div>
+        <div class="onb-field">
+          <label class="onb-label">Last Name *</label>
+          <input class="onb-input" id="sLastName" placeholder="e.g. Chen" oninput="checkStep2s()"/>
+        </div>
+      </div>
+      <div class="onb-field-row">
+        <div class="onb-field">
+          <label class="onb-label">Year Level *</label>
+          <select class="onb-select" id="sYear" onchange="checkStep2s()">
+            <option value="">Select year</option>
+            <option>Year 3</option><option>Year 4</option><option>Year 5</option>
+            <option>Year 6</option><option>Year 7</option><option>Year 8</option>
+            <option>Year 9</option><option>Year 10</option>
+          </select>
+        </div>
+        <div class="onb-field">
+          <label class="onb-label">School <span class="onb-optional">(optional)</span></label>
+          <input class="onb-input" id="sSchool" placeholder="Your school's name"/>
+        </div>
+      </div>
+      <div class="onb-field">
+        <button type="button" id="classCodeToggle" onclick="toggleClassCode()"
+          style="display:flex;align-items:center;gap:7px;background:none;border:1.5px dashed var(--border);color:var(--text-light);font-family:var(--font-sans);font-weight:600;font-size:.84rem;cursor:pointer;padding:10px 16px;border-radius:10px;width:100%;transition:all .18s;text-align:left">
+          <svg id="classCodeChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s"><polyline points="9 18 15 12 9 6"/></svg>
+          Join a classroom <span style="margin-left:6px;font-size:.72rem;font-weight:400;opacity:.65">(optional — enter your teacher's code)</span>
+        </button>
+        <div id="classCodePanel" style="display:none;margin-top:10px">
+          <input class="onb-input" id="sClassCode" placeholder="e.g. ABC123" maxlength="6"
+            oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"
+            style="font-family:monospace;letter-spacing:4px;font-size:1.1rem;font-weight:700;text-transform:uppercase"/>
+          <div style="font-size:.76rem;color:var(--text-light);margin-top:5px">Enter the 6-character code your teacher shared. You can also do this later from your profile.</div>
+        </div>
+      </div>
+      <div class="onb-field">
+        <label class="onb-label">What do you want to improve? * <span class="onb-optional">(pick all that apply)</span></label>
+        <div class="onb-pills" id="sSubjectPills"></div>
+      </div>
+      <div class="onb-err" id="err2s"></div>
+    </div>
+    <div class="onb-nav-btns">
+      <button class="btn-onb-back" onclick="goBack()">← Back</button>
+      <button class="btn-onb-next" id="nextBtn2s" onclick="goToStep3()" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ── Step 2p: Parent Profile ── -->
+  <div class="onb-step" id="step2p">
+    <h1 class="onb-heading">About <em>you</em></h1>
+    <p class="onb-sub">Tell us about yourself and your child's learning goals.</p>
+    <div class="onb-form">
+      <div class="onb-field">
+        <label class="onb-label">Your Name *</label>
+        <input class="onb-input" id="pName" placeholder="Your full name" oninput="checkStep2p()"/>
+      </div>
+      <div class="onb-field">
+        <label class="onb-label">Email</label>
+        <input class="onb-input" id="pEmail" readonly style="opacity:.6;cursor:default"/>
+      </div>
+    </div>
+
+    <div style="margin:22px 0 10px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+        <div style="font-weight:700;font-size:.85rem;color:var(--forest)">Link a child <span style="font-weight:400;font-size:.78rem;color:var(--text-light)">(optional)</span></div>
+        <button type="button" id="toggleChildSection" onclick="toggleChildSection()"
+          style="font-size:.78rem;font-weight:600;color:var(--text-light);background:none;border:none;cursor:pointer;font-family:var(--font-sans);text-decoration:underline;text-underline-offset:2px">
+          + Add a child
+        </button>
+      </div>
+      <div style="font-size:.8rem;color:var(--text-light);margin-bottom:12px;line-height:1.55">
+        Connect your child's account so you can track their progress. You can also do this later from your dashboard.
+      </div>
+      <div id="childSection" style="display:none">
+        <div class="child-cards" id="childCards"></div>
+        <button class="btn-add-child" onclick="addChild()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add another child
+        </button>
+      </div>
+    </div>
+
+    <div class="verify-check" style="margin-top:16px">
+      <input type="checkbox" id="parentVerify" onchange="checkStep2p()"/>
+      <label for="parentVerify">I confirm that I am the parent or legal guardian of the child(ren) listed above, and I consent to their use of SmartKart.</label>
+    </div>
+
+    <div class="onb-err" id="err2p"></div>
+    <div class="onb-nav-btns" style="margin-top:20px">
+      <button class="btn-onb-back" onclick="goBack()">← Back</button>
+      <button class="btn-onb-next" id="nextBtn2p" onclick="goToStep3Parent()" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ── Step 3: Subjects ── -->
+  <div class="onb-step" id="step3">
+    <h1 class="onb-heading">Your learning <em>plan</em></h1>
+    <p class="onb-sub">Select which subjects to activate. You can change this anytime.</p>
+    <div class="subject-activation-grid" id="subjectActivationGrid"></div>
+    <div class="trial-notice">All subjects are available during your free trial — no payment required yet.</div>
+    <div class="onb-err" id="err3"></div>
+    <div class="onb-nav-btns">
+      <button class="btn-onb-back" onclick="goBack()">← Back</button>
+      <button class="btn-onb-next" id="nextBtn3" onclick="goToStep4()" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ── Step 4: Placement ── -->
+  <div class="onb-step" id="step4">
+    <h1 class="onb-heading">Let's see<br><em>where you're at</em></h1>
+    <p class="onb-sub">A short placement test helps us understand your starting point so practice is always at the right level.</p>
+
+    <div class="placement-info-grid">
+      <div class="placement-info-card">
+        <div class="placement-info-num" id="p4QuestionCount">10</div>
+        <div class="placement-info-label">Questions per subject</div>
+      </div>
+      <div class="placement-info-card">
+        <div class="placement-info-num" id="p4TimeEst">~10</div>
+        <div class="placement-info-label">Minutes total</div>
+      </div>
+      <div class="placement-info-card">
+        <div class="placement-info-num" id="p4SubjectCount">—</div>
+        <div class="placement-info-label">Subjects selected</div>
+      </div>
+    </div>
+
+    <div class="placement-what">
+      <h3>What happens next</h3>
+      <ul>
+        <li>Answer 10 multiple choice questions per subject at mixed difficulty</li>
+        <li>See your results with a subject-by-subject breakdown</li>
+        <li>Practice is automatically set to the right difficulty for you</li>
+        <li>Retake anytime to see your improvement over time</li>
+      </ul>
+    </div>
+
+    <button class="btn-placement" id="btnStartPlacement" onclick="saveAndGo('placement')">Start Placement Test →</button>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn-skip-link" onclick="saveAndGo('practice')">Skip for now, go straight to practice</button>
+    </div>
+  </div>
+
+</div><!-- onb-wrap -->
+
+<!-- Saving overlay -->
+<div class="saving-overlay" id="savingOverlay">
+  <div class="spinner"></div>
+  <span>Saving your profile…</span>
+</div>
+
+<script src="/js/main.js"></script>
+<script>
+const _sb = window._supabase;
+let currentUser = null;
+let selectedRole = null;
+let currentStepId = 'step1';
+let prevStepId    = null;
+
+const SUBJECTS = ['Reading','Writing','Numeracy','Language Conventions','Science','Reasoning','Vocabulary'];
+const SUBJECT_ICONS = { Reading:'📖', Writing:'✍️', Numeracy:'🔢', 'Language Conventions':'🔤', Science:'🔬', Reasoning:'🧠', Vocabulary:'📝' };
+const YEAR_LEVELS   = ['Year 3','Year 4','Year 5','Year 6','Year 7','Year 8','Year 9','Year 10'];
+
+// ── Form state ──
+const form = {
+  firstName: '', lastName: '', yearLevel: '', school: '', classCode: '',
+  subjects: new Set(),
+  activatedSubjects: new Set(),
+  // parent
+  pName: '', parentVerified: false,
+  children: [],
+};
+
+// ── Auth gate ──
+(async function init() {
+  if (!_sb) { window.location.href = '/pages/login.html'; return; }
+  try {
+    const { data:{ session } } = await _sb.auth.getSession();
+    if (!session) { sessionStorage.setItem('sk_redirect', '/pages/onboarding.html'); window.location.href = '/pages/login.html'; return; }
+    currentUser = session.user;
+    // If already onboarded, skip to practice
+    const { data: prof } = await _sb.from('profiles').select('onboarding_complete, role').eq('user_id', currentUser.id).maybeSingle();
+    if (prof?.onboarding_complete) { window.location.href = '/pages/practice.html'; return; }
+    // Pre-fill parent email
+    document.getElementById('pEmail').value = currentUser.email || '';
+
+    // Skip role step if role is already known (from signup or profiles)
+    const knownRole = prof?.role || currentUser.user_metadata?.role;
+    if (knownRole === 'student' || knownRole === 'parent') {
+      selectedRole = knownRole;
+      document.getElementById('nextBtn1').disabled = false;
+      if (selectedRole === 'student') {
+        showStep('step2s');
+      } else {
+        if (!form.children.length) addChild();
+        showStep('step2p');
+      }
+    }
+  } catch(e) {}
+  buildStudentSubjectPills();
+})();
+
+// ── Progress dots ──
+function updateProgress(stepId) {
+  const stepNum = { step1:1, step2s:2, step2p:2, step3:3, step4:4 }[stepId] || 1;
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById('d'+i);
+    const lbl = document.getElementById('lbl'+i);
+    dot.className = 'onb-dot' + (i < stepNum ? ' done' : i === stepNum ? ' active' : '');
+    lbl.className = i === stepNum ? 'active' : '';
+    if (i < 4) { document.getElementById('l'+i).className = 'onb-line' + (i < stepNum ? ' done' : ''); }
+  }
+}
+
+function showStep(id) {
+  document.querySelectorAll('.onb-step').forEach(s => { s.classList.remove('active'); s.style.display='none'; });
+  const el = document.getElementById(id);
+  el.style.display = 'block'; el.classList.add('active');
+  prevStepId = currentStepId; currentStepId = id;
+  updateProgress(id); window.scrollTo(0,0);
+}
+
+function goBack() {
+  if (currentStepId === 'step2s' || currentStepId === 'step2p') { showStep('step1'); return; }
+  if (currentStepId === 'step3') { showStep(selectedRole === 'student' ? 'step2s' : 'step2p'); return; }
+  if (currentStepId === 'step4') { showStep('step3'); return; }
+}
+
+// ── Step 1: Role ──
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('cardStudent').classList.toggle('selected', role === 'student');
+  document.getElementById('cardParent').classList.toggle('selected', role === 'parent');
+  document.getElementById('nextBtn1').disabled = false;
+}
+
+function goToStep2() {
+  if (!selectedRole) { document.getElementById('err1').textContent = 'Please select a role.'; return; }
+  if (selectedRole === 'student') {
+    showStep('step2s');
+  } else {
+    if (!form.children.length) addChild();
+    showStep('step2p');
+  }
+}
+
+// ── Step 2s: Student ──
+function buildStudentSubjectPills() {
+  const wrap = document.getElementById('sSubjectPills');
+  wrap.innerHTML = '';
+  SUBJECTS.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'onb-pill' + (form.subjects.has(s) ? ' selected' : '');
+    btn.textContent = SUBJECT_ICONS[s] + ' ' + s;
+    btn.onclick = () => { form.subjects.has(s) ? form.subjects.delete(s) : form.subjects.add(s); btn.classList.toggle('selected'); checkStep2s(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function checkStep2s() {
+  const ok = document.getElementById('sFirstName').value.trim() &&
+             document.getElementById('sLastName').value.trim() &&
+             document.getElementById('sYear').value && form.subjects.size > 0;
+  document.getElementById('nextBtn2s').disabled = !ok;
+  document.getElementById('err2s').textContent = '';
+}
+
+// ── Step 2p: Parent ──
+function addChild() {
+  form.children.push({ name:'', yearLevel:'', dob:'', subjects:new Set(), linkMode: false, linkedEmail:'' });
+  renderChildCards(); checkStep2p();
+}
+
+function removeChild(idx) {
+  form.children.splice(idx, 1); renderChildCards(); checkStep2p();
+}
+
+function renderChildCards() {
+  const wrap = document.getElementById('childCards');
+  wrap.innerHTML = form.children.map((ch, i) => `
+    <div class="child-card" id="cc${i}">
+      <div class="child-card-hdr">
+        <span class="child-card-title">Child ${i+1}</span>
+        ${form.children.length > 1 ? `<button class="btn-remove-child" onclick="removeChild(${i})">Remove</button>` : ''}
+      </div>
+      <!-- link mode toggle -->
+      <div style="display:flex;gap:8px;margin-bottom:14px">
+        <button onclick="setChildLinkMode(${i},false)" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid ${!ch.linkMode?'var(--forest)':'var(--border)'};background:${!ch.linkMode?'rgba(47,61,32,.06)':'var(--white)'};font-family:var(--font-sans);font-size:.8rem;font-weight:700;cursor:pointer;color:${!ch.linkMode?'var(--forest)':'var(--text-light)'}">
+          New account
+        </button>
+        <button onclick="setChildLinkMode(${i},true)" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid ${ch.linkMode?'var(--forest)':'var(--border)'};background:${ch.linkMode?'rgba(47,61,32,.06)':'var(--white)'};font-family:var(--font-sans);font-size:.8rem;font-weight:700;cursor:pointer;color:${ch.linkMode?'var(--forest)':'var(--text-light)'}">
+          Link existing account
+        </button>
+      </div>
+      ${ch.linkMode ? `
+        <div class="onb-field">
+          <label class="onb-label">Child's SmartKart Email *</label>
+          <input class="onb-input" id="cEmail${i}" type="email" placeholder="child@email.com" value="${ch.linkedEmail}" oninput="updateChild(${i},'linkedEmail',this.value)"/>
+          <div style="font-size:.76rem;color:var(--text-light);margin-top:3px">Your child must already have a SmartKart student account.</div>
+        </div>
+      ` : `
+      <div class="onb-field-row" style="margin-bottom:12px">
+        <div class="onb-field">
+          <label class="onb-label">Name *</label>
+          <input class="onb-input" id="cName${i}" placeholder="First name" value="${ch.name}" oninput="updateChild(${i},'name',this.value)"/>
+        </div>
+        <div class="onb-field">
+          <label class="onb-label">Year Level *</label>
+          <select class="onb-select" id="cYear${i}" onchange="updateChild(${i},'yearLevel',this.value)">
+            <option value="">Select</option>
+            ${YEAR_LEVELS.map(y => `<option ${ch.yearLevel===y?'selected':''}>${y}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="onb-field" style="margin-bottom:12px">
+        <label class="onb-label">Date of Birth * <span class="onb-optional">(must be under 18)</span></label>
+        <input class="onb-input" id="cDob${i}" type="date" value="${ch.dob}" max="${maxChildDob()}" oninput="updateChild(${i},'dob',this.value)"/>
+      </div>
+      <div class="onb-field">
+        <label class="onb-label">Subjects</label>
+        <div class="onb-pills" id="cSubj${i}">
+          ${SUBJECTS.map(s => `<button class="onb-pill${ch.subjects.has(s)?' selected':''}" onclick="toggleChildSubject(${i},'${s}',this)">${SUBJECT_ICONS[s]} ${s}</button>`).join('')}
+        </div>
+      </div>
+      `}
+    </div>`).join('');
+}
+
+function setChildLinkMode(i, linkMode) {
+  form.children[i].linkMode = linkMode;
+  form.children[i].linkedEmail = '';
+  renderChildCards(); checkStep2p();
+}
+
+function updateChild(i, field, val) {
+  form.children[i][field] = val; checkStep2p();
+}
+function toggleChildSubject(i, s, btn) {
+  form.children[i].subjects.has(s) ? form.children[i].subjects.delete(s) : form.children[i].subjects.add(s);
+  btn.classList.toggle('selected'); checkStep2p();
+}
+
+function maxChildDob() {
+  const d = new Date(); d.setFullYear(d.getFullYear() - 18); return d.toISOString().split('T')[0];
+}
+
+function validateChildDob(dob) {
+  if (!dob) return false;
+  const born   = new Date(dob);
+  const maxAge = new Date(); maxAge.setFullYear(maxAge.getFullYear() - 18);
+  const minAge = new Date(); minAge.setFullYear(minAge.getFullYear() - 4);
+  return born > maxAge && born < minAge;
+}
+
+function checkStep2p() {
+  const nameOk     = document.getElementById('pName')?.value.trim();
+  const verifiedOk = document.getElementById('parentVerify')?.checked;
+  // Children are optional — only validate if section is open and has entries
+  const childSectionOpen = document.getElementById('childSection')?.style.display !== 'none';
+  const childrenOk = !childSectionOpen || form.children.length === 0 || form.children.every(c => {
+    if (c.linkMode) return c.linkedEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.linkedEmail);
+    return c.name && c.yearLevel && validateChildDob(c.dob);
+  });
+  document.getElementById('nextBtn2p').disabled = !(nameOk && verifiedOk && childrenOk);
+  document.getElementById('err2p').textContent = '';
+}
+
+function toggleChildSection() {
+  const sec = document.getElementById('childSection');
+  const btn = document.getElementById('toggleChildSection');
+  const open = sec.style.display !== 'none';
+  sec.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '+ Add a child' : '− Hide';
+  if (!open && form.children.length === 0) addChild();
+  checkStep2p();
+}
+
+function toggleClassCode() {
+  const panel = document.getElementById('classCodePanel');
+  const chevron = document.getElementById('classCodeChevron');
+  const open = panel.style.display !== 'none';
+  panel.style.display = open ? 'none' : 'block';
+  chevron.style.transform = open ? '' : 'rotate(90deg)';
+}
+
+function goToStep3Parent() {
+  const pName = document.getElementById('pName').value.trim();
+  if (!pName) { document.getElementById('err2p').textContent = 'Please enter your name.'; return; }
+  if (!document.getElementById('parentVerify').checked) { document.getElementById('err2p').textContent = 'Please confirm you are a parent or guardian.'; return; }
+  // Only validate children if the section is open and has entries
+  const childSectionOpen = document.getElementById('childSection')?.style.display !== 'none';
+  if (childSectionOpen && form.children.length > 0) {
+    for (let i = 0; i < form.children.length; i++) {
+      const c = form.children[i];
+      if (c.linkMode) {
+        if (!c.linkedEmail) { document.getElementById('err2p').textContent = `Please enter an email for Child ${i+1} or remove them.`; return; }
+      } else {
+        if (!c.name) { document.getElementById('err2p').textContent = `Please enter a name for Child ${i+1}.`; return; }
+        if (!c.yearLevel) { document.getElementById('err2p').textContent = `Please select a year level for ${c.name}.`; return; }
+        if (!validateChildDob(c.dob)) { document.getElementById('err2p').textContent = `${c.name}'s date of birth must show they are under 18.`; return; }
+      }
+    }
+  }
+  form.pName = pName;
+  form.parentVerified = true;
+  // Collect subjects from first child for Step 3 preselection
+  if (form.children[0].subjects.size > 0) {
+    form.children[0].subjects.forEach(s => form.subjects.add(s));
+  }
+  buildSubjectActivationGrid();
+  showStep('step3');
+}
+
+// ── Step 3: Subjects ──
+function buildSubjectActivationGrid() {
+  const wrap = document.getElementById('subjectActivationGrid');
+  // Pre-select subjects from step 2
+  if (form.activatedSubjects.size === 0) {
+    form.subjects.forEach(s => form.activatedSubjects.add(s));
+    if (form.activatedSubjects.size === 0) SUBJECTS.forEach(s => form.activatedSubjects.add(s));
+  }
+  wrap.innerHTML = SUBJECTS.map(s => `
+    <div class="subj-act-card${form.activatedSubjects.has(s)?' selected':''}" id="sac_${s.replace(/ /g,'_')}" onclick="toggleActivation('${s}')">
+      <span class="subj-act-icon">${SUBJECT_ICONS[s]}</span>
+      <div class="subj-act-info">
+        <div class="subj-act-name">${s}</div>
+        <div class="subj-act-tag">Included in plan</div>
+      </div>
+      <div class="subj-act-check"></div>
+    </div>`).join('');
+  checkStep3();
+}
+
+function toggleActivation(s) {
+  const id = 'sac_' + s.replace(/ /g,'_');
+  const card = document.getElementById(id);
+  if (form.activatedSubjects.has(s)) { form.activatedSubjects.delete(s); card.classList.remove('selected'); }
+  else { form.activatedSubjects.add(s); card.classList.add('selected'); }
+  checkStep3();
+}
+
+function checkStep3() {
+  document.getElementById('nextBtn3').disabled = form.activatedSubjects.size === 0;
+}
+
+function goToStep3() {
+  const firstName = document.getElementById('sFirstName').value.trim();
+  const lastName  = document.getElementById('sLastName').value.trim();
+  const year      = document.getElementById('sYear').value;
+  if (!firstName) { document.getElementById('err2s').textContent = 'Please enter your first name.'; return; }
+  if (!lastName)  { document.getElementById('err2s').textContent = 'Please enter your last name.'; return; }
+  if (!year)      { document.getElementById('err2s').textContent = 'Please select your year level.'; return; }
+  if (form.subjects.size === 0) { document.getElementById('err2s').textContent = 'Please select at least one subject.'; return; }
+  form.firstName = firstName; form.lastName = lastName; form.yearLevel = year;
+  form.school    = document.getElementById('sSchool').value.trim();
+  form.classCode = document.getElementById('sClassCode').value.trim().toUpperCase();
+  form.activatedSubjects.clear();
+  form.subjects.forEach(s => form.activatedSubjects.add(s));
+  buildSubjectActivationGrid(); showStep('step3');
+}
+
+function goToStep4() {
+  if (form.activatedSubjects.size === 0) { document.getElementById('err3').textContent = 'Please select at least one subject.'; return; }
+  const n = form.activatedSubjects.size;
+  document.getElementById('p4SubjectCount').textContent = n;
+  document.getElementById('p4QuestionCount').textContent = 10;
+  document.getElementById('p4TimeEst').textContent = '~' + (n * 5);
+  showStep('step4');
+}
+
+// ── Save + Redirect ──
+async function saveAndGo(dest) {
+  document.getElementById('savingOverlay').classList.add('show');
+  document.getElementById('btnStartPlacement').disabled = true;
+  try {
+    if (!currentUser) throw new Error('Not logged in.');
+
+    const displayName = selectedRole === 'student'
+      ? `${form.firstName} ${form.lastName}`.trim()
+      : form.pName;
+
+    const profileData = {
+      user_id:             currentUser.id,
+      role:                selectedRole,
+      display_name:        displayName,
+      first_name:          selectedRole === 'student' ? form.firstName : null,
+      last_name:           selectedRole === 'student' ? form.lastName  : null,
+      year_level:          selectedRole === 'student' ? form.yearLevel : null,
+      school:              selectedRole === 'student' ? (form.school || null) : null,
+      subjects_enrolled:   [...form.activatedSubjects],
+      onboarding_complete: true,
+      parent_verified:     selectedRole === 'parent' ? form.parentVerified : false,
+    };
+    const { error: profErr } = await _sb.from('profiles').upsert(profileData, { onConflict:'user_id' });
+    if (profErr) throw profErr;
+
+    // Student: join class via access code
+    if (selectedRole === 'student' && form.classCode) {
+      const { data: cls } = await _sb.from('classes').select('id,name,teacher_id').eq('access_code', form.classCode).maybeSingle();
+      if (cls) {
+        await _sb.from('class_memberships').upsert({
+          class_id:   cls.id,
+          student_id: currentUser.id,
+          status:     'pending'
+        }, { onConflict: 'class_id,student_id' });
+      }
+    }
+
+    // Parent: save children + handle email links
+    if (selectedRole === 'parent') {
+      for (const ch of form.children) {
+        if (ch.linkMode && ch.linkedEmail) {
+          // Store pending link by email — teacher or admin confirms on the other side
+          const { error: lnkErr } = await _sb.from('parent_student_links').insert({
+            parent_id:     currentUser.id,
+            student_email: ch.linkedEmail,
+            status:        'pending',
+          });
+          if (lnkErr) console.warn('Link error:', lnkErr.message);
+        } else if (!ch.linkMode) {
+          await _sb.from('parent_child').insert({
+            parent_id:        currentUser.id,
+            child_name:       ch.name,
+            child_year_level: ch.yearLevel,
+            child_subjects:   [...ch.subjects],
+            child_dob:        ch.dob || null,
+          }).then(() => {}).catch(e => console.warn('Child save error:', e.message));
+        }
+      }
+    }
+  } catch(e) {
+    document.getElementById('savingOverlay').classList.remove('show');
+    document.getElementById('btnStartPlacement').disabled = false;
+    alert('Something went wrong: ' + e.message);
+    return;
+  }
+  document.getElementById('savingOverlay').classList.remove('show');
+  window.location.href = dest === 'placement' ? '/pages/placement.html' : '/pages/practice.html';
+}
+</script>
+</body>
+</html>

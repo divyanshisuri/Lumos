@@ -5,7 +5,7 @@
 
 // ── THEME / FONT / MOTION: apply immediately on every page load ──
 (function() {
-  const theme = localStorage.getItem('sk-theme') || 'system';
+  const theme = localStorage.getItem('sk-theme') || 'light';
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const isDark = theme === 'dark' || (theme === 'system' && prefersDark);
   document.documentElement.classList.toggle('theme-dark', isDark);
@@ -58,8 +58,8 @@ document.addEventListener('click', (e) => {
   ) {
     e.preventDefault();
     document.body.style.opacity = '0';
-    document.body.style.transform = 'translateY(-8px)';
-    setTimeout(() => { window.location.href = link.href; }, 350);
+    document.body.style.transform = 'translateY(-6px)';
+    setTimeout(() => { window.location.href = link.href; }, 180);
   }
 });
 
@@ -111,17 +111,39 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// ── NAVBAR: AUTH STATE + ACTIVE PAGE ──
-document.addEventListener('DOMContentLoaded', function() {
-  // Auth: render logged-in state from localStorage
-  const skUser = JSON.parse(localStorage.getItem('sk_user') || 'null');
+// ── NAVBAR: AUTH STATE ──
+document.addEventListener('DOMContentLoaded', async function() {
   const navBtn = document.getElementById('navAuthBtn');
-  if (navBtn && skUser?.loggedIn) {
-    const firstName = skUser.name.split(' ')[0];
-    navBtn.innerHTML = `<a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;">🌱 ${firstName}</a><a href="#" onclick="logout();return false;" style="margin-left:12px;font-size:.82rem;color:#999;text-decoration:none">Log out</a>`;
+  if (!navBtn) return;
+
+  if (!window._supabase) {
+    console.error('window._supabase is undefined — supabase.js may not have loaded');
+    return;
   }
 
-  // Active state: highlight current page link using absolute paths
+  try {
+    const { data: { session } } = await window._supabase.auth.getSession();
+    if (session?.user) {
+      const meta = session.user.user_metadata;
+      const name = meta?.full_name || meta?.name || session.user.email.split('@')[0];
+      const firstName = name.split(' ')[0];
+      navBtn.outerHTML = `<li style="display:flex;align-items:center;gap:12px;list-style:none;">
+        <a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;">🌱 ${firstName}</a>
+        <a href="#" id="logoutBtn" style="font-size:.82rem;color:#999;text-decoration:none;">Log out</a>
+      </li>`;
+      document.getElementById('logoutBtn')?.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await window._supabase.auth.signOut();
+        window.location.href = '/index.html';
+      });
+    }
+  } catch(e) {
+    console.error('Auth check failed', e);
+  }
+});
+
+// ── NAVBAR: ACTIVE PAGE ──
+document.addEventListener('DOMContentLoaded', function() {
   const path = window.location.pathname;
   document.querySelectorAll('.nav-links a:not(.btn-nav)').forEach(a => {
     const href = a.getAttribute('href') || '';
@@ -172,13 +194,3 @@ const SK = {
 // Expose globally
 window.SK = SK;
 
-// ── SUPABASE LOGOUT ──
-async function logout() {
-  if (typeof supabase !== 'undefined' && window._sb) {
-    await window._sb.auth.signOut();
-  }
-  localStorage.removeItem('sk_user');
-  localStorage.removeItem('sk_first_login');
-  window.location.href = '/index.html';
-}
-window.logout = logout;

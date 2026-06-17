@@ -3,242 +3,402 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartKart — Books 📚</title>
+<title>SmartKart — Books</title>
 <link rel="stylesheet" href="../css/style.css"/>
 <link rel="stylesheet" href="../css/animations.css"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/js/supabase.js"></script>
 <style>
-@keyframes fadeUp   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
-@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
-@keyframes slideIn  { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:translateX(0); } }
-@keyframes popIn    { from { opacity:0; transform:scale(.88); } to { opacity:1; transform:scale(1); } }
-@keyframes shimmer  { 0%,100% { opacity:.6; } 50% { opacity:1; } }
 
-.books-hero {
-  background: linear-gradient(150deg, var(--forest) 0%, var(--forest-mid) 60%, var(--bistre) 100%);
-  padding: 72px 40px 56px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 56px 64px 44px;
+  border-bottom: 1px solid #e0dbd0;
 }
-.books-hero::before {
-  content:'';
-  position:absolute; inset:0;
-  background: radial-gradient(ellipse at 70% 50%, rgba(76,100,68,0.3) 0%, transparent 60%);
-  pointer-events:none;
+.page-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
 }
-.books-hero .badge {
-  background: rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.9);
-  border-color: rgba(255,255,255,0.2);
-  animation: fadeUp .5s ease both;
+.page-header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 42px;
+  font-weight: 400;
+  color: #1e2d1a;
+  margin-bottom: 8px;
+  letter-spacing: -.02em;
 }
-.books-hero h1 {
-  font-family: var(--font-serif);
-  font-size: 3rem; font-weight:400;
-  color: var(--white);
-  margin-bottom: 14px;
-  animation: fadeUp .5s .1s ease both;
+.page-header .subtitle {
+  color: #888;
+  font-size: .93rem;
+  margin-bottom: 28px;
+  line-height: 1.5;
 }
-.books-hero h1 .highlight { color: var(--gold); font-style: italic; }
-.books-hero p {
-  color: rgba(255,255,255,0.7);
-  font-size: 1rem; max-width: 520px;
-  margin: 0 auto 36px;
-  line-height: 1.75;
-  animation: fadeUp .5s .2s ease both;
-}
-.filter-bar {
-  display: flex; gap: 10px; justify-content: center;
-  flex-wrap: wrap; margin-bottom: 0;
-  animation: fadeUp .5s .3s ease both;
-}
+.filter-bar { display: flex; gap: 12px; flex-wrap: wrap; }
 .filter-btn {
-  padding: 9px 22px; border-radius: 50px;
-  border: 1.5px solid rgba(255,255,255,0.25);
-  background: rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.8);
-  font-weight: 600; font-size: .84rem;
-  cursor: pointer; transition: all .2s;
-  font-family: var(--font-sans);
-  backdrop-filter: blur(8px);
+  padding: 10px 24px;
+  border-radius: 50px;
+  border: 1.5px solid #1e2d1a;
+  background: transparent;
+  color: #1e2d1a;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background .15s, color .15s;
 }
-.filter-btn.active, .filter-btn:hover {
-  background: var(--white); color: var(--forest);
-  border-color: var(--white);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+.filter-btn.active,
+.filter-btn:hover { background: #1e2d1a; color: #fff; }
+
+/* ── DIAGNOSTIC SECTION ── */
+.diag-section {
+  background: #1e2d1a;
+  padding: 64px;
+}
+.diag-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.diag-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.diag-sub {
+  color: rgba(255,255,255,.6);
+  font-size: .95rem;
+  margin-bottom: 44px;
+  line-height: 1.65;
 }
 
-.books-section { padding: 40px 48px 80px; max-width: 1200px; margin: 0 auto; }
+/* Steps */
+.dq-step.dq-hidden { display: none; }
 
-.section-title {
-  font-family: var(--font-serif);
-  font-size: 1.4rem; font-weight: 400;
-  margin-bottom: 20px;
-  display: flex; align-items: center; gap: 12px;
-  color: var(--forest);
-  animation: slideIn .4s ease both;
+@keyframes dqIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+.dq-entering { animation: dqIn .28s ease both; }
 
+.dq-step-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: #c9a96e;
+  margin-bottom: 14px;
+}
+.dq-question {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+.dq-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.dq-pill {
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255,255,255,.25);
+  background: transparent;
+  color: rgba(255,255,255,.8);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.dq-pill:hover { border-color: rgba(255,255,255,.55); color: #fff; }
+.dq-pill.active { background: #c9a96e; border-color: #c9a96e; color: #1e2d1a; font-weight: 700; }
+
+.dq-next {
+  padding: 12px 28px;
+  background: #c9a96e;
+  color: #1e2d1a;
+  border: none;
+  border-radius: 50px;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: opacity .15s;
+  margin-top: 4px;
+}
+.dq-next:disabled { opacity: .3; cursor: default; }
+.dq-next:not(:disabled):hover { opacity: .88; }
+
+/* Diagnostic results */
+.dq-results.dq-hidden { display: none; }
+.dq-results-msg {
+  color: rgba(255,255,255,.6);
+  font-size: .88rem;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+.dq-results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.dq-result-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.dq-card-accent { height: 3px; background: #c9a96e; flex-shrink: 0; }
+.dq-book-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.dq-book-subject {
+  font-size: 10px;
+  font-weight: 700;
+  color: #c9a96e;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: 8px;
+}
+.dq-book-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  color: #fff;
+  line-height: 1.45;
+  flex: 1;
+  margin-bottom: 16px;
+}
+.dq-btn-amazon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 50px;
+  border: 1.5px solid #c9a96e;
+  background: transparent;
+  color: #c9a96e;
+  font-size: .78rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+  width: fit-content;
+}
+.dq-btn-amazon:hover { background: #c9a96e; color: #1e2d1a; }
+
+.dq-reset {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,.25);
+  color: rgba(255,255,255,.6);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.dq-reset:hover { border-color: rgba(255,255,255,.55); color: #fff; }
+
+/* ── BOOKS OUTER ── */
+.books-outer {
+  padding: 0 64px 100px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ── MAJOR SECTION HEADERS ── */
+.section-header {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #1e2d1a;
+  padding-top: 80px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e0dbd0;
+  margin-bottom: 0;
+}
+
+/* ── YEAR SUBSECTIONS ── */
+.year-group + .year-group { margin-top: 56px; }
+.year-group:first-of-type { margin-top: 48px; }
+
+.year-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e2d1a;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border-left: 4px solid #c9a96e;
+  padding-left: 12px;
+  margin-bottom: 24px;
+}
+.year-divider {
+  height: 1px;
+  background: #e0dbd0;
+  margin-bottom: 24px;
+}
+
+/* ── GRID ── */
 .books-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(248px,1fr));
-  gap: 20px; margin-bottom: 52px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: stretch;
 }
+
+/* ── CARD ── */
 .book-card {
-  background: var(--white);
-  border-radius: 18px; overflow: hidden;
-  border: 1.5px solid var(--border);
-  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
-  display: flex; flex-direction: column;
-  animation: popIn .4s ease both;
+  background: #fff;
+  border: 1px solid #e8e4dc;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 180px;
+  transition: box-shadow .22s, transform .22s;
 }
 .book-card:hover {
-  transform: translateY(-8px) scale(1.01);
-  box-shadow: 0 20px 48px rgba(47,61,32,0.16);
-  border-color: var(--hunter);
+  box-shadow: 0 12px 36px rgba(30,45,26,.13);
+  transform: translateY(-4px);
 }
-.book-cover {
-  height: 156px; display: flex; align-items: center;
-  justify-content: center; font-size: 3.8rem;
-  position: relative;
+.card-accent {
+  height: 4px;
+  background: #2e4a27;
+  flex-shrink: 0;
 }
-.book-badge {
-  position: absolute; top: 12px; right: 12px;
-  background: var(--gold); color: var(--bistre);
-  padding: 3px 10px; border-radius: 50px;
-  font-size: .68rem; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase;
+.book-info {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
-.book-badge.new     { background: var(--hunter); color: white; }
-.book-badge.popular { background: var(--raw-umber); color: white; }
-.book-info { padding: 18px; flex:1; display:flex; flex-direction:column; }
 .book-subject {
-  font-size: .68rem; font-weight: 700; color: var(--hunter);
-  text-transform: uppercase; letter-spacing: .1em; margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c9a96e;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
 }
+.details-btn {
+  background: none;
+  border: none;
+  color: #c9a96e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  margin-top: 6px;
+  text-align: left;
+  line-height: 1;
+}
+.details-btn:hover { color: #b8934d; }
+.details-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .28s ease, margin-top .28s ease;
+  background: #1e2d1a;
+  color: #f4f1eb;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-family: 'Inter', sans-serif;
+  margin-top: 0;
+}
+.details-panel.open {
+  max-height: 240px;
+  margin-top: 8px;
+}
+.details-panel p { padding: 14px 16px; margin: 0; }
 .book-title {
-  font-family: var(--font-serif);
-  font-size: 1.05rem; font-weight: 400;
-  color: var(--forest); margin-bottom: 8px; line-height: 1.35;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #1e2d1a;
+  line-height: 1.45;
+  flex: 1;
 }
-.book-desc { font-size: .83rem; color: var(--text-light); line-height: 1.65; flex:1; margin-bottom: 14px; }
-.book-meta { display:flex; align-items:center; justify-content:space-between; margin-bottom: 12px; }
-.book-price { font-family: var(--font-serif); font-size: 1.35rem; color: var(--forest); }
-.book-pages { font-size: .75rem; color: var(--text-light); }
-.stars { color: var(--gold); font-size: .85rem; margin-bottom: 4px; }
-.book-btns { display:flex; gap:8px; }
+.book-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+a.btn-buy,
+a.btn-preview {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 .btn-buy {
-  flex:1; background: var(--forest); color: white; border: none;
-  padding: 10px; border-radius: 50px;
-  font-weight: 600; font-size: .84rem;
-  cursor: pointer; transition: all .2s;
-  font-family: var(--font-sans);
+  flex: 1;
+  background: #2e4a27;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 50px;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background .15s;
 }
-.btn-buy:hover { background: var(--hunter); transform: translateY(-1px); }
+.btn-buy:hover { background: #1e2d1a; }
 .btn-preview {
-  background: var(--cream); color: var(--forest);
-  border: 1.5px solid var(--border);
-  padding: 10px 14px; border-radius: 50px;
-  font-weight: 600; font-size: .84rem;
-  cursor: pointer; transition: all .2s;
-  font-family: var(--font-sans);
+  background: transparent;
+  color: #2e4a27;
+  border: 1.5px solid #2e4a27;
+  padding: 10px 14px;
+  border-radius: 50px;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background .15s, color .15s;
+  white-space: nowrap;
 }
-.btn-preview:hover { background: var(--cream-dark); }
+.btn-preview:hover { background: #2e4a27; color: #fff; }
 
-/* Bundle */
-.bundle-banner {
-  background: var(--forest);
-  border-radius: 20px; padding: 40px 48px;
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 28px; margin-bottom: 52px;
-  border: 1.5px solid var(--hunter);
-  position: relative; overflow: hidden;
-  animation: fadeUp .5s .2s ease both;
+/* ── RESPONSIVE ── */
+@media (max-width: 1200px) {
+  .books-grid { grid-template-columns: repeat(3, 1fr); }
+  .dq-results-grid { grid-template-columns: repeat(2, 1fr); }
 }
-.bundle-banner::before {
-  content:'';
-  position:absolute; top:-40px; right:-40px;
-  width:200px; height:200px;
-  background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
-  pointer-events:none;
+@media (max-width: 900px) {
+  .page-header { padding-left: 32px; padding-right: 32px; }
+  .books-outer { padding-left: 32px; padding-right: 32px; }
+  .diag-section { padding: 48px 32px; }
 }
-.bundle-banner h3 {
-  font-family: var(--font-serif);
-  font-size: 1.9rem; font-weight:400;
-  color: var(--white); margin-bottom: 10px;
+@media (max-width: 768px) {
+  .page-header { padding-left: 24px; padding-right: 24px; padding-top: 36px; padding-bottom: 32px; }
+  .page-header h1 { font-size: 32px; }
+  .books-outer { padding-left: 24px; padding-right: 24px; }
+  .diag-section { padding: 40px 24px; }
+  .diag-heading { font-size: 1.6rem; }
+  .dq-question { font-size: 17px; }
+  .dq-pill { padding: 11px 20px; font-size: 13px; }
+  .books-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .dq-results-grid { grid-template-columns: 1fr; }
+  .section-header { font-size: 26px; padding-top: 56px; }
+  .year-group + .year-group { margin-top: 40px; }
 }
-.bundle-banner p { color: rgba(255,255,255,0.65); max-width: 420px; line-height:1.75; font-size:.95rem; }
-.bundle-price { text-align:center; }
-.bundle-price .was { font-size:.9rem; color:rgba(255,255,255,0.4); text-decoration:line-through; margin-bottom:4px; }
-.bundle-price .now { font-family:var(--font-serif); font-size:3rem; color:var(--gold); line-height:1; }
-.btn-bundle {
-  background: var(--gold); color: var(--bistre);
-  padding: 13px 32px; border-radius: 50px;
-  font-weight: 700; font-size:.95rem; border:none;
-  cursor:pointer; font-family:var(--font-sans);
-  transition: all .2s; display:inline-block;
-  text-decoration:none; margin-top:14px;
+@media (max-width: 480px) {
+  .books-grid { grid-template-columns: 1fr; }
 }
-.btn-bundle:hover { transform:translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
 
-/* Toast */
-.toast {
-  position:fixed; bottom:30px; right:30px;
-  background: var(--forest); color:white; padding:13px 24px;
-  border-radius:50px; font-weight:600; font-size:.88rem;
-  box-shadow:var(--shadow-lg); opacity:0;
-  transform:translateY(20px); transition:all .3s;
-  pointer-events:none; z-index:999;
-}
-.toast.show { opacity:1; transform:translateY(0); }
-
-/* Modal */
-.modal-overlay {
-  display:none; position:fixed; inset:0;
-  background:rgba(30,20,10,0.7);
-  z-index:200; align-items:center; justify-content:center;
-  backdrop-filter: blur(4px);
-}
-.modal-box {
-  background:var(--cream); border-radius:22px; padding:36px;
-  max-width:480px; width:90%;
-  text-align:center; position:relative;
-  border:1.5px solid var(--border);
-  animation: popIn .3s ease;
-}
-.modal-close {
-  position:absolute; top:14px; right:18px;
-  background:none; border:none; font-size:1.3rem;
-  cursor:pointer; color:var(--text-light);
-}
-.modal-emoji { font-size:3.5rem; margin-bottom:12px; }
-.modal-title {
-  font-family:var(--font-serif); font-size:1.35rem; font-weight:400;
-  color:var(--forest); margin-bottom:10px;
-}
-.modal-text { color:var(--text-light); line-height:1.7; margin-bottom:18px; font-size:.9rem; }
-.modal-sample {
-  background:var(--cream-dark); border-radius:12px; padding:16px;
-  text-align:left; margin-bottom:20px; border:1px solid var(--border);
-}
-.modal-sample-label {
-  font-size:.65rem; font-weight:700; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--raw-umber); margin-bottom:8px;
-}
-.modal-sample-q { font-size:.9rem; line-height:1.65; color:var(--text-mid); }
-
-@media (max-width:768px) {
-  .books-hero { padding:48px 20px 36px; }
-  .books-hero h1 { font-size:2.2rem; }
-  .books-section { padding:28px 20px 60px; }
-  .bundle-banner { text-align:center; justify-content:center; padding:28px 24px; }
-}
 </style>
 </head>
 <body>
+
 <nav class="navbar">
   <div class="nav-logo">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
@@ -264,224 +424,746 @@
   </div>
 </nav>
 
-<div class="books-hero">
-  <span class="badge">📚 SmartKart Books</span>
-  <h1>Books That Actually <span class="highlight">Work</span> 🌱</h1>
-  <p>Written for Australian students. Every book links to practice questions inside the platform — so the learning never stops.</p>
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterBooks('all',this)">All Books</button>
-    <button class="filter-btn" onclick="filterBooks('naplan',this)">NAPLAN</button>
-    <button class="filter-btn" onclick="filterBooks('gate',this)">GATE / ASET</button>
-    <button class="filter-btn" onclick="filterBooks('maths',this)">Maths</button>
-    <button class="filter-btn" onclick="filterBooks('english',this)">English</button>
-    <button class="filter-btn" onclick="filterBooks('writing',this)">Writing</button>
-  </div>
+<!-- Announcement Banner -->
+<div id="annBanner" style="display:none;align-items:center;gap:10px;padding:9px 24px;font-size:.85rem;font-weight:500;border-bottom:1px solid #e0dbd0;font-family:Inter,sans-serif">
+  <span id="annText" style="flex:1"></span>
+  <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1">✕</button>
 </div>
-
-<div class="books-section">
-  <div class="bundle-banner">
-    <div>
-      <h3>🌟 Ultimate SmartKart Bundle</h3>
-      <p>Get every book + 365-day platform access with unlimited adaptive practice questions. The complete prep package for Australian exams.</p>
-    </div>
-    <div class="bundle-price">
-      <div class="was">Was $499</div>
-      <div class="now">$299</div>
-      <a href="#" class="btn-bundle">🛒 Get the Bundle</a>
-    </div>
-  </div>
-
-  <div class="section-title">⭐ GATE / ASET Books</div>
-  <div class="books-grid">
-    <div class="book-card" data-category="gate" style="animation-delay:.05s">
-      <div class="book-cover" style="background:linear-gradient(135deg,#2c4a35,#3a6244)">🧠
-        <span class="book-badge popular">Popular</span>
-      </div>
-      <div class="book-info">
-        <div class="book-subject">GATE / ASET</div>
-        <div class="book-title">Quantitative Reasoning Practice Pack</div>
-        <div class="stars">★★★★★</div>
-        <div class="book-desc">Master number patterns, problem solving and mathematical reasoning with 200+ practice questions and full explanations.</div>
-        <div class="book-meta"><div class="book-price">$34.99</div><div class="book-pages">📄 180 pages</div></div>
-        <div class="book-btns">
-          <button class="btn-buy" onclick="addToCart('Quantitative Reasoning Pack')">🛒 Buy Now</button>
-          <button class="btn-preview" onclick="previewBook('gate-qr')">👁</button>
-        </div>
-      </div>
-    </div>
-    <div class="book-card" data-category="gate" style="animation-delay:.1s">
-      <div class="book-cover" style="background:linear-gradient(135deg,#5c3d1e,#8a6240)">📖
-        <span class="book-badge new">New</span>
-      </div>
-      <div class="book-info">
-        <div class="book-subject">GATE / ASET</div>
-        <div class="book-title">Reading Comprehension Mastery</div>
-        <div class="stars">★★★★★</div>
-        <div class="book-desc">Improve speed and accuracy in comprehension with real exam-style passages, question breakdowns, and timed practice.</div>
-        <div class="book-meta"><div class="book-price">$34.99</div><div class="book-pages">📄 160 pages</div></div>
-        <div class="book-btns">
-          <button class="btn-buy" onclick="addToCart('Reading Comprehension Mastery')">🛒 Buy Now</button>
-          <button class="btn-preview" onclick="previewBook('gate-rc')">👁</button>
-        </div>
-      </div>
-    </div>
-    <div class="book-card" data-category="gate" style="animation-delay:.15s">
-      <div class="book-cover" style="background:linear-gradient(135deg,#3b2c20,#6a4f38)">🔷</div>
-      <div class="book-info">
-        <div class="book-subject">GATE / ASET</div>
-        <div class="book-title">Abstract Reasoning Complete Guide</div>
-        <div class="stars">★★★★☆</div>
-        <div class="book-desc">Patterns, sequences, shapes and spatial reasoning — every type of abstract question with step-by-step strategies.</div>
-        <div class="book-meta"><div class="book-price">$29.99</div><div class="book-pages">📄 140 pages</div></div>
-        <div class="book-btns">
-          <button class="btn-buy" onclick="addToCart('Abstract Reasoning Guide')">🛒 Buy Now</button>
-          <button class="btn-preview" onclick="previewBook('gate-ar')">👁</button>
-        </div>
-      </div>
-    </div>
-    <div class="book-card" data-category="gate writing" style="animation-delay:.2s">
-      <div class="book-cover" style="background:linear-gradient(135deg,#4a6741,#2d4a28)">✍️
-        <span class="book-badge popular">Popular</span>
-      </div>
-      <div class="book-info">
-        <div class="book-subject">GATE / ASET — Writing</div>
-        <div class="book-title">GATE Writing Course: All Genres</div>
-        <div class="stars">★★★★★</div>
-        <div class="book-desc">Creative, persuasive and informative writing. 55 lessons, 15 prompts and marked responses with teacher feedback.</div>
-        <div class="book-meta"><div class="book-price">$49.99</div><div class="book-pages">📄 220 pages</div></div>
-        <div class="book-btns">
-          <button class="btn-buy" onclick="addToCart('GATE Writing Course')">🛒 Buy Now</button>
-          <button class="btn-preview" onclick="previewBook('gate-writing')">👁</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-title">📝 NAPLAN Books</div>
-  <div class="books-grid">
-    <div class="book-card" data-category="naplan maths" style="animation-delay:.05s">
-      <div class="book-cover" style="background:linear-gradient(135deg,#2c4a35,#4c6444)">🔢
-        <span class="book-badge new">New</span>
-      </div>
-      <div class="book-info">
-        <div class="book-subject">NAPLAN — Maths</div>
-        <div class="book-title">NAPLAN Numeracy Year 5 & 7</div>
-        <div class="stars">★★★★★</div>
-        <div class="book-desc">Covers every numeracy strand tested in NAPLAN — number, algebra, measurement, geometry and statistics.</div>
-        <div class="book-meta"><div class="book-price">$29.99</div><div class="book-pages">📄 150 pages</div></div>
-        <div class="book-btns">
-          <button class="btn-buy" onclick="addToCart('NAPLAN Numeracy Y5&7')">🛒 Buy Now</button>
-          <button class="btn-preview" onclick="previewBook('naplan-num')">👁</button>
-        </div>
-      </div>
-    </div>
-    <div class="book-card" data-category="naplan english" style="animation-delay:.1s">
-      <div class="book-cover" style="background:linear-gradient(135deg,#1e3a5c,#2a5a8a)">📚</div>
-      <div class="book-info">
-        <div class="book-subject">NAPLAN — English</div>
-        <div class="book-title">NAPLAN Reading & Language Conventions</div>
-        <div class="stars">★★★★☆</div>
-        <div class="book-desc">Spelling, grammar, punctuation and reading comprehension — everything tested in NAPLAN English sections.</div>
-        <div class="book-meta"><div class="book-price">$29.99</div><div class="book-pages">📄 145 pages</div></div>
-        <div class="book-btns">
-          <button class="btn-buy" onclick="addToCart('NAPLAN Reading & Language')">🛒 Buy Now</button>
-          <button class="btn-preview" onclick="previewBook('naplan-eng')">👁</button>
-        </div>
-      </div>
-    </div>
-    <div class="book-card" data-category="naplan writing english" style="animation-delay:.15s">
-      <div class="book-cover" style="background:linear-gradient(135deg,#8a6240,#c9a84c)">✏️
-        <span class="book-badge popular">Popular</span>
-      </div>
-      <div class="book-info">
-        <div class="book-subject">NAPLAN — Writing</div>
-        <div class="book-title">NAPLAN Writing: Narrative & Persuasive</div>
-        <div class="stars">★★★★★</div>
-        <div class="book-desc">Master both NAPLAN writing genres with scaffolds, model answers and examiner tips to maximise your score.</div>
-        <div class="book-meta"><div class="book-price">$24.99</div><div class="book-pages">📄 120 pages</div></div>
-        <div class="book-btns">
-          <button class="btn-buy" onclick="addToCart('NAPLAN Writing Book')">🛒 Buy Now</button>
-          <button class="btn-preview" onclick="previewBook('naplan-writing')">👁</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-title">📖 Vocabulary & English</div>
-  <div class="books-grid">
-    <div class="book-card" data-category="english" style="animation-delay:.05s">
-      <div class="book-cover" style="background:linear-gradient(135deg,#4a3a6a,#6a4a8a)">🔤
-        <span class="book-badge" style="background:var(--hunter);color:white;">Free with plan</span>
-      </div>
-      <div class="book-info">
-        <div class="book-subject">Vocabulary</div>
-        <div class="book-title">SmartKart Vocabulary Builder</div>
-        <div class="stars">★★★★★</div>
-        <div class="book-desc">500+ words tested in GATE and NAPLAN exams. Definitions, usage examples and quizzes included.</div>
-        <div class="book-meta"><div class="book-price">$19.99</div><div class="book-pages">📄 100 pages</div></div>
-        <div class="book-btns">
-          <button class="btn-buy" onclick="addToCart('Vocabulary Builder')">🛒 Buy Now</button>
-          <button class="btn-preview" onclick="previewBook('vocab')">👁</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<div class="modal-overlay" id="previewModal">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closePreview()">✕</button>
-    <div class="modal-emoji" id="previewEmoji"></div>
-    <div class="modal-title" id="previewTitle"></div>
-    <div class="modal-text" id="previewText"></div>
-    <div class="modal-sample">
-      <div class="modal-sample-label">Sample Question</div>
-      <div class="modal-sample-q" id="sampleQuestion"></div>
-    </div>
-    <a href="practice.html" class="btn-primary">Try Practice Questions 🌱</a>
-  </div>
-</div>
-
-<script src="../js/main.js"></script>
 <script>
-function addToCart(name) {
-  const t = document.getElementById('toast');
-  t.textContent = `✅ "${name}" added to cart!`;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
+(async function(){
+  if(!window._supabase)return;
+  try{
+    const now=new Date().toISOString();
+    const{data}=await window._supabase.from('announcements').select('*').eq('active',true).order('created_at',{ascending:false});
+    if(!data)return;
+    for(const a of data){
+      if(a.expires_at&&a.expires_at<now)continue;
+      if(sessionStorage.getItem('ann_'+a.id))continue;
+      const el=document.getElementById('annBanner');
+      const bg={info:'#e4ede0',warning:'#fef3c7',success:'#dcfce7'};
+      const col={info:'#2e4a27',warning:'#92400e',success:'#14532d'};
+      el.style.background=bg[a.type]||bg.info;el.style.color=col[a.type]||col.info;
+      document.getElementById('annText').innerHTML='<strong>'+a.title+'</strong> — '+a.message;
+      el.style.display='flex';el.dataset.annId=a.id;break;
+    }
+  }catch(e){}
+})();
+function dismissAnn(){const el=document.getElementById('annBanner');if(el.dataset.annId)sessionStorage.setItem('ann_'+el.dataset.annId,'1');el.style.display='none';}
+</script>
+
+<!-- ── PAGE HEADER ── -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <h1>SmartKart Books</h1>
+    <p class="subtitle">Exam prep books for Australian students — written for NAPLAN, ASET, HAST-P and more.</p>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterBooks('all',this)">All Books</button>
+      <button class="filter-btn" onclick="filterBooks('naplan',this)">NAPLAN</button>
+      <button class="filter-btn" onclick="filterBooks('aset',this)">ASET</button>
+      <button class="filter-btn" onclick="filterBooks('hastp',this)">HAST-P</button>
+      <button class="filter-btn" onclick="filterBooks('maths',this)">Maths &amp; Science</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DIAGNOSTIC ── -->
+<div class="diag-section">
+  <div class="diag-inner">
+    <div class="diag-heading">Find the right book</div>
+    <p class="diag-sub">Answer 3 quick questions to see which books match your child's needs.</p>
+
+    <div class="dq-step dq-entering" id="dq-step-1">
+      <div class="dq-step-label">Step 1 of 3</div>
+      <div class="dq-question">What year is your child in?</div>
+      <div class="dq-pills" id="year-pills">
+        <button class="dq-pill" data-val="y3"  onclick="dqSelectYear(this)">Year 3</button>
+        <button class="dq-pill" data-val="y5"  onclick="dqSelectYear(this)">Year 5</button>
+        <button class="dq-pill" data-val="y7"  onclick="dqSelectYear(this)">Year 7</button>
+        <button class="dq-pill" data-val="y9"  onclick="dqSelectYear(this)">Year 9</button>
+        <button class="dq-pill" data-val="y45" onclick="dqSelectYear(this)">Year 4–5 (HAST-P)</button>
+      </div>
+    </div>
+
+    <div class="dq-step dq-hidden" id="dq-step-2">
+      <div class="dq-step-label">Step 2 of 3</div>
+      <div class="dq-question">Where do they need the most work?</div>
+      <div class="dq-pills" id="subject-pills">
+        <button class="dq-pill" data-val="reading"   onclick="dqToggleSubject(this)">Reading</button>
+        <button class="dq-pill" data-val="writing"   onclick="dqToggleSubject(this)">Writing</button>
+        <button class="dq-pill" data-val="maths"     onclick="dqToggleSubject(this)">Numeracy / Maths</button>
+        <button class="dq-pill" data-val="language"  onclick="dqToggleSubject(this)">Language Conventions</button>
+        <button class="dq-pill" data-val="reasoning" onclick="dqToggleSubject(this)">Reasoning</button>
+        <button class="dq-pill" data-val="science"   onclick="dqToggleSubject(this)">Science</button>
+      </div>
+      <button class="dq-next" id="dq-step2-next" onclick="dqShowStep3()" disabled>Continue</button>
+    </div>
+
+    <div class="dq-step dq-hidden" id="dq-step-3">
+      <div class="dq-step-label">Step 3 of 3</div>
+      <div class="dq-question">What's the main goal?</div>
+      <div class="dq-pills" id="goal-pills">
+        <button class="dq-pill" data-val="naplan"      onclick="dqToggleGoal(this)">Pass NAPLAN</button>
+        <button class="dq-pill" data-val="selective"   onclick="dqToggleGoal(this)">Get into selective school (ASET / HAST-P)</button>
+        <button class="dq-pill" data-val="grades"      onclick="dqToggleGoal(this)">Improve grades</button>
+        <button class="dq-pill" data-val="competition" onclick="dqToggleGoal(this)">Competition prep (AMO / AMC)</button>
+      </div>
+      <button class="dq-next" id="dq-step3-next" onclick="dqShowResults()" disabled>See Results</button>
+    </div>
+
+    <div class="dq-results dq-hidden" id="dq-results">
+      <p class="dq-results-msg">Based on your answers, these books are the best fit.</p>
+      <div class="dq-results-grid" id="dq-results-grid"></div>
+      <button class="dq-reset" onclick="dqReset()">Start over</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── BOOKS ── -->
+<div class="books-outer">
+
+  <!-- NAPLAN -->
+  <div class="book-section" id="section-naplan">
+    <div class="section-header">NAPLAN Books</div>
+
+    <div class="year-group">
+      <div class="year-label">Reading</div>
+      <div class="year-divider"></div>
+      <div class="books-grid">
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Reading</div>
+            <div class="book-title">Year 3</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Targeted reading comprehension practice for Year 3 NAPLAN. Covers narrative and informational texts with multiple choice and short answer questions aligned to the Australian curriculum.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FDQX6D8K" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Reading</div>
+            <div class="book-title">Year 5</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Reading comprehension practice for Year 5 NAPLAN. Builds skills in identifying main ideas, inferencing, and interpreting language across a range of text types.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0G4JKLS2H" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Reading</div>
+            <div class="book-title">Year 7</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Exam-style reading practice for Year 7 NAPLAN. Focuses on complex texts, author purpose, and critical comprehension skills needed for the online test format.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0G6DMNTPR" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Reading</div>
+            <div class="book-title">Year 9</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Advanced reading comprehension for Year 9 NAPLAN. Challenging texts with questions targeting inference, evaluation, and language analysis skills.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GHXKGY45" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-group">
+      <div class="year-label">Writing</div>
+      <div class="year-divider"></div>
+      <div class="books-grid">
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Writing</div>
+            <div class="book-title">Year 3</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Writing prompts and guided practice for Year 3 NAPLAN. Covers persuasive and narrative writing with planning frameworks and example responses.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FQPM3G54" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Writing</div>
+            <div class="book-title">Year 5</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Year 5 NAPLAN writing preparation with scaffolded prompts for persuasive and narrative genres. Includes marking criteria and annotated sample responses.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FRZ5KYVT" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Writing</div>
+            <div class="book-title">Year 7</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Year 7 NAPLAN writing practice with complex prompts and detailed success criteria. Develops planning, drafting and editing skills for the timed exam.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0G19WV4L7" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Writing</div>
+            <div class="book-title">Year 9</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Year 9 NAPLAN writing preparation for persuasive and narrative tasks. Focuses on sophisticated language, structure and argument for top band results.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0G2BDQRLD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-group">
+      <div class="year-label">Numeracy</div>
+      <div class="year-divider"></div>
+      <div class="books-grid">
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Numeracy</div>
+            <div class="book-title">Year 3</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Numeracy practice for Year 3 NAPLAN covering number, algebra, measurement, geometry and statistics. Questions progress from foundational to exam-level difficulty.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0DTYVC6WL" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Numeracy</div>
+            <div class="book-title">Year 5</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Year 5 NAPLAN numeracy practice with questions covering all strands of the Australian mathematics curriculum. Includes worked examples and difficulty progression.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0DYPF6HCJ" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Numeracy</div>
+            <div class="book-title">Year 7</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Year 7 NAPLAN numeracy preparation covering number, measurement, geometry, statistics and probability. Questions mirror the adaptive online test structure.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0F5N1BQQN" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Numeracy</div>
+            <div class="book-title">Year 9</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Comprehensive Year 9 NAPLAN numeracy preparation. Covers all curriculum strands with exam-style questions and detailed answer explanations.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FKSVKLFP" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-group">
+      <div class="year-label">Language Conventions</div>
+      <div class="year-divider"></div>
+      <div class="books-grid">
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Language</div>
+            <div class="book-title">Year 3</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Spelling, grammar and punctuation practice for Year 3 NAPLAN. Systematic coverage of all language conventions tested in the national assessment.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FK2LFDFN" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Language</div>
+            <div class="book-title">Year 5</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Year 5 language conventions preparation covering spelling patterns, grammar rules, and punctuation. Aligned to NAPLAN test specifications.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FGQFCC7H" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Language</div>
+            <div class="book-title">Year 7</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Year 7 NAPLAN language conventions practice. Covers complex spelling, advanced grammar, and punctuation with exam-format questions.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GLH5J3KY" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Language</div>
+            <div class="book-title">Year 9</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Senior language conventions preparation for Year 9 NAPLAN. Targets sophisticated spelling, grammar and punctuation skills tested in the final NAPLAN year.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GM6QRYW4" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-group">
+      <div class="year-label">Science</div>
+      <div class="year-divider"></div>
+      <div class="books-grid">
+        <div class="book-card" data-category="naplan">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Science</div>
+            <div class="book-title">Years 5–6</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Science practice questions for NAPLAN Years 5–6 covering biological, physical, chemical and Earth sciences. Aligned to the Australian science curriculum.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GQB8DJWD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ASET -->
+  <div class="book-section" id="section-aset">
+    <div class="section-header">ASET Books</div>
+    <div class="year-group">
+      <div class="books-grid">
+        <div class="book-card" data-category="aset">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Writing</div>
+            <div class="book-title">ASET</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>ASET writing preparation covering persuasive and creative tasks. Develops the planning, vocabulary and structural skills needed for South Australia's selective entry test.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FXWLDRCG" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="aset">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Reading</div>
+            <div class="book-title">ASET</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Comprehensive reading comprehension practice for the ASET exam. Covers complex literary and informational texts with inference and analysis questions.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0DVQ37MM3" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="aset">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Reasoning</div>
+            <div class="book-title">Quantitative</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Number patterns, sequences, and mathematical reasoning practice for ASET. Builds the problem-solving speed and accuracy needed for selective entry success.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0F3TN51N5" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="aset">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Reasoning</div>
+            <div class="book-title">Abstract</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Pattern recognition and spatial reasoning practice for the ASET exam. Develops the non-verbal reasoning skills tested in South Australia's selective entry assessment.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0DGXNVXBT" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HAST-P -->
+  <div class="book-section" id="section-hastp">
+    <div class="section-header">HAST-P Books</div>
+    <div class="year-group">
+      <div class="books-grid">
+        <div class="book-card" data-category="hastp">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Reading</div>
+            <div class="book-title">Years 4–5</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Reading comprehension preparation for the HAST-P selective entry test. Covers a range of text types with questions targeting comprehension, inference and vocabulary.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GX7DPV8X" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="hastp">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Writing</div>
+            <div class="book-title">Years 4–5</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Writing preparation for HAST-P covering creative and persuasive tasks appropriate for Years 4–5. Includes planning templates and annotated examples.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GS9855QF" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="hastp">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Maths</div>
+            <div class="book-title">Years 4–5</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Mathematical reasoning and problem-solving practice for the HAST-P exam. Covers all key strands with a focus on the higher-order thinking skills tested in selective entry.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GS2KV14S" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATHS & SCIENCE -->
+  <div class="book-section" id="section-maths">
+    <div class="section-header">Maths &amp; Science</div>
+
+    <div class="year-group" id="yg-maths-56">
+      <div class="year-label">Years 5–6</div>
+      <div class="year-divider"></div>
+      <div class="books-grid">
+        <div class="book-card" data-category="maths">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Science</div>
+            <div class="book-title">Years 5–6</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>General science practice for Years 5–6 covering all science strands of the Australian curriculum. Builds conceptual understanding through structured questions and activities.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0DPN1W1WR" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="naplan maths">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">NAPLAN Science</div>
+            <div class="book-title">Years 5–6</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Science practice questions for NAPLAN Years 5–6 covering biological, physical, chemical and Earth sciences. Aligned to the Australian science curriculum.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GQB8DJWD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-group" id="yg-maths-78">
+      <div class="year-label">Years 7–8</div>
+      <div class="year-divider"></div>
+      <div class="books-grid">
+        <div class="book-card" data-category="maths">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Maths</div>
+            <div class="book-title">Champions Years 7–8</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Competition-level mathematics for Years 7–8. Covers advanced problem solving, number theory and algebra for students preparing for Australian maths olympiads and competitions.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FC2XYL6M" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="maths">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Competition</div>
+            <div class="book-title">AMO Years 7–8</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Australian Mathematics Olympiad preparation for Years 7–8. Challenging problem sets covering all competition topics with worked solutions and strategy guides.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0DD44ZHVV" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="year-group" id="yg-maths-910">
+      <div class="year-label">Years 9–10</div>
+      <div class="year-divider"></div>
+      <div class="books-grid">
+        <div class="book-card" data-category="maths">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Maths</div>
+            <div class="book-title">Champions Years 9–10</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Advanced competition mathematics for Years 9–10. Builds the problem-solving skills and mathematical maturity needed for AMC, AMO and other competitions.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0FWBLRDSM" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-card" data-category="maths">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Competition</div>
+            <div class="book-title">AMC Years 9–10</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Australian Mathematics Competition preparation for Years 9–10. Full practice papers and topic-by-topic question banks with detailed solutions.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0DGXPTNYX" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPELLING & VOCABULARY -->
+  <div class="book-section" id="section-spelling">
+    <div class="section-header">Spelling &amp; Vocabulary</div>
+    <div class="year-group">
+      <div class="books-grid">
+        <div class="book-card" data-category="other">
+          <div class="card-accent"></div>
+          <div class="book-info">
+            <div class="book-subject">Vocabulary</div>
+            <div class="book-title">Spelling Bee</div>
+            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+            <div class="details-panel"><p>Comprehensive spelling preparation for Australian Spelling Bee competitions. Covers word lists, etymology, patterns and competition-format practice rounds.</p></div>
+            <div class="book-btns">
+              <a href="https://www.amazon.com.au/dp/B0GNGHS47S" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+              <a href="/pages/practice.html" class="btn-preview">Practice</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="/js/main.js"></script>
+<script>
+
+/* ── DETAILS TOGGLE ── */
+function toggleDetails(btn) {
+  const panel = btn.nextElementSibling;
+  const isOpen = panel.classList.toggle('open');
+  btn.textContent = isOpen ? 'Hide ▴' : 'Details ▾';
 }
-const previews = {
-  'gate-qr':       { emoji:'🧠', title:'Quantitative Reasoning Pack',    text:'Teaches students to tackle number patterns, word problems and data interpretation under timed conditions.', question:'If 3 pens cost $4.50, how much would 7 pens cost? Explain how you worked it out.' },
-  'gate-rc':       { emoji:'📖', title:'Reading Comprehension Mastery',  text:'Students learn to extract meaning, identify tone, and answer inference questions from complex exam passages.', question:'Why did the author use the word "crumbled" to describe the old building? What does this suggest?' },
-  'gate-ar':       { emoji:'🔷', title:'Abstract Reasoning Guide',       text:'Pattern recognition and spatial thinking — the two skills that determine GATE abstract reasoning scores.', question:'The sequence: ▲ ▲▲ ▲▲▲ ___ What comes next? (A) ▲▲▲▲  (B) ▲▲  (C) ▲▲▲▲▲' },
-  'gate-writing':  { emoji:'✍️', title:'GATE Writing Course',            text:'Covers all 12 writing genres tested in GATE/ASET exams with lessons, quizzes and marked writing samples.', question:'"The best inventions are simple ones." Write a persuasive essay agreeing or disagreeing.' },
-  'naplan-num':    { emoji:'🔢', title:'NAPLAN Numeracy',                text:'Every strand of NAPLAN numeracy — number, measurement, geometry, statistics — with worked solutions.', question:'A rectangle has a perimeter of 36cm. If the length is 10cm, what is the width?' },
-  'naplan-eng':    { emoji:'📚', title:'NAPLAN Reading & Language',      text:'Reading comprehension passages and language conventions in one book.', question:"Choose the correctly punctuated sentence: (A) Its a lovely day.  (B) It's a lovely day.  (C) Its' a lovely day." },
-  'naplan-writing':{ emoji:'✏️', title:'NAPLAN Writing',                 text:'Narrative and persuasive writing techniques with real NAPLAN prompts and marked model answers.', question:'Write a story that begins with "No one believed me when I said I had found it..."' },
-  'vocab':         { emoji:'🔤', title:'Vocabulary Builder',             text:'500+ words organised by difficulty, topic and exam relevance. Includes memory tricks and example sentences.', question:'What does "benevolent" mean? Use it in a sentence that shows you understand its meaning.' },
-};
-function previewBook(id) {
-  const p = previews[id];
-  document.getElementById('previewEmoji').textContent   = p.emoji;
-  document.getElementById('previewTitle').textContent   = p.title;
-  document.getElementById('previewText').textContent    = p.text;
-  document.getElementById('sampleQuestion').textContent = p.question;
-  document.getElementById('previewModal').style.display = 'flex';
-}
-function closePreview() { document.getElementById('previewModal').style.display = 'none'; }
+
+/* ── FILTER ── */
 function filterBooks(cat, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.book-card').forEach(card => {
-    const show = cat === 'all' || card.dataset.category?.includes(cat);
+    const show = cat === 'all' || card.dataset.category === cat;
     card.style.display = show ? 'flex' : 'none';
-    if (show) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'popIn .35s ease'; }
+    if (show) { card.style.animation = 'none'; void card.offsetWidth; card.style.animation = 'popIn .3s ease'; }
+  });
+  // Hide year-groups with no visible cards
+  document.querySelectorAll('.year-group').forEach(group => {
+    const hasVisible = [...group.querySelectorAll('.book-card')].some(c => c.style.display !== 'none');
+    group.style.display = hasVisible ? '' : 'none';
+  });
+  // Hide whole sections with no visible cards
+  document.querySelectorAll('.book-section').forEach(section => {
+    const hasVisible = [...section.querySelectorAll('.book-card')].some(c => c.style.display !== 'none');
+    section.style.display = hasVisible ? '' : 'none';
   });
 }
+
+/* ── DIAGNOSE DATA ── */
+const BOOK_DATA = [
+  { title:'Language Conventions Year 3',    level:'Year 3',     url:'https://www.amazon.com.au/dp/B0FK2LFDFN', years:['y3'],           subjects:['language'],           goals:['naplan','grades'] },
+  { title:'Writing Year 3',                 level:'Year 3',     url:'https://www.amazon.com.au/dp/B0FQPM3G54', years:['y3'],           subjects:['writing'],            goals:['naplan','grades'] },
+  { title:'Numeracy Year 3',                level:'Year 3',     url:'https://www.amazon.com.au/dp/B0DTYVC6WL', years:['y3'],           subjects:['maths'],              goals:['naplan','grades'] },
+  { title:'Reading Year 3',                 level:'Year 3',     url:'https://www.amazon.com.au/dp/B0FDQX6D8K', years:['y3'],           subjects:['reading'],            goals:['naplan','grades'] },
+  { title:'Language Conventions Year 5',    level:'Year 5',     url:'https://www.amazon.com.au/dp/B0FGQFCC7H', years:['y5'],           subjects:['language'],           goals:['naplan','grades'] },
+  { title:'Numeracy Year 5',                level:'Year 5',     url:'https://www.amazon.com.au/dp/B0DYPF6HCJ', years:['y5'],           subjects:['maths'],              goals:['naplan','grades'] },
+  { title:'Reading Year 5',                 level:'Year 5',     url:'https://www.amazon.com.au/dp/B0G4JKLS2H', years:['y5'],           subjects:['reading'],            goals:['naplan','grades'] },
+  { title:'Writing Year 5',                 level:'Year 5',     url:'https://www.amazon.com.au/dp/B0FRZ5KYVT', years:['y5'],           subjects:['writing'],            goals:['naplan','grades'] },
+  { title:'Language Conventions Year 7',    level:'Year 7',     url:'https://www.amazon.com.au/dp/B0GLH5J3KY', years:['y7'],           subjects:['language'],           goals:['naplan','grades'] },
+  { title:'Reading Year 7',                 level:'Year 7',     url:'https://www.amazon.com.au/dp/B0G6DMNTPR', years:['y7'],           subjects:['reading'],            goals:['naplan','grades'] },
+  { title:'Writing Year 7',                 level:'Year 7',     url:'https://www.amazon.com.au/dp/B0G19WV4L7', years:['y7'],           subjects:['writing'],            goals:['naplan','grades'] },
+  { title:'Numeracy Year 7',                level:'Year 7',     url:'https://www.amazon.com.au/dp/B0F5N1BQQN', years:['y7'],           subjects:['maths'],              goals:['naplan','grades'] },
+  { title:'Writing Year 9',                 level:'Year 9',     url:'https://www.amazon.com.au/dp/B0G2BDQRLD', years:['y9'],           subjects:['writing'],            goals:['naplan','grades'] },
+  { title:'Reading Year 9',                 level:'Year 9',     url:'https://www.amazon.com.au/dp/B0GHXKGY45', years:['y9'],           subjects:['reading'],            goals:['naplan','grades'] },
+  { title:'Numeracy Year 9',                level:'Year 9',     url:'https://www.amazon.com.au/dp/B0FKSVKLFP', years:['y9'],           subjects:['maths'],              goals:['naplan','grades'] },
+  { title:'Language Conventions Year 9',    level:'Year 9',     url:'https://www.amazon.com.au/dp/B0GM6QRYW4', years:['y9'],           subjects:['language'],           goals:['naplan','grades'] },
+  { title:'NAPLAN Science Years 5–6',       level:'Years 5–6',  url:'https://www.amazon.com.au/dp/B0GQB8DJWD', years:['y5'],           subjects:['science'],            goals:['naplan','grades'] },
+  { title:'ASET Writing',                   level:'ASET',       url:'https://www.amazon.com.au/dp/B0FXWLDRCG', years:['y5','y7','y9'], subjects:['writing'],            goals:['selective'] },
+  { title:'ASET Reading',                   level:'ASET',       url:'https://www.amazon.com.au/dp/B0DVQ37MM3', years:['y5','y7','y9'], subjects:['reading'],            goals:['selective'] },
+  { title:'ASET Quantitative Reasoning',    level:'ASET',       url:'https://www.amazon.com.au/dp/B0F3TN51N5', years:['y5','y7','y9'], subjects:['maths','reasoning'],  goals:['selective'] },
+  { title:'ASET Abstract Reasoning',        level:'ASET',       url:'https://www.amazon.com.au/dp/B0DGXNVXBT', years:['y5','y7','y9'], subjects:['reasoning'],          goals:['selective'] },
+  { title:'HAST-P Reading Years 4–5',       level:'Years 4–5',  url:'https://www.amazon.com.au/dp/B0GX7DPV8X', years:['y45'],          subjects:['reading'],            goals:['selective','grades'] },
+  { title:'HAST-P Writing Years 4–5',       level:'Years 4–5',  url:'https://www.amazon.com.au/dp/B0GS9855QF', years:['y45'],          subjects:['writing'],            goals:['selective','grades'] },
+  { title:'HAST-P Maths Years 4–5',         level:'Years 4–5',  url:'https://www.amazon.com.au/dp/B0GS2KV14S', years:['y45'],          subjects:['maths'],              goals:['selective','grades'] },
+  { title:'Science Years 5–6',              level:'Years 5–6',  url:'https://www.amazon.com.au/dp/B0DPN1W1WR', years:['y5'],           subjects:['science'],            goals:['grades'] },
+  { title:'Math Champions Years 7–8',       level:'Years 7–8',  url:'https://www.amazon.com.au/dp/B0FC2XYL6M', years:['y7'],           subjects:['maths'],              goals:['grades','competition'] },
+  { title:'AMO Years 7–8',                  level:'Years 7–8',  url:'https://www.amazon.com.au/dp/B0DD44ZHVV', years:['y7'],           subjects:['maths'],              goals:['competition'] },
+  { title:'Math Champions Years 9–10',      level:'Years 9–10', url:'https://www.amazon.com.au/dp/B0FWBLRDSM', years:['y9'],           subjects:['maths'],              goals:['grades','competition'] },
+  { title:'AMC Years 9–10',                 level:'Years 9–10', url:'https://www.amazon.com.au/dp/B0DGXPTNYX', years:['y9'],           subjects:['maths'],              goals:['competition'] },
+  { title:'Australia Spelling Bee',         level:'All years',  url:'https://www.amazon.com.au/dp/B0GNGHS47S', years:['y3','y5','y7','y9','y45'], subjects:['language'], goals:['grades'] },
+];
+
+/* ── DIAGNOSE STATE ── */
+const DQ = { year: null, subjects: [], goals: [] };
+
+function dqShow(id) {
+  const el = document.getElementById(id);
+  el.classList.remove('dq-hidden');
+  el.classList.add('dq-entering');
+  setTimeout(() => el.classList.remove('dq-entering'), 350);
+}
+
+function dqSelectYear(btn) {
+  document.querySelectorAll('#year-pills .dq-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  DQ.year = btn.dataset.val;
+  document.getElementById('dq-step-1').classList.add('dq-hidden');
+  setTimeout(() => dqShow('dq-step-2'), 60);
+}
+
+function dqToggleSubject(btn) {
+  btn.classList.toggle('active');
+  DQ.subjects = [...document.querySelectorAll('#subject-pills .dq-pill.active')].map(b => b.dataset.val);
+  document.getElementById('dq-step2-next').disabled = DQ.subjects.length === 0;
+}
+
+function dqShowStep3() {
+  document.getElementById('dq-step-2').classList.add('dq-hidden');
+  setTimeout(() => dqShow('dq-step-3'), 60);
+}
+
+function dqToggleGoal(btn) {
+  btn.classList.toggle('active');
+  DQ.goals = [...document.querySelectorAll('#goal-pills .dq-pill.active')].map(b => b.dataset.val);
+  document.getElementById('dq-step3-next').disabled = DQ.goals.length === 0;
+}
+
+function dqShowResults() {
+  document.getElementById('dq-step-3').classList.add('dq-hidden');
+  const books = dqGetRecommendations(DQ.year, DQ.subjects, DQ.goals);
+  document.getElementById('dq-results-grid').innerHTML = books.map(b => `
+    <div class="dq-result-card">
+      <div class="dq-card-accent"></div>
+      <div class="dq-book-info">
+        <div class="dq-book-subject">${b.level}</div>
+        <div class="dq-book-title">${b.title}</div>
+        <a href="${b.url}" target="_blank" rel="noopener" class="dq-btn-amazon">View on Amazon</a>
+      </div>
+    </div>`).join('');
+  dqShow('dq-results');
+}
+
+function dqReset() {
+  DQ.year = null; DQ.subjects = []; DQ.goals = [];
+  document.querySelectorAll('.dq-pill').forEach(b => b.classList.remove('active'));
+  document.getElementById('dq-step2-next').disabled = true;
+  document.getElementById('dq-step3-next').disabled = true;
+  document.getElementById('dq-results-grid').innerHTML = '';
+  ['dq-step-2','dq-step-3','dq-results'].forEach(id =>
+    document.getElementById(id).classList.add('dq-hidden'));
+  dqShow('dq-step-1');
+}
+
+function dqGetRecommendations(year, subjects, goals) {
+  const scored = BOOK_DATA
+    .filter(b => b.years.includes(year))
+    .map(b => {
+      let score = 0;
+      subjects.forEach(s => { if (b.subjects.includes(s)) score += 3; });
+      goals.forEach(g => { if (b.goals.includes(g)) score += 2; });
+      return { book: b, score };
+    })
+    .filter(r => r.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  if (scored.length === 0) {
+    return BOOK_DATA.filter(b => b.years.includes(year)).slice(0, 3);
+  }
+  return scored.slice(0, 3).map(r => r.book);
+}
+
 </script>
-
-
 </body>
 </html>
