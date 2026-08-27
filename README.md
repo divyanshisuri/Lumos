@@ -1,25 +1,25 @@
-# 🌿 SmartKart — Grow Your Knowledge
+# 🌿 Lumos — Grow Your Knowledge
 
-> An interactive educational platform for Australian students preparing for NAPLAN, GATE, and ASET exams. Practice questions from real SmartKart books, watch your knowledge garden grow, and track your progress.
+> An interactive educational platform for Australian students preparing for NAPLAN, GATE, and ASET exams. Practice questions from real Lumos books, watch your knowledge garden grow, and track your progress.
 
 ---
 
 ## 🌱 Live Demo
 
-[smartkart.com.au](https://smartkart.com.au) *(coming soon)*
+[Lumos.com.au](https://lumos.com.au) *(coming soon)*
 
 ---
 
 ## ✨ Features
 
 ### 📚 Book Store
-- Browse and purchase SmartKart exam prep books
+- Browse and purchase Lumos exam prep books
 - Filter by subject: NAPLAN, GATE/ASET, Maths, English, Writing
 - Preview sample questions from each book
 - Bundle deals and pricing tiers
 
 ### 🌱 IXL-Style Practice
-- Adaptive questions pulled directly from SmartKart books
+- Adaptive questions pulled directly from Lumos books
 - 6 subjects: Maths, Reading, Reasoning, Writing, Vocabulary, Science
 - Questions get harder as you improve
 - Instant feedback with detailed explanations
