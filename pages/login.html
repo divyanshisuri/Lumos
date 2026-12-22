@@ -3,7 +3,8 @@
 
 <head>
  <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="description" content="Log in or create a Lumos account. A parent or guardian creates accounts for students under 15."/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <title>Lumos — Login</title>
  <link rel="stylesheet" href="../css/style.css" />
  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -627,7 +628,8 @@
  <option value="parent">Parent ‍‍</option>
  </select>
  </div>
- <div class="error-msg" id="signupError"></div>
+ <label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;line-height:1.5;margin:12px 0"><input type="checkbox" id="signupConsent" style="margin-top:3px"/> I am the parent or legal guardian of any child who will use this account, or I am signing up for myself. I agree to the <a href="/pages/terms.html">Terms</a> and <a href="/pages/privacy.html">Privacy Policy</a>.</label>
+<div class="error-msg" id="signupError"></div>
  <div class="success-msg" id="signupSuccess"></div>
  <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Account</button>
  <div class="divider">or</div>
@@ -854,6 +856,7 @@
             const role = document.getElementById('signupRole').value;
             sessionStorage.setItem('lumos_signup_role', role);
 
+            if (!document.getElementById('signupConsent').checked) { showErr('signupError', 'Please confirm the parent or guardian consent to continue.'); return; }
             if (!name) { showErr('signupError', 'Please enter your name.'); return; }
             if (!email) { showErr('signupError', 'Please enter your email.'); return; }
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

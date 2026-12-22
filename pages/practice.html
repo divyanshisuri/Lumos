@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<meta name="description" content="Practise published Lumos questions for your year and tests, with hints, a mistake list, mock exams, and a knowledge garden."/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
 <title>Lumos — Practice </title>
@@ -644,6 +645,10 @@ let currentUser = null, currentUserStats = null;
 let isReturningUser = false;
 let isSampleMode = false;
 const _questionCache = {}; // subject+year → questions[], populated on first fetch
+let currentPlan = 'free';
+function usageKey(kind) { return 'lumos_usage_' + kind + '_' + new Date().toISOString().split('T')[0]; }
+function usageGet(kind) { return Number(localStorage.getItem(usageKey(kind)) || 0); }
+function usageBump(kind) { localStorage.setItem(usageKey(kind), String(usageGet(kind) + 1)); }
 let state = { xp:0, totalXp:0, streak:0, correct:0, wrong:0, plantsGrown:0, waterPct:0, plantLevel:0, answered:false, selectedOption:null, subject:'Reading' };
 
 function shuffle(arr) { return [...arr].sort(() => Math.random() - .5); }
@@ -723,6 +728,7 @@ function checkStartReady() {
 
 async function startPractice() {
   if (!selectedSubject || !selectedYear) return;
+  if (currentPlan === 'free' && usageGet('questions') >= 20) { alert('You have used today\'s 20 free questions. Come back tomorrow, unlock a book, or move to the Practice Plan on the Plans page.'); return; }
   document.getElementById('selectionScreen').style.display  = 'none';
   document.getElementById('returningScreen').style.display  = 'none';
   document.getElementById('practiceArea').style.display = 'block';
@@ -821,6 +827,7 @@ function orderSessionQuestions() {
   allQuestions = [...mistakes, ...rest];
 }
 function recordSkill(q, isCorrect) {
+  usageBump('questions');
   const E = window.LumosPractice; if (!E) return;
   const skill = E.skillOf(q);
   const stats = skillStats(); const s = stats[skill] || { correct: 0, total: 0 };
@@ -852,6 +859,9 @@ async function poolForSubject(subject) {
 }
 async function startMockExam() {
   if (!selectedYear) { pulse(document.getElementById('mockBtn'), 'Pick a year first'); return; }
+  const mockKey = 'mocks_' + (selectedExam || 'NAPLAN');
+  if (currentPlan === 'free' && Number(localStorage.getItem('lumos_' + mockKey) || 0) >= 1) { alert('The free plan includes one mock per test. You have already used this one — the Practice Plan on the Plans page includes more mocks.'); return; }
+  localStorage.setItem('lumos_' + mockKey, String(Number(localStorage.getItem('lumos_' + mockKey) || 0) + 1));
   const E = window.LumosPractice; if (!E) return;
   const format = MOCK_FORMATS[selectedExam] || MOCK_FORMATS['NAPLAN'];
   const pools = {};
@@ -1036,6 +1046,7 @@ function selectOption(i) {
 async function submitAnswer() {
   if (mockState) { nextMockItem(); return; }
   if (state.answered) return;
+  if (currentPlan === 'free' && usageGet('questions') >= 20) { alert('That is today\'s 20 free questions used. Your garden keeps everything you earned. Come back tomorrow or see the Practice Plan on the Plans page.'); showCompletion(); return; }
   const q = allQuestions[currentQIdx];
   if (q.type === 'mcq' && state.selectedOption === null) { pulse(document.getElementById('submitBtn'), 'Pick an option!'); return; }
   if (q.type !== 'mcq' && !document.getElementById('textAnswer').value.trim()) { pulse(document.getElementById('submitBtn'), 'Write something!'); return; }
@@ -1573,6 +1584,10 @@ async function initPage() {
     } catch(e) {}
   }
   if (currentUser) {
+    try {
+      const { data: prof } = await window._supabase.from('profiles').select('plan').eq('user_id', currentUser.id).maybeSingle();
+      if (prof?.plan) currentPlan = prof.plan;
+    } catch(e) {}
     try {
       const { data } = await window._supabase.from('user_stats').select('*').eq('user_id', currentUser.id).maybeSingle();
       currentUserStats = data;

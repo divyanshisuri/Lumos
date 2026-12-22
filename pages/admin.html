@@ -884,6 +884,7 @@ async function runImportPreview() {
   const file = document.getElementById('impFile').files[0];
   let rows = [];
   try {
+    if (file && file.size > 5 * 1024 * 1024) { note.textContent = 'That file is over the 5 MB upload limit. Split it into smaller chapters.'; return; }
     if (file) {
       const buf = await file.arrayBuffer();
       const name = file.name.toLowerCase();
@@ -902,6 +903,7 @@ async function runImportPreview() {
       if (!rows.length && text.trim()) rows = I.validateImport(I.parseCsv(text, defaults));
     }
   } catch (e) { note.textContent = 'Could not read that file: ' + e.message; return; }
+  if (rows.length > 500) { note.textContent = 'That import has ' + rows.length + ' questions. The limit is 500 at a time — split the file.'; impRows = []; renderImportPreview(); return; }
   impRows = I.validateImport(rows.map(r => ({ ...r, subject: r.subject || defaults.subject, year_level: r.year_level || defaults.year_level, skill: r.skill || defaults.skill })));
   renderImportPreview();
 }
@@ -961,6 +963,7 @@ async function runGeneration() {
   const errs = A.validateGenerationParams(params);
   if (errs.length) { note.textContent = errs.join('. ') + '.'; return; }
   const spent = Number(localStorage.getItem('lumos_ai_spent_month') || 0);
+  if (_sb) { try { const { data: ok } = await _sb.rpc('allow_action', { p_action: 'ai_generate', p_limit: 20, p_minutes: 60 }); if (ok === false) { note.textContent = 'Generation is rate limited for now. Try again later.'; return; } } catch(e) {} }
   note.textContent = 'Generating…';
   try {
     const out = await A.generateWithRetry(aiProvider(), params, 'questions');

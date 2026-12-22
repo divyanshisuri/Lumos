@@ -701,3 +701,7 @@ html.reduce-motion *::after {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 :root { --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.25rem; --text-xl: 1.6rem; }
+
+:focus-visible { outline: 3px solid var(--gold, #c9a96e); outline-offset: 2px; }
+img { max-width: 100%; }
+button, a, input, select, textarea { touch-action: manipulation; }

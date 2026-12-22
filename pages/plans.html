@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
+<meta name="description" content="Compare the free Lumos plan with the paid Practice Plan in AUD. Books are bought separately on Amazon."/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
 <title>Lumos — Plans </title>
@@ -187,147 +188,37 @@
 <div style="background:linear-gradient(180deg,#eef5ee 0%,#f2ede4 100%); padding:8px 0 0;">
 <div class="plans-wrap">
 
- <!-- BILLING TOGGLE -->
- <div style="text-align:center; margin-bottom:40px;">
- <div style="display:inline-flex; align-items:center; gap:0; background:var(--cream-dark); border:1.5px solid var(--border); border-radius:50px; padding:4px;">
- <button id="btnMonthly" onclick="setBilling('monthly')" style="padding:10px 24px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s; background:var(--forest); color:white;">Monthly</button>
- <button id="btnAnnual" onclick="setBilling('annual')" style="padding:10px 24px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s; background:transparent; color:var(--text-mid);">Annual <span style="background:var(--gold); color:var(--bistre); font-size:.62rem; font-weight:800; padding:2px 7px; border-radius:50px; margin-left:4px; letter-spacing:.04em;">SAVE 20%</span></button>
- </div>
- <p style="font-size:.8rem; color:var(--text-light); margin-top:10px;">Switch to annual billing and save up to $120/year</p>
- </div>
-
- <div class="plans-grid">
- <div class="plan-card" style="animation-delay:.05s">
- <span class="plan-icon"></span>
- <div class="plan-name">Seedling</div>
- <div class="plan-tagline">Perfect for getting started — dip your toes in with core subjects.</div>
- <div class="plan-price-wrap">
- <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="20" data-annual="16">20</span><sub>/mo</sub></div>
- <div class="plan-per">billed monthly</div>
- <div class="plan-annual" id="annual-seedling" style="display:none">$192/year — save $48</div>
- </div>
+ <div class="plans-grid" style="grid-template-columns:repeat(2,1fr)">
+ <div class="plan-card">
+ <div class="plan-name">Free</div>
+ <div class="plan-tagline">Start practising with the books you have.</div>
+ <div class="plan-price-wrap"><div class="plan-price"><sup>$</sup>0<sub>/mo</sub></div><div class="plan-per">AUD, free</div></div>
  <div class="plan-divider"></div>
  <ul class="plan-features">
- <li><span class="feat-check"></span>3 subjects (Maths, Reading, Writing)</li>
- <li><span class="feat-check"></span>50 adaptive questions per month</li>
- <li><span class="feat-check"></span>Basic garden with 3 plant slots</li>
- <li><span class="feat-check"></span>XP tracking & streaks</li>
- <li><span class="feat-check"></span>Progress dashboard</li>
- <li><span class="feat-check feat-x"></span>Reasoning & Science</li>
- <li><span class="feat-check feat-x"></span>Vocabulary builder</li>
- <li><span class="feat-check feat-x"></span>Marked writing feedback</li>
+ <li><span class="feat-check"></span>20 practice questions a day</li>
+ <li><span class="feat-check"></span>One mock per test</li>
+ <li><span class="feat-check"></span>Knowledge Garden, XP and streaks</li>
+ <li><span class="feat-check"></span>Progress you can see</li>
  </ul>
- <a href="login.html?tab=signup&plan=seedling" class="plan-btn plan-btn-outline">Start Seedling</a>
+ <a href="login.html?tab=signup" class="plan-btn plan-btn-outline">Start free</a>
  </div>
-
- <div class="plan-card featured" style="animation-delay:.1s">
- <span class="plan-icon"></span>
- <div class="plan-name">Blooming</div>
- <div class="plan-tagline">Our most popular plan — full access to every subject and feature.</div>
- <div class="plan-price-wrap">
- <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="35" data-annual="28">35</span><sub>/mo</sub></div>
- <div class="plan-per">billed monthly</div>
- <div class="plan-annual" id="annual-blooming" style="display:none">$336/year — save $84</div>
- </div>
+ <div class="plan-card featured">
+ <div class="plan-name">Practice Plan</div>
+ <div class="plan-tagline">More practice, more mocks, and the full garden.</div>
+ <div class="plan-price-wrap"><div class="plan-price" id="paidPrice">Price in AUD at checkout</div><div class="plan-per">Paid through Stripe Checkout in test mode. Books are bought on Amazon and are not part of this plan.</div></div>
  <div class="plan-divider"></div>
  <ul class="plan-features">
- <li><span class="feat-check"></span>All 6 subjects unlocked</li>
- <li><span class="feat-check"></span>Unlimited adaptive questions</li>
- <li><span class="feat-check"></span>Full garden — 12 plant slots</li>
- <li><span class="feat-check"></span>XP, streaks & achievements</li>
- <li><span class="feat-check"></span>Detailed progress by subject</li>
- <li><span class="feat-check"></span>Vocabulary builder included</li>
- <li><span class="feat-check"></span>2 marked writing tests/month</li>
- <li><span class="feat-check feat-x"></span>1:1 tutor sessions</li>
+ <li><span class="feat-check"></span>No daily question limit</li>
+ <li><span class="feat-check"></span>More mocks for every test</li>
+ <li><span class="feat-check"></span>Full Knowledge Garden</li>
+ <li><span class="feat-check"></span>Cancel anytime</li>
  </ul>
- <a href="login.html?tab=signup&plan=blooming" class="plan-btn plan-btn-gold">Start Blooming</a>
- </div>
-
- <div class="plan-card" style="animation-delay:.15s">
- <span class="plan-icon"></span>
- <div class="plan-name">Champion</div>
- <div class="plan-tagline">For serious exam prep — everything plus expert tutor sessions.</div>
- <div class="plan-price-wrap">
- <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="50" data-annual="40">50</span><sub>/mo</sub></div>
- <div class="plan-per">billed monthly</div>
- <div class="plan-annual" id="annual-champion" style="display:none">$480/year — save $120</div>
- </div>
- <div class="plan-divider"></div>
- <ul class="plan-features">
- <li><span class="feat-check"></span>Everything in Blooming</li>
- <li><span class="feat-check"></span>Priority new content access</li>
- <li><span class="feat-check"></span>Unlimited marked writing tests</li>
- <li><span class="feat-check"></span>Full garden — 24 plant slots</li>
- <li><span class="feat-check"></span>Detailed exam readiness report</li>
- <li><span class="feat-check"></span>1 x 30min tutor session/month</li>
- <li><span class="feat-check"></span>GATE & NAPLAN mock exams</li>
- <li><span class="feat-check"></span>Parent progress dashboard</li>
- </ul>
- <a href="login.html?tab=signup&plan=champion" class="plan-btn plan-btn-primary">Start Champion</a>
+ <button class="plan-btn plan-btn-gold" onclick="startCheckout()">Subscribe with Stripe</button>
+ <div id="checkoutNote" style="font-size:.85rem;margin-top:10px"></div>
  </div>
  </div>
-
- </div>
-</div>
-
-<!-- COMPARISON: table LEFT, key RIGHT -->
-<div class="compare-section">
- <div class="compare-layout">
-
- <!-- LEFT: table -->
- <div class="compare-table-wrap">
- <table class="compare-table">
- <thead>
- <tr>
- <th>Feature</th>
- <th> Seedling</th>
- <th class="th-featured"> Blooming</th>
- <th> Champion</th>
- </tr>
- </thead>
- <tbody>
- <tr><td>Subjects</td><td><span class="check-val">3</span></td><td><span class="check-val">6</span></td><td><span class="check-val">6</span></td></tr>
- <tr><td>Questions per month</td><td><span class="check-val">50</span></td><td><span class="check-val">Unlimited</span></td><td><span class="check-val">Unlimited</span></td></tr>
- <tr><td>Garden plant slots</td><td><span class="check-val">3</span></td><td><span class="check-val">12</span></td><td><span class="check-val">24</span></td></tr>
- <tr><td>XP & streaks</td><td><span class="check-y"></span></td><td><span class="check-y"></span></td><td><span class="check-y"></span></td></tr>
- <tr><td>Achievements & badges</td><td><span class="check-y"></span></td><td><span class="check-y"></span></td><td><span class="check-y"></span></td></tr>
- <tr><td>Vocabulary builder</td><td><span class="check-n">—</span></td><td><span class="check-y"></span></td><td><span class="check-y"></span></td></tr>
- <tr><td>Marked writing tests</td><td><span class="check-n">—</span></td><td><span class="check-val">2/month</span></td><td><span class="check-val">Unlimited</span></td></tr>
- <tr><td>GATE & NAPLAN mock exams</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-y"></span></td></tr>
- <tr><td>Tutor sessions</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-val">1/month</span></td></tr>
- <tr><td>Parent dashboard</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-y"></span></td></tr>
- </tbody>
- </table>
- </div>
-
- <!-- RIGHT: title + glossary key -->
- <div class="compare-right">
- <div class="compare-eyebrow">Feature Breakdown</div>
- <div class="compare-title">What's actually included</div>
- <div class="compare-sub">Every feature explained — tap below to understand what each row means before you choose.</div>
- <div class="key-toggle" onclick="toggleKey(this)">
- <span> Feature key & glossary</span>
- <span class="key-arrow">▼</span>
- </div>
- <div class="key-panel">
- <div class="key-inner">
- <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Subjects</div><div class="key-desc">Curriculum areas — Maths, Reading, Writing, Reasoning, Vocabulary, Science.</div></div></div>
- <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Questions per month</div><div class="key-desc">How many adaptive questions you can attempt. Unlimited = no cap.</div></div></div>
- <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Garden plant slots</div><div class="key-desc">Unique plants you can grow. Each correct answer waters your plant.</div></div></div>
- <div class="key-item"><div class="key-icon"></div><div><div class="key-label">XP & streaks</div><div class="key-desc">Earn XP for correct answers. Build daily streaks to level up faster.</div></div></div>
- <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Achievements & badges</div><div class="key-desc">Unlock badges for milestones — first question, streaks, plants grown.</div></div></div>
- <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Vocabulary builder</div><div class="key-desc">500+ GATE & NAPLAN words with definitions, examples and quizzes.</div></div></div>
- <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Marked writing tests</div><div class="key-desc">Submit writing, get expert feedback within 5 business days.</div></div></div>
- <div class="key-item"><div class="key-icon"></div><div><div class="key-label">GATE & NAPLAN mock exams</div><div class="key-desc">Full-length timed mocks mirroring the real exam, with score breakdown.</div></div></div>
- <div class="key-item"><div class="key-icon">‍</div><div><div class="key-label">Tutor sessions</div><div class="key-desc">30-min 1:1 online session with a qualified tutor, tailored to weak areas.</div></div></div>
- <div class="key-item"><div class="key-icon">‍‍</div><div><div class="key-label">Parent dashboard</div><div class="key-desc">Separate parent view: progress, time spent, accuracy by subject.</div></div></div>
- </div>
- </div>
- </div>
-
- </div>
-</div>
-
+ <p style="font-size:.85rem;color:var(--text-light);margin-top:18px">Lumos never takes book payments or ships books. On this page you only pay for the practice plan.</p>
+ <div id="checkoutResult" style="margin-top:10px;font-size:.9rem"></div>
 <!-- FAQ -->
 <div class="faq-section">
  <div class="faq-inner">
@@ -346,7 +237,7 @@
  </div>
  <div class="faq-item">
  <div class="faq-q" onclick="toggleFaq(this)">Is there a free trial? <span class="arrow">▼</span></div>
- <div class="faq-a"><p>Yes — create a free account and get access to a limited set of questions across all subjects before choosing a plan.</p></div>
+ <div class="faq-a"><p>Yes — create a free account for 20 questions a day and one mock per test before choosing a plan.</p></div>
  </div>
  <div class="faq-item">
  <div class="faq-q" onclick="toggleFaq(this)">What exams does Lumos cover? <span class="arrow">▼</span></div>
@@ -370,24 +261,28 @@
  <p>© 2025 Lumos. All rights reserved.</p>
 </footer>
 
+<script src="/js/site-config.js"></script>
 <script src="/js/main.js"></script>
 <script>
-let isAnnual=false;
-function setBilling(mode){
-  isAnnual = mode === 'annual';
-  const btnM = document.getElementById('btnMonthly');
-  const btnA = document.getElementById('btnAnnual');
-  btnM.style.background = isAnnual ? 'transparent' : 'var(--forest)';
-  btnM.style.color = isAnnual ? 'var(--text-mid)' : 'white';
-  btnA.style.background = isAnnual ? 'var(--forest)' : 'transparent';
-  btnA.style.color = isAnnual ? 'white' : 'var(--text-mid)';
-  document.querySelectorAll('.price-val').forEach(el=>{el.textContent=isAnnual?el.dataset.annual:el.dataset.monthly;});
-  document.querySelectorAll('.plan-per').forEach(el=>{el.textContent=isAnnual?'billed annually':'billed monthly';});
-  ['seedling','blooming','champion'].forEach(id=>{
-    const el=document.getElementById('annual-'+id);
-    if(el) el.style.display=isAnnual?'block':'none';
-  });
+async function startCheckout(){
+  const note=document.getElementById('checkoutNote');
+  const cfg=window.LUMOS_CONFIG||{};
+  if(!cfg.stripeCheckoutEndpoint || !cfg.stripePriceId){ note.textContent='Checkout is not switched on yet. Add the Stripe test price and checkout endpoint in js/site-config.js and the matching edge function secrets, then this button will send you to Stripe.'; return; }
+  if(!window._supabase){ note.textContent='Supabase is not connected, so checkout cannot start.'; return; }
+  const {data}=await window._supabase.auth.getSession();
+  if(!data.session){ window.location.href='login.html?tab=signup'; return; }
+  note.textContent='Opening Stripe Checkout (test mode)…';
+  const res=await fetch(cfg.stripeCheckoutEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+data.session.access_token},body:JSON.stringify({priceId:cfg.stripePriceId,userId:data.session.user.id,email:data.session.user.email})});
+  if(!res.ok){ note.textContent='Checkout could not start. Nothing was charged.'; return; }
+  const out=await res.json();
+  if(out.url) window.location.href=out.url; else note.textContent='Checkout could not start. Nothing was charged.';
 }
+(function(){
+  const q=new URLSearchParams(location.search).get('checkout');
+  const el=document.getElementById('checkoutResult');
+  if(q==='success'&&el) el.textContent='Stripe reports the checkout finished. Your plan is marked paid when the Stripe webhook reaches Lumos — this can take a moment.';
+  if(q==='cancelled'&&el) el.textContent='Checkout was cancelled. Nothing was charged.';
+})();
 function toggleKey(el){
   el.classList.toggle('open');
   el.nextElementSibling.classList.toggle('open');

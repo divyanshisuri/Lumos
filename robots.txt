@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /pages/admin.html
+Sitemap: /sitemap.xml

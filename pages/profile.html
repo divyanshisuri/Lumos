@@ -373,6 +373,13 @@
  <h2>Danger Zone</h2>
  <p class="section-desc"></p>
  <div class="danger-zone">
+ <h3>Your data</h3>
+ <p>Download a copy of your profile, practice progress, and child profiles as a JSON file.</p>
+ <button class="btn-outline" onclick="downloadMyData()">Download my data</button>
+ <span id="downloadNote" style="margin-left:12px;font-size:.85rem"></span>
+ <div id="childDeleteWrap" style="margin-top:14px"></div>
+ </div>
+ <div class="danger-zone">
  <h3>Delete Account</h3>
  <p>Permanently remove your Lumos account and all associated data. This action cannot be undone.</p>
  <button class="btn-danger" onclick="deleteAccount()">Delete My Account</button>
@@ -789,6 +796,38 @@
       showStatus('pwOk', 'Check your email for a reset link');
     }
 
+
+    // ── DATA: DOWNLOAD + DELETE CHILD ──
+    async function downloadMyData() {
+      const note = document.getElementById('downloadNote');
+      if (!sb || !currentUser) { note.textContent = 'Log in first.'; return; }
+      try {
+        const [prof, stats, progress, children] = await Promise.all([
+          sb.from('profiles').select('*').eq('user_id', currentUser.id),
+          sb.from('user_stats').select('*').eq('user_id', currentUser.id),
+          sb.from('user_progress').select('*').eq('user_id', currentUser.id).limit(1000),
+          sb.from('students').select('*').eq('parent_id', currentUser.id),
+        ]);
+        const payload = { exported_at: new Date().toISOString(), account: { id: currentUser.id, email: currentUser.email }, profiles: prof.data || [], user_stats: stats.data || [], user_progress: progress.data || [], children: children.data || [] };
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+        a.download = 'lumos-my-data.json'; a.click();
+        note.textContent = 'Downloaded.';
+        renderChildDelete(children.data || []);
+      } catch(e) { note.textContent = 'Download failed: ' + e.message; }
+    }
+    function renderChildDelete(children) {
+      const wrap = document.getElementById('childDeleteWrap');
+      if (!wrap) return;
+      wrap.innerHTML = children.length ? '<p style="font-weight:600">Delete a child profile</p>' + children.map(c => `<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span>${c.nickname} (${c.year_level})</span><button class="btn-danger" onclick="deleteChild('${c.id}')">Delete child</button></div>`).join('') : '<p style="font-size:.85rem">No child profiles on this account yet.</p>';
+    }
+    async function deleteChild(id) {
+      if (!confirm('Delete this child profile and their practice history? This cannot be undone.')) return;
+      const { error } = await sb.from('students').delete().eq('id', id).eq('parent_id', currentUser.id);
+      if (error) { alert(error.message); return; }
+      downloadMyData();
+    }
+
     // ── ACCOUNT: DELETE ──
     async function deleteAccount() {
       const confirmed = confirm(
@@ -806,7 +845,7 @@
         window.location.replace('../index.html');
       } catch(e) {
         showStatus('deleteErr',
-          'To delete your account please email support@smartkart.com.au', true);
+          'Account deletion is not switched on yet. Please use the contact email on the Privacy page and we will delete it for you.', true);
         document.getElementById('deleteErr').style.display = 'inline';
       }
     }
