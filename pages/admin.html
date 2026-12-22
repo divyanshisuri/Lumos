@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
 <title>Lumos Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
@@ -163,434 +164,434 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
 <body>
 
 <div id="gate">
-  <div class="gate-card">
-    <h1>Lumos Admin</h1>
-    <p id="gateMsg">Checking your admin access…</p>
-    <div id="gateLinks" style="display:none">
-      <a href="/pages/login.html" class="gate-btn" style="display:block;text-decoration:none;text-align:center">Log in</a>
-      <p style="margin-top:14px"><a href="/index.html">Back to home</a></p>
-    </div>
-  </div>
+ <div class="gate-card">
+ <h1>Lumos Admin</h1>
+ <p id="gateMsg">Checking your admin access…</p>
+ <div id="gateLinks" style="display:none">
+ <a href="/pages/login.html" class="gate-btn" style="display:block;text-decoration:none;text-align:center">Log in</a>
+ <p style="margin-top:14px"><a href="/index.html">Back to home</a></p>
+ </div>
+ </div>
 </div>
 
 <!-- Admin Shell -->
 <div id="shell">
-  <div class="admin-layout">
-    <aside class="sidebar">
-      <div class="sidebar-logo">
-        <div class="logo-name">Lumos</div>
-        <div class="logo-sub">Administration</div>
-      </div>
-      <nav class="sidebar-nav">
-        <div class="sidebar-section-label">Overview</div>
-        <button class="sidebar-link active" data-section="dashboard" onclick="showSection('dashboard')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+ <div class="admin-layout">
+ <aside class="sidebar">
+ <div class="sidebar-logo">
+ <div class="logo-name">Lumos</div>
+ <div class="logo-sub">Administration</div>
+ </div>
+ <nav class="sidebar-nav">
+ <div class="sidebar-section-label">Overview</div>
+ <button class="sidebar-link active" data-section="dashboard" onclick="showSection('dashboard')">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           Dashboard
-        </button>
-        <div class="sidebar-section-label">Content</div>
-        <button class="sidebar-link" data-section="questions" onclick="showSection('questions')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3"/></svg>
+ </button>
+ <div class="sidebar-section-label">Content</div>
+ <button class="sidebar-link" data-section="questions" onclick="showSection('questions')">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3"/></svg>
           Questions
-        </button>
-        <button class="sidebar-link" data-section="imports" onclick="showSection('imports')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+ </button>
+ <button class="sidebar-link" data-section="imports" onclick="showSection('imports')">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           Imports
-        </button>
-        <button class="sidebar-link" data-section="generate" onclick="showSection('generate')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+ </button>
+ <button class="sidebar-link" data-section="generate" onclick="showSection('generate')">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           AI Generation
-        </button>
-        <button class="sidebar-link" data-section="announcements" onclick="showSection('announcements')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+ </button>
+ <button class="sidebar-link" data-section="announcements" onclick="showSection('announcements')">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           Announcements
-        </button>
-        <button class="sidebar-link" data-section="books" onclick="showSection('books')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+ </button>
+ <button class="sidebar-link" data-section="books" onclick="showSection('books')">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Books
-        </button>
-        <div class="sidebar-section-label">Management</div>
-        <button class="sidebar-link" data-section="users" onclick="showSection('users')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+ </button>
+ <div class="sidebar-section-label">Management</div>
+ <button class="sidebar-link" data-section="users" onclick="showSection('users')">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           Users
-        </button>
-        <button class="sidebar-link" data-section="settings" onclick="showSection('settings')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+ </button>
+ <button class="sidebar-link" data-section="settings" onclick="showSection('settings')">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           Settings
-        </button>
-      </nav>
-      <div class="sidebar-footer">
-        <a href="/index.html" class="sidebar-back">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+ </button>
+ </nav>
+ <div class="sidebar-footer">
+ <a href="/index.html" class="sidebar-back">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
           Back to Site
-        </a>
-      </div>
-    </aside>
+ </a>
+ </div>
+ </aside>
 
-    <div class="content-area">
+ <div class="content-area">
 
-      <!-- Dashboard -->
-      <div id="dashboard" class="section active">
-        <div class="page-header">
-          <div class="page-title">Dashboard</div>
-          <div class="page-sub">Platform overview.</div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-card"><div class="val" id="totalQ">—</div><div class="lbl">Total Questions</div></div>
-          <div class="stat-card"><div class="val" id="totalUsers">—</div><div class="lbl">Registered Users</div></div>
-          <div class="stat-card"><div class="val" id="activeToday">—</div><div class="lbl">Active Today</div></div>
-          <div class="stat-card"><div class="val" id="totalXpAll">—</div><div class="lbl">Total XP Earned</div></div>
-        </div>
-        <div class="card">
-          <div class="card-title">Questions by Subject</div>
-          <div class="subject-grid" id="subjGrid"><div class="empty-state">Loading…</div></div>
-        </div>
-      </div>
+ <!-- Dashboard -->
+ <div id="dashboard" class="section active">
+ <div class="page-header">
+ <div class="page-title">Dashboard</div>
+ <div class="page-sub">Platform overview.</div>
+ </div>
+ <div class="stats-grid">
+ <div class="stat-card"><div class="val" id="totalQ">—</div><div class="lbl">Total Questions</div></div>
+ <div class="stat-card"><div class="val" id="totalUsers">—</div><div class="lbl">Registered Users</div></div>
+ <div class="stat-card"><div class="val" id="activeToday">—</div><div class="lbl">Active Today</div></div>
+ <div class="stat-card"><div class="val" id="totalXpAll">—</div><div class="lbl">Total XP Earned</div></div>
+ </div>
+ <div class="card">
+ <div class="card-title">Questions by Subject</div>
+ <div class="subject-grid" id="subjGrid"><div class="empty-state">Loading…</div></div>
+ </div>
+ </div>
 
-      <!-- Questions -->
-      <div id="questions" class="section">
-        <div class="page-header">
-          <div class="page-title">Questions</div>
-          <div class="page-sub">Browse, edit, and generate practice questions.</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Add New Question</div>
-          <div class="form-grid">
-            <div>
-              <label class="form-label">Subject</label>
-              <select id="addSubject" class="form-select">
-                <option>Reading</option><option>Writing</option><option>Numeracy</option>
-                <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label">Year Level</label>
-              <select id="addYear" class="form-select">
-                <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
-                <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label">Difficulty</label>
-              <select id="addDiff" class="form-select"><option value="1">1 Easy</option><option value="2">2</option><option value="3" selected>3 Medium</option><option value="4">4</option><option value="5">5 Hard</option></select>
-            </div>
-            <div>
-              <label class="form-label">Correct Answer</label>
-              <select id="addCorrect" class="form-select"><option>A</option><option>B</option><option>C</option><option>D</option></select>
-            </div>
-            <div class="form-full">
-              <label class="form-label">Question Text</label>
-              <textarea id="addText" class="form-textarea" placeholder="Enter the question…" style="min-height:80px"></textarea>
-            </div>
-            <div>
-              <label class="form-label">Option A</label>
-              <input id="addA" class="form-input" placeholder="Option A"/>
-            </div>
-            <div>
-              <label class="form-label">Option B</label>
-              <input id="addB" class="form-input" placeholder="Option B"/>
-            </div>
-            <div>
-              <label class="form-label">Option C</label>
-              <input id="addC" class="form-input" placeholder="Option C"/>
-            </div>
-            <div>
-              <label class="form-label">Option D</label>
-              <input id="addD" class="form-input" placeholder="Option D"/>
-            </div>
-            <div class="form-full">
-              <label class="form-label">Explanation (optional)</label>
-              <textarea id="addExplain" class="form-textarea" placeholder="Why is the correct answer correct?"></textarea>
-            </div>
-            <div><label class="form-label">Hint</label><input id="addHint" class="form-input" placeholder="Hint shown in practice"/></div>
-            <div><label class="form-label">Skill slug</label><input id="addSkill" class="form-input" placeholder="e.g. reading"/></div>
-            <div><label class="form-label">Status</label><select id="addStatus" class="form-select"><option value="draft">Draft</option><option value="in_review">In review</option><option value="published">Published</option><option value="retired">Retired</option></select></div>
-            <div><label class="form-label">Book page</label><input id="addBookPage" type="number" class="form-input" placeholder="Page"/></div>
-            <div class="form-full"><label class="form-label">Passage</label><textarea id="addPassage" class="form-textarea" placeholder="Passage text, if any"></textarea></div>
-            <div class="form-full"><label class="form-label">Image URL</label><input id="addImage" class="form-input" placeholder="https:// or image path"/></div>
-            <div class="form-full"><label class="form-label">Live preview</label><div id="addPreview" style="border:1px solid var(--border);border-radius:8px;padding:14px"></div></div>
-          </div>
-          <div class="form-actions">
-            <button class="btn-primary" id="addQBtn" onclick="addQuestion()">Add Question</button>
-            <button class="btn-secondary" onclick="clearAddForm()">Clear</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">All Questions</div>
-          <div class="filters">
-            <select id="filterSubject" class="filter-select" onchange="loadQuestions()">
-              <option value="">All Subjects</option>
-              <option>Reading</option><option>Writing</option><option>Numeracy</option>
-              <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
-            </select>
-            <select id="filterYear" class="filter-select" onchange="loadQuestions()">
-              <option value="">All Years</option>
-              <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
-              <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
-            </select>
-            <button class="btn-secondary" onclick="exportQuestions()">Export JSON</button>
-            <select id="bulkStatus" class="filter-select"><option value="published">Publish selected</option><option value="in_review">Move to review</option><option value="retired">Retire selected</option><option value="draft">Back to draft</option></select>
-            <button class="btn-secondary" onclick="bulkSetStatus()">Apply status</button>
-            <select id="bulkDiff" class="filter-select"><option value="1">Difficulty 1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
-            <button class="btn-secondary" onclick="bulkSetDifficulty()">Apply difficulty</button>
-            <input id="bulkSkill" class="filter-input" placeholder="Skill slug"/>
-            <button class="btn-secondary" onclick="bulkSetSkill()">Apply skill</button>
-            <button class="btn-danger" id="bulkDeleteBtn" style="display:none" onclick="bulkDelete()">Delete Selected</button>
-          </div>
-          <div class="loading-bar" id="qLoadBar"></div>
-          <div id="qTableWrap"><div class="empty-state">Select filters or wait for questions to load.</div></div>
-          <div class="table-footer"><span class="table-count" id="qCount"></span></div>
-        </div>
-      </div>
-
-
-      <!-- Imports -->
-      <div id="imports" class="section">
-        <div class="page-header">
-          <div class="page-title">Imports</div>
-          <div class="page-sub">Everything imports as draft. Preview each question beside its source and fix red flags before saving.</div>
-        </div>
-        <div class="card">
-          <div class="card-title">1. Get the template</div>
-          <div class="form-actions">
-            <button class="btn-secondary" onclick="downloadCsvTemplate()">Download CSV template</button>
-            <button class="btn-secondary" onclick="downloadJsonTemplate()">Download JSON template</button>
-          </div>
-          <p style="font-size:.85rem;color:var(--text-muted);margin-top:10px">ZIP with images: put the chapter file plus image files in one ZIP. Image names in questions use [image: file.png]. DOCX, HTML and PDF chapters can include an answer key below.</p>
-        </div>
-        <div class="card">
-          <div class="card-title">2. Load a file or paste a chapter</div>
-          <div class="form-grid">
-            <div><label class="form-label">Subject</label><select id="impSubject" class="form-select"><option>Reading</option><option>Writing</option><option>Numeracy</option><option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option></select></div>
-            <div><label class="form-label">Year level</label><select id="impYear" class="form-select"><option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option></select></div>
-            <div><label class="form-label">Skill slug</label><input id="impSkill" class="form-input" placeholder="e.g. numeracy"/></div>
-            <div><label class="form-label">File (CSV, JSON, ZIP, DOCX, HTML, PDF, TXT)</label><input id="impFile" type="file" class="form-input" accept=".csv,.json,.zip,.docx,.html,.htm,.pdf,.txt"/></div>
-            <div class="form-full"><label class="form-label">Chapter text</label><textarea id="impText" class="form-textarea" style="min-height:140px" placeholder="1. Question stem&#10;A. First option&#10;B. Second option&#10;Answer: B"></textarea></div>
-            <div class="form-full"><label class="form-label">Answer key (optional, one per line: 1 B)</label><textarea id="impKey" class="form-textarea" placeholder="1 B&#10;2 A"></textarea></div>
-          </div>
-          <div class="form-actions"><button class="btn-primary" onclick="runImportPreview()">Preview import</button></div>
-          <div id="impNote" style="font-size:.85rem;margin-top:10px"></div>
-        </div>
-        <div class="card">
-          <div class="card-title">3. Preview beside source</div>
-          <div id="impSummary" style="margin-bottom:10px"></div>
-          <div id="impPreview"><div class="empty-state">No import loaded yet.</div></div>
-          <div class="form-actions" style="margin-top:14px"><button class="btn-primary" id="impSaveBtn" onclick="saveImportDrafts()" disabled>Save all as draft</button></div>
-          <div id="impSaveNote" style="font-size:.85rem;margin-top:10px"></div>
-        </div>
-      </div>
+ <!-- Questions -->
+ <div id="questions" class="section">
+ <div class="page-header">
+ <div class="page-title">Questions</div>
+ <div class="page-sub">Browse, edit, and generate practice questions.</div>
+ </div>
+ <div class="card">
+ <div class="card-title">Add New Question</div>
+ <div class="form-grid">
+ <div>
+ <label class="form-label">Subject</label>
+ <select id="addSubject" class="form-select">
+ <option>Reading</option><option>Writing</option><option>Numeracy</option>
+ <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
+ </select>
+ </div>
+ <div>
+ <label class="form-label">Year Level</label>
+ <select id="addYear" class="form-select">
+ <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
+ <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
+ </select>
+ </div>
+ <div>
+ <label class="form-label">Difficulty</label>
+ <select id="addDiff" class="form-select"><option value="1">1 Easy</option><option value="2">2</option><option value="3" selected>3 Medium</option><option value="4">4</option><option value="5">5 Hard</option></select>
+ </div>
+ <div>
+ <label class="form-label">Correct Answer</label>
+ <select id="addCorrect" class="form-select"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+ </div>
+ <div class="form-full">
+ <label class="form-label">Question Text</label>
+ <textarea id="addText" class="form-textarea" placeholder="Enter the question…" style="min-height:80px"></textarea>
+ </div>
+ <div>
+ <label class="form-label">Option A</label>
+ <input id="addA" class="form-input" placeholder="Option A"/>
+ </div>
+ <div>
+ <label class="form-label">Option B</label>
+ <input id="addB" class="form-input" placeholder="Option B"/>
+ </div>
+ <div>
+ <label class="form-label">Option C</label>
+ <input id="addC" class="form-input" placeholder="Option C"/>
+ </div>
+ <div>
+ <label class="form-label">Option D</label>
+ <input id="addD" class="form-input" placeholder="Option D"/>
+ </div>
+ <div class="form-full">
+ <label class="form-label">Explanation (optional)</label>
+ <textarea id="addExplain" class="form-textarea" placeholder="Why is the correct answer correct?"></textarea>
+ </div>
+ <div><label class="form-label">Hint</label><input id="addHint" class="form-input" placeholder="Hint shown in practice"/></div>
+ <div><label class="form-label">Skill slug</label><input id="addSkill" class="form-input" placeholder="e.g. reading"/></div>
+ <div><label class="form-label">Status</label><select id="addStatus" class="form-select"><option value="draft">Draft</option><option value="in_review">In review</option><option value="published">Published</option><option value="retired">Retired</option></select></div>
+ <div><label class="form-label">Book page</label><input id="addBookPage" type="number" class="form-input" placeholder="Page"/></div>
+ <div class="form-full"><label class="form-label">Passage</label><textarea id="addPassage" class="form-textarea" placeholder="Passage text, if any"></textarea></div>
+ <div class="form-full"><label class="form-label">Image URL</label><input id="addImage" class="form-input" placeholder="https:// or image path"/></div>
+ <div class="form-full"><label class="form-label">Live preview</label><div id="addPreview" style="border:1px solid var(--border);border-radius:8px;padding:14px"></div></div>
+ </div>
+ <div class="form-actions">
+ <button class="btn-primary" id="addQBtn" onclick="addQuestion()">Add Question</button>
+ <button class="btn-secondary" onclick="clearAddForm()">Clear</button>
+ </div>
+ </div>
+ <div class="card">
+ <div class="card-title">All Questions</div>
+ <div class="filters">
+ <select id="filterSubject" class="filter-select" onchange="loadQuestions()">
+ <option value="">All Subjects</option>
+ <option>Reading</option><option>Writing</option><option>Numeracy</option>
+ <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
+ </select>
+ <select id="filterYear" class="filter-select" onchange="loadQuestions()">
+ <option value="">All Years</option>
+ <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
+ <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
+ </select>
+ <button class="btn-secondary" onclick="exportQuestions()">Export JSON</button>
+ <select id="bulkStatus" class="filter-select"><option value="published">Publish selected</option><option value="in_review">Move to review</option><option value="retired">Retire selected</option><option value="draft">Back to draft</option></select>
+ <button class="btn-secondary" onclick="bulkSetStatus()">Apply status</button>
+ <select id="bulkDiff" class="filter-select"><option value="1">Difficulty 1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+ <button class="btn-secondary" onclick="bulkSetDifficulty()">Apply difficulty</button>
+ <input id="bulkSkill" class="filter-input" placeholder="Skill slug"/>
+ <button class="btn-secondary" onclick="bulkSetSkill()">Apply skill</button>
+ <button class="btn-danger" id="bulkDeleteBtn" style="display:none" onclick="bulkDelete()">Delete Selected</button>
+ </div>
+ <div class="loading-bar" id="qLoadBar"></div>
+ <div id="qTableWrap"><div class="empty-state">Select filters or wait for questions to load.</div></div>
+ <div class="table-footer"><span class="table-count" id="qCount"></span></div>
+ </div>
+ </div>
 
 
-      <!-- AI Generation -->
-      <div id="generate" class="section">
-        <div class="page-header">
-          <div class="page-title">AI Generation</div>
-          <div class="page-sub">Original questions only. Results land in review with badges for failed checks. Nothing publishes automatically. Keyboard: A approve, E edit, R regenerate, X reject on the focused card.</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Generate questions</div>
-          <div class="form-grid">
-            <div><label class="form-label">Subject</label><select id="genSubject" class="form-select"><option>Reading</option><option>Writing</option><option selected>Numeracy</option><option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option></select></div>
-            <div><label class="form-label">Exam</label><input id="genExam" class="form-input" placeholder="NAPLAN"/></div>
-            <div><label class="form-label">Section</label><input id="genSection" class="form-input" placeholder="Numeracy"/></div>
-            <div><label class="form-label">Year</label><select id="genYear" class="form-select"><option>Year 3</option><option selected>Year 5</option><option>Year 7</option><option>Year 9</option></select></div>
-            <div><label class="form-label">Skill slug</label><input id="genSkill" class="form-input" placeholder="numeracy"/></div>
-            <div><label class="form-label">Difficulty (1-5)</label><select id="genDiff" class="form-select"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
-            <div><label class="form-label">Count (max 20)</label><input id="genCount" type="number" min="1" max="20" value="10" class="form-input"/></div>
-            <div><label class="form-label">Provider</label><select id="genProvider" class="form-select"><option value="mock" selected>Mock (safe, no cost)</option><option value="claude">Claude via configured endpoint</option></select></div>
-            <div class="form-full"><label class="form-label">Passage (optional)</label><textarea id="genPassage" class="form-textarea"></textarea></div>
-            <div class="form-full"><label class="form-label">Style examples from your books (tone only, optional)</label><textarea id="genStyle" class="form-textarea"></textarea></div>
-          </div>
-          <div class="form-actions"><button class="btn-primary" onclick="runGeneration()">Generate questions</button><button class="btn-secondary" onclick="runFactGeneration()">Generate 5 garden facts</button></div>
-          <div id="genNote" style="font-size:.85rem;margin-top:10px"></div>
-          <div id="genCost" style="font-size:.85rem;margin-top:6px"></div>
-        </div>
-        <div class="card">
-          <div class="card-title">Review</div>
-          <div id="genReview"><div class="empty-state">Nothing generated yet.</div></div>
-        </div>
-      </div>
+ <!-- Imports -->
+ <div id="imports" class="section">
+ <div class="page-header">
+ <div class="page-title">Imports</div>
+ <div class="page-sub">Everything imports as draft. Preview each question beside its source and fix red flags before saving.</div>
+ </div>
+ <div class="card">
+ <div class="card-title">1. Get the template</div>
+ <div class="form-actions">
+ <button class="btn-secondary" onclick="downloadCsvTemplate()">Download CSV template</button>
+ <button class="btn-secondary" onclick="downloadJsonTemplate()">Download JSON template</button>
+ </div>
+ <p style="font-size:.85rem;color:var(--text-muted);margin-top:10px">ZIP with images: put the chapter file plus image files in one ZIP. Image names in questions use [image: file.png]. DOCX, HTML and PDF chapters can include an answer key below.</p>
+ </div>
+ <div class="card">
+ <div class="card-title">2. Load a file or paste a chapter</div>
+ <div class="form-grid">
+ <div><label class="form-label">Subject</label><select id="impSubject" class="form-select"><option>Reading</option><option>Writing</option><option>Numeracy</option><option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option></select></div>
+ <div><label class="form-label">Year level</label><select id="impYear" class="form-select"><option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option></select></div>
+ <div><label class="form-label">Skill slug</label><input id="impSkill" class="form-input" placeholder="e.g. numeracy"/></div>
+ <div><label class="form-label">File (CSV, JSON, ZIP, DOCX, HTML, PDF, TXT)</label><input id="impFile" type="file" class="form-input" accept=".csv,.json,.zip,.docx,.html,.htm,.pdf,.txt"/></div>
+ <div class="form-full"><label class="form-label">Chapter text</label><textarea id="impText" class="form-textarea" style="min-height:140px" placeholder="1. Question stem&#10;A. First option&#10;B. Second option&#10;Answer: B"></textarea></div>
+ <div class="form-full"><label class="form-label">Answer key (optional, one per line: 1 B)</label><textarea id="impKey" class="form-textarea" placeholder="1 B&#10;2 A"></textarea></div>
+ </div>
+ <div class="form-actions"><button class="btn-primary" onclick="runImportPreview()">Preview import</button></div>
+ <div id="impNote" style="font-size:.85rem;margin-top:10px"></div>
+ </div>
+ <div class="card">
+ <div class="card-title">3. Preview beside source</div>
+ <div id="impSummary" style="margin-bottom:10px"></div>
+ <div id="impPreview"><div class="empty-state">No import loaded yet.</div></div>
+ <div class="form-actions" style="margin-top:14px"><button class="btn-primary" id="impSaveBtn" onclick="saveImportDrafts()" disabled>Save all as draft</button></div>
+ <div id="impSaveNote" style="font-size:.85rem;margin-top:10px"></div>
+ </div>
+ </div>
 
-      <!-- Announcements -->
-      <div id="announcements" class="section">
-        <div class="page-header">
-          <div class="page-title">Announcements</div>
-          <div class="page-sub">Publish banners shown across the site.</div>
-        </div>
-        <div class="card">
-          <div class="card-title">Create Announcement</div>
-          <div class="form-grid">
-            <div>
-              <label class="form-label">Title</label>
-              <input id="annTitle" class="form-input" placeholder="e.g. New NAPLAN questions added!"/>
-            </div>
-            <div>
-              <label class="form-label">Type</label>
-              <select id="annType" class="form-select">
-                <option value="info">Info</option>
-                <option value="warning">Warning (yellow)</option>
-                <option value="success">Success (green)</option>
-              </select>
-            </div>
-            <div class="form-full">
-              <label class="form-label">Message</label>
-              <textarea id="annMsg" class="form-textarea" placeholder="Full announcement text…"></textarea>
-            </div>
-            <div>
-              <label class="form-label">Expires At (optional)</label>
-              <input id="annExpiry" type="datetime-local" class="form-input"/>
-            </div>
-          </div>
-          <div class="form-actions">
-            <button class="btn-primary" onclick="createAnnouncement()">Publish</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">All Announcements</div>
-          <div id="annTableWrap"><div class="empty-state">Loading…</div></div>
-        </div>
-      </div>
 
-      <!-- Users -->
-      <div id="users" class="section">
-        <div class="page-header">
-          <div class="page-title">Users</div>
-          <div class="page-sub">Practice activity from user_stats. Full user management requires Supabase dashboard.</div>
-        </div>
-        <div class="card">
-          <div class="filters">
-            <input id="userSearch" class="filter-input" placeholder="Search by user ID…" oninput="filterUsers()"/>
-          </div>
-          <div id="usersTableWrap"><div class="empty-state">Loading…</div></div>
-          <div class="table-footer"><span class="table-count" id="usersCount"></span></div>
-        </div>
-      </div>
+ <!-- AI Generation -->
+ <div id="generate" class="section">
+ <div class="page-header">
+ <div class="page-title">AI Generation</div>
+ <div class="page-sub">Original questions only. Results land in review with badges for failed checks. Nothing publishes automatically. Keyboard: A approve, E edit, R regenerate, X reject on the focused card.</div>
+ </div>
+ <div class="card">
+ <div class="card-title">Generate questions</div>
+ <div class="form-grid">
+ <div><label class="form-label">Subject</label><select id="genSubject" class="form-select"><option>Reading</option><option>Writing</option><option selected>Numeracy</option><option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option></select></div>
+ <div><label class="form-label">Exam</label><input id="genExam" class="form-input" placeholder="NAPLAN"/></div>
+ <div><label class="form-label">Section</label><input id="genSection" class="form-input" placeholder="Numeracy"/></div>
+ <div><label class="form-label">Year</label><select id="genYear" class="form-select"><option>Year 3</option><option selected>Year 5</option><option>Year 7</option><option>Year 9</option></select></div>
+ <div><label class="form-label">Skill slug</label><input id="genSkill" class="form-input" placeholder="numeracy"/></div>
+ <div><label class="form-label">Difficulty (1-5)</label><select id="genDiff" class="form-select"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+ <div><label class="form-label">Count (max 20)</label><input id="genCount" type="number" min="1" max="20" value="10" class="form-input"/></div>
+ <div><label class="form-label">Provider</label><select id="genProvider" class="form-select"><option value="mock" selected>Mock (safe, no cost)</option><option value="claude">Claude via configured endpoint</option></select></div>
+ <div class="form-full"><label class="form-label">Passage (optional)</label><textarea id="genPassage" class="form-textarea"></textarea></div>
+ <div class="form-full"><label class="form-label">Style examples from your books (tone only, optional)</label><textarea id="genStyle" class="form-textarea"></textarea></div>
+ </div>
+ <div class="form-actions"><button class="btn-primary" onclick="runGeneration()">Generate questions</button><button class="btn-secondary" onclick="runFactGeneration()">Generate 5 garden facts</button></div>
+ <div id="genNote" style="font-size:.85rem;margin-top:10px"></div>
+ <div id="genCost" style="font-size:.85rem;margin-top:6px"></div>
+ </div>
+ <div class="card">
+ <div class="card-title">Review</div>
+ <div id="genReview"><div class="empty-state">Nothing generated yet.</div></div>
+ </div>
+ </div>
 
-      <!-- Books -->
-      <div id="books" class="section">
-        <div class="page-header">
-          <div class="page-title">Books</div>
-          <div class="page-sub">Manage featured status and Amazon URLs. Changes are saved to this browser's localStorage.</div>
-        </div>
-        <div class="card">
-          <div class="filters">
-            <select id="booksFilterSubject" class="filter-select" onchange="renderBooks()">
-              <option value="">All Subjects</option>
-              <option>Reading</option><option>Writing</option><option>Numeracy</option>
-              <option>Language</option><option>Science</option><option>Reasoning</option>
-              <option>Vocabulary</option><option>Maths</option><option>Competition</option>
-            </select>
-          </div>
-          <div id="booksTableWrap"></div>
-        </div>
-        <div class="card">
-          <div class="card-title">Book details</div>
-          <div class="form-grid">
-            <div><label class="form-label">ASIN</label><input id="bookAsin" class="form-input" readonly/></div>
-            <div><label class="form-label">Title</label><input id="bookTitle" class="form-input"/></div>
-            <div><label class="form-label">Cover URL</label><input id="bookCover" class="form-input" placeholder="https://"/></div>
-            <div><label class="form-label">Amazon URL</label><input id="bookAmazon" class="form-input" placeholder="https://www.amazon.com.au/dp/…"/></div>
-            <div><label class="form-label">Unlock code (stored as a hash only)</label><input id="bookUnlock" class="form-input" placeholder="Leave blank to keep"/></div>
-            <div><label class="form-label">Free preview question IDs (comma separated)</label><input id="bookPreviewIds" class="form-input"/></div>
-            <div class="form-full"><label class="form-label">Sample pages (JSON list)</label><textarea id="bookSamples" class="form-textarea" placeholder='[{"page":1,"image":""}]'></textarea></div>
-          </div>
-          <div class="form-actions"><button class="btn-primary" onclick="saveBookDetails()">Save book</button></div>
-          <div id="bookSaveNote" style="font-size:.85rem;margin-top:8px"></div>
-        </div>
-      </div>
+ <!-- Announcements -->
+ <div id="announcements" class="section">
+ <div class="page-header">
+ <div class="page-title">Announcements</div>
+ <div class="page-sub">Publish banners shown across the site.</div>
+ </div>
+ <div class="card">
+ <div class="card-title">Create Announcement</div>
+ <div class="form-grid">
+ <div>
+ <label class="form-label">Title</label>
+ <input id="annTitle" class="form-input" placeholder="e.g. New NAPLAN questions added!"/>
+ </div>
+ <div>
+ <label class="form-label">Type</label>
+ <select id="annType" class="form-select">
+ <option value="info">Info</option>
+ <option value="warning">Warning (yellow)</option>
+ <option value="success">Success (green)</option>
+ </select>
+ </div>
+ <div class="form-full">
+ <label class="form-label">Message</label>
+ <textarea id="annMsg" class="form-textarea" placeholder="Full announcement text…"></textarea>
+ </div>
+ <div>
+ <label class="form-label">Expires At (optional)</label>
+ <input id="annExpiry" type="datetime-local" class="form-input"/>
+ </div>
+ </div>
+ <div class="form-actions">
+ <button class="btn-primary" onclick="createAnnouncement()">Publish</button>
+ </div>
+ </div>
+ <div class="card">
+ <div class="card-title">All Announcements</div>
+ <div id="annTableWrap"><div class="empty-state">Loading…</div></div>
+ </div>
+ </div>
 
-      <!-- Settings -->
-      <div id="settings" class="section">
-        <div class="page-header">
-          <div class="page-title">Settings</div>
-          <div class="page-sub">Site configuration and administrative options.</div>
-        </div>
-        <div class="card">
-          <div class="card-title">General</div>
-          <div style="max-width:420px">
-            <label class="form-label">Site Name</label>
-            <input id="siteName" class="form-input" value="Lumos" style="margin-bottom:16px"/>
-            <div class="toggle-wrap" style="margin-bottom:16px">
-              <label class="toggle"><input type="checkbox" id="maintenanceToggle" onchange="toggleMaintenance()"/><span class="toggle-slider"></span></label>
-              <span style="font-size:.9rem">Maintenance Mode</span>
-            </div>
-            <div class="form-actions"><button class="btn-primary" onclick="saveSettings()">Save Settings</button></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">Data Management</div>
-          <div class="form-actions"><button class="btn-danger" onclick="clearAllQuestions()">Clear All Questions</button></div>
-          <p style="font-size:.8rem;color:var(--text-muted);margin-top:10px">Permanently deletes all rows from the questions table. Cannot be undone.</p>
-        </div>
-      </div>
+ <!-- Users -->
+ <div id="users" class="section">
+ <div class="page-header">
+ <div class="page-title">Users</div>
+ <div class="page-sub">Practice activity from user_stats. Full user management requires Supabase dashboard.</div>
+ </div>
+ <div class="card">
+ <div class="filters">
+ <input id="userSearch" class="filter-input" placeholder="Search by user ID…" oninput="filterUsers()"/>
+ </div>
+ <div id="usersTableWrap"><div class="empty-state">Loading…</div></div>
+ <div class="table-footer"><span class="table-count" id="usersCount"></span></div>
+ </div>
+ </div>
 
-    </div>
-  </div>
+ <!-- Books -->
+ <div id="books" class="section">
+ <div class="page-header">
+ <div class="page-title">Books</div>
+ <div class="page-sub">Manage featured status and Amazon URLs. Changes are saved to this browser's localStorage.</div>
+ </div>
+ <div class="card">
+ <div class="filters">
+ <select id="booksFilterSubject" class="filter-select" onchange="renderBooks()">
+ <option value="">All Subjects</option>
+ <option>Reading</option><option>Writing</option><option>Numeracy</option>
+ <option>Language</option><option>Science</option><option>Reasoning</option>
+ <option>Vocabulary</option><option>Maths</option><option>Competition</option>
+ </select>
+ </div>
+ <div id="booksTableWrap"></div>
+ </div>
+ <div class="card">
+ <div class="card-title">Book details</div>
+ <div class="form-grid">
+ <div><label class="form-label">ASIN</label><input id="bookAsin" class="form-input" readonly/></div>
+ <div><label class="form-label">Title</label><input id="bookTitle" class="form-input"/></div>
+ <div><label class="form-label">Cover URL</label><input id="bookCover" class="form-input" placeholder="https://"/></div>
+ <div><label class="form-label">Amazon URL</label><input id="bookAmazon" class="form-input" placeholder="https://www.amazon.com.au/dp/…"/></div>
+ <div><label class="form-label">Unlock code (stored as a hash only)</label><input id="bookUnlock" class="form-input" placeholder="Leave blank to keep"/></div>
+ <div><label class="form-label">Free preview question IDs (comma separated)</label><input id="bookPreviewIds" class="form-input"/></div>
+ <div class="form-full"><label class="form-label">Sample pages (JSON list)</label><textarea id="bookSamples" class="form-textarea" placeholder='[{"page":1,"image":""}]'></textarea></div>
+ </div>
+ <div class="form-actions"><button class="btn-primary" onclick="saveBookDetails()">Save book</button></div>
+ <div id="bookSaveNote" style="font-size:.85rem;margin-top:8px"></div>
+ </div>
+ </div>
+
+ <!-- Settings -->
+ <div id="settings" class="section">
+ <div class="page-header">
+ <div class="page-title">Settings</div>
+ <div class="page-sub">Site configuration and administrative options.</div>
+ </div>
+ <div class="card">
+ <div class="card-title">General</div>
+ <div style="max-width:420px">
+ <label class="form-label">Site Name</label>
+ <input id="siteName" class="form-input" value="Lumos" style="margin-bottom:16px"/>
+ <div class="toggle-wrap" style="margin-bottom:16px">
+ <label class="toggle"><input type="checkbox" id="maintenanceToggle" onchange="toggleMaintenance()"/><span class="toggle-slider"></span></label>
+ <span style="font-size:.9rem">Maintenance Mode</span>
+ </div>
+ <div class="form-actions"><button class="btn-primary" onclick="saveSettings()">Save Settings</button></div>
+ </div>
+ </div>
+ <div class="card">
+ <div class="card-title">Data Management</div>
+ <div class="form-actions"><button class="btn-danger" onclick="clearAllQuestions()">Clear All Questions</button></div>
+ <p style="font-size:.8rem;color:var(--text-muted);margin-top:10px">Permanently deletes all rows from the questions table. Cannot be undone.</p>
+ </div>
+ </div>
+
+ </div>
+ </div>
 </div>
 
 <!-- Edit Question Modal -->
 <div id="modal-overlay">
-  <div class="modal-box">
-    <div class="modal-title">Edit Question</div>
-    <input type="hidden" id="editId"/>
-    <div class="form-grid">
-      <div>
-        <label class="form-label">Subject</label>
-        <select id="editSubject" class="form-select">
-          <option>Reading</option><option>Writing</option><option>Numeracy</option>
-          <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
-        </select>
-      </div>
-      <div>
-        <label class="form-label">Year Level</label>
-        <select id="editYear" class="form-select">
-          <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
-          <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
-        </select>
-      </div>
-      <div>
-        <label class="form-label">Difficulty</label>
-        <select id="editDiff" class="form-select"><option value="1">1 Easy</option><option value="2">2</option><option value="3">3 Medium</option><option value="4">4</option><option value="5">5 Hard</option></select>
-      </div>
-      <div>
-        <label class="form-label">Correct Answer</label>
-        <select id="editCorrect" class="form-select"><option>A</option><option>B</option><option>C</option><option>D</option></select>
-      </div>
-      <div class="form-full">
-        <label class="form-label">Question Text</label>
-        <textarea id="editText" class="form-textarea"></textarea>
-      </div>
-      <div>
-        <label class="form-label">Option A</label>
-        <input id="editA" class="form-input"/>
-      </div>
-      <div>
-        <label class="form-label">Option B</label>
-        <input id="editB" class="form-input"/>
-      </div>
-      <div>
-        <label class="form-label">Option C</label>
-        <input id="editC" class="form-input"/>
-      </div>
-      <div>
-        <label class="form-label">Option D</label>
-        <input id="editD" class="form-input"/>
-      </div>
-      <div class="form-full">
-        <label class="form-label">Explanation</label>
-        <textarea id="editExplain" class="form-textarea"></textarea>
-      </div>
-      <div><label class="form-label">Hint</label><input id="editHint" class="form-input"/></div>
-      <div><label class="form-label">Skill slug</label><input id="editSkill" class="form-input"/></div>
-      <div><label class="form-label">Status</label><select id="editStatus" class="form-select"><option value="draft">Draft</option><option value="in_review">In review</option><option value="published">Published</option><option value="retired">Retired</option></select></div>
-      <div><label class="form-label">Book page</label><input id="editBookPage" type="number" class="form-input"/></div>
-      <div class="form-full"><label class="form-label">Image URL</label><input id="editImage" class="form-input"/></div>
-      <div class="form-full"><label class="form-label">Live preview</label><div id="editPreview" style="border:1px solid var(--border);border-radius:8px;padding:14px"></div><div id="editDupWarn" style="color:var(--red);font-size:.85rem;margin-top:8px"></div></div>
-    </div>
-    <div style="display:flex;gap:10px;margin-top:20px">
-      <button class="btn-primary" onclick="saveEdit()">Save Changes</button>
-      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
-    </div>
-  </div>
+ <div class="modal-box">
+ <div class="modal-title">Edit Question</div>
+ <input type="hidden" id="editId"/>
+ <div class="form-grid">
+ <div>
+ <label class="form-label">Subject</label>
+ <select id="editSubject" class="form-select">
+ <option>Reading</option><option>Writing</option><option>Numeracy</option>
+ <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
+ </select>
+ </div>
+ <div>
+ <label class="form-label">Year Level</label>
+ <select id="editYear" class="form-select">
+ <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
+ <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
+ </select>
+ </div>
+ <div>
+ <label class="form-label">Difficulty</label>
+ <select id="editDiff" class="form-select"><option value="1">1 Easy</option><option value="2">2</option><option value="3">3 Medium</option><option value="4">4</option><option value="5">5 Hard</option></select>
+ </div>
+ <div>
+ <label class="form-label">Correct Answer</label>
+ <select id="editCorrect" class="form-select"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+ </div>
+ <div class="form-full">
+ <label class="form-label">Question Text</label>
+ <textarea id="editText" class="form-textarea"></textarea>
+ </div>
+ <div>
+ <label class="form-label">Option A</label>
+ <input id="editA" class="form-input"/>
+ </div>
+ <div>
+ <label class="form-label">Option B</label>
+ <input id="editB" class="form-input"/>
+ </div>
+ <div>
+ <label class="form-label">Option C</label>
+ <input id="editC" class="form-input"/>
+ </div>
+ <div>
+ <label class="form-label">Option D</label>
+ <input id="editD" class="form-input"/>
+ </div>
+ <div class="form-full">
+ <label class="form-label">Explanation</label>
+ <textarea id="editExplain" class="form-textarea"></textarea>
+ </div>
+ <div><label class="form-label">Hint</label><input id="editHint" class="form-input"/></div>
+ <div><label class="form-label">Skill slug</label><input id="editSkill" class="form-input"/></div>
+ <div><label class="form-label">Status</label><select id="editStatus" class="form-select"><option value="draft">Draft</option><option value="in_review">In review</option><option value="published">Published</option><option value="retired">Retired</option></select></div>
+ <div><label class="form-label">Book page</label><input id="editBookPage" type="number" class="form-input"/></div>
+ <div class="form-full"><label class="form-label">Image URL</label><input id="editImage" class="form-input"/></div>
+ <div class="form-full"><label class="form-label">Live preview</label><div id="editPreview" style="border:1px solid var(--border);border-radius:8px;padding:14px"></div><div id="editDupWarn" style="color:var(--red);font-size:.85rem;margin-top:8px"></div></div>
+ </div>
+ <div style="display:flex;gap:10px;margin-top:20px">
+ <button class="btn-primary" onclick="saveEdit()">Save Changes</button>
+ <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+ </div>
+ </div>
 </div>
 
 <div id="toast"></div>
@@ -709,27 +710,27 @@ async function loadQuestions() {
 function renderQTable(rows) {
   if (!rows.length) { document.getElementById('qTableWrap').innerHTML = '<div class="empty-state">No questions found.</div>'; return; }
   document.getElementById('qTableWrap').innerHTML = `
-    <table class="admin-table">
-      <thead><tr>
-        <th><input type="checkbox" id="checkAll" onchange="toggleSelectAll(this.checked)"/></th>
-        <th>Subject</th><th>Year</th><th>Difficulty</th><th>Status</th><th>Flags</th><th>Preview</th><th>Actions</th>
-      </tr></thead>
-      <tbody>
+ <table class="admin-table">
+ <thead><tr>
+ <th><input type="checkbox" id="checkAll" onchange="toggleSelectAll(this.checked)"/></th>
+ <th>Subject</th><th>Year</th><th>Difficulty</th><th>Status</th><th>Flags</th><th>Preview</th><th>Actions</th>
+ </tr></thead>
+ <tbody>
         ${rows.map(q => `<tr>
-          <td><input type="checkbox" class="q-chk" data-id="${q.id}" onchange="toggleSel('${q.id}',this.checked)"/></td>
-          <td style="font-weight:600">${q.subject}</td>
-          <td style="color:var(--text-muted)">${q.year_level||'—'}</td>
-          <td><span class="tag tag-${String(q.difficulty ?? 'easy').toLowerCase()}">${q.difficulty ?? '—'}</span></td>
-          <td>${q.status||'draft'}</td>
-          <td>${(q.flags||[]).map(f=>`<span class="tag" style="background:#fee2e2;color:#991b1b">${f}</span>`).join(' ')||'—'}</td>
-          <td class="preview-text">${(q.question_text||'').substring(0,55)}…</td>
-          <td><div class="tbl-actions">
-            <button class="btn-edit" onclick="openEditModal('${q.id}')">Edit</button>
-            <button class="btn-delete" onclick="deleteQ('${q.id}')">Delete</button>
-          </div></td>
-        </tr>`).join('')}
-      </tbody>
-    </table>`;
+ <td><input type="checkbox" class="q-chk" data-id="${q.id}" onchange="toggleSel('${q.id}',this.checked)"/></td>
+ <td style="font-weight:600">${q.subject}</td>
+ <td style="color:var(--text-muted)">${q.year_level||'—'}</td>
+ <td><span class="tag tag-${String(q.difficulty ?? 'easy').toLowerCase()}">${q.difficulty ?? '—'}</span></td>
+ <td>${q.status||'draft'}</td>
+ <td>${(q.flags||[]).map(f=>`<span class="tag" style="background:#fee2e2;color:#991b1b">${f}</span>`).join(' ')||'—'}</td>
+ <td class="preview-text">${(q.question_text||'').substring(0,55)}…</td>
+ <td><div class="tbl-actions">
+ <button class="btn-edit" onclick="openEditModal('${q.id}')">Edit</button>
+ <button class="btn-delete" onclick="deleteQ('${q.id}')">Delete</button>
+ </div></td>
+ </tr>`).join('')}
+ </tbody>
+ </table>`;
 }
 
 function toggleSelectAll(c) { document.querySelectorAll('.q-chk').forEach(cb => { cb.checked = c; toggleSel(cb.dataset.id, c); }); }
@@ -845,7 +846,7 @@ function bulkSetDifficulty() { bulkUpdate({ difficulty: Number(document.getEleme
 function bulkSetSkill() { const s = document.getElementById('bulkSkill').value.trim(); if (!s) { toast('Enter a skill slug.', 'error'); return; } bulkUpdate({ skill_slug: s }, 'Skill set'); }
 
 function previewHtml(subject, text, options, answer) {
-  const opts = (options || []).map((o, i) => `<div style="padding:6px 0">${'ABCD'[i]}. ${o}${i === answer ? ' ✓' : ''}</div>`).join('');
+  const opts = (options || []).map((o, i) => `<div style="padding:6px 0">${'ABCD'[i]}. ${o}${i === answer ? ' ' : ''}</div>`).join('');
   return `<div style="font-size:.8rem;color:var(--text-muted)">${subject || ''}</div><div style="font-weight:600;margin:6px 0">${text || 'Question text…'}</div>${opts}`;
 }
 function renderAddPreview() {
@@ -909,13 +910,13 @@ function renderImportPreview() {
   document.getElementById('impSummary').textContent = impRows.length + ' question(s), ' + flagged + ' with red flags. Everything saves as draft.';
   document.getElementById('impSaveBtn').disabled = !impRows.length;
   document.getElementById('impPreview').innerHTML = impRows.length ? impRows.map((r, i) => `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px">
-      <div><div style="font-size:.78rem;color:var(--text-muted)">Question ${i + 1}${r.source_number ? ' (source ' + r.source_number + ')' : ''}</div>
-      <div style="font-weight:600">${r.question_text || ''}</div>
-      ${(r.options || []).map((o, j) => `<div>${'ABCD'[j]}. ${o}${j === r.answer_index ? ' ✓' : ''}</div>`).join('')}
-      <div style="margin-top:6px">${(r.flags || []).map(f => `<span class="tag" style="background:#fee2e2;color:#991b1b">${f}</span>`).join(' ')}</div></div>
-      <div style="font-size:.82rem;color:var(--text-muted);white-space:pre-wrap;max-height:180px;overflow:auto">${(r.source_text || r.passage || r.question_text || '').toString().substring(0, 900)}</div>
-    </div>`).join('') : '<div class="empty-state">No questions found. Check the format against the template.</div>';
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px">
+ <div><div style="font-size:.78rem;color:var(--text-muted)">Question ${i + 1}${r.source_number ? ' (source ' + r.source_number + ')' : ''}</div>
+ <div style="font-weight:600">${r.question_text || ''}</div>
+      ${(r.options || []).map((o, j) => `<div>${'ABCD'[j]}. ${o}${j === r.answer_index ? ' ' : ''}</div>`).join('')}
+ <div style="margin-top:6px">${(r.flags || []).map(f => `<span class="tag" style="background:#fee2e2;color:#991b1b">${f}</span>`).join(' ')}</div></div>
+ <div style="font-size:.82rem;color:var(--text-muted);white-space:pre-wrap;max-height:180px;overflow:auto">${(r.source_text || r.passage || r.question_text || '').toString().substring(0, 900)}</div>
+ </div>`).join('') : '<div class="empty-state">No questions found. Check the format against the template.</div>';
 }
 async function saveImportDrafts() {
   const note = document.getElementById('impSaveNote');
@@ -1004,7 +1005,7 @@ function renderGenReview() {
   wrap.innerHTML = genItems.map((item, i) => {
     const d = item.data;
     const flags = (d.flags || []).map(f => `<span class="tag" style="background:#fee2e2;color:#991b1b">${f}</span>`).join(' ');
-    const main = item.kind === 'fact' ? `<div style="font-weight:600">${d.body || ''}</div><div style="font-size:.85rem">${d.source_link || ''}</div>` : `<textarea data-gen-edit="${i}" class="form-textarea" style="width:100%">${d.question_text || ''}</textarea><div>${(d.options || []).map((o, j) => `<div>${'ABCD'[j]}. ${o}${j === d.answer_index ? ' ✓' : ''}</div>`).join('')}</div><div style="font-size:.85rem;margin-top:6px">Hint: ${d.hint || ''}<br/>Explanation: ${d.explanation || ''}</div>`;
+    const main = item.kind === 'fact' ? `<div style="font-weight:600">${d.body || ''}</div><div style="font-size:.85rem">${d.source_link || ''}</div>` : `<textarea data-gen-edit="${i}" class="form-textarea" style="width:100%">${d.question_text || ''}</textarea><div>${(d.options || []).map((o, j) => `<div>${'ABCD'[j]}. ${o}${j === d.answer_index ? ' ' : ''}</div>`).join('')}</div><div style="font-size:.85rem;margin-top:6px">Hint: ${d.hint || ''}<br/>Explanation: ${d.explanation || ''}</div>`;
     return `<div class="gen-card" tabindex="0" data-gen-card="${i}" style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px"><div style="font-size:.8rem;color:var(--text-muted)">${item.kind} · ${item.status}</div>${main}<div style="margin-top:6px">${flags}</div><div class="form-actions" style="margin-top:10px"><button class="btn-primary" onclick="approveGen(${i})">Approve (A)</button><button class="btn-secondary" onclick="focusGenEdit(${i})">Edit (E)</button><button class="btn-secondary" onclick="regenGen(${i})">Regenerate (R)</button><button class="btn-danger" onclick="rejectGen(${i})">Reject (X)</button></div></div>`;
   }).join('');
 }

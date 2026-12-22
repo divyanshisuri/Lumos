@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartKart — Books</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+<title>Lumos — Books</title>
 <link rel="stylesheet" href="../css/style.css"/>
 <link rel="stylesheet" href="../css/animations.css"/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -400,34 +401,34 @@ a.btn-preview {
 <body>
 
 <nav class="navbar">
-  <div class="nav-logo">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-    </svg>
-    SmartKart
-  </div>
-  <ul class="nav-links">
-    <li><a href="/index.html">Home</a></li>
-    <li><a href="/pages/books.html">Books</a></li>
-    <li><a href="/pages/practice.html">Practice</a></li>
-    <li><a href="/pages/progress.html">My Progress</a></li>
-    <li><a href="/pages/plans.html">Plans</a></li>
-    <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
-  </ul>
-  <div class="hamburger" onclick="toggleMenu()">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <line x1="3" y1="6" x2="21" y2="6"/>
-      <line x1="3" y1="12" x2="21" y2="12"/>
-      <line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </div>
+ <div class="nav-logo">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+ <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+ <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+ </svg>
+    Lumos
+ </div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/practice.html">Practice</a></li>
+ <li><a href="/pages/progress.html">My Progress</a></li>
+ <li><a href="/pages/plans.html">Plans</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+ <div class="hamburger" onclick="toggleMenu()">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+ <line x1="3" y1="6" x2="21" y2="6"/>
+ <line x1="3" y1="12" x2="21" y2="12"/>
+ <line x1="3" y1="18" x2="21" y2="18"/>
+ </svg>
+ </div>
 </nav>
 
 <!-- Announcement Banner -->
 <div id="annBanner" style="display:none;align-items:center;gap:10px;padding:9px 24px;font-size:.85rem;font-weight:500;border-bottom:1px solid #e0dbd0;font-family:Inter,sans-serif">
-  <span id="annText" style="flex:1"></span>
-  <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1">✕</button>
+ <span id="annText" style="flex:1"></span>
+ <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1"></button>
 </div>
 <script>
 (async function(){
@@ -453,570 +454,570 @@ function dismissAnn(){const el=document.getElementById('annBanner');if(el.datase
 
 <!-- ── PAGE HEADER ── -->
 <div class="page-header">
-  <div class="page-header-inner">
-    <h1>SmartKart Books</h1>
-    <p class="subtitle">Exam prep books for Australian students — written for NAPLAN, ASET, HAST-P and more.</p>
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterBooks('all',this)">All Books</button>
-      <button class="filter-btn" onclick="filterBooks('naplan',this)">NAPLAN</button>
-      <button class="filter-btn" onclick="filterBooks('aset',this)">ASET</button>
-      <button class="filter-btn" onclick="filterBooks('hastp',this)">HAST-P</button>
-      <button class="filter-btn" onclick="filterBooks('maths',this)">Maths &amp; Science</button>
-    </div>
-  </div>
+ <div class="page-header-inner">
+ <h1>Lumos Books</h1>
+ <p class="subtitle">Exam prep books for Australian students — written for NAPLAN, ASET, HAST-P and more.</p>
+ <div class="filter-bar">
+ <button class="filter-btn active" onclick="filterBooks('all',this)">All Books</button>
+ <button class="filter-btn" onclick="filterBooks('naplan',this)">NAPLAN</button>
+ <button class="filter-btn" onclick="filterBooks('aset',this)">ASET</button>
+ <button class="filter-btn" onclick="filterBooks('hastp',this)">HAST-P</button>
+ <button class="filter-btn" onclick="filterBooks('maths',this)">Maths &amp; Science</button>
+ </div>
+ </div>
 </div>
 
 <!-- ── DIAGNOSTIC ── -->
 <div class="diag-section">
-  <div class="diag-inner">
-    <div class="diag-heading">Find the right book</div>
-    <p class="diag-sub">Answer 3 quick questions to see which books match your child's needs.</p>
+ <div class="diag-inner">
+ <div class="diag-heading">Find the right book</div>
+ <p class="diag-sub">Answer 3 quick questions to see which books match your child's needs.</p>
 
-    <div class="dq-step dq-entering" id="dq-step-1">
-      <div class="dq-step-label">Step 1 of 3</div>
-      <div class="dq-question">What year is your child in?</div>
-      <div class="dq-pills" id="year-pills">
-        <button class="dq-pill" data-val="y3"  onclick="dqSelectYear(this)">Year 3</button>
-        <button class="dq-pill" data-val="y5"  onclick="dqSelectYear(this)">Year 5</button>
-        <button class="dq-pill" data-val="y7"  onclick="dqSelectYear(this)">Year 7</button>
-        <button class="dq-pill" data-val="y9"  onclick="dqSelectYear(this)">Year 9</button>
-        <button class="dq-pill" data-val="y45" onclick="dqSelectYear(this)">Year 4–5 (HAST-P)</button>
-      </div>
-    </div>
+ <div class="dq-step dq-entering" id="dq-step-1">
+ <div class="dq-step-label">Step 1 of 3</div>
+ <div class="dq-question">What year is your child in?</div>
+ <div class="dq-pills" id="year-pills">
+ <button class="dq-pill" data-val="y3"  onclick="dqSelectYear(this)">Year 3</button>
+ <button class="dq-pill" data-val="y5"  onclick="dqSelectYear(this)">Year 5</button>
+ <button class="dq-pill" data-val="y7"  onclick="dqSelectYear(this)">Year 7</button>
+ <button class="dq-pill" data-val="y9"  onclick="dqSelectYear(this)">Year 9</button>
+ <button class="dq-pill" data-val="y45" onclick="dqSelectYear(this)">Year 4–5 (HAST-P)</button>
+ </div>
+ </div>
 
-    <div class="dq-step dq-hidden" id="dq-step-2">
-      <div class="dq-step-label">Step 2 of 3</div>
-      <div class="dq-question">Where do they need the most work?</div>
-      <div class="dq-pills" id="subject-pills">
-        <button class="dq-pill" data-val="reading"   onclick="dqToggleSubject(this)">Reading</button>
-        <button class="dq-pill" data-val="writing"   onclick="dqToggleSubject(this)">Writing</button>
-        <button class="dq-pill" data-val="maths"     onclick="dqToggleSubject(this)">Numeracy / Maths</button>
-        <button class="dq-pill" data-val="language"  onclick="dqToggleSubject(this)">Language Conventions</button>
-        <button class="dq-pill" data-val="reasoning" onclick="dqToggleSubject(this)">Reasoning</button>
-        <button class="dq-pill" data-val="science"   onclick="dqToggleSubject(this)">Science</button>
-      </div>
-      <button class="dq-next" id="dq-step2-next" onclick="dqShowStep3()" disabled>Continue</button>
-    </div>
+ <div class="dq-step dq-hidden" id="dq-step-2">
+ <div class="dq-step-label">Step 2 of 3</div>
+ <div class="dq-question">Where do they need the most work?</div>
+ <div class="dq-pills" id="subject-pills">
+ <button class="dq-pill" data-val="reading"   onclick="dqToggleSubject(this)">Reading</button>
+ <button class="dq-pill" data-val="writing"   onclick="dqToggleSubject(this)">Writing</button>
+ <button class="dq-pill" data-val="maths"     onclick="dqToggleSubject(this)">Numeracy / Maths</button>
+ <button class="dq-pill" data-val="language"  onclick="dqToggleSubject(this)">Language Conventions</button>
+ <button class="dq-pill" data-val="reasoning" onclick="dqToggleSubject(this)">Reasoning</button>
+ <button class="dq-pill" data-val="science"   onclick="dqToggleSubject(this)">Science</button>
+ </div>
+ <button class="dq-next" id="dq-step2-next" onclick="dqShowStep3()" disabled>Continue</button>
+ </div>
 
-    <div class="dq-step dq-hidden" id="dq-step-3">
-      <div class="dq-step-label">Step 3 of 3</div>
-      <div class="dq-question">What's the main goal?</div>
-      <div class="dq-pills" id="goal-pills">
-        <button class="dq-pill" data-val="naplan"      onclick="dqToggleGoal(this)">Pass NAPLAN</button>
-        <button class="dq-pill" data-val="selective"   onclick="dqToggleGoal(this)">Get into selective school (ASET / HAST-P)</button>
-        <button class="dq-pill" data-val="grades"      onclick="dqToggleGoal(this)">Improve grades</button>
-        <button class="dq-pill" data-val="competition" onclick="dqToggleGoal(this)">Competition prep (AMO / AMC)</button>
-      </div>
-      <button class="dq-next" id="dq-step3-next" onclick="dqShowResults()" disabled>See Results</button>
-    </div>
+ <div class="dq-step dq-hidden" id="dq-step-3">
+ <div class="dq-step-label">Step 3 of 3</div>
+ <div class="dq-question">What's the main goal?</div>
+ <div class="dq-pills" id="goal-pills">
+ <button class="dq-pill" data-val="naplan"      onclick="dqToggleGoal(this)">Pass NAPLAN</button>
+ <button class="dq-pill" data-val="selective"   onclick="dqToggleGoal(this)">Get into selective school (ASET / HAST-P)</button>
+ <button class="dq-pill" data-val="grades"      onclick="dqToggleGoal(this)">Improve grades</button>
+ <button class="dq-pill" data-val="competition" onclick="dqToggleGoal(this)">Competition prep (AMO / AMC)</button>
+ </div>
+ <button class="dq-next" id="dq-step3-next" onclick="dqShowResults()" disabled>See Results</button>
+ </div>
 
-    <div class="dq-results dq-hidden" id="dq-results">
-      <p class="dq-results-msg">Based on your answers, these books are the best fit.</p>
-      <div class="dq-results-grid" id="dq-results-grid"></div>
-      <button class="dq-reset" onclick="dqReset()">Start over</button>
-    </div>
-  </div>
+ <div class="dq-results dq-hidden" id="dq-results">
+ <p class="dq-results-msg">Based on your answers, these books are the best fit.</p>
+ <div class="dq-results-grid" id="dq-results-grid"></div>
+ <button class="dq-reset" onclick="dqReset()">Start over</button>
+ </div>
+ </div>
 </div>
 
 <!-- ── BOOKS ── -->
 <div class="books-outer">
 
-  <!-- NAPLAN -->
-  <div class="book-section" id="section-naplan">
-    <div class="section-header">NAPLAN Books</div>
+ <!-- NAPLAN -->
+ <div class="book-section" id="section-naplan">
+ <div class="section-header">NAPLAN Books</div>
 
-    <div class="year-group">
-      <div class="year-label">Reading</div>
-      <div class="year-divider"></div>
-      <div class="books-grid">
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Reading</div>
-            <div class="book-title">Year 3</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Targeted reading comprehension practice for Year 3 NAPLAN. Covers narrative and informational texts with multiple choice and short answer questions aligned to the Australian curriculum.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FDQX6D8K" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Reading</div>
-            <div class="book-title">Year 5</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Reading comprehension practice for Year 5 NAPLAN. Builds skills in identifying main ideas, inferencing, and interpreting language across a range of text types.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0G4JKLS2H" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Reading</div>
-            <div class="book-title">Year 7</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Exam-style reading practice for Year 7 NAPLAN. Focuses on complex texts, author purpose, and critical comprehension skills needed for the online test format.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0G6DMNTPR" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Reading</div>
-            <div class="book-title">Year 9</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Advanced reading comprehension for Year 9 NAPLAN. Challenging texts with questions targeting inference, evaluation, and language analysis skills.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GHXKGY45" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ <div class="year-group">
+ <div class="year-label">Reading</div>
+ <div class="year-divider"></div>
+ <div class="books-grid">
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Reading</div>
+ <div class="book-title">Year 3</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Targeted reading comprehension practice for Year 3 NAPLAN. Covers narrative and informational texts with multiple choice and short answer questions aligned to the Australian curriculum.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FDQX6D8K" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Reading</div>
+ <div class="book-title">Year 5</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Reading comprehension practice for Year 5 NAPLAN. Builds skills in identifying main ideas, inferencing, and interpreting language across a range of text types.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0G4JKLS2H" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Reading</div>
+ <div class="book-title">Year 7</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Exam-style reading practice for Year 7 NAPLAN. Focuses on complex texts, author purpose, and critical comprehension skills needed for the online test format.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0G6DMNTPR" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Reading</div>
+ <div class="book-title">Year 9</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Advanced reading comprehension for Year 9 NAPLAN. Challenging texts with questions targeting inference, evaluation, and language analysis skills.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GHXKGY45" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <div class="year-group">
-      <div class="year-label">Writing</div>
-      <div class="year-divider"></div>
-      <div class="books-grid">
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Writing</div>
-            <div class="book-title">Year 3</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Writing prompts and guided practice for Year 3 NAPLAN. Covers persuasive and narrative writing with planning frameworks and example responses.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FQPM3G54" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Writing</div>
-            <div class="book-title">Year 5</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Year 5 NAPLAN writing preparation with scaffolded prompts for persuasive and narrative genres. Includes marking criteria and annotated sample responses.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FRZ5KYVT" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Writing</div>
-            <div class="book-title">Year 7</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Year 7 NAPLAN writing practice with complex prompts and detailed success criteria. Develops planning, drafting and editing skills for the timed exam.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0G19WV4L7" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Writing</div>
-            <div class="book-title">Year 9</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Year 9 NAPLAN writing preparation for persuasive and narrative tasks. Focuses on sophisticated language, structure and argument for top band results.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0G2BDQRLD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ <div class="year-group">
+ <div class="year-label">Writing</div>
+ <div class="year-divider"></div>
+ <div class="books-grid">
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Writing</div>
+ <div class="book-title">Year 3</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Writing prompts and guided practice for Year 3 NAPLAN. Covers persuasive and narrative writing with planning frameworks and example responses.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FQPM3G54" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Writing</div>
+ <div class="book-title">Year 5</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Year 5 NAPLAN writing preparation with scaffolded prompts for persuasive and narrative genres. Includes marking criteria and annotated sample responses.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FRZ5KYVT" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Writing</div>
+ <div class="book-title">Year 7</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Year 7 NAPLAN writing practice with complex prompts and detailed success criteria. Develops planning, drafting and editing skills for the timed exam.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0G19WV4L7" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Writing</div>
+ <div class="book-title">Year 9</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Year 9 NAPLAN writing preparation for persuasive and narrative tasks. Focuses on sophisticated language, structure and argument for top band results.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0G2BDQRLD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <div class="year-group">
-      <div class="year-label">Numeracy</div>
-      <div class="year-divider"></div>
-      <div class="books-grid">
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Numeracy</div>
-            <div class="book-title">Year 3</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Numeracy practice for Year 3 NAPLAN covering number, algebra, measurement, geometry and statistics. Questions progress from foundational to exam-level difficulty.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0DTYVC6WL" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Numeracy</div>
-            <div class="book-title">Year 5</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Year 5 NAPLAN numeracy practice with questions covering all strands of the Australian mathematics curriculum. Includes worked examples and difficulty progression.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0DYPF6HCJ" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Numeracy</div>
-            <div class="book-title">Year 7</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Year 7 NAPLAN numeracy preparation covering number, measurement, geometry, statistics and probability. Questions mirror the adaptive online test structure.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0F5N1BQQN" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Numeracy</div>
-            <div class="book-title">Year 9</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Comprehensive Year 9 NAPLAN numeracy preparation. Covers all curriculum strands with exam-style questions and detailed answer explanations.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FKSVKLFP" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ <div class="year-group">
+ <div class="year-label">Numeracy</div>
+ <div class="year-divider"></div>
+ <div class="books-grid">
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Numeracy</div>
+ <div class="book-title">Year 3</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Numeracy practice for Year 3 NAPLAN covering number, algebra, measurement, geometry and statistics. Questions progress from foundational to exam-level difficulty.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0DTYVC6WL" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Numeracy</div>
+ <div class="book-title">Year 5</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Year 5 NAPLAN numeracy practice with questions covering all strands of the Australian mathematics curriculum. Includes worked examples and difficulty progression.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0DYPF6HCJ" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Numeracy</div>
+ <div class="book-title">Year 7</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Year 7 NAPLAN numeracy preparation covering number, measurement, geometry, statistics and probability. Questions mirror the adaptive online test structure.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0F5N1BQQN" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Numeracy</div>
+ <div class="book-title">Year 9</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Comprehensive Year 9 NAPLAN numeracy preparation. Covers all curriculum strands with exam-style questions and detailed answer explanations.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FKSVKLFP" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <div class="year-group">
-      <div class="year-label">Language Conventions</div>
-      <div class="year-divider"></div>
-      <div class="books-grid">
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Language</div>
-            <div class="book-title">Year 3</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Spelling, grammar and punctuation practice for Year 3 NAPLAN. Systematic coverage of all language conventions tested in the national assessment.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FK2LFDFN" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Language</div>
-            <div class="book-title">Year 5</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Year 5 language conventions preparation covering spelling patterns, grammar rules, and punctuation. Aligned to NAPLAN test specifications.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FGQFCC7H" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Language</div>
-            <div class="book-title">Year 7</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Year 7 NAPLAN language conventions practice. Covers complex spelling, advanced grammar, and punctuation with exam-format questions.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GLH5J3KY" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Language</div>
-            <div class="book-title">Year 9</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Senior language conventions preparation for Year 9 NAPLAN. Targets sophisticated spelling, grammar and punctuation skills tested in the final NAPLAN year.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GM6QRYW4" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ <div class="year-group">
+ <div class="year-label">Language Conventions</div>
+ <div class="year-divider"></div>
+ <div class="books-grid">
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Language</div>
+ <div class="book-title">Year 3</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Spelling, grammar and punctuation practice for Year 3 NAPLAN. Systematic coverage of all language conventions tested in the national assessment.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FK2LFDFN" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Language</div>
+ <div class="book-title">Year 5</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Year 5 language conventions preparation covering spelling patterns, grammar rules, and punctuation. Aligned to NAPLAN test specifications.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FGQFCC7H" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Language</div>
+ <div class="book-title">Year 7</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Year 7 NAPLAN language conventions practice. Covers complex spelling, advanced grammar, and punctuation with exam-format questions.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GLH5J3KY" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Language</div>
+ <div class="book-title">Year 9</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Senior language conventions preparation for Year 9 NAPLAN. Targets sophisticated spelling, grammar and punctuation skills tested in the final NAPLAN year.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GM6QRYW4" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <div class="year-group">
-      <div class="year-label">Science</div>
-      <div class="year-divider"></div>
-      <div class="books-grid">
-        <div class="book-card" data-category="naplan">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Science</div>
-            <div class="book-title">Years 5–6</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Science practice questions for NAPLAN Years 5–6 covering biological, physical, chemical and Earth sciences. Aligned to the Australian science curriculum.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GQB8DJWD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ <div class="year-group">
+ <div class="year-label">Science</div>
+ <div class="year-divider"></div>
+ <div class="books-grid">
+ <div class="book-card" data-category="naplan">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Science</div>
+ <div class="book-title">Years 5–6</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Science practice questions for NAPLAN Years 5–6 covering biological, physical, chemical and Earth sciences. Aligned to the Australian science curriculum.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GQB8DJWD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-  </div>
+ </div>
 
-  <!-- ASET -->
-  <div class="book-section" id="section-aset">
-    <div class="section-header">ASET Books</div>
-    <div class="year-group">
-      <div class="books-grid">
-        <div class="book-card" data-category="aset">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Writing</div>
-            <div class="book-title">ASET</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>ASET writing preparation covering persuasive and creative tasks. Develops the planning, vocabulary and structural skills needed for South Australia's selective entry test.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FXWLDRCG" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="aset">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Reading</div>
-            <div class="book-title">ASET</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Comprehensive reading comprehension practice for the ASET exam. Covers complex literary and informational texts with inference and analysis questions.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0DVQ37MM3" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="aset">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Reasoning</div>
-            <div class="book-title">Quantitative</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Number patterns, sequences, and mathematical reasoning practice for ASET. Builds the problem-solving speed and accuracy needed for selective entry success.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0F3TN51N5" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="aset">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Reasoning</div>
-            <div class="book-title">Abstract</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Pattern recognition and spatial reasoning practice for the ASET exam. Develops the non-verbal reasoning skills tested in South Australia's selective entry assessment.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0DGXNVXBT" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+ <!-- ASET -->
+ <div class="book-section" id="section-aset">
+ <div class="section-header">ASET Books</div>
+ <div class="year-group">
+ <div class="books-grid">
+ <div class="book-card" data-category="aset">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Writing</div>
+ <div class="book-title">ASET</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>ASET writing preparation covering persuasive and creative tasks. Develops the planning, vocabulary and structural skills needed for South Australia's selective entry test.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FXWLDRCG" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="aset">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Reading</div>
+ <div class="book-title">ASET</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Comprehensive reading comprehension practice for the ASET exam. Covers complex literary and informational texts with inference and analysis questions.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0DVQ37MM3" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="aset">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Reasoning</div>
+ <div class="book-title">Quantitative</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Number patterns, sequences, and mathematical reasoning practice for ASET. Builds the problem-solving speed and accuracy needed for selective entry success.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0F3TN51N5" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="aset">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Reasoning</div>
+ <div class="book-title">Abstract</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Pattern recognition and spatial reasoning practice for the ASET exam. Develops the non-verbal reasoning skills tested in South Australia's selective entry assessment.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0DGXNVXBT" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-  <!-- HAST-P -->
-  <div class="book-section" id="section-hastp">
-    <div class="section-header">HAST-P Books</div>
-    <div class="year-group">
-      <div class="books-grid">
-        <div class="book-card" data-category="hastp">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Reading</div>
-            <div class="book-title">Years 4–5</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Reading comprehension preparation for the HAST-P selective entry test. Covers a range of text types with questions targeting comprehension, inference and vocabulary.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GX7DPV8X" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="hastp">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Writing</div>
-            <div class="book-title">Years 4–5</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Writing preparation for HAST-P covering creative and persuasive tasks appropriate for Years 4–5. Includes planning templates and annotated examples.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GS9855QF" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="hastp">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Maths</div>
-            <div class="book-title">Years 4–5</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Mathematical reasoning and problem-solving practice for the HAST-P exam. Covers all key strands with a focus on the higher-order thinking skills tested in selective entry.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GS2KV14S" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+ <!-- HAST-P -->
+ <div class="book-section" id="section-hastp">
+ <div class="section-header">HAST-P Books</div>
+ <div class="year-group">
+ <div class="books-grid">
+ <div class="book-card" data-category="hastp">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Reading</div>
+ <div class="book-title">Years 4–5</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Reading comprehension preparation for the HAST-P selective entry test. Covers a range of text types with questions targeting comprehension, inference and vocabulary.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GX7DPV8X" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="hastp">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Writing</div>
+ <div class="book-title">Years 4–5</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Writing preparation for HAST-P covering creative and persuasive tasks appropriate for Years 4–5. Includes planning templates and annotated examples.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GS9855QF" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="hastp">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Maths</div>
+ <div class="book-title">Years 4–5</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Mathematical reasoning and problem-solving practice for the HAST-P exam. Covers all key strands with a focus on the higher-order thinking skills tested in selective entry.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GS2KV14S" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-  <!-- MATHS & SCIENCE -->
-  <div class="book-section" id="section-maths">
-    <div class="section-header">Maths &amp; Science</div>
+ <!-- MATHS & SCIENCE -->
+ <div class="book-section" id="section-maths">
+ <div class="section-header">Maths &amp; Science</div>
 
-    <div class="year-group" id="yg-maths-56">
-      <div class="year-label">Years 5–6</div>
-      <div class="year-divider"></div>
-      <div class="books-grid">
-        <div class="book-card" data-category="maths">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Science</div>
-            <div class="book-title">Years 5–6</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>General science practice for Years 5–6 covering all science strands of the Australian curriculum. Builds conceptual understanding through structured questions and activities.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0DPN1W1WR" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="naplan maths">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">NAPLAN Science</div>
-            <div class="book-title">Years 5–6</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Science practice questions for NAPLAN Years 5–6 covering biological, physical, chemical and Earth sciences. Aligned to the Australian science curriculum.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GQB8DJWD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ <div class="year-group" id="yg-maths-56">
+ <div class="year-label">Years 5–6</div>
+ <div class="year-divider"></div>
+ <div class="books-grid">
+ <div class="book-card" data-category="maths">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Science</div>
+ <div class="book-title">Years 5–6</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>General science practice for Years 5–6 covering all science strands of the Australian curriculum. Builds conceptual understanding through structured questions and activities.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0DPN1W1WR" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="naplan maths">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">NAPLAN Science</div>
+ <div class="book-title">Years 5–6</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Science practice questions for NAPLAN Years 5–6 covering biological, physical, chemical and Earth sciences. Aligned to the Australian science curriculum.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GQB8DJWD" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <div class="year-group" id="yg-maths-78">
-      <div class="year-label">Years 7–8</div>
-      <div class="year-divider"></div>
-      <div class="books-grid">
-        <div class="book-card" data-category="maths">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Maths</div>
-            <div class="book-title">Champions Years 7–8</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Competition-level mathematics for Years 7–8. Covers advanced problem solving, number theory and algebra for students preparing for Australian maths olympiads and competitions.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FC2XYL6M" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="maths">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Competition</div>
-            <div class="book-title">AMO Years 7–8</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Australian Mathematics Olympiad preparation for Years 7–8. Challenging problem sets covering all competition topics with worked solutions and strategy guides.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0DD44ZHVV" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+ <div class="year-group" id="yg-maths-78">
+ <div class="year-label">Years 7–8</div>
+ <div class="year-divider"></div>
+ <div class="books-grid">
+ <div class="book-card" data-category="maths">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Maths</div>
+ <div class="book-title">Champions Years 7–8</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Competition-level mathematics for Years 7–8. Covers advanced problem solving, number theory and algebra for students preparing for Australian maths olympiads and competitions.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FC2XYL6M" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="maths">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Competition</div>
+ <div class="book-title">AMO Years 7–8</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Australian Mathematics Olympiad preparation for Years 7–8. Challenging problem sets covering all competition topics with worked solutions and strategy guides.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0DD44ZHVV" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-    <div class="year-group" id="yg-maths-910">
-      <div class="year-label">Years 9–10</div>
-      <div class="year-divider"></div>
-      <div class="books-grid">
-        <div class="book-card" data-category="maths">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Maths</div>
-            <div class="book-title">Champions Years 9–10</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Advanced competition mathematics for Years 9–10. Builds the problem-solving skills and mathematical maturity needed for AMC, AMO and other competitions.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0FWBLRDSM" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-        <div class="book-card" data-category="maths">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Competition</div>
-            <div class="book-title">AMC Years 9–10</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Australian Mathematics Competition preparation for Years 9–10. Full practice papers and topic-by-topic question banks with detailed solutions.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0DGXPTNYX" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+ <div class="year-group" id="yg-maths-910">
+ <div class="year-label">Years 9–10</div>
+ <div class="year-divider"></div>
+ <div class="books-grid">
+ <div class="book-card" data-category="maths">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Maths</div>
+ <div class="book-title">Champions Years 9–10</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Advanced competition mathematics for Years 9–10. Builds the problem-solving skills and mathematical maturity needed for AMC, AMO and other competitions.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0FWBLRDSM" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ <div class="book-card" data-category="maths">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Competition</div>
+ <div class="book-title">AMC Years 9–10</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Australian Mathematics Competition preparation for Years 9–10. Full practice papers and topic-by-topic question banks with detailed solutions.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0DGXPTNYX" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
-  <!-- SPELLING & VOCABULARY -->
-  <div class="book-section" id="section-spelling">
-    <div class="section-header">Spelling &amp; Vocabulary</div>
-    <div class="year-group">
-      <div class="books-grid">
-        <div class="book-card" data-category="other">
-          <div class="card-accent"></div>
-          <div class="book-info">
-            <div class="book-subject">Vocabulary</div>
-            <div class="book-title">Spelling Bee</div>
-            <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
-            <div class="details-panel"><p>Comprehensive spelling preparation for Australian Spelling Bee competitions. Covers word lists, etymology, patterns and competition-format practice rounds.</p></div>
-            <div class="book-btns">
-              <a href="https://www.amazon.com.au/dp/B0GNGHS47S" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
-              <a href="/pages/practice.html" class="btn-preview">Practice</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+ <!-- SPELLING & VOCABULARY -->
+ <div class="book-section" id="section-spelling">
+ <div class="section-header">Spelling &amp; Vocabulary</div>
+ <div class="year-group">
+ <div class="books-grid">
+ <div class="book-card" data-category="other">
+ <div class="card-accent"></div>
+ <div class="book-info">
+ <div class="book-subject">Vocabulary</div>
+ <div class="book-title">Spelling Bee</div>
+ <button class="details-btn" onclick="toggleDetails(this)">Details ▾</button>
+ <div class="details-panel"><p>Comprehensive spelling preparation for Australian Spelling Bee competitions. Covers word lists, etymology, patterns and competition-format practice rounds.</p></div>
+ <div class="book-btns">
+ <a href="https://www.amazon.com.au/dp/B0GNGHS47S" target="_blank" rel="noopener" class="btn-buy">View on Amazon</a>
+ <a href="/pages/practice.html" class="btn-preview">Practice</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
 
 </div>
 
@@ -1124,14 +1125,14 @@ function dqShowResults() {
   document.getElementById('dq-step-3').classList.add('dq-hidden');
   const books = dqGetRecommendations(DQ.year, DQ.subjects, DQ.goals);
   document.getElementById('dq-results-grid').innerHTML = books.map(b => `
-    <div class="dq-result-card">
-      <div class="dq-card-accent"></div>
-      <div class="dq-book-info">
-        <div class="dq-book-subject">${b.level}</div>
-        <div class="dq-book-title">${b.title}</div>
-        <a href="${b.url}" target="_blank" rel="noopener" class="dq-btn-amazon">View on Amazon</a>
-      </div>
-    </div>`).join('');
+ <div class="dq-result-card">
+ <div class="dq-card-accent"></div>
+ <div class="dq-book-info">
+ <div class="dq-book-subject">${b.level}</div>
+ <div class="dq-book-title">${b.title}</div>
+ <a href="${b.url}" target="_blank" rel="noopener" class="dq-btn-amazon">View on Amazon</a>
+ </div>
+ </div>`).join('');
   dqShow('dq-results');
 }
 

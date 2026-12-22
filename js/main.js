@@ -86,7 +86,7 @@ document.querySelectorAll(
 // ── BACK TO TOP ──
 const topBtn = document.createElement('button');
 topBtn.id = 'backToTop';
-topBtn.innerHTML = '🌿';
+topBtn.textContent = '↑'; topBtn.setAttribute('aria-label','Back to top');
 topBtn.title = 'Back to top';
 topBtn.style.cssText = `
   position: fixed; bottom: 28px; right: 28px;
@@ -128,9 +128,9 @@ document.addEventListener('DOMContentLoaded', async function() {
       const name = meta?.full_name || meta?.name || session.user.email.split('@')[0];
       const firstName = name.split(' ')[0];
       navBtn.outerHTML = `<li style="display:flex;align-items:center;gap:12px;list-style:none;">
-        <a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;">🌱 ${firstName}</a>
-        <a href="#" id="logoutBtn" style="font-size:.82rem;color:#999;text-decoration:none;">Log out</a>
-      </li>`;
+ <a href="/pages/profile.html" style="color:#1e2d1a;font-weight:600;text-decoration:none;"> ${firstName}</a>
+ <a href="#" id="logoutBtn" style="font-size:.82rem;color:#999;text-decoration:none;">Log out</a>
+ </li>`;
       document.getElementById('logoutBtn')?.addEventListener('click', async (e) => {
         e.preventDefault();
         await window._supabase.auth.signOut();

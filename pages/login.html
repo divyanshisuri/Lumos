@@ -2,17 +2,17 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SmartKart — Login</title>
-    <link rel="stylesheet" href="../css/style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Lumos — Login</title>
+ <link rel="stylesheet" href="../css/style.css" />
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 
-    <!-- Supabase CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-    <script src="/js/supabase.js"></script>
+ <!-- Supabase CDN -->
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+ <script src="/js/supabase.js"></script>
 
-    <style>
+ <style>
         /* ── NAV OVERRIDES (match index.html) ── */
         :root {
           --c-forest: #1e2d1a; --c-green: #2e4a27; --c-sage: #4a6741;
@@ -483,233 +483,233 @@
             color: #aaa;
             margin-top: 3px;
         }
-    </style>
+ </style>
 </head>
 
 <body>
 
-    <nav class="navbar">
-      <div class="nav-logo">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
-          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-        </svg>
-        SmartKart
-      </div>
-      <ul class="nav-links">
-        <li><a href="/index.html">Home</a></li>
-        <li><a href="/pages/books.html">Books</a></li>
-        <li><a href="/pages/practice.html">Practice</a></li>
-        <li><a href="/pages/progress.html">My Progress</a></li>
-        <li><a href="/pages/plans.html">Plans</a></li>
-        <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
-      </ul>
-      <div class="hamburger" onclick="toggleMenu()">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </div>
-    </nav>
+ <nav class="navbar">
+ <div class="nav-logo">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+ <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+ <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+ </svg>
+        Lumos
+ </div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/practice.html">Practice</a></li>
+ <li><a href="/pages/progress.html">My Progress</a></li>
+ <li><a href="/pages/plans.html">Plans</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+ <div class="hamburger" onclick="toggleMenu()">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+ <line x1="3" y1="6" x2="21" y2="6"/>
+ <line x1="3" y1="12" x2="21" y2="12"/>
+ <line x1="3" y1="18" x2="21" y2="18"/>
+ </svg>
+ </div>
+ </nav>
 
-    <div class="auth-wrap">
-        <div class="auth-card">
+ <div class="auth-wrap">
+ <div class="auth-card">
 
-            <div class="auth-logo">
-                <a href="../index.html">
-                    <div class="auth-logo-text">SmartKart</div>
-                </a>
-                <div class="auth-logo-sub">Grow your knowledge, one question at a time</div>
-            </div>
+ <div class="auth-logo">
+ <a href="../index.html">
+ <div class="auth-logo-text">Lumos</div>
+ </a>
+ <div class="auth-logo-sub">Grow your knowledge, one question at a time</div>
+ </div>
 
-            <!-- PORTAL CHOOSER (shown first) -->
-            <div id="formPortal">
-                <div class="portal-heading">Welcome to SmartKart</div>
-                <div class="portal-cards">
-                    <div class="portal-card" onclick="choosePortal('family')">
-                        <div class="portal-icon">🎓</div>
-                        <div>
-                            <div class="portal-label">I'm a Student or Parent</div>
-                            <div class="portal-sub">Log in or sign up for a family account</div>
-                        </div>
-                        <div class="portal-arrow">›</div>
-                    </div>
-                    <div class="portal-card teacher-card" onclick="choosePortal('teacher')">
-                        <div class="portal-icon">👩‍🏫</div>
-                        <div>
-                            <div class="portal-label">I'm a Teacher</div>
-                            <div class="portal-sub">Manage your class and track student progress</div>
-                        </div>
-                        <div class="portal-arrow">›</div>
-                    </div>
-                </div>
-            </div>
+ <!-- PORTAL CHOOSER (shown first) -->
+ <div id="formPortal">
+ <div class="portal-heading">Welcome to Lumos</div>
+ <div class="portal-cards">
+ <div class="portal-card" onclick="choosePortal('family')">
+ <div class="portal-icon"></div>
+ <div>
+ <div class="portal-label">I'm a Student or Parent</div>
+ <div class="portal-sub">Log in or sign up for a family account</div>
+ </div>
+ <div class="portal-arrow">›</div>
+ </div>
+ <div class="portal-card teacher-card" onclick="choosePortal('teacher')">
+ <div class="portal-icon">‍</div>
+ <div>
+ <div class="portal-label">I'm a Teacher</div>
+ <div class="portal-sub">Manage your class and track student progress</div>
+ </div>
+ <div class="portal-arrow">›</div>
+ </div>
+ </div>
+ </div>
 
-            <div id="authMain" style="display:none">
-                <span class="back-link" onclick="showPortal()">← Back</span>
+ <div id="authMain" style="display:none">
+ <span class="back-link" onclick="showPortal()">← Back</span>
 
-            <div class="auth-tabs">
-                <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Log In</button>
-                <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
-            </div>
+ <div class="auth-tabs">
+ <button class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Log In</button>
+ <button class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+ </div>
 
-            <!-- LOGIN -->
-            <div id="formLogin">
-                <div class="auth-form">
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" id="loginEmail" placeholder="you@email.com"
+ <!-- LOGIN -->
+ <div id="formLogin">
+ <div class="auth-form">
+ <div class="form-group">
+ <label>Email</label>
+ <input type="email" id="loginEmail" placeholder="you@email.com"
                             onkeydown="if(event.key==='Enter') doLogin()" />
-                    </div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" id="loginPass" placeholder="Your password"
+ </div>
+ <div class="form-group">
+ <label>Password</label>
+ <input type="password" id="loginPass" placeholder="Your password"
                             onkeydown="if(event.key==='Enter') doLogin()" />
-                        <a class="forgot" id="forgotLink" onclick="showForgot()">Forgot password?</a>
-                        <div class="forgot-row" id="forgotRow">
-                            <div class="forgot-row-inputs">
-                                <input type="email" id="forgotEmail" placeholder="your@email.com"/>
-                                <button class="btn-reset" onclick="doForgot()">Send Reset Link</button>
-                            </div>
-                            <span class="forgot-cancel" onclick="hideForgot()">Cancel</span>
-                        </div>
-                    </div>
-                    <div class="error-msg" id="loginError"></div>
-                    <div class="success-msg" id="loginSuccess"></div>
-                    <button class="btn-auth" id="loginBtn" onclick="doLogin()">Log In</button>
-                    <div class="divider">or</div>
-                    <button class="btn-google" onclick="signInWithGoogle()">
-                        <svg width="18" height="18" viewBox="0 0 18 18">
-                            <path fill="#4285F4"
+ <a class="forgot" id="forgotLink" onclick="showForgot()">Forgot password?</a>
+ <div class="forgot-row" id="forgotRow">
+ <div class="forgot-row-inputs">
+ <input type="email" id="forgotEmail" placeholder="your@email.com"/>
+ <button class="btn-reset" onclick="doForgot()">Send Reset Link</button>
+ </div>
+ <span class="forgot-cancel" onclick="hideForgot()">Cancel</span>
+ </div>
+ </div>
+ <div class="error-msg" id="loginError"></div>
+ <div class="success-msg" id="loginSuccess"></div>
+ <button class="btn-auth" id="loginBtn" onclick="doLogin()">Log In</button>
+ <div class="divider">or</div>
+ <button class="btn-google" onclick="signInWithGoogle()">
+ <svg width="18" height="18" viewBox="0 0 18 18">
+ <path fill="#4285F4"
                                 d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" />
-                            <path fill="#34A853"
+ <path fill="#34A853"
                                 d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" />
-                            <path fill="#FBBC05"
+ <path fill="#FBBC05"
                                 d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z" />
-                            <path fill="#EA4335"
+ <path fill="#EA4335"
                                 d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" />
-                        </svg>
+ </svg>
                         Continue with Google
-                    </button>
-                    <button class="btn-demo" onclick="demoLogin()">Try Demo — no account needed</button>
-                </div>
-            </div>
+ </button>
+ <button class="btn-demo" onclick="demoLogin()">Try Demo — no account needed</button>
+ </div>
+ </div>
 
-            <!-- SIGNUP -->
-            <div id="formSignup" style="display:none">
-                <div class="auth-form">
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" id="signupName" placeholder="Your name" />
-                    </div>
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="email" id="signupEmail" placeholder="you@email.com" />
-                    </div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" id="signupPass" placeholder="Letters + numbers, min. 6 chars"
+ <!-- SIGNUP -->
+ <div id="formSignup" style="display:none">
+ <div class="auth-form">
+ <div class="form-group">
+ <label>Full Name</label>
+ <input type="text" id="signupName" placeholder="Your name" />
+ </div>
+ <div class="form-group">
+ <label>Email</label>
+ <input type="email" id="signupEmail" placeholder="you@email.com" />
+ </div>
+ <div class="form-group">
+ <label>Password</label>
+ <input type="password" id="signupPass" placeholder="Letters + numbers, min. 6 chars"
                             oninput="onPassInput()" />
-                        <div class="pw-hint">Must contain at least one letter and one number.</div>
-                        <div class="field-err" id="signupPassErr"></div>
-                    </div>
-                    <div class="form-group">
-                        <label>Confirm Password</label>
-                        <input type="password" id="signupPassConfirm" placeholder="Re-enter your password"
+ <div class="pw-hint">Must contain at least one letter and one number.</div>
+ <div class="field-err" id="signupPassErr"></div>
+ </div>
+ <div class="form-group">
+ <label>Confirm Password</label>
+ <input type="password" id="signupPassConfirm" placeholder="Re-enter your password"
                             oninput="onConfirmInput()" onkeydown="if(event.key==='Enter') doSignup()" />
-                        <div class="field-err" id="signupConfirmErr"></div>
-                    </div>
-                    <div class="form-group">
-                        <label>I am a...</label>
-                        <select id="signupRole">
-                            <option value="student">Student 🎓</option>
-                            <option value="parent">Parent 👨‍👩‍👧</option>
-                        </select>
-                    </div>
-                    <div class="error-msg" id="signupError"></div>
-                    <div class="success-msg" id="signupSuccess"></div>
-                    <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Account</button>
-                    <div class="divider">or</div>
-                    <button class="btn-google" onclick="signInWithGoogle()">
-                        <svg width="18" height="18" viewBox="0 0 18 18">
-                            <path fill="#4285F4"
+ <div class="field-err" id="signupConfirmErr"></div>
+ </div>
+ <div class="form-group">
+ <label>I am a...</label>
+ <select id="signupRole">
+ <option value="student">Student </option>
+ <option value="parent">Parent ‍‍</option>
+ </select>
+ </div>
+ <div class="error-msg" id="signupError"></div>
+ <div class="success-msg" id="signupSuccess"></div>
+ <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Account</button>
+ <div class="divider">or</div>
+ <button class="btn-google" onclick="signInWithGoogle()">
+ <svg width="18" height="18" viewBox="0 0 18 18">
+ <path fill="#4285F4"
                                 d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" />
-                            <path fill="#34A853"
+ <path fill="#34A853"
                                 d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" />
-                            <path fill="#FBBC05"
+ <path fill="#FBBC05"
                                 d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z" />
-                            <path fill="#EA4335"
+ <path fill="#EA4335"
                                 d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" />
-                        </svg>
+ </svg>
                         Continue with Google
-                    </button>
-                    <button class="btn-demo" onclick="demoLogin()">Try Demo — no account needed</button>
-                    <div class="terms">By signing up you agree to SmartKart's Terms of Service.</div>
-                </div>
-            </div>
+ </button>
+ <button class="btn-demo" onclick="demoLogin()">Try Demo — no account needed</button>
+ <div class="terms">By signing up you agree to Lumos's Terms of Service.</div>
+ </div>
+ </div>
 
-            <!-- OTP VERIFICATION -->
-            <div id="formOTP" style="display:none">
-                <div class="auth-form">
-                    <div style="text-align:center; margin-bottom:16px">
-                        <div style="font-size:3rem; margin-bottom:8px">📧</div>
-                        <div style="font-weight:900; font-size:1.1rem; color:#2d6a4f; margin-bottom:6px">Check your
+ <!-- OTP VERIFICATION -->
+ <div id="formOTP" style="display:none">
+ <div class="auth-form">
+ <div style="text-align:center; margin-bottom:16px">
+ <div style="font-size:3rem; margin-bottom:8px"></div>
+ <div style="font-weight:900; font-size:1.1rem; color:#2d6a4f; margin-bottom:6px">Check your
                             email!</div>
-                        <div style="font-size:.88rem; color:#666; line-height:1.5" id="otpSubtext">
+ <div style="font-size:.88rem; color:#666; line-height:1.5" id="otpSubtext">
                             We sent a 6-digit code to your email. Enter it below.
-                        </div>
-                    </div>
+ </div>
+ </div>
 
-                    <div class="form-group">
-                        <label>6-Digit Code</label>
-                        <input type="text" id="otpCode" placeholder="e.g. 123456" maxlength="6" style="text-align:center; font-size:1.8rem; font-weight:900;
+ <div class="form-group">
+ <label>6-Digit Code</label>
+ <input type="text" id="otpCode" placeholder="e.g. 123456" maxlength="6" style="text-align:center; font-size:1.8rem; font-weight:900;
                letter-spacing:10px; padding:16px;" onkeydown="if(event.key==='Enter') verifyOTP()"
                             oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
-                    </div>
+ </div>
 
-                    <div class="error-msg" id="otpError"></div>
-                    <div class="success-msg" id="otpSuccess"></div>
+ <div class="error-msg" id="otpError"></div>
+ <div class="success-msg" id="otpSuccess"></div>
 
-                    <button class="btn-auth" id="otpBtn" onclick="verifyOTP()">Verify &amp; Log In</button>
+ <button class="btn-auth" id="otpBtn" onclick="verifyOTP()">Verify &amp; Log In</button>
 
-                    <div style="text-align:center; font-size:.85rem; color:#aaa; margin-top:8px">
+ <div style="text-align:center; font-size:.85rem; color:#aaa; margin-top:8px">
                         Didn't get it?
-                        <span onclick="resendOTP()"
+ <span onclick="resendOTP()"
                             style="color:#52b788; font-weight:700; cursor:pointer; text-decoration:underline">
                             Resend code
-                        </span>
-                    </div>
-                </div>
-            </div>
+ </span>
+ </div>
+ </div>
+ </div>
 
-            </div><!-- /authMain -->
+ </div><!-- /authMain -->
 
-            <div class="auth-perks">
-                <div class="perk-row">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+ <div class="auth-perks">
+ <div class="perk-row">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     Watch your knowledge garden grow
-                </div>
-                <div class="perk-row">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+ </div>
+ <div class="perk-row">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     Track progress across all subjects
-                </div>
-                <div class="perk-row">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+ </div>
+ <div class="perk-row">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                     Earn badges and climb the leaderboard
-                </div>
-                <div class="perk-row">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                    Questions from real SmartKart books
-                </div>
-            </div>
+ </div>
+ <div class="perk-row">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Questions from real Lumos books
+ </div>
+ </div>
 
-        </div>
-    </div>
+ </div>
+ </div>
 
-    <div class="toast" id="toast"></div>
+ <div class="toast" id="toast"></div>
 
-    <script>
+ <script>
         let sb;
         let pendingEmail = '';
         let pendingName = '';
@@ -792,18 +792,18 @@
             const pass = document.getElementById('loginPass').value;
             if (!email || !pass) { showErr('loginError', 'Please enter your email and password.'); return; }
 
-            setLoading('loginBtn', true, 'Log In 🌱');
+            setLoading('loginBtn', true, 'Log In ');
             try {
                 const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
                 if (error) throw error;
-                showToast(`🌱 Welcome back, ${data.user.user_metadata?.name?.split(' ')[0] || 'there'}!`);
+                showToast(` Welcome back, ${data.user.user_metadata?.name?.split(' ')[0] || 'there'}!`);
                 setTimeout(() => goHome(data.user), 900);
             } catch (e) {
                 showErr('loginError', e.message.includes('Invalid')
                     ? 'Incorrect email or password. Please try again.'
                     : e.message);
             }
-            setLoading('loginBtn', false, 'Log In 🌱');
+            setLoading('loginBtn', false, 'Log In ');
         }
 
         // ── PASSWORD VALIDATION HELPERS ──
@@ -872,7 +872,7 @@
                 return;
             }
 
-            setLoading('signupBtn', true, 'Create Account 🌱');
+            setLoading('signupBtn', true, 'Create Account ');
 
             try {
                 const { data, error } = await sb.auth.signUp({
@@ -885,7 +885,7 @@
 
                 if (data.session) {
                     // email confirmation is OFF — log straight in
-                    showToast(`🌱 Welcome, ${name.split(' ')[0]}!`);
+                    showToast(` Welcome, ${name.split(' ')[0]}!`);
                     setTimeout(() => goHome(data.user), 900);
                 } else {
                     // email confirmation is ON — show waiting screen
@@ -905,7 +905,7 @@
                 showErr('signupError', e.message);
             }
 
-            setLoading('signupBtn', false, 'Create Account 🌱');
+            setLoading('signupBtn', false, 'Create Account ');
         }
 
         // ── VERIFY OTP ──
@@ -917,7 +917,7 @@
                 return;
             }
 
-            setLoading('otpBtn', true, 'Verify & Log In 🌱');
+            setLoading('otpBtn', true, 'Verify & Log In ');
             try {
                 const { data, error } = await sb.auth.verifyOtp({
                     email: pendingEmail,
@@ -926,7 +926,7 @@
                 });
                 if (error) throw error;
 
-                showToast(`🌱 Welcome, ${pendingName.split(' ')[0]}!`);
+                showToast(` Welcome, ${pendingName.split(' ')[0]}!`);
                 setTimeout(() => goHome(data.user), 900);
 
             } catch (e) {
@@ -936,7 +936,7 @@
                         ? 'Incorrect code. Please check your email and try again.'
                         : e.message);
             }
-            setLoading('otpBtn', false, 'Verify & Log In 🌱');
+            setLoading('otpBtn', false, 'Verify & Log In ');
         }
 
         // ── RESEND OTP ──
@@ -944,7 +944,7 @@
             if (!sb || !pendingEmail) return;
             const { error } = await sb.auth.signInWithOtp({ email: pendingEmail });
             if (error) { showErr('otpError', error.message); return; }
-            showOk('otpSuccess', '📧 New code sent! Check your inbox.');
+            showOk('otpSuccess', ' New code sent! Check your inbox.');
             document.getElementById('otpCode').value = '';
             setTimeout(() => {
                 document.getElementById('otpSuccess').style.display = 'none';
@@ -985,19 +985,19 @@
         // ── DEMO LOGIN ──
         async function demoLogin() {
             if (!sb) return;
-            setLoading('loginBtn', true, 'Log In 🌱');
+            setLoading('loginBtn', true, 'Log In ');
             try {
                 const { data, error } = await sb.auth.signInWithPassword({
                     email: 'demo@smartkart.com.au',
                     password: 'SmartKartDemo2025'
                 });
                 if (error) throw error;
-                showToast('🎮 Logged in as Demo Student!');
+                showToast(' Logged in as Demo Student!');
                 setTimeout(() => goHome(data.user), 900);
             } catch (e) {
                 showErr('loginError', 'Demo account not ready. Please sign up instead.');
             }
-            setLoading('loginBtn', false, 'Log In 🌱');
+            setLoading('loginBtn', false, 'Log In ');
         }
 
         // ── REDIRECT AFTER LOGIN ──
@@ -1037,7 +1037,7 @@
             });
             if (error) showErr('loginError', error.message);
         }
-    </script>
+ </script>
 <script src="/js/main.js"></script>
 </body>
 

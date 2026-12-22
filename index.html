@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SmartKart — Exam Prep Platform</title>
-  <link rel="stylesheet" href="css/style.css"/>
-  <link rel="stylesheet" href="css/animations.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="/js/supabase.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
-  <style>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+ <title>Lumos — Exam Prep Platform</title>
+ <link rel="stylesheet" href="css/style.css"/>
+ <link rel="stylesheet" href="css/animations.css"/>
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+ <script src="/js/supabase.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+ <style>
     /* ══════════════════════════════
        TOKENS
     ══════════════════════════════ */
@@ -612,40 +613,40 @@
     @media (max-width: 760px) {
       .ko-grid { grid-template-columns: 1fr; gap: 32px; }
     }
-  </style>
+ </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav class="navbar">
-  <div class="nav-logo">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-    </svg>
-    SmartKart
-  </div>
-  <ul class="nav-links">
-    <li><a href="/index.html">Home</a></li>
-    <li><a href="/pages/books.html">Books</a></li>
-    <li><a href="/pages/practice.html">Practice</a></li>
-    <li><a href="/pages/progress.html">My Progress</a></li>
-    <li><a href="/pages/plans.html">Plans</a></li>
-    <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
-  </ul>
-  <div class="hamburger" onclick="toggleMenu()">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <line x1="3" y1="6" x2="21" y2="6"/>
-      <line x1="3" y1="12" x2="21" y2="12"/>
-      <line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </div>
+ <div class="nav-logo">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+ <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+ <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+ </svg>
+    Lumos
+ </div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/practice.html">Practice</a></li>
+ <li><a href="/pages/progress.html">My Progress</a></li>
+ <li><a href="/pages/plans.html">Plans</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+ <div class="hamburger" onclick="toggleMenu()">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+ <line x1="3" y1="6" x2="21" y2="6"/>
+ <line x1="3" y1="12" x2="21" y2="12"/>
+ <line x1="3" y1="18" x2="21" y2="18"/>
+ </svg>
+ </div>
 </nav>
 
 <!-- Announcement Banner -->
 <div id="annBanner" style="display:none;align-items:center;gap:10px;padding:9px 24px;font-size:.85rem;font-weight:500;border-bottom:1px solid transparent;font-family:Inter,sans-serif">
-  <span id="annText" style="flex:1"></span>
-  <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1">✕</button>
+ <span id="annText" style="flex:1"></span>
+ <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1"></button>
 </div>
 <script>
 (async function(){
@@ -671,544 +672,544 @@ function dismissAnn(){const el=document.getElementById('annBanner');if(el.datase
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">Australia's Exam Prep Platform</div>
-    <h1>Build the<br/>Knowledge<br/><em>Habit</em></h1>
-    <p class="hero-sub">Practice questions from real SmartKart books — NAPLAN, GATE, ASET and more. Adaptive difficulty. Curriculum-aligned. Results you can track.</p>
-    <div class="hero-btns">
-      <a href="pages/practice.html" class="btn-tan">Start Practicing</a>
-      <a href="pages/books.html" class="btn-outline-wh">Browse Books</a>
-    </div>
-  </div>
+ <div class="hero-left">
+ <div class="hero-eyebrow">Australia's Exam Prep Platform</div>
+ <h1>Build the<br/>Knowledge<br/><em>Habit</em></h1>
+ <p class="hero-sub">Practice questions from real Lumos books — NAPLAN, GATE, ASET and more. Adaptive difficulty. Curriculum-aligned. Results you can track.</p>
+ <div class="hero-btns">
+ <a href="pages/practice.html" class="btn-tan">Start Practicing</a>
+ <a href="pages/books.html" class="btn-outline-wh">Browse Books</a>
+ </div>
+ </div>
 
-  <div class="hero-panel-col">
-    <div class="hero-panel">
-      <div class="hp-hdr">Platform Overview</div>
-      <div class="hp-metrics">
-        <div class="hp-metric">
-          <div class="hp-val">50k+</div>
-          <div class="hp-lbl">Questions</div>
-        </div>
-        <div class="hp-metric">
-          <div class="hp-val">7</div>
-          <div class="hp-lbl">Subjects</div>
-        </div>
-        <div class="hp-metric">
-          <div class="hp-val">NAPLAN</div>
-          <div class="hp-lbl">Exam Ready</div>
-        </div>
-        <div class="hp-metric">
-          <div class="hp-val">Adaptive</div>
-          <div class="hp-lbl">Difficulty</div>
-        </div>
-      </div>
-      <ul class="hp-list">
-        <li>
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ <div class="hero-panel-col">
+ <div class="hero-panel">
+ <div class="hp-hdr">Platform Overview</div>
+ <div class="hp-metrics">
+ <div class="hp-metric">
+ <div class="hp-val">50k+</div>
+ <div class="hp-lbl">Questions</div>
+ </div>
+ <div class="hp-metric">
+ <div class="hp-val">7</div>
+ <div class="hp-lbl">Subjects</div>
+ </div>
+ <div class="hp-metric">
+ <div class="hp-val">NAPLAN</div>
+ <div class="hp-lbl">Exam Ready</div>
+ </div>
+ <div class="hp-metric">
+ <div class="hp-val">Adaptive</div>
+ <div class="hp-lbl">Difficulty</div>
+ </div>
+ </div>
+ <ul class="hp-list">
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
           Book-based practice questions
-        </li>
-        <li>
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
           Instant feedback per answer
-        </li>
-        <li>
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
           Aligned to Australian curriculum
-        </li>
-        <li>
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
           Daily streak &amp; XP tracking
-        </li>
-      </ul>
-    </div>
-  </div>
+ </li>
+ </ul>
+ </div>
+ </div>
 </section>
 
 <!-- FEATURES: WHY SMARTKART -->
 <section class="features">
-  <div class="features-layout">
-    <div class="features-headline">
-      <span class="feat-eyebrow">Why SmartKart</span>
-      <h2>Everything your child needs to excel</h2>
-      <p>Book-based questions, adaptive difficulty that challenges without frustrating, and visual progress tracking that keeps students coming back every day.</p>
-      <a href="pages/practice.html" class="btn-tan">Try it Free</a>
-    </div>
-    <div class="features-cards">
-      <div class="feature-card">
-        <div class="feat-icon-box">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-        </div>
-        <h3>Book-Based Questions</h3>
-        <p>Every question comes directly from SmartKart books — targeted prep aligned with exactly what your child is studying.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon-box">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-            <polyline points="17 6 23 6 23 12"/>
-          </svg>
-        </div>
-        <h3>Adaptive Learning</h3>
-        <p>Questions scale with your child's ability — always the right level of challenge, never too easy or overwhelming.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon-box">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polyline points="9 12 11 14 15 10"/>
-          </svg>
-        </div>
-        <h3>GATE &amp; NAPLAN Ready</h3>
-        <p>Targeted practice for Australia's most competitive selective entry and national exams. Built by educators.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feat-icon-box">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"/>
-            <line x1="12" y1="20" x2="12" y2="4"/>
-            <line x1="6" y1="20" x2="6" y2="14"/>
-            <line x1="2" y1="20" x2="22" y2="20"/>
-          </svg>
-        </div>
-        <h3>Visual Progress Tracking</h3>
-        <p>Earn XP, maintain streaks, and watch accuracy scores climb. Progress that's measurable and motivating.</p>
-      </div>
-    </div>
-  </div>
+ <div class="features-layout">
+ <div class="features-headline">
+ <span class="feat-eyebrow">Why Lumos</span>
+ <h2>Everything your child needs to excel</h2>
+ <p>Book-based questions, adaptive difficulty that challenges without frustrating, and visual progress tracking that keeps students coming back every day.</p>
+ <a href="pages/practice.html" class="btn-tan">Try it Free</a>
+ </div>
+ <div class="features-cards">
+ <div class="feature-card">
+ <div class="feat-icon-box">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+ <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+ </svg>
+ </div>
+ <h3>Book-Based Questions</h3>
+ <p>Every question comes directly from Lumos books — targeted prep aligned with exactly what your child is studying.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feat-icon-box">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+ <polyline points="17 6 23 6 23 12"/>
+ </svg>
+ </div>
+ <h3>Adaptive Learning</h3>
+ <p>Questions scale with your child's ability — always the right level of challenge, never too easy or overwhelming.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feat-icon-box">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+ <polyline points="9 12 11 14 15 10"/>
+ </svg>
+ </div>
+ <h3>GATE &amp; NAPLAN Ready</h3>
+ <p>Targeted practice for Australia's most competitive selective entry and national exams. Built by educators.</p>
+ </div>
+ <div class="feature-card">
+ <div class="feat-icon-box">
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+ <line x1="18" y1="20" x2="18" y2="10"/>
+ <line x1="12" y1="20" x2="12" y2="4"/>
+ <line x1="6" y1="20" x2="6" y2="14"/>
+ <line x1="2" y1="20" x2="22" y2="20"/>
+ </svg>
+ </div>
+ <h3>Visual Progress Tracking</h3>
+ <p>Earn XP, maintain streaks, and watch accuracy scores climb. Progress that's measurable and motivating.</p>
+ </div>
+ </div>
+ </div>
 </section>
 
 <!-- WHO IT'S FOR -->
 <section class="audience">
-  <div class="audience-inner">
-    <div class="audience-hd">
-      <span class="aud-eyebrow">Who is SmartKart for?</span>
-      <h2>Built for students, parents &amp; teachers</h2>
-      <p>Every role gets a tailored experience. Here's exactly what SmartKart does for you — and how the linking between accounts works.</p>
-    </div>
-    <div class="audience-cards">
+ <div class="audience-inner">
+ <div class="audience-hd">
+ <span class="aud-eyebrow">Who is Lumos for?</span>
+ <h2>Built for students, parents &amp; teachers</h2>
+ <p>Every role gets a tailored experience. Here's exactly what Lumos does for you — and how the linking between accounts works.</p>
+ </div>
+ <div class="audience-cards">
 
-      <!-- Student -->
-      <div class="aud-card">
-        <div class="aud-card-role">For Students</div>
-        <h3>Practice &amp; grow</h3>
-        <p class="aud-card-desc">Pick a subject and year level, answer questions, and watch your skills improve — at your own pace, every day.</p>
-        <ul class="aud-features">
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ <!-- Student -->
+ <div class="aud-card">
+ <div class="aud-card-role">For Students</div>
+ <h3>Practice &amp; grow</h3>
+ <p class="aud-card-desc">Pick a subject and year level, answer questions, and watch your skills improve — at your own pace, every day.</p>
+ <ul class="aud-features">
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             NAPLAN, ASET &amp; GATE-style questions
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             Instant feedback with explanations after every answer
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             XP, streaks &amp; a visual garden to keep motivation high
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             Accuracy tracking across all subjects
-          </li>
-        </ul>
-        <div class="aud-link-note">
-          <strong>Linking is optional.</strong> If your teacher gives you a class code, you can enter it during setup or later from your profile to connect with their class.
-        </div>
-      </div>
+ </li>
+ </ul>
+ <div class="aud-link-note">
+ <strong>Linking is optional.</strong> If your teacher gives you a class code, you can enter it during setup or later from your profile to connect with their class.
+ </div>
+ </div>
 
-      <!-- Parent -->
-      <div class="aud-card">
-        <div class="aud-card-role">For Parents</div>
-        <h3>Monitor &amp; support</h3>
-        <p class="aud-card-desc">Create a parent account to see exactly how your child is progressing — streaks, accuracy, subjects and time spent.</p>
-        <ul class="aud-features">
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ <!-- Parent -->
+ <div class="aud-card">
+ <div class="aud-card-role">For Parents</div>
+ <h3>Monitor &amp; support</h3>
+ <p class="aud-card-desc">Create a parent account to see exactly how your child is progressing — streaks, accuracy, subjects and time spent.</p>
+ <ul class="aud-features">
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             View your child's accuracy, XP and daily streaks
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             See which subjects they're excelling in or struggling with
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             Track multiple children from a single account
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             Manage plans and subjects on behalf of your child
-          </li>
-        </ul>
-        <div class="aud-link-note">
-          <strong>How linking works.</strong> During setup you can add your child's details. If they already have an account, just enter their email — they'll be connected once they confirm. You can always do this later from your dashboard.
-        </div>
-      </div>
+ </li>
+ </ul>
+ <div class="aud-link-note">
+ <strong>How linking works.</strong> During setup you can add your child's details. If they already have an account, just enter their email — they'll be connected once they confirm. You can always do this later from your dashboard.
+ </div>
+ </div>
 
-      <!-- Teacher -->
-      <div class="aud-card">
-        <div class="aud-card-role">For Teachers</div>
-        <h3>Manage your class</h3>
-        <p class="aud-card-desc">Set up a classroom, generate a class code, and track every student's progress from one teacher dashboard.</p>
-        <ul class="aud-features">
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ <!-- Teacher -->
+ <div class="aud-card">
+ <div class="aud-card-role">For Teachers</div>
+ <h3>Manage your class</h3>
+ <p class="aud-card-desc">Set up a classroom, generate a class code, and track every student's progress from one teacher dashboard.</p>
+ <ul class="aud-features">
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             Create classes with a shareable access code
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             See each student's accuracy, streak and subject progress
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             View the whole class side-by-side to spot who needs help
-          </li>
-          <li>
-            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
+ </li>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>
             Post announcements and updates to your students
-          </li>
-        </ul>
-        <div class="aud-link-note">
-          <strong>How linking works.</strong> Sign up via the teacher portal, create a class, and share your unique 6-character code with students. They enter it during signup or from their profile — no manual approval needed.
-        </div>
-      </div>
+ </li>
+ </ul>
+ <div class="aud-link-note">
+ <strong>How linking works.</strong> Sign up via the teacher portal, create a class, and share your unique 6-character code with students. They enter it during signup or from their profile — no manual approval needed.
+ </div>
+ </div>
 
-    </div>
-  </div>
+ </div>
+ </div>
 </section>
 
 <!-- LIBRARY -->
 <section class="bookshelf-section">
-  <div class="bookshelf-inner">
-    <div class="bookshelf-text">
-      <div class="section-label">Our Library</div>
-      <h2>Practice from real SmartKart books</h2>
-      <p>Every question is drawn directly from our published books. No filler — exactly the content your child needs to excel in their exam.</p>
-      <div class="book-tags">
-        <span class="book-tag">NAPLAN Year 3–9</span>
-        <span class="book-tag">GATE Prep</span>
-        <span class="book-tag">ASET Practice</span>
-        <span class="book-tag">Vocabulary Builder</span>
-        <span class="book-tag">Maths Mastery</span>
-        <span class="book-tag">Reading &amp; Writing</span>
-      </div>
-      <a href="pages/books.html" class="btn-tan">Browse the Library</a>
-    </div>
-    <div class="bookshelf-visual">
-      <div class="lib-grid">
-        <div class="lib-card">
-          <div class="lib-card-icon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            </svg>
-          </div>
-          <div class="lib-card-name">NAPLAN Series</div>
-          <div class="lib-card-meta">Years 3, 5, 7, 9</div>
-        </div>
-        <div class="lib-card">
-          <div class="lib-card-icon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <div class="lib-card-name">GATE Prep</div>
-          <div class="lib-card-meta">Selective entry</div>
-        </div>
-        <div class="lib-card">
-          <div class="lib-card-icon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
-            </svg>
-          </div>
-          <div class="lib-card-name">ASET Practice</div>
-          <div class="lib-card-meta">Academic selection</div>
-        </div>
-        <div class="lib-card">
-          <div class="lib-card-icon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
-            </svg>
-          </div>
-          <div class="lib-card-name">Maths Mastery</div>
-          <div class="lib-card-meta">All year levels</div>
-        </div>
-        <div class="lib-card">
-          <div class="lib-card-icon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="4 7 4 4 20 4 20 7"/>
-              <line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
-            </svg>
-          </div>
-          <div class="lib-card-name">Vocabulary Builder</div>
-          <div class="lib-card-meta">Comprehension series</div>
-        </div>
-        <div class="lib-card">
-          <div class="lib-card-icon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
-            </svg>
-          </div>
-          <div class="lib-card-name">Reading &amp; Writing</div>
-          <div class="lib-card-meta">Literacy skills</div>
-        </div>
-      </div>
-    </div>
-  </div>
+ <div class="bookshelf-inner">
+ <div class="bookshelf-text">
+ <div class="section-label">Our Library</div>
+ <h2>Practice from real Lumos books</h2>
+ <p>Every question is drawn directly from our published books. No filler — exactly the content your child needs to excel in their exam.</p>
+ <div class="book-tags">
+ <span class="book-tag">NAPLAN Year 3–9</span>
+ <span class="book-tag">GATE Prep</span>
+ <span class="book-tag">ASET Practice</span>
+ <span class="book-tag">Vocabulary Builder</span>
+ <span class="book-tag">Maths Mastery</span>
+ <span class="book-tag">Reading &amp; Writing</span>
+ </div>
+ <a href="pages/books.html" class="btn-tan">Browse the Library</a>
+ </div>
+ <div class="bookshelf-visual">
+ <div class="lib-grid">
+ <div class="lib-card">
+ <div class="lib-card-icon">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+ </svg>
+ </div>
+ <div class="lib-card-name">NAPLAN Series</div>
+ <div class="lib-card-meta">Years 3, 5, 7, 9</div>
+ </div>
+ <div class="lib-card">
+ <div class="lib-card-icon">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+ </svg>
+ </div>
+ <div class="lib-card-name">GATE Prep</div>
+ <div class="lib-card-meta">Selective entry</div>
+ </div>
+ <div class="lib-card">
+ <div class="lib-card-icon">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+ </svg>
+ </div>
+ <div class="lib-card-name">ASET Practice</div>
+ <div class="lib-card-meta">Academic selection</div>
+ </div>
+ <div class="lib-card">
+ <div class="lib-card-icon">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+ <line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
+ </svg>
+ </div>
+ <div class="lib-card-name">Maths Mastery</div>
+ <div class="lib-card-meta">All year levels</div>
+ </div>
+ <div class="lib-card">
+ <div class="lib-card-icon">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <polyline points="4 7 4 4 20 4 20 7"/>
+ <line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
+ </svg>
+ </div>
+ <div class="lib-card-name">Vocabulary Builder</div>
+ <div class="lib-card-meta">Comprehension series</div>
+ </div>
+ <div class="lib-card">
+ <div class="lib-card-icon">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+ </svg>
+ </div>
+ <div class="lib-card-name">Reading &amp; Writing</div>
+ <div class="lib-card-meta">Literacy skills</div>
+ </div>
+ </div>
+ </div>
+ </div>
 </section>
 
 <!-- SUBJECTS -->
 <section class="subjects">
-  <div class="subjects-hd">
-    <div class="subjects-hd-left">
-      <span class="sh-eyebrow">Subjects</span>
-      <h2>What can you practise?</h2>
-    </div>
-    <div class="subjects-hd-right">
-      <a href="pages/practice.html">Start Practising &rarr;</a>
-    </div>
-  </div>
-  <div class="subjects-layout">
-    <div class="subjects-right">
+ <div class="subjects-hd">
+ <div class="subjects-hd-left">
+ <span class="sh-eyebrow">Subjects</span>
+ <h2>What can you practise?</h2>
+ </div>
+ <div class="subjects-hd-right">
+ <a href="pages/practice.html">Start Practising &rarr;</a>
+ </div>
+ </div>
+ <div class="subjects-layout">
+ <div class="subjects-right">
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-        </div>
-        <div class="subject-name">Maths</div>
-        <div class="subject-count">42 questions</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+ </svg>
+ </div>
+ <div class="subject-name">Maths</div>
+ <div class="subject-count">42 questions</div>
+ </div>
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-          </svg>
-        </div>
-        <div class="subject-name">Reading</div>
-        <div class="subject-count">38 questions</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+ <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+ </svg>
+ </div>
+ <div class="subject-name">Reading</div>
+ <div class="subject-count">38 questions</div>
+ </div>
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
-          </svg>
-        </div>
-        <div class="subject-name">Writing</div>
-        <div class="subject-count">24 questions</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+ </svg>
+ </div>
+ <div class="subject-name">Writing</div>
+ <div class="subject-count">24 questions</div>
+ </div>
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="11" r="5"/>
-            <path d="M12 2v2M12 18v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 11h2M20 11h2M4.22 17.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-          </svg>
-        </div>
-        <div class="subject-name">Reasoning</div>
-        <div class="subject-count">30 questions</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="12" cy="11" r="5"/>
+ <path d="M12 2v2M12 18v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 11h2M20 11h2M4.22 17.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+ </svg>
+ </div>
+ <div class="subject-name">Reasoning</div>
+ <div class="subject-count">30 questions</div>
+ </div>
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/>
-          </svg>
-        </div>
-        <div class="subject-name">Science</div>
-        <div class="subject-count">20 questions</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/>
+ </svg>
+ </div>
+ <div class="subject-name">Science</div>
+ <div class="subject-count">20 questions</div>
+ </div>
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 11l3 3L22 4"/>
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-          </svg>
-        </div>
-        <div class="subject-name">NAPLAN</div>
-        <div class="subject-count">All years</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M9 11l3 3L22 4"/>
+ <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+ </svg>
+ </div>
+ <div class="subject-name">NAPLAN</div>
+ <div class="subject-count">All years</div>
+ </div>
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
-          </svg>
-        </div>
-        <div class="subject-name">GATE / ASET</div>
-        <div class="subject-count">Selective entry</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+ </svg>
+ </div>
+ <div class="subject-name">GATE / ASET</div>
+ <div class="subject-count">Selective entry</div>
+ </div>
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="4 7 4 4 20 4 20 7"/>
-            <line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
-          </svg>
-        </div>
-        <div class="subject-name">Vocabulary</div>
-        <div class="subject-count">45 questions</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <polyline points="4 7 4 4 20 4 20 7"/>
+ <line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
+ </svg>
+ </div>
+ <div class="subject-name">Vocabulary</div>
+ <div class="subject-count">45 questions</div>
+ </div>
 
-      <div class="subject-tile" onclick="window.location='pages/practice.html'">
-        <div class="subject-tile-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-          </svg>
-        </div>
-        <div class="subject-name">Writing</div>
-        <div class="subject-count">24 questions</div>
-      </div>
+ <div class="subject-tile" onclick="window.location='pages/practice.html'">
+ <div class="subject-tile-icon">
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+ </svg>
+ </div>
+ <div class="subject-name">Writing</div>
+ <div class="subject-count">24 questions</div>
+ </div>
 
-    </div>
-  </div>
+ </div>
+ </div>
 </section>
 
 <!-- STEPS -->
 <section class="how-it-works">
-  <div class="section-label">The Process</div>
-  <h2>Three steps to a smarter student</h2>
-  <div class="steps-row">
-    <div class="step-card">
-      <div class="step-num">01</div>
-      <h3>Pick a Subject</h3>
-      <p>Choose from Maths, Reading, Writing, Reasoning, Science and more — all mapped to Australian curriculum and exams.</p>
-    </div>
-    <div class="step-arrow"></div>
-    <div class="step-card">
-      <div class="step-num">02</div>
-      <h3>Answer Questions</h3>
-      <p>Work through book-based questions that adapt to your child's level. Detailed, instant feedback after every answer.</p>
-    </div>
-    <div class="step-arrow"></div>
-    <div class="step-card">
-      <div class="step-num">03</div>
-      <h3>Track Your Progress</h3>
-      <p>Earn XP, maintain daily streaks, and watch accuracy climb. Progress that's visible, measurable, and rewarding.</p>
-    </div>
-  </div>
+ <div class="section-label">The Process</div>
+ <h2>Three steps to a smarter student</h2>
+ <div class="steps-row">
+ <div class="step-card">
+ <div class="step-num">01</div>
+ <h3>Pick a Subject</h3>
+ <p>Choose from Maths, Reading, Writing, Reasoning, Science and more — all mapped to Australian curriculum and exams.</p>
+ </div>
+ <div class="step-arrow"></div>
+ <div class="step-card">
+ <div class="step-num">02</div>
+ <h3>Answer Questions</h3>
+ <p>Work through book-based questions that adapt to your child's level. Detailed, instant feedback after every answer.</p>
+ </div>
+ <div class="step-arrow"></div>
+ <div class="step-card">
+ <div class="step-num">03</div>
+ <h3>Track Your Progress</h3>
+ <p>Earn XP, maintain daily streaks, and watch accuracy climb. Progress that's visible, measurable, and rewarding.</p>
+ </div>
+ </div>
 </section>
 
 <!-- PRICING -->
 <section class="pricing" id="pricing">
-  <div class="pricing-inner">
-    <div class="section-label">Plans</div>
-    <h2>Simple, honest pricing</h2>
-    <div class="pricing-grid">
-      <div class="price-card">
-        <div class="price-badge">Starter</div>
-        <div class="price-amount">$149<span>/year</span></div>
-        <ul>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>13 Practice Tests</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>365 Days Access</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Detailed Explanations</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>1 Free Vocabulary Book</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>2 Marked Writing Tests</li>
-        </ul>
-        <a href="pages/plans.html" class="btn-tan">Get Started</a>
-      </div>
-      <div class="price-card featured">
-        <div class="price-badge">Most Popular</div>
-        <div class="price-amount">$249<span>/year</span></div>
-        <ul>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>15 Practice Tests</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>365 Days Access</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Unlimited Attempts</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>1 Free Vocabulary Book</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>2 Marked Writing Tests</li>
-          <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Priority New Resources</li>
-        </ul>
-        <a href="pages/plans.html" class="btn-tan" style="background:var(--c-tan);color:#140b00;">Get Platinum</a>
-      </div>
-    </div>
-  </div>
+ <div class="pricing-inner">
+ <div class="section-label">Plans</div>
+ <h2>Simple, honest pricing</h2>
+ <div class="pricing-grid">
+ <div class="price-card">
+ <div class="price-badge">Starter</div>
+ <div class="price-amount">$149<span>/year</span></div>
+ <ul>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>13 Practice Tests</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>365 Days Access</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Detailed Explanations</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>1 Free Vocabulary Book</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>2 Marked Writing Tests</li>
+ </ul>
+ <a href="pages/plans.html" class="btn-tan">Get Started</a>
+ </div>
+ <div class="price-card featured">
+ <div class="price-badge">Most Popular</div>
+ <div class="price-amount">$249<span>/year</span></div>
+ <ul>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>15 Practice Tests</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>365 Days Access</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Unlimited Attempts</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>1 Free Vocabulary Book</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>2 Marked Writing Tests</li>
+ <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Priority New Resources</li>
+ </ul>
+ <a href="pages/plans.html" class="btn-tan" style="background:var(--c-tan);color:#140b00;">Get Platinum</a>
+ </div>
+ </div>
+ </div>
 </section>
 
 <!-- PROGRESS / KNOWLEDGE OVERVIEW (sample for logged-out, real for logged-in) -->
 <section class="pricing" id="progressSection" style="border-top:1px solid var(--c-border);">
-  <div class="pricing-inner">
-    <div class="ko-grid">
+ <div class="pricing-inner">
+ <div class="ko-grid">
 
-      <!-- LEFT: stats -->
-      <div>
-        <div class="section-label" id="koLabel">Your Progress</div>
-        <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,2.5vw,2.5rem);color:var(--c-forest);margin:8px 0 10px;font-weight:400;letter-spacing:-.4px;">Knowledge Overview</h2>
-        <p id="koDesc" style="color:var(--c-light);font-size:.88rem;line-height:1.8;margin-bottom:24px;max-width:400px;">See exactly how you're tracking — accuracy, streaks and subject-by-subject breakdown.</p>
+ <!-- LEFT: stats -->
+ <div>
+ <div class="section-label" id="koLabel">Your Progress</div>
+ <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,2.5vw,2.5rem);color:var(--c-forest);margin:8px 0 10px;font-weight:400;letter-spacing:-.4px;">Knowledge Overview</h2>
+ <p id="koDesc" style="color:var(--c-light);font-size:.88rem;line-height:1.8;margin-bottom:24px;max-width:400px;">See exactly how you're tracking — accuracy, streaks and subject-by-subject breakdown.</p>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--c-border);border-radius:5px;overflow:hidden;margin-bottom:11px;">
-          <div style="padding:22px 18px;background:white;">
-            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-plants">12</div>
-            <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Plants Grown</div>
-          </div>
-          <div style="padding:22px 18px;background:white;border-left:1px solid var(--c-border);border-right:1px solid var(--c-border);">
-            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-streak">7</div>
-            <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Day Streak</div>
-          </div>
-          <div style="padding:22px 18px;background:white;">
-            <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-xp">840</div>
-            <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Total XP</div>
-          </div>
-        </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--c-border);border-radius:5px;overflow:hidden;margin-bottom:11px;">
+ <div style="padding:22px 18px;background:white;">
+ <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-plants">12</div>
+ <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Plants Grown</div>
+ </div>
+ <div style="padding:22px 18px;background:white;border-left:1px solid var(--c-border);border-right:1px solid var(--c-border);">
+ <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-streak">7</div>
+ <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Day Streak</div>
+ </div>
+ <div style="padding:22px 18px;background:white;">
+ <div style="font-family:var(--font-serif);font-size:2rem;color:var(--c-forest);line-height:1;" id="hp-xp">840</div>
+ <div style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);margin-top:5px;">Total XP</div>
+ </div>
+ </div>
 
-        <div style="border:1px solid var(--c-border);border-radius:5px;padding:16px 18px;background:white;margin-bottom:11px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);">Overall Accuracy</span>
-            <span style="font-family:var(--font-serif);font-size:1.25rem;color:var(--c-forest);" id="hp-accuracy">74%</span>
-          </div>
-          <div style="height:3px;background:var(--c-border);border-radius:99px;overflow:hidden;">
-            <div id="hp-accuracy-bar" style="height:100%;width:74%;background:linear-gradient(90deg,#4a6741,#1e2d1a);border-radius:99px;transition:width 1.2s ease;"></div>
-          </div>
-        </div>
+ <div style="border:1px solid var(--c-border);border-radius:5px;padding:16px 18px;background:white;margin-bottom:11px;">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+ <span style="font-size:.57rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-light);">Overall Accuracy</span>
+ <span style="font-family:var(--font-serif);font-size:1.25rem;color:var(--c-forest);" id="hp-accuracy">74%</span>
+ </div>
+ <div style="height:3px;background:var(--c-border);border-radius:99px;overflow:hidden;">
+ <div id="hp-accuracy-bar" style="height:100%;width:74%;background:linear-gradient(90deg,#4a6741,#1e2d1a);border-radius:99px;transition:width 1.2s ease;"></div>
+ </div>
+ </div>
 
-        <a href="pages/login.html" id="koCta" style="display:flex;align-items:center;justify-content:space-between;background:var(--c-forest);color:#fff;padding:15px 20px;border-radius:5px;text-decoration:none;font-weight:600;font-size:.86rem;transition:background .2s;margin-bottom:10px;" onmouseover="this.style.background='#2e4a27'" onmouseout="this.style.background='#1e2d1a'">
-          <span id="koCtaText">Start Tracking Free</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
+ <a href="pages/login.html" id="koCta" style="display:flex;align-items:center;justify-content:space-between;background:var(--c-forest);color:#fff;padding:15px 20px;border-radius:5px;text-decoration:none;font-weight:600;font-size:.86rem;transition:background .2s;margin-bottom:10px;" onmouseover="this.style.background='#2e4a27'" onmouseout="this.style.background='#1e2d1a'">
+ <span id="koCtaText">Start Tracking Free</span>
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ </a>
 
-        <div id="koSampleNote" class="ko-sample-note">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+ <div id="koSampleNote" class="ko-sample-note">
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           Sample data — create a free account to track your own
-        </div>
-      </div>
+ </div>
+ </div>
 
-      <!-- RIGHT: donut chart + feedback -->
-      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding-left:28px;">
-        <div style="font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c-sage);align-self:flex-start;">Accuracy by Subject</div>
-        <div style="position:relative;width:200px;height:200px;flex-shrink:0;">
-          <canvas id="koChart" width="200" height="200"></canvas>
-          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
-            <div style="font-family:var(--font-serif);font-size:1.75rem;color:var(--c-forest);line-height:1;" id="koChartCenter">74%</div>
-            <div style="font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-light);margin-top:2px;">accuracy</div>
-          </div>
-        </div>
-        <div id="koLegend" style="display:flex;flex-direction:column;gap:7px;width:200px;"></div>
-        <div style="width:200px;border-top:1px solid var(--c-border);padding-top:14px;margin-top:4px;">
-          <div style="font-size:.59rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c-sage);margin-bottom:8px;">Personalised Feedback</div>
-          <p style="font-size:.8rem;color:var(--c-light);line-height:1.75;margin:0 0 11px;">Every wrong answer explains the concept, not just the answer. Writing tasks are scored on all six NAPLAN criteria — results come back instantly.</p>
-          <a href="pages/practice.html" style="font-size:.77rem;font-weight:600;color:#4a6741;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;">Try a question →</a>
-        </div>
-      </div>
+ <!-- RIGHT: donut chart + feedback -->
+ <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding-left:28px;">
+ <div style="font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c-sage);align-self:flex-start;">Accuracy by Subject</div>
+ <div style="position:relative;width:200px;height:200px;flex-shrink:0;">
+ <canvas id="koChart" width="200" height="200"></canvas>
+ <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+ <div style="font-family:var(--font-serif);font-size:1.75rem;color:var(--c-forest);line-height:1;" id="koChartCenter">74%</div>
+ <div style="font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-light);margin-top:2px;">accuracy</div>
+ </div>
+ </div>
+ <div id="koLegend" style="display:flex;flex-direction:column;gap:7px;width:200px;"></div>
+ <div style="width:200px;border-top:1px solid var(--c-border);padding-top:14px;margin-top:4px;">
+ <div style="font-size:.59rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c-sage);margin-bottom:8px;">Personalised Feedback</div>
+ <p style="font-size:.8rem;color:var(--c-light);line-height:1.75;margin:0 0 11px;">Every wrong answer explains the concept, not just the answer. Writing tasks are scored on all six NAPLAN criteria — results come back instantly.</p>
+ <a href="pages/practice.html" style="font-size:.77rem;font-weight:600;color:#4a6741;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;">Try a question →</a>
+ </div>
+ </div>
 
-    </div>
-  </div>
+ </div>
+ </div>
 </section>
 
 <!-- FOOTER -->
 <footer class="footer">
-  <div class="footer-logo">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-    </svg>
-    SmartKart
-  </div>
-  <p>© 2025 SmartKart. Helping Australian students grow, one question at a time.</p>
+ <div class="footer-logo">
+ <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+ <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+ <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+ </svg>
+    Lumos
+ </div>
+ <p>© 2025 Lumos. Helping Australian students grow, one question at a time.</p>
 </footer>
 
 <script src="/js/main.js"></script>
@@ -1245,10 +1246,10 @@ function dismissAnn(){const el=document.getElementById('annBanner');if(el.datase
     document.getElementById('koChartCenter').textContent = Math.round(centerPct) + '%';
     document.getElementById('koLegend').innerHTML = subjects.map((s,i) =>
       `<div style="display:flex;align-items:center;gap:8px;font-size:.77rem;color:#4a4842;">
-        <div style="width:8px;height:8px;border-radius:50%;background:${colors[i]};flex-shrink:0;"></div>
-        <span>${s.name}</span>
-        <span style="margin-left:auto;font-weight:700;color:#1e2d1a;">${s.pct}%</span>
-      </div>`
+ <div style="width:8px;height:8px;border-radius:50%;background:${colors[i]};flex-shrink:0;"></div>
+ <span>${s.name}</span>
+ <span style="margin-left:auto;font-weight:700;color:#1e2d1a;">${s.pct}%</span>
+ </div>`
     ).join('');
   }
 
@@ -1330,7 +1331,7 @@ function dismissAnn(){const el=document.getElementById('annBanner');if(el.datase
     } else {
       // ── LOGGED OUT: sample data ──
       document.getElementById('koLabel').textContent = 'Progress Tracking';
-      document.getElementById('koDesc').textContent = 'Sign up free and SmartKart tracks your accuracy, streaks and subject scores automatically.';
+      document.getElementById('koDesc').textContent = 'Sign up free and Lumos tracks your accuracy, streaks and subject scores automatically.';
       document.getElementById('koSampleNote').style.display = 'flex';
       setTimeout(() => { document.getElementById('hp-accuracy-bar').style.width = '74%'; }, 300);
       renderKoChart(SAMPLE_SUBJ, 74);

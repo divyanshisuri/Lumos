@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartKart — My Garden 🌻</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+<title>Lumos — My Garden </title>
 <link rel="stylesheet" href="../css/style.css"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
@@ -15,7 +16,7 @@
 @keyframes popIn   { from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)} }
 @keyframes float   { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
 body { background: var(--cream); }
-.garden-header { background:linear-gradient(150deg,var(--forest) 0%,var(--forest-mid) 60%,var(--bistre) 100%); padding:56px 40px 64px; text-align:center; color:white; position:relative; overflow:hidden; }
+.garden-header { background:var(--forest); padding:56px 40px 64px; text-align:center; color:white; position:relative; overflow:hidden; }
 .garden-header::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 60% 40%,rgba(76,100,68,0.3) 0%,transparent 60%); pointer-events:none; }
 .garden-header h1 { font-family:var(--font-serif); font-size:2.8rem; font-weight:400; margin-bottom:10px; position:relative; animation:fadeUp .5s ease; }
 .garden-header p { opacity:.75; font-size:1rem; max-width:480px; margin:0 auto 28px; line-height:1.75; position:relative; animation:fadeUp .5s .1s ease both; }
@@ -47,7 +48,7 @@ body { background: var(--cream); }
 .badges-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
 .badge-item { border-radius:14px; padding:14px 10px; text-align:center; transition:transform .2s; animation:popIn .4s ease both; }
 .badge-item:hover { transform:translateY(-4px); }
-.badge-item.earned { background:linear-gradient(135deg,rgba(201,168,76,0.12),rgba(201,168,76,0.05)); border:1.5px solid rgba(201,168,76,0.3); }
+.badge-item.earned { background:rgba(201,168,76,0.10); border:1.5px solid rgba(201,168,76,0.3); }
 .badge-item.locked-badge { background:var(--cream-dark); border:1.5px solid var(--border); opacity:.5; filter:grayscale(1); }
 .badge-emoji { font-size:1.8rem; margin-bottom:5px; }
 .badge-name { font-size:.72rem; font-weight:700; color:var(--forest); }
@@ -196,174 +197,174 @@ body { background: var(--cream); }
 </head>
 <body>
 <nav class="navbar">
-  <div class="nav-logo">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-    </svg>
-    SmartKart
-  </div>
-  <ul class="nav-links">
-    <li><a href="/index.html">Home</a></li>
-    <li><a href="/pages/books.html">Books</a></li>
-    <li><a href="/pages/practice.html">Practice</a></li>
-    <li><a href="/pages/progress.html">My Progress</a></li>
-    <li><a href="/pages/plans.html">Plans</a></li>
-    <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
-  </ul>
-  <div class="hamburger" onclick="toggleMenu()">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <line x1="3" y1="6" x2="21" y2="6"/>
-      <line x1="3" y1="12" x2="21" y2="12"/>
-      <line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </div>
+ <div class="nav-logo">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+ <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+ <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+ </svg>
+    Lumos
+ </div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/practice.html">Practice</a></li>
+ <li><a href="/pages/progress.html">My Progress</a></li>
+ <li><a href="/pages/plans.html">Plans</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+ <div class="hamburger" onclick="toggleMenu()">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+ <line x1="3" y1="6" x2="21" y2="6"/>
+ <line x1="3" y1="12" x2="21" y2="12"/>
+ <line x1="3" y1="18" x2="21" y2="18"/>
+ </svg>
+ </div>
 </nav>
 
 <div class="garden-header">
-  <h1>🌻 My Knowledge Garden</h1>
-  <p>Every question you answer grows your garden. Keep practising to unlock new plants!</p>
-  <div class="header-stats">
-    <div class="h-stat"><div class="h-stat-val" id="hPlants">0</div><div class="h-stat-label">🌱 Plants Grown</div></div>
-    <div class="h-stat"><div class="h-stat-val" id="hStreak">0</div><div class="h-stat-label">🔥 Day Streak</div></div>
-    <div class="h-stat"><div class="h-stat-val" id="hXP">0</div><div class="h-stat-label">⭐ Total XP</div></div>
-    <div class="h-stat"><div class="h-stat-val" id="hAccuracy">—</div><div class="h-stat-label">🎯 Accuracy</div></div>
-  </div>
+ <h1> My Knowledge Garden</h1>
+ <p>Every question you answer grows your garden. Keep practising to unlock new plants!</p>
+ <div class="header-stats">
+ <div class="h-stat"><div class="h-stat-val" id="hPlants">0</div><div class="h-stat-label"> Plants Grown</div></div>
+ <div class="h-stat"><div class="h-stat-val" id="hStreak">0</div><div class="h-stat-label"> Day Streak</div></div>
+ <div class="h-stat"><div class="h-stat-val" id="hXP">0</div><div class="h-stat-label">Total XP</div></div>
+ <div class="h-stat"><div class="h-stat-val" id="hAccuracy">—</div><div class="h-stat-label"> Accuracy</div></div>
+ </div>
 </div>
 
 <div class="garden-wrap">
-  <div class="garden-main">
+ <div class="garden-main">
 
-    <!-- My Class card (hidden until loaded) -->
-    <div class="section-card" id="classCard" style="display:none">
-      <div class="class-card-hdr">
-        <div class="class-name-row">
-          <div class="class-icon">🏫</div>
-          <div>
-            <div class="class-name" id="classCardName">Loading...</div>
-            <div class="class-teacher" id="classCardTeacher"></div>
-          </div>
-        </div>
-        <span class="status-pill" id="classStatusPill"></span>
-      </div>
+ <!-- My Class card (hidden until loaded) -->
+ <div class="section-card" id="classCard" style="display:none">
+ <div class="class-card-hdr">
+ <div class="class-name-row">
+ <div class="class-icon"></div>
+ <div>
+ <div class="class-name" id="classCardName">Loading...</div>
+ <div class="class-teacher" id="classCardTeacher"></div>
+ </div>
+ </div>
+ <span class="status-pill" id="classStatusPill"></span>
+ </div>
 
-      <!-- Placement status row -->
-      <div class="placement-status-row" id="placementStatusRow">
-        <div class="placement-status-icon" id="placementStatusIcon">⏳</div>
-        <div class="placement-status-info">
-          <div class="placement-status-title" id="placementStatusTitle">Placement test not done</div>
-          <div class="placement-status-sub" id="placementStatusSub">Complete it so your teacher can see your starting level.</div>
-        </div>
-        <button class="btn-placement-cta" id="placementCTA" onclick="window.location.href='/pages/placement.html'">Take Test →</button>
-      </div>
+ <!-- Placement status row -->
+ <div class="placement-status-row" id="placementStatusRow">
+ <div class="placement-status-icon" id="placementStatusIcon">Pending</div>
+ <div class="placement-status-info">
+ <div class="placement-status-title" id="placementStatusTitle">Placement test not done</div>
+ <div class="placement-status-sub" id="placementStatusSub">Complete it so your teacher can see your starting level.</div>
+ </div>
+ <button class="btn-placement-cta" id="placementCTA" onclick="window.location.href='/pages/placement.html'">Take Test →</button>
+ </div>
 
-      <!-- Announcements feed -->
-      <div style="font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);margin-bottom:10px">Class Announcements</div>
-      <div class="ann-feed" id="classAnnFeed">
-        <div class="ann-feed-empty">No announcements yet.</div>
-      </div>
-    </div>
+ <!-- Announcements feed -->
+ <div style="font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);margin-bottom:10px">Class Announcements</div>
+ <div class="ann-feed" id="classAnnFeed">
+ <div class="ann-feed-empty">No announcements yet.</div>
+ </div>
+ </div>
 
-    <div class="section-card">
-      <h2>🏡 My Garden Plots</h2>
-      <div class="garden-grid" id="gardenGrid"></div>
-      <p style="margin-top:14px;font-size:.82rem;color:var(--text-light);text-align:center">Click any plant to learn a fun fact! Answer more questions to unlock new plots 🌱</p>
-    </div>
-    <div class="section-card"><h2>📊 Progress by Subject</h2><div class="subject-progress" id="subjectProgress"></div></div>
-    <div class="section-card"><h2>🏆 Achievements</h2><div class="badges-grid" id="badgesGrid"></div></div>
-    <div class="section-card"><h2>📅 This Month's Streak</h2><div class="calendar-grid" id="calGrid"></div></div>
-  </div>
-  <div class="garden-side">
-    <div class="level-card">
-      <div class="level-plant" id="levelPlant">🌱</div>
-      <div class="level-name" id="levelName">Seedling Explorer</div>
-      <div class="level-sub" id="levelSub">0 XP</div>
-      <div class="level-bar-wrap"><div class="level-bar-fill" id="levelFill" style="width:0%"></div></div>
-      <div class="level-pct" id="levelPct">100 XP to next level</div>
-      <a href="practice.html" class="btn-primary" style="display:block;margin-top:16px;text-align:center;">Keep Growing 🌱</a>
-    </div>
-    <div class="section-card"><h2>🏅 Leaderboard</h2><div id="leaderboard"></div></div>
-    <div class="section-card" style="text-align:center">
-      <h2 style="justify-content:center">🔒 Next Unlock</h2>
-      <div style="font-size:3rem;filter:grayscale(1);opacity:.3;margin:6px 0">🌴</div>
-      <div style="font-weight:700;color:var(--forest);margin-bottom:5px;font-size:.9rem">Tropical Palm</div>
-      <div style="font-size:.82rem;color:var(--text-light);margin-bottom:14px">Reach 1000 XP to unlock</div>
-      <div style="background:var(--cream-dark);border-radius:50px;height:8px;overflow:hidden;border:1px solid var(--border)"><div id="unlockBar" style="width:0%;height:100%;background:var(--forest);border-radius:50px;transition:width 1.2s ease;"></div></div>
-      <div id="unlockPct" style="font-size:.75rem;color:var(--text-light);margin-top:5px">0 / 1000 XP</div>
-    </div>
-  </div>
+ <div class="section-card">
+ <h2> My Garden Plots</h2>
+ <div class="garden-grid" id="gardenGrid"></div>
+ <p style="margin-top:14px;font-size:.82rem;color:var(--text-light);text-align:center">Click any plant to learn a fun fact! Answer more questions to unlock new plots </p>
+ </div>
+ <div class="section-card"><h2> Progress by Subject</h2><div class="subject-progress" id="subjectProgress"></div></div>
+ <div class="section-card"><h2> Achievements</h2><div class="badges-grid" id="badgesGrid"></div></div>
+ <div class="section-card"><h2> This Month's Streak</h2><div class="calendar-grid" id="calGrid"></div></div>
+ </div>
+ <div class="garden-side">
+ <div class="level-card">
+ <div class="level-plant" id="levelPlant"></div>
+ <div class="level-name" id="levelName">Seedling Explorer</div>
+ <div class="level-sub" id="levelSub">0 XP</div>
+ <div class="level-bar-wrap"><div class="level-bar-fill" id="levelFill" style="width:0%"></div></div>
+ <div class="level-pct" id="levelPct">100 XP to next level</div>
+ <a href="practice.html" class="btn-primary" style="display:block;margin-top:16px;text-align:center;">Keep Growing </a>
+ </div>
+ <div class="section-card"><h2> Leaderboard</h2><div id="leaderboard"></div></div>
+ <div class="section-card" style="text-align:center">
+ <h2 style="justify-content:center"> Next Unlock</h2>
+ <div style="font-size:3rem;filter:grayscale(1);opacity:.3;margin:6px 0"></div>
+ <div style="font-weight:700;color:var(--forest);margin-bottom:5px;font-size:.9rem">Tropical Palm</div>
+ <div style="font-size:.82rem;color:var(--text-light);margin-bottom:14px">Reach 1000 XP to unlock</div>
+ <div style="background:var(--cream-dark);border-radius:50px;height:8px;overflow:hidden;border:1px solid var(--border)"><div id="unlockBar" style="width:0%;height:100%;background:var(--forest);border-radius:50px;transition:width 1.2s ease;"></div></div>
+ <div id="unlockPct" style="font-size:.75rem;color:var(--text-light);margin-top:5px">0 / 1000 XP</div>
+ </div>
+ </div>
 </div>
 
 <!-- ══ PARENT DASHBOARD ══ -->
 <div id="parentDashboard" style="display:none">
-  <div class="pd-header">
-    <h1 id="pdParentHeading">👨‍👩‍👧 Your Dashboard</h1>
-    <p>Track your children's enrolled subjects and keep them motivated.</p>
-    <div class="pd-header-stats">
-      <div class="pd-hstat"><div class="pd-hstat-val" id="pdChildCount">—</div><div class="pd-hstat-lbl">Children</div></div>
-      <div class="pd-hstat"><div class="pd-hstat-val" id="pdTotalSubjects">—</div><div class="pd-hstat-lbl">Subjects enrolled</div></div>
-      <div class="pd-hstat"><div class="pd-hstat-val" id="pdEncouragedCount">0</div><div class="pd-hstat-lbl">Encouragements</div></div>
-    </div>
-  </div>
+ <div class="pd-header">
+ <h1 id="pdParentHeading">‍‍ Your Dashboard</h1>
+ <p>Track your children's enrolled subjects and keep them motivated.</p>
+ <div class="pd-header-stats">
+ <div class="pd-hstat"><div class="pd-hstat-val" id="pdChildCount">—</div><div class="pd-hstat-lbl">Children</div></div>
+ <div class="pd-hstat"><div class="pd-hstat-val" id="pdTotalSubjects">—</div><div class="pd-hstat-lbl">Subjects enrolled</div></div>
+ <div class="pd-hstat"><div class="pd-hstat-val" id="pdEncouragedCount">0</div><div class="pd-hstat-lbl">Encouragements</div></div>
+ </div>
+ </div>
 
-  <!-- Teacher-sent parent invitations -->
-  <div id="pdInvites" style="display:none;max-width:900px;margin:0 auto 0;padding:0 20px 8px"></div>
+ <!-- Teacher-sent parent invitations -->
+ <div id="pdInvites" style="display:none;max-width:900px;margin:0 auto 0;padding:0 20px 8px"></div>
 
-  <div class="pd-wrap">
-    <div class="pd-main">
-      <div>
-        <div class="pd-section-lbl">Your Children</div>
-        <div class="pd-child-cards" id="pdChildCards">
-          <div style="color:var(--text-light);font-size:.9rem;padding:20px 0">Loading children…</div>
-        </div>
-        <button class="pd-add-btn" style="margin-top:12px" onclick="window.location.href='/pages/onboarding.html'">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+ <div class="pd-wrap">
+ <div class="pd-main">
+ <div>
+ <div class="pd-section-lbl">Your Children</div>
+ <div class="pd-child-cards" id="pdChildCards">
+ <div style="color:var(--text-light);font-size:.9rem;padding:20px 0">Loading children…</div>
+ </div>
+ <button class="pd-add-btn" style="margin-top:12px" onclick="window.location.href='/pages/onboarding.html'">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Add another child
-        </button>
-      </div>
+ </button>
+ </div>
 
-      <div class="pd-chart-card">
-        <h2>📊 Subjects Per Child</h2>
-        <canvas id="pdSubjectChart" height="100"></canvas>
-      </div>
-    </div>
+ <div class="pd-chart-card">
+ <h2> Subjects Per Child</h2>
+ <canvas id="pdSubjectChart" height="100"></canvas>
+ </div>
+ </div>
 
-    <div class="pd-side">
-      <div class="section-card">
-        <h2>⚡ Quick Links</h2>
-        <div class="pd-quick-links">
-          <a href="/pages/practice.html" class="pd-quick-link"><span>🎯</span><span>Go to Practice</span></a>
-          <a href="/pages/placement.html" class="pd-quick-link"><span>📝</span><span>Placement Test</span></a>
-          <a href="/pages/books.html" class="pd-quick-link"><span>📚</span><span>Recommended Books</span></a>
-          <a href="/pages/plans.html" class="pd-quick-link"><span>💳</span><span>Manage Plan</span></a>
-        </div>
-      </div>
+ <div class="pd-side">
+ <div class="section-card">
+ <h2> Quick Links</h2>
+ <div class="pd-quick-links">
+ <a href="/pages/practice.html" class="pd-quick-link"><span></span><span>Go to Practice</span></a>
+ <a href="/pages/placement.html" class="pd-quick-link"><span></span><span>Placement Test</span></a>
+ <a href="/pages/books.html" class="pd-quick-link"><span></span><span>Recommended Books</span></a>
+ <a href="/pages/plans.html" class="pd-quick-link"><span></span><span>Manage Plan</span></a>
+ </div>
+ </div>
 
-      <div class="section-card">
-        <h2>💡 Parent Tips</h2>
-        <div class="pd-tip"><strong>Short sessions work best.</strong> 15–20 minutes of focused practice beats an hour of distracted study.</div>
-        <div class="pd-tip"><strong>Celebrate effort, not just results.</strong> Praising process builds resilience and a growth mindset.</div>
-        <div class="pd-tip"><strong>Mix it up.</strong> Switching between subjects prevents fatigue and strengthens memory consolidation.</div>
-      </div>
-    </div>
-  </div>
+ <div class="section-card">
+ <h2> Parent Tips</h2>
+ <div class="pd-tip"><strong>Short sessions work best.</strong> 15–20 minutes of focused practice beats an hour of distracted study.</div>
+ <div class="pd-tip"><strong>Celebrate effort, not just results.</strong> Praising process builds resilience and a growth mindset.</div>
+ <div class="pd-tip"><strong>Mix it up.</strong> Switching between subjects prevents fatigue and strengthens memory consolidation.</div>
+ </div>
+ </div>
+ </div>
 </div>
 
 <div class="tooltip-overlay" id="tooltipOverlay">
-  <div class="tooltip-box">
-    <button class="tooltip-close" onclick="closeTooltip()">✕</button>
-    <div class="tooltip-plant" id="ttPlant"></div>
-    <div class="tooltip-name" id="ttName"></div>
-    <div class="tooltip-meta" id="ttMeta"></div>
-    <div class="tooltip-fact" id="ttFact"></div>
-    <a href="practice.html" class="btn-primary">Practice to Grow More 🌱</a>
-  </div>
+ <div class="tooltip-box">
+ <button class="tooltip-close" onclick="closeTooltip()"></button>
+ <div class="tooltip-plant" id="ttPlant"></div>
+ <div class="tooltip-name" id="ttName"></div>
+ <div class="tooltip-meta" id="ttMeta"></div>
+ <div class="tooltip-fact" id="ttFact"></div>
+ <a href="practice.html" class="btn-primary">Practice to Grow More </a>
+ </div>
 </div>
 
 <script src="/js/main.js"></script>
 <script>
 // ── Parent dashboard logic ──
-const SUBJ_ICONS = { Reading:'📖', Writing:'✍️', Numeracy:'🔢', 'Language Conventions':'🔤', Science:'🔬', Reasoning:'🧠', Vocabulary:'📝' };
+const SUBJ_ICONS = { Reading:'', Writing:'', Numeracy:'', 'Language Conventions':'', Science:'', Reasoning:'', Vocabulary:'' };
 const AV_COLORS = ['av-0','av-1','av-2','av-3','av-4','av-5'];
 let _pdChartInst = null;
 
@@ -394,12 +395,12 @@ function burstConfetti(btn) {
 
 window.encourage = function(childName, btn) {
   burstConfetti(btn);
-  showToast(`You encouraged ${childName}! 🎉`);
-  btn.disabled = true; btn.textContent = '✓ Sent!';
+  showToast(`You encouraged ${childName}! `);
+  btn.disabled = true; btn.textContent = ' Sent!';
   const n = (parseInt(localStorage.getItem('sk_enc_count') || '0')) + 1;
   localStorage.setItem('sk_enc_count', n);
   document.getElementById('pdEncouragedCount').textContent = n;
-  setTimeout(() => { btn.disabled = false; btn.textContent = '🎉 Encourage'; }, 3500);
+  setTimeout(() => { btn.disabled = false; btn.textContent = ' Encourage'; }, 3500);
 };
 
 async function loadStudentClassCard(userId, userStats) {
@@ -434,7 +435,7 @@ async function loadStudentClassCard(userId, userStats) {
   // Status pill
   const pill = document.getElementById('classStatusPill');
   if (membership.status === 'approved') {
-    pill.textContent = 'Enrolled ✓'; pill.className = 'status-pill approved';
+    pill.textContent = 'Enrolled '; pill.className = 'status-pill approved';
   } else if (membership.status === 'pending') {
     pill.textContent = 'Pending approval'; pill.className = 'status-pill pending';
   } else {
@@ -448,7 +449,7 @@ async function loadStudentClassCard(userId, userStats) {
   );
   const pRow = document.getElementById('placementStatusRow');
   if (hasPlacement) {
-    document.getElementById('placementStatusIcon').textContent = '✅';
+    document.getElementById('placementStatusIcon').textContent = '';
     document.getElementById('placementStatusTitle').textContent = 'Placement test complete';
     const subjects = Object.keys(userStats?.accuracy_by_subject || {});
     const avgs = subjects.map(k => userStats.accuracy_by_subject[k]?.pct || 0);
@@ -474,9 +475,9 @@ async function loadStudentClassCard(userId, userStats) {
         const d = new Date(a.created_at);
         const ds = d.toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' });
         return `<div class="ann-feed-item">
-          <div class="ann-feed-date">${ds}</div>
-          <div class="ann-feed-body">${a.message.replace(/\n/g,'<br/>')}</div>
-        </div>`;
+ <div class="ann-feed-date">${ds}</div>
+ <div class="ann-feed-body">${a.message.replace(/\n/g,'<br/>')}</div>
+ </div>`;
       }).join('');
     }
   } else if (membership.status === 'pending') {
@@ -492,8 +493,8 @@ async function acceptParentLink(linkId, studentId, btn) {
     .from('parent_student_links')
     .update({ status: 'approved', parent_id: (await window._supabase.auth.getSession()).data?.session?.user?.id })
     .eq('id', linkId);
-  if (error) { btn.disabled = false; btn.textContent = 'Accept ✓'; alert('Error: ' + error.message); return; }
-  btn.closest('.pd-invite-card').innerHTML = `<div class="pd-invite-icon">✅</div><div class="pd-invite-body"><div class="pd-invite-title">Linked successfully!</div><div class="pd-invite-sub">You can now see this child's progress.</div></div>`;
+  if (error) { btn.disabled = false; btn.textContent = 'Accept '; alert('Error: ' + error.message); return; }
+  btn.closest('.pd-invite-card').innerHTML = `<div class="pd-invite-icon"></div><div class="pd-invite-body"><div class="pd-invite-title">Linked successfully!</div><div class="pd-invite-sub">You can now see this child's progress.</div></div>`;
 }
 
 async function declineParentLink(linkId, btn) {
@@ -523,8 +524,8 @@ async function renderParentDashboard(session) {
     if (prof?.display_name) parentName = prof.display_name;
   } catch(e) {}
   document.getElementById('pdParentHeading').textContent = parentName
-    ? `👨‍👩‍👧 ${parentName}'s Dashboard`
-    : '👨‍👩‍👧 Your Dashboard';
+    ? `‍‍ ${parentName}'s Dashboard`
+    : '‍‍ Your Dashboard';
   document.getElementById('pdEncouragedCount').textContent = localStorage.getItem('sk_enc_count') || '0';
 
   // Load children
@@ -560,23 +561,23 @@ async function renderParentDashboard(session) {
 
       const invWrap = document.getElementById('pdInvites');
       invWrap.style.display = 'block';
-      invWrap.innerHTML = `<div class="pd-invites-heading">📩 Pending Invitations from Teachers</div>` +
+      invWrap.innerHTML = `<div class="pd-invites-heading"> Pending Invitations from Teachers</div>` +
         invites.map(inv => {
           const p = studentMap[inv.student_id];
           const studentName = p?.display_name || (p?.first_name ? `${p.first_name} ${p.last_name || ''}`.trim() : 'a student');
           const yearTxt = p?.year_level ? ` · ${p.year_level}` : '';
           const noteHtml = inv.note ? `<br/><em style="opacity:.75">"${inv.note}"</em>` : '';
           return `<div class="pd-invite-card">
-            <div class="pd-invite-icon">🔗</div>
-            <div class="pd-invite-body">
-              <div class="pd-invite-title">A teacher has linked you to ${studentName}${yearTxt}</div>
-              <div class="pd-invite-sub">Accept to track ${studentName}'s progress and receive class updates.${noteHtml}</div>
-            </div>
-            <div class="pd-invite-actions">
-              <button class="pd-invite-decline" onclick="declineParentLink('${inv.id}', this)">Decline</button>
-              <button class="pd-invite-accept" onclick="acceptParentLink('${inv.id}', '${inv.student_id}', this)">Accept ✓</button>
-            </div>
-          </div>`;
+ <div class="pd-invite-icon"></div>
+ <div class="pd-invite-body">
+ <div class="pd-invite-title">A teacher has linked you to ${studentName}${yearTxt}</div>
+ <div class="pd-invite-sub">Accept to track ${studentName}'s progress and receive class updates.${noteHtml}</div>
+ </div>
+ <div class="pd-invite-actions">
+ <button class="pd-invite-decline" onclick="declineParentLink('${inv.id}', this)">Decline</button>
+ <button class="pd-invite-accept" onclick="acceptParentLink('${inv.id}', '${inv.student_id}', this)">Accept </button>
+ </div>
+ </div>`;
         }).join('');
     }
   } catch(e) { console.warn('Invite load error:', e); }
@@ -592,23 +593,23 @@ async function renderParentDashboard(session) {
       const initial = (ch.child_name || '?')[0].toUpperCase();
       const subjs = ch.child_subjects || [];
       const pillsHtml = subjs.length
-        ? subjs.map(s => `<span class="pd-subj-pill">${SUBJ_ICONS[s]||'📚'} ${s}</span>`).join('')
+        ? subjs.map(s => `<span class="pd-subj-pill">${SUBJ_ICONS[s]||''} ${s}</span>`).join('')
         : `<span class="pd-subj-pill" style="opacity:.5">No subjects yet</span>`;
       return `
-        <div class="pd-child-card" style="animation-delay:${i*.07}s">
-          <div class="pd-child-hdr">
-            <div class="pd-child-avatar ${AV_COLORS[i % AV_COLORS.length]}">${initial}</div>
-            <div class="pd-child-info">
-              <div class="pd-child-name">${ch.child_name}</div>
-              <div class="pd-child-meta">${ch.child_year_level || 'Year level not set'}${ageTxt}</div>
-            </div>
-            <button class="pd-encourage-btn" onclick="encourage('${ch.child_name}', this)">🎉 Encourage</button>
-          </div>
-          <div>
-            <div class="pd-child-subjects-label">Enrolled Subjects</div>
-            <div class="pd-subject-pills">${pillsHtml}</div>
-          </div>
-        </div>`;
+ <div class="pd-child-card" style="animation-delay:${i*.07}s">
+ <div class="pd-child-hdr">
+ <div class="pd-child-avatar ${AV_COLORS[i % AV_COLORS.length]}">${initial}</div>
+ <div class="pd-child-info">
+ <div class="pd-child-name">${ch.child_name}</div>
+ <div class="pd-child-meta">${ch.child_year_level || 'Year level not set'}${ageTxt}</div>
+ </div>
+ <button class="pd-encourage-btn" onclick="encourage('${ch.child_name}', this)"> Encourage</button>
+ </div>
+ <div>
+ <div class="pd-child-subjects-label">Enrolled Subjects</div>
+ <div class="pd-subject-pills">${pillsHtml}</div>
+ </div>
+ </div>`;
     }).join('');
   }
 
@@ -698,15 +699,15 @@ async function renderParentDashboard(session) {
 
   // ── Level card ──
   const levelThresholds = [
-    {name:'Seedling Explorer',  emoji:'🌱', min:0},
-    {name:'Sprouting Learner',  emoji:'🌿', min:100},
-    {name:'Growing Scholar',    emoji:'🪴', min:300},
-    {name:'Blooming Scholar',   emoji:'🌸', min:600},
-    {name:'Knowledge Champion', emoji:'🌻', min:1000},
+    {name:'Seedling Explorer',  emoji:'', min:0},
+    {name:'Sprouting Learner',  emoji:'', min:100},
+    {name:'Growing Scholar',    emoji:'', min:300},
+    {name:'Blooming Scholar',   emoji:'', min:600},
+    {name:'Knowledge Champion', emoji:'', min:1000},
   ];
   const level     = [...levelThresholds].reverse().find(l => totalXP >= l.min) || levelThresholds[0];
   const nextLevel = levelThresholds[levelThresholds.indexOf(level) + 1];
-  document.getElementById('levelPlant').textContent = level.emoji;
+  document.getElementById('levelPlant').textContent = level.name.split(' ')[0];
   document.getElementById('levelName').textContent  = level.name;
   document.getElementById('levelSub').textContent   = `${totalXP} XP`;
   if (nextLevel) {
@@ -728,47 +729,47 @@ async function renderParentDashboard(session) {
   }
   function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   const subjects = [
-    {icon:'🔢', label:'Maths',          key:'Numeracy',            pct: accPct('Numeracy')            || Math.min((saved.subjects?.maths     ||0)*5,100), color:cssVar('--forest')},
-    {icon:'📖', label:'Reading',        key:'Reading',             pct: accPct('Reading')             || Math.min((saved.subjects?.reading   ||0)*5,100), color:cssVar('--hunter')},
-    {icon:'🧠', label:'Reasoning',      key:'Reasoning',           pct: accPct('Reasoning')           || Math.min((saved.subjects?.reasoning ||0)*5,100), color:cssVar('--bistre')},
-    {icon:'✍️', label:'Writing',        key:'Writing',             pct: accPct('Writing')             || Math.min((saved.subjects?.writing   ||0)*5,100), color:cssVar('--raw-umber')},
-    {icon:'🔤', label:'Lang. Conv.',    key:'Language Conventions',pct: accPct('Language Conventions')|| Math.min((saved.subjects?.vocabulary||0)*5,100), color:cssVar('--sage')},
-    {icon:'🔬', label:'Science',        key:'Science',             pct: accPct('Science')             || Math.min((saved.subjects?.science   ||0)*5,100), color:cssVar('--moss')},
+    {icon:'', label:'Maths',          key:'Numeracy',            pct: accPct('Numeracy')            || Math.min((saved.subjects?.maths     ||0)*5,100), color:cssVar('--forest')},
+    {icon:'', label:'Reading',        key:'Reading',             pct: accPct('Reading')             || Math.min((saved.subjects?.reading   ||0)*5,100), color:cssVar('--hunter')},
+    {icon:'', label:'Reasoning',      key:'Reasoning',           pct: accPct('Reasoning')           || Math.min((saved.subjects?.reasoning ||0)*5,100), color:cssVar('--bistre')},
+    {icon:'', label:'Writing',        key:'Writing',             pct: accPct('Writing')             || Math.min((saved.subjects?.writing   ||0)*5,100), color:cssVar('--raw-umber')},
+    {icon:'', label:'Lang. Conv.',    key:'Language Conventions',pct: accPct('Language Conventions')|| Math.min((saved.subjects?.vocabulary||0)*5,100), color:cssVar('--sage')},
+    {icon:'', label:'Science',        key:'Science',             pct: accPct('Science')             || Math.min((saved.subjects?.science   ||0)*5,100), color:cssVar('--moss')},
   ];
 
   const gardenPlants = [
-    {emoji:'🌻',name:'Sunflower',     subject:'Numeracy',            fact:'Sunflower seeds follow the Fibonacci sequence — a famous maths pattern found in nature!'},
-    {emoji:'🌿',name:'Fern',          subject:'Reading',             fact:'Ferns have been on Earth for over 360 million years — older than the dinosaurs!'},
-    {emoji:'🌸',name:'Cherry Blossom',subject:'Writing',             fact:'In Japan, cherry blossoms symbolise new beginnings — perfect for a writer!'},
-    {emoji:'🍀',name:'Clover',        subject:'Reasoning',           fact:'The chance of finding a four-leaf clover is 1 in 10,000 — can you work out the probability?'},
-    {emoji:'🌺',name:'Hibiscus',      subject:'Science',             fact:'Hibiscus flowers can be used as a natural pH indicator!'},
-    {emoji:'🌱',name:'Seedling',      subject:'Language Conventions',fact:'"Vocabulary" comes from the Latin "vocabulum" meaning a word or name.'},
-    {emoji:'🪴',name:'Potted Plant',  subject:'Numeracy',            fact:'The spiral pattern of leaves follows a mathematical ratio called phyllotaxis!'},
-    {emoji:'🌵',name:'Cactus',        subject:'Science',             fact:'A cactus can survive for 2 years without rain by storing water in its stem.'},
-    {emoji:'🌾',name:'Wheat',         subject:'Reading',             fact:"The world's oldest story was written where wheat was first farmed — Mesopotamia."},
-    {emoji:'🍃',name:'Leaf',          subject:'Reasoning',           fact:'Leaves look green because chlorophyll reflects green light back to your eyes.'},
-    {emoji:'🌼',name:'Daisy',         subject:'Writing',             fact:'"Daisy" means "day\'s eye" in Old English — it opens at dawn, closes at dusk.'},
-    {emoji:'🎋',name:'Bamboo',        subject:'Language Conventions',fact:'Bamboo is the fastest-growing plant on Earth — up to 91 cm in one day!'},
+    {emoji:'',name:'Sunflower',     subject:'Numeracy',            fact:'Sunflower seeds follow the Fibonacci sequence — a famous maths pattern found in nature!'},
+    {emoji:'',name:'Fern',          subject:'Reading',             fact:'Ferns have been on Earth for over 360 million years — older than the dinosaurs!'},
+    {emoji:'',name:'Cherry Blossom',subject:'Writing',             fact:'In Japan, cherry blossoms symbolise new beginnings — perfect for a writer!'},
+    {emoji:'',name:'Clover',        subject:'Reasoning',           fact:'The chance of finding a four-leaf clover is 1 in 10,000 — can you work out the probability?'},
+    {emoji:'',name:'Hibiscus',      subject:'Science',             fact:'Hibiscus flowers can be used as a natural pH indicator!'},
+    {emoji:'',name:'Seedling',      subject:'Language Conventions',fact:'"Vocabulary" comes from the Latin "vocabulum" meaning a word or name.'},
+    {emoji:'',name:'Potted Plant',  subject:'Numeracy',            fact:'The spiral pattern of leaves follows a mathematical ratio called phyllotaxis!'},
+    {emoji:'',name:'Cactus',        subject:'Science',             fact:'A cactus can survive for 2 years without rain by storing water in its stem.'},
+    {emoji:'',name:'Wheat',         subject:'Reading',             fact:"The world's oldest story was written where wheat was first farmed — Mesopotamia."},
+    {emoji:'',name:'Leaf',          subject:'Reasoning',           fact:'Leaves look green because chlorophyll reflects green light back to your eyes.'},
+    {emoji:'',name:'Daisy',         subject:'Writing',             fact:'"Daisy" means "day\'s eye" in Old English — it opens at dawn, closes at dusk.'},
+    {emoji:'',name:'Bamboo',        subject:'Language Conventions',fact:'Bamboo is the fastest-growing plant on Earth — up to 91 cm in one day!'},
   ];
 
   const badges = [
-    {emoji:'🌱',name:'First Sprout',  desc:'Answer your first question', earned: correctAns >= 1},
-    {emoji:'🔥',name:'On Fire',       desc:'5-day streak',               earned: streak >= 5},
-    {emoji:'📚',name:'Bookworm',      desc:'Answer 10 questions',        earned: correctAns >= 10},
-    {emoji:'🌻',name:'Full Bloom',    desc:'Grow 3 plants',              earned: plantsGrown >= 3},
-    {emoji:'⭐',name:'Star Student',  desc:'Reach 200 XP',               earned: totalXP >= 200},
-    {emoji:'🏆',name:'Champion',      desc:'Reach 1000 XP',              earned: totalXP >= 1000},
-    {emoji:'🌴',name:'Tropical',      desc:'Grow 10 plants',             earned: plantsGrown >= 10},
-    {emoji:'🎯',name:'Sharpshooter', desc:'90%+ accuracy (20+ Qs)',     earned: totalAns >= 20 && correctAns / totalAns >= 0.9},
-    {emoji:'🚀',name:'Rocket Start',  desc:'7-day streak',               earned: streak >= 7},
+    {emoji:'',name:'First Sprout',  desc:'Answer your first question', earned: correctAns >= 1},
+    {emoji:'',name:'On Fire',       desc:'5-day streak',               earned: streak >= 5},
+    {emoji:'',name:'Bookworm',      desc:'Answer 10 questions',        earned: correctAns >= 10},
+    {emoji:'',name:'Full Bloom',    desc:'Grow 3 plants',              earned: plantsGrown >= 3},
+    {emoji:'',name:'Star Student',  desc:'Reach 200 XP',               earned: totalXP >= 200},
+    {emoji:'',name:'Champion',      desc:'Reach 1000 XP',              earned: totalXP >= 1000},
+    {emoji:'',name:'Tropical',      desc:'Grow 10 plants',             earned: plantsGrown >= 10},
+    {emoji:'',name:'Sharpshooter', desc:'90%+ accuracy (20+ Qs)',     earned: totalAns >= 20 && correctAns / totalAns >= 0.9},
+    {emoji:'',name:'Rocket Start',  desc:'7-day streak',               earned: streak >= 7},
   ];
 
   const leaderboard = [
-    {rank:1,avatar:'🧑‍🌾',name:'Alex T.',  score:'1,240 XP', you:false},
-    {rank:2,avatar:'👩‍🎓',name:'Sarah M.',  score:'1,100 XP', you:false},
-    {rank:3,avatar:'🧒', name:'Jordan K.', score:'980 XP',   you:false},
-    {rank:4,avatar:'🌱', name:'You',        score:totalXP+' XP', you:true},
-    {rank:5,avatar:'👦', name:'Priya S.',   score:'720 XP',   you:false},
+    {rank:1,avatar:'‍',name:'Alex T.',  score:'1,240 XP', you:false},
+    {rank:2,avatar:'‍',name:'Sarah M.',  score:'1,100 XP', you:false},
+    {rank:3,avatar:'', name:'Jordan K.', score:'980 XP',   you:false},
+    {rank:4,avatar:'', name:'You',        score:totalXP+' XP', you:true},
+    {rank:5,avatar:'', name:'Priya S.',   score:'720 XP',   you:false},
   ];
 
   function renderGarden() {
@@ -780,14 +781,14 @@ async function renderParentDashboard(session) {
       div.className = 'plot grown';
       div.style.animationDelay = (i * .04) + 's';
       div.style.animation = 'popIn .4s ease both';
-      div.innerHTML = `<span>${p.emoji}</span><span class="plot-label">${p.name}</span>${i === show - 1 ? '<span class="plot-new">NEW</span>' : ''}`;
+      div.innerHTML = `<span style="font-family:var(--font-serif);font-size:1.4rem;color:var(--forest)">${p.name.charAt(0)}</span><span class="plot-label">${p.name}</span>${i === show - 1 ? '<span class="plot-new">NEW</span>' : ''}`;
       div.onclick = () => openTooltip(p);
       grid.appendChild(div);
     });
     for (let i = 0; i < Math.max(24 - show, 4); i++) {
       const div = document.createElement('div');
       div.className = 'plot locked';
-      div.innerHTML = '<span style="font-size:1rem">🔒</span>';
+      div.innerHTML = '<span style="font-size:1rem"></span>';
       grid.appendChild(div);
     }
   }
@@ -800,7 +801,7 @@ async function renderParentDashboard(session) {
       row.className = 'subj-row';
       row.style.animationDelay = (i * .06) + 's';
       row.style.animation = 'fadeUp .4s ease both';
-      row.innerHTML = `<div class="subj-icon">${s.icon}</div><div class="subj-info"><div class="subj-name"><span>${s.label}</span><span style="color:var(--forest)">${s.pct}%</span></div><div class="subj-bar"><div class="subj-fill" style="width:0%;background:${s.color}" data-target="${s.pct}"></div></div></div>`;
+      row.innerHTML = `<div class="subj-icon" style="font-family:var(--font-serif);color:var(--forest)">${s.label.charAt(0)}</div><div class="subj-info"><div class="subj-name"><span>${s.label}</span><span style="color:var(--forest)">${s.pct}%</span></div><div class="subj-bar"><div class="subj-fill" style="width:0%;background:${s.color}" data-target="${s.pct}"></div></div></div>`;
       wrap.appendChild(row);
     });
     setTimeout(() => document.querySelectorAll('.subj-fill').forEach(el => el.style.width = el.dataset.target + '%'), 300);
@@ -813,7 +814,7 @@ async function renderParentDashboard(session) {
       const div = document.createElement('div');
       div.className = `badge-item ${b.earned ? 'earned' : 'locked-badge'}`;
       div.style.animationDelay = (i * .05) + 's';
-      div.innerHTML = `<div class="badge-emoji">${b.earned ? b.emoji : '🔒'}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;
+      div.innerHTML = `<div class="badge-emoji" style="font-family:var(--font-serif);color:var(--forest)">${b.earned ? b.name.charAt(0) : '—'}</div><div class="badge-name">${b.name}</div><div class="badge-desc">${b.desc}</div>`;
       grid.appendChild(div);
     });
   }
@@ -841,7 +842,7 @@ async function renderParentDashboard(session) {
     leaderboard.forEach(p => {
       const row = document.createElement('div');
       row.className = `lb-row${p.you ? ' lb-you' : ''}`;
-      const medal = p.rank === 1 ? '🥇' : p.rank === 2 ? '🥈' : p.rank === 3 ? '🥉' : p.rank;
+      const medal = p.rank === 1 ? '' : p.rank === 2 ? '' : p.rank === 3 ? '' : p.rank;
       row.innerHTML = `<div class="lb-rank">${medal}</div><div class="lb-avatar">${p.avatar}</div><div class="lb-info"><div class="lb-name">${p.name}${p.you ? ' (You)' : ''}</div><div class="lb-score">${p.score}</div></div>`;
       wrap.appendChild(row);
     });
@@ -851,7 +852,7 @@ async function renderParentDashboard(session) {
     document.getElementById('ttPlant').textContent = plant.emoji;
     document.getElementById('ttName').textContent  = plant.name;
     document.getElementById('ttMeta').textContent  = 'Grown through: ' + plant.subject;
-    document.getElementById('ttFact').textContent  = '🌿 Fun Fact: ' + plant.fact;
+    document.getElementById('ttFact').textContent  = ' Fun Fact: ' + plant.fact;
     document.getElementById('tooltipOverlay').style.display = 'flex';
   }
   window.closeTooltip = function() {

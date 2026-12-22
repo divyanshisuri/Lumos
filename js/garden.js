@@ -136,7 +136,7 @@ function renderHeroGarden() {
   const ground = document.createElement('div');
   ground.style.cssText = `
     position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
-    background: linear-gradient(to bottom, #d4e6d4, #c2d9c2);
+    background: #cfe3cf;
     border-radius: 20px;
   `;
   garden.appendChild(ground);

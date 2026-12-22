@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartKart — Getting Started</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+<title>Lumos — Getting Started</title>
 <link rel="stylesheet" href="../css/style.css"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -92,7 +93,7 @@ body { background:var(--cream); min-height:100vh; }
 .subj-act-tag { font-size:.72rem; color:var(--text-light); margin-top:2px; }
 .subj-act-check { width:20px; height:20px; border-radius:50%; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .2s; }
 .subj-act-card.selected .subj-act-check { background:var(--forest); border-color:var(--forest); }
-.subj-act-card.selected .subj-act-check::after { content:'✓'; color:white; font-size:.7rem; font-weight:700; }
+.subj-act-card.selected .subj-act-check::after { content:''; color:white; font-size:.7rem; font-weight:700; }
 .trial-notice { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); border-radius:10px; padding:11px 16px; font-size:.82rem; color:var(--raw-umber); margin-top:14px; }
 
 /* ── Placement Intro (Step 4) ── */
@@ -132,217 +133,217 @@ body { background:var(--cream); min-height:100vh; }
 
 <!-- Minimal Nav -->
 <nav class="onb-nav">
-  <a href="/index.html" class="onb-nav-logo">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-    SmartKart
-  </a>
-  <a href="/pages/practice.html" class="onb-exit">Skip setup →</a>
+ <a href="/index.html" class="onb-nav-logo">
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+    Lumos
+ </a>
+ <a href="/pages/practice.html" class="onb-exit">Skip setup →</a>
 </nav>
 
 <!-- Progress Indicator -->
 <div class="onb-progress">
-  <div class="onb-dots">
-    <div class="onb-dot active" id="d1">1</div>
-    <div class="onb-line" id="l1"></div>
-    <div class="onb-dot" id="d2">2</div>
-    <div class="onb-line" id="l2"></div>
-    <div class="onb-dot" id="d3">3</div>
-    <div class="onb-line" id="l3"></div>
-    <div class="onb-dot" id="d4">4</div>
-  </div>
-  <div class="onb-step-labels">
-    <span class="active" id="lbl1">Role</span>
-    <span class="onb-sep"></span>
-    <span id="lbl2">Profile</span>
-    <span class="onb-sep"></span>
-    <span id="lbl3">Subjects</span>
-    <span class="onb-sep"></span>
-    <span id="lbl4">Placement</span>
-  </div>
+ <div class="onb-dots">
+ <div class="onb-dot active" id="d1">1</div>
+ <div class="onb-line" id="l1"></div>
+ <div class="onb-dot" id="d2">2</div>
+ <div class="onb-line" id="l2"></div>
+ <div class="onb-dot" id="d3">3</div>
+ <div class="onb-line" id="l3"></div>
+ <div class="onb-dot" id="d4">4</div>
+ </div>
+ <div class="onb-step-labels">
+ <span class="active" id="lbl1">Role</span>
+ <span class="onb-sep"></span>
+ <span id="lbl2">Profile</span>
+ <span class="onb-sep"></span>
+ <span id="lbl3">Subjects</span>
+ <span class="onb-sep"></span>
+ <span id="lbl4">Placement</span>
+ </div>
 </div>
 
 <!-- ═══ STEPS ═══ -->
 <div class="onb-wrap">
 
-  <!-- ── Step 1: Role ── -->
-  <div class="onb-step active" id="step1">
-    <h1 class="onb-heading">Let's get you<br><em>set up</em></h1>
-    <p class="onb-sub">Tell us who you are so we can personalise your experience.</p>
-    <div class="role-grid">
-      <div class="role-card" id="cardStudent" onclick="selectRole('student')">
-        <div class="role-icon">🎓</div>
-        <div class="role-title">I'm a Student</div>
-        <div class="role-desc">Practice questions and track my own learning progress</div>
-      </div>
-      <div class="role-card" id="cardParent" onclick="selectRole('parent')">
-        <div class="role-icon">👨‍👩‍👧</div>
-        <div class="role-title">I'm a Parent</div>
-        <div class="role-desc">Manage my child's learning and monitor their progress</div>
-      </div>
-    </div>
-    <div class="onb-err" id="err1"></div>
-    <div class="onb-nav-btns">
-      <button class="btn-onb-next" id="nextBtn1" onclick="goToStep2()" disabled>Continue →</button>
-    </div>
-  </div>
+ <!-- ── Step 1: Role ── -->
+ <div class="onb-step active" id="step1">
+ <h1 class="onb-heading">Let's get you<br><em>set up</em></h1>
+ <p class="onb-sub">Tell us who you are so we can personalise your experience.</p>
+ <div class="role-grid">
+ <div class="role-card" id="cardStudent" onclick="selectRole('student')">
+ <div class="role-icon"></div>
+ <div class="role-title">I'm a Student</div>
+ <div class="role-desc">Practice questions and track my own learning progress</div>
+ </div>
+ <div class="role-card" id="cardParent" onclick="selectRole('parent')">
+ <div class="role-icon">‍‍</div>
+ <div class="role-title">I'm a Parent</div>
+ <div class="role-desc">Manage my child's learning and monitor their progress</div>
+ </div>
+ </div>
+ <div class="onb-err" id="err1"></div>
+ <div class="onb-nav-btns">
+ <button class="btn-onb-next" id="nextBtn1" onclick="goToStep2()" disabled>Continue →</button>
+ </div>
+ </div>
 
-  <!-- ── Step 2s: Student Profile ── -->
-  <div class="onb-step" id="step2s">
-    <h1 class="onb-heading">About <em>you</em></h1>
-    <p class="onb-sub">Just a few details to personalise your practice experience.</p>
-    <div class="onb-form">
-      <div class="onb-field-row">
-        <div class="onb-field">
-          <label class="onb-label">First Name *</label>
-          <input class="onb-input" id="sFirstName" placeholder="e.g. Mia" oninput="checkStep2s()"/>
-        </div>
-        <div class="onb-field">
-          <label class="onb-label">Last Name *</label>
-          <input class="onb-input" id="sLastName" placeholder="e.g. Chen" oninput="checkStep2s()"/>
-        </div>
-      </div>
-      <div class="onb-field-row">
-        <div class="onb-field">
-          <label class="onb-label">Year Level *</label>
-          <select class="onb-select" id="sYear" onchange="checkStep2s()">
-            <option value="">Select year</option>
-            <option>Year 3</option><option>Year 4</option><option>Year 5</option>
-            <option>Year 6</option><option>Year 7</option><option>Year 8</option>
-            <option>Year 9</option><option>Year 10</option>
-          </select>
-        </div>
-        <div class="onb-field">
-          <label class="onb-label">School <span class="onb-optional">(optional)</span></label>
-          <input class="onb-input" id="sSchool" placeholder="Your school's name"/>
-        </div>
-      </div>
-      <div class="onb-field">
-        <button type="button" id="classCodeToggle" onclick="toggleClassCode()"
+ <!-- ── Step 2s: Student Profile ── -->
+ <div class="onb-step" id="step2s">
+ <h1 class="onb-heading">About <em>you</em></h1>
+ <p class="onb-sub">Just a few details to personalise your practice experience.</p>
+ <div class="onb-form">
+ <div class="onb-field-row">
+ <div class="onb-field">
+ <label class="onb-label">First Name *</label>
+ <input class="onb-input" id="sFirstName" placeholder="e.g. Mia" oninput="checkStep2s()"/>
+ </div>
+ <div class="onb-field">
+ <label class="onb-label">Last Name *</label>
+ <input class="onb-input" id="sLastName" placeholder="e.g. Chen" oninput="checkStep2s()"/>
+ </div>
+ </div>
+ <div class="onb-field-row">
+ <div class="onb-field">
+ <label class="onb-label">Year Level *</label>
+ <select class="onb-select" id="sYear" onchange="checkStep2s()">
+ <option value="">Select year</option>
+ <option>Year 3</option><option>Year 4</option><option>Year 5</option>
+ <option>Year 6</option><option>Year 7</option><option>Year 8</option>
+ <option>Year 9</option><option>Year 10</option>
+ </select>
+ </div>
+ <div class="onb-field">
+ <label class="onb-label">School <span class="onb-optional">(optional)</span></label>
+ <input class="onb-input" id="sSchool" placeholder="Your school's name"/>
+ </div>
+ </div>
+ <div class="onb-field">
+ <button type="button" id="classCodeToggle" onclick="toggleClassCode()"
           style="display:flex;align-items:center;gap:7px;background:none;border:1.5px dashed var(--border);color:var(--text-light);font-family:var(--font-sans);font-weight:600;font-size:.84rem;cursor:pointer;padding:10px 16px;border-radius:10px;width:100%;transition:all .18s;text-align:left">
-          <svg id="classCodeChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s"><polyline points="9 18 15 12 9 6"/></svg>
+ <svg id="classCodeChevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s"><polyline points="9 18 15 12 9 6"/></svg>
           Join a classroom <span style="margin-left:6px;font-size:.72rem;font-weight:400;opacity:.65">(optional — enter your teacher's code)</span>
-        </button>
-        <div id="classCodePanel" style="display:none;margin-top:10px">
-          <input class="onb-input" id="sClassCode" placeholder="e.g. ABC123" maxlength="6"
+ </button>
+ <div id="classCodePanel" style="display:none;margin-top:10px">
+ <input class="onb-input" id="sClassCode" placeholder="e.g. ABC123" maxlength="6"
             oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"
             style="font-family:monospace;letter-spacing:4px;font-size:1.1rem;font-weight:700;text-transform:uppercase"/>
-          <div style="font-size:.76rem;color:var(--text-light);margin-top:5px">Enter the 6-character code your teacher shared. You can also do this later from your profile.</div>
-        </div>
-      </div>
-      <div class="onb-field">
-        <label class="onb-label">What do you want to improve? * <span class="onb-optional">(pick all that apply)</span></label>
-        <div class="onb-pills" id="sSubjectPills"></div>
-      </div>
-      <div class="onb-err" id="err2s"></div>
-    </div>
-    <div class="onb-nav-btns">
-      <button class="btn-onb-back" onclick="goBack()">← Back</button>
-      <button class="btn-onb-next" id="nextBtn2s" onclick="goToStep3()" disabled>Continue →</button>
-    </div>
-  </div>
+ <div style="font-size:.76rem;color:var(--text-light);margin-top:5px">Enter the 6-character code your teacher shared. You can also do this later from your profile.</div>
+ </div>
+ </div>
+ <div class="onb-field">
+ <label class="onb-label">What do you want to improve? * <span class="onb-optional">(pick all that apply)</span></label>
+ <div class="onb-pills" id="sSubjectPills"></div>
+ </div>
+ <div class="onb-err" id="err2s"></div>
+ </div>
+ <div class="onb-nav-btns">
+ <button class="btn-onb-back" onclick="goBack()">← Back</button>
+ <button class="btn-onb-next" id="nextBtn2s" onclick="goToStep3()" disabled>Continue →</button>
+ </div>
+ </div>
 
-  <!-- ── Step 2p: Parent Profile ── -->
-  <div class="onb-step" id="step2p">
-    <h1 class="onb-heading">About <em>you</em></h1>
-    <p class="onb-sub">Tell us about yourself and your child's learning goals.</p>
-    <div class="onb-form">
-      <div class="onb-field">
-        <label class="onb-label">Your Name *</label>
-        <input class="onb-input" id="pName" placeholder="Your full name" oninput="checkStep2p()"/>
-      </div>
-      <div class="onb-field">
-        <label class="onb-label">Email</label>
-        <input class="onb-input" id="pEmail" readonly style="opacity:.6;cursor:default"/>
-      </div>
-    </div>
+ <!-- ── Step 2p: Parent Profile ── -->
+ <div class="onb-step" id="step2p">
+ <h1 class="onb-heading">About <em>you</em></h1>
+ <p class="onb-sub">Tell us about yourself and your child's learning goals.</p>
+ <div class="onb-form">
+ <div class="onb-field">
+ <label class="onb-label">Your Name *</label>
+ <input class="onb-input" id="pName" placeholder="Your full name" oninput="checkStep2p()"/>
+ </div>
+ <div class="onb-field">
+ <label class="onb-label">Email</label>
+ <input class="onb-input" id="pEmail" readonly style="opacity:.6;cursor:default"/>
+ </div>
+ </div>
 
-    <div style="margin:22px 0 10px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-        <div style="font-weight:700;font-size:.85rem;color:var(--forest)">Link a child <span style="font-weight:400;font-size:.78rem;color:var(--text-light)">(optional)</span></div>
-        <button type="button" id="toggleChildSection" onclick="toggleChildSection()"
+ <div style="margin:22px 0 10px">
+ <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+ <div style="font-weight:700;font-size:.85rem;color:var(--forest)">Link a child <span style="font-weight:400;font-size:.78rem;color:var(--text-light)">(optional)</span></div>
+ <button type="button" id="toggleChildSection" onclick="toggleChildSection()"
           style="font-size:.78rem;font-weight:600;color:var(--text-light);background:none;border:none;cursor:pointer;font-family:var(--font-sans);text-decoration:underline;text-underline-offset:2px">
           + Add a child
-        </button>
-      </div>
-      <div style="font-size:.8rem;color:var(--text-light);margin-bottom:12px;line-height:1.55">
+ </button>
+ </div>
+ <div style="font-size:.8rem;color:var(--text-light);margin-bottom:12px;line-height:1.55">
         Connect your child's account so you can track their progress. You can also do this later from your dashboard.
-      </div>
-      <div id="childSection" style="display:none">
-        <div class="child-cards" id="childCards"></div>
-        <button class="btn-add-child" onclick="addChild()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+ </div>
+ <div id="childSection" style="display:none">
+ <div class="child-cards" id="childCards"></div>
+ <button class="btn-add-child" onclick="addChild()">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Add another child
-        </button>
-      </div>
-    </div>
+ </button>
+ </div>
+ </div>
 
-    <div class="verify-check" style="margin-top:16px">
-      <input type="checkbox" id="parentVerify" onchange="checkStep2p()"/>
-      <label for="parentVerify">I confirm that I am the parent or legal guardian of the child(ren) listed above, and I consent to their use of SmartKart.</label>
-    </div>
+ <div class="verify-check" style="margin-top:16px">
+ <input type="checkbox" id="parentVerify" onchange="checkStep2p()"/>
+ <label for="parentVerify">I confirm that I am the parent or legal guardian of the child(ren) listed above, and I consent to their use of Lumos.</label>
+ </div>
 
-    <div class="onb-err" id="err2p"></div>
-    <div class="onb-nav-btns" style="margin-top:20px">
-      <button class="btn-onb-back" onclick="goBack()">← Back</button>
-      <button class="btn-onb-next" id="nextBtn2p" onclick="goToStep3Parent()" disabled>Continue →</button>
-    </div>
-  </div>
+ <div class="onb-err" id="err2p"></div>
+ <div class="onb-nav-btns" style="margin-top:20px">
+ <button class="btn-onb-back" onclick="goBack()">← Back</button>
+ <button class="btn-onb-next" id="nextBtn2p" onclick="goToStep3Parent()" disabled>Continue →</button>
+ </div>
+ </div>
 
-  <!-- ── Step 3: Subjects ── -->
-  <div class="onb-step" id="step3">
-    <h1 class="onb-heading">Your learning <em>plan</em></h1>
-    <p class="onb-sub">Select which subjects to activate. You can change this anytime.</p>
-    <div class="subject-activation-grid" id="subjectActivationGrid"></div>
-    <div class="trial-notice">All subjects are available during your free trial — no payment required yet.</div>
-    <div class="onb-err" id="err3"></div>
-    <div class="onb-nav-btns">
-      <button class="btn-onb-back" onclick="goBack()">← Back</button>
-      <button class="btn-onb-next" id="nextBtn3" onclick="goToStep4()" disabled>Continue →</button>
-    </div>
-  </div>
+ <!-- ── Step 3: Subjects ── -->
+ <div class="onb-step" id="step3">
+ <h1 class="onb-heading">Your learning <em>plan</em></h1>
+ <p class="onb-sub">Select which subjects to activate. You can change this anytime.</p>
+ <div class="subject-activation-grid" id="subjectActivationGrid"></div>
+ <div class="trial-notice">All subjects are available during your free trial — no payment required yet.</div>
+ <div class="onb-err" id="err3"></div>
+ <div class="onb-nav-btns">
+ <button class="btn-onb-back" onclick="goBack()">← Back</button>
+ <button class="btn-onb-next" id="nextBtn3" onclick="goToStep4()" disabled>Continue →</button>
+ </div>
+ </div>
 
-  <!-- ── Step 4: Placement ── -->
-  <div class="onb-step" id="step4">
-    <h1 class="onb-heading">Let's see<br><em>where you're at</em></h1>
-    <p class="onb-sub">A short placement test helps us understand your starting point so practice is always at the right level.</p>
+ <!-- ── Step 4: Placement ── -->
+ <div class="onb-step" id="step4">
+ <h1 class="onb-heading">Let's see<br><em>where you're at</em></h1>
+ <p class="onb-sub">A short placement test helps us understand your starting point so practice is always at the right level.</p>
 
-    <div class="placement-info-grid">
-      <div class="placement-info-card">
-        <div class="placement-info-num" id="p4QuestionCount">10</div>
-        <div class="placement-info-label">Questions per subject</div>
-      </div>
-      <div class="placement-info-card">
-        <div class="placement-info-num" id="p4TimeEst">~10</div>
-        <div class="placement-info-label">Minutes total</div>
-      </div>
-      <div class="placement-info-card">
-        <div class="placement-info-num" id="p4SubjectCount">—</div>
-        <div class="placement-info-label">Subjects selected</div>
-      </div>
-    </div>
+ <div class="placement-info-grid">
+ <div class="placement-info-card">
+ <div class="placement-info-num" id="p4QuestionCount">10</div>
+ <div class="placement-info-label">Questions per subject</div>
+ </div>
+ <div class="placement-info-card">
+ <div class="placement-info-num" id="p4TimeEst">~10</div>
+ <div class="placement-info-label">Minutes total</div>
+ </div>
+ <div class="placement-info-card">
+ <div class="placement-info-num" id="p4SubjectCount">—</div>
+ <div class="placement-info-label">Subjects selected</div>
+ </div>
+ </div>
 
-    <div class="placement-what">
-      <h3>What happens next</h3>
-      <ul>
-        <li>Answer 10 multiple choice questions per subject at mixed difficulty</li>
-        <li>See your results with a subject-by-subject breakdown</li>
-        <li>Practice is automatically set to the right difficulty for you</li>
-        <li>Retake anytime to see your improvement over time</li>
-      </ul>
-    </div>
+ <div class="placement-what">
+ <h3>What happens next</h3>
+ <ul>
+ <li>Answer 10 multiple choice questions per subject at mixed difficulty</li>
+ <li>See your results with a subject-by-subject breakdown</li>
+ <li>Practice is automatically set to the right difficulty for you</li>
+ <li>Retake anytime to see your improvement over time</li>
+ </ul>
+ </div>
 
-    <button class="btn-placement" id="btnStartPlacement" onclick="saveAndGo('placement')">Start Placement Test →</button>
-    <div style="text-align:center;margin-top:14px">
-      <button class="btn-skip-link" onclick="saveAndGo('practice')">Skip for now, go straight to practice</button>
-    </div>
-  </div>
+ <button class="btn-placement" id="btnStartPlacement" onclick="saveAndGo('placement')">Start Placement Test →</button>
+ <div style="text-align:center;margin-top:14px">
+ <button class="btn-skip-link" onclick="saveAndGo('practice')">Skip for now, go straight to practice</button>
+ </div>
+ </div>
 
 </div><!-- onb-wrap -->
 
 <!-- Saving overlay -->
 <div class="saving-overlay" id="savingOverlay">
-  <div class="spinner"></div>
-  <span>Saving your profile…</span>
+ <div class="spinner"></div>
+ <span>Saving your profile…</span>
 </div>
 
 <script src="/js/main.js"></script>
@@ -354,7 +355,7 @@ let currentStepId = 'step1';
 let prevStepId    = null;
 
 const SUBJECTS = ['Reading','Writing','Numeracy','Language Conventions','Science','Reasoning','Vocabulary'];
-const SUBJECT_ICONS = { Reading:'📖', Writing:'✍️', Numeracy:'🔢', 'Language Conventions':'🔤', Science:'🔬', Reasoning:'🧠', Vocabulary:'📝' };
+const SUBJECT_ICONS = { Reading:'', Writing:'', Numeracy:'', 'Language Conventions':'', Science:'', Reasoning:'', Vocabulary:'' };
 const YEAR_LEVELS   = ['Year 3','Year 4','Year 5','Year 6','Year 7','Year 8','Year 9','Year 10'];
 
 // ── Form state ──
@@ -474,52 +475,52 @@ function removeChild(idx) {
 function renderChildCards() {
   const wrap = document.getElementById('childCards');
   wrap.innerHTML = form.children.map((ch, i) => `
-    <div class="child-card" id="cc${i}">
-      <div class="child-card-hdr">
-        <span class="child-card-title">Child ${i+1}</span>
+ <div class="child-card" id="cc${i}">
+ <div class="child-card-hdr">
+ <span class="child-card-title">Child ${i+1}</span>
         ${form.children.length > 1 ? `<button class="btn-remove-child" onclick="removeChild(${i})">Remove</button>` : ''}
-      </div>
-      <!-- link mode toggle -->
-      <div style="display:flex;gap:8px;margin-bottom:14px">
-        <button onclick="setChildLinkMode(${i},false)" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid ${!ch.linkMode?'var(--forest)':'var(--border)'};background:${!ch.linkMode?'rgba(47,61,32,.06)':'var(--white)'};font-family:var(--font-sans);font-size:.8rem;font-weight:700;cursor:pointer;color:${!ch.linkMode?'var(--forest)':'var(--text-light)'}">
+ </div>
+ <!-- link mode toggle -->
+ <div style="display:flex;gap:8px;margin-bottom:14px">
+ <button onclick="setChildLinkMode(${i},false)" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid ${!ch.linkMode?'var(--forest)':'var(--border)'};background:${!ch.linkMode?'rgba(47,61,32,.06)':'var(--white)'};font-family:var(--font-sans);font-size:.8rem;font-weight:700;cursor:pointer;color:${!ch.linkMode?'var(--forest)':'var(--text-light)'}">
           New account
-        </button>
-        <button onclick="setChildLinkMode(${i},true)" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid ${ch.linkMode?'var(--forest)':'var(--border)'};background:${ch.linkMode?'rgba(47,61,32,.06)':'var(--white)'};font-family:var(--font-sans);font-size:.8rem;font-weight:700;cursor:pointer;color:${ch.linkMode?'var(--forest)':'var(--text-light)'}">
+ </button>
+ <button onclick="setChildLinkMode(${i},true)" style="flex:1;padding:8px;border-radius:8px;border:1.5px solid ${ch.linkMode?'var(--forest)':'var(--border)'};background:${ch.linkMode?'rgba(47,61,32,.06)':'var(--white)'};font-family:var(--font-sans);font-size:.8rem;font-weight:700;cursor:pointer;color:${ch.linkMode?'var(--forest)':'var(--text-light)'}">
           Link existing account
-        </button>
-      </div>
+ </button>
+ </div>
       ${ch.linkMode ? `
-        <div class="onb-field">
-          <label class="onb-label">Child's SmartKart Email *</label>
-          <input class="onb-input" id="cEmail${i}" type="email" placeholder="child@email.com" value="${ch.linkedEmail}" oninput="updateChild(${i},'linkedEmail',this.value)"/>
-          <div style="font-size:.76rem;color:var(--text-light);margin-top:3px">Your child must already have a SmartKart student account.</div>
-        </div>
+ <div class="onb-field">
+ <label class="onb-label">Child's Lumos Email *</label>
+ <input class="onb-input" id="cEmail${i}" type="email" placeholder="child@email.com" value="${ch.linkedEmail}" oninput="updateChild(${i},'linkedEmail',this.value)"/>
+ <div style="font-size:.76rem;color:var(--text-light);margin-top:3px">Your child must already have a Lumos student account.</div>
+ </div>
       ` : `
-      <div class="onb-field-row" style="margin-bottom:12px">
-        <div class="onb-field">
-          <label class="onb-label">Name *</label>
-          <input class="onb-input" id="cName${i}" placeholder="First name" value="${ch.name}" oninput="updateChild(${i},'name',this.value)"/>
-        </div>
-        <div class="onb-field">
-          <label class="onb-label">Year Level *</label>
-          <select class="onb-select" id="cYear${i}" onchange="updateChild(${i},'yearLevel',this.value)">
-            <option value="">Select</option>
+ <div class="onb-field-row" style="margin-bottom:12px">
+ <div class="onb-field">
+ <label class="onb-label">Name *</label>
+ <input class="onb-input" id="cName${i}" placeholder="First name" value="${ch.name}" oninput="updateChild(${i},'name',this.value)"/>
+ </div>
+ <div class="onb-field">
+ <label class="onb-label">Year Level *</label>
+ <select class="onb-select" id="cYear${i}" onchange="updateChild(${i},'yearLevel',this.value)">
+ <option value="">Select</option>
             ${YEAR_LEVELS.map(y => `<option ${ch.yearLevel===y?'selected':''}>${y}</option>`).join('')}
-          </select>
-        </div>
-      </div>
-      <div class="onb-field" style="margin-bottom:12px">
-        <label class="onb-label">Date of Birth * <span class="onb-optional">(must be under 18)</span></label>
-        <input class="onb-input" id="cDob${i}" type="date" value="${ch.dob}" max="${maxChildDob()}" oninput="updateChild(${i},'dob',this.value)"/>
-      </div>
-      <div class="onb-field">
-        <label class="onb-label">Subjects</label>
-        <div class="onb-pills" id="cSubj${i}">
+ </select>
+ </div>
+ </div>
+ <div class="onb-field" style="margin-bottom:12px">
+ <label class="onb-label">Date of Birth * <span class="onb-optional">(must be under 18)</span></label>
+ <input class="onb-input" id="cDob${i}" type="date" value="${ch.dob}" max="${maxChildDob()}" oninput="updateChild(${i},'dob',this.value)"/>
+ </div>
+ <div class="onb-field">
+ <label class="onb-label">Subjects</label>
+ <div class="onb-pills" id="cSubj${i}">
           ${SUBJECTS.map(s => `<button class="onb-pill${ch.subjects.has(s)?' selected':''}" onclick="toggleChildSubject(${i},'${s}',this)">${SUBJECT_ICONS[s]} ${s}</button>`).join('')}
-        </div>
-      </div>
+ </div>
+ </div>
       `}
-    </div>`).join('');
+ </div>`).join('');
 }
 
 function setChildLinkMode(i, linkMode) {
@@ -616,14 +617,14 @@ function buildSubjectActivationGrid() {
     if (form.activatedSubjects.size === 0) SUBJECTS.forEach(s => form.activatedSubjects.add(s));
   }
   wrap.innerHTML = SUBJECTS.map(s => `
-    <div class="subj-act-card${form.activatedSubjects.has(s)?' selected':''}" id="sac_${s.replace(/ /g,'_')}" onclick="toggleActivation('${s}')">
-      <span class="subj-act-icon">${SUBJECT_ICONS[s]}</span>
-      <div class="subj-act-info">
-        <div class="subj-act-name">${s}</div>
-        <div class="subj-act-tag">Included in plan</div>
-      </div>
-      <div class="subj-act-check"></div>
-    </div>`).join('');
+ <div class="subj-act-card${form.activatedSubjects.has(s)?' selected':''}" id="sac_${s.replace(/ /g,'_')}" onclick="toggleActivation('${s}')">
+ <span class="subj-act-icon">${SUBJECT_ICONS[s]}</span>
+ <div class="subj-act-info">
+ <div class="subj-act-name">${s}</div>
+ <div class="subj-act-tag">Included in plan</div>
+ </div>
+ <div class="subj-act-check"></div>
+ </div>`).join('');
   checkStep3();
 }
 

@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartKart — Placement Test</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+<title>Lumos — Placement Test</title>
 <link rel="stylesheet" href="../css/style.css"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -205,170 +206,170 @@ body { background:var(--cream); min-height:100vh; }
 
 <!-- Nav -->
 <nav class="pl-nav">
-  <a href="/index.html" class="pl-nav-logo">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-    SmartKart
-  </a>
-  <button class="pl-nav-exit" onclick="if(confirm('Exit the placement test? Your progress will be lost.')) window.location.href='/pages/practice.html'">Exit test</button>
+ <a href="/index.html" class="pl-nav-logo">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+    Lumos
+ </a>
+ <button class="pl-nav-exit" onclick="if(confirm('Exit the placement test? Your progress will be lost.')) window.location.href='/pages/practice.html'">Exit test</button>
 </nav>
 
 <!-- ══ LOADING ══ -->
 <div class="screen active" id="loadingScreen">
-  <div class="loading-wrap">
-    <div class="spinner"></div>
-    <div class="loading-text">Preparing your placement test…</div>
-  </div>
+ <div class="loading-wrap">
+ <div class="spinner"></div>
+ <div class="loading-text">Preparing your placement test…</div>
+ </div>
 </div>
 
 <!-- ══ INTRO ══ -->
 <div class="screen" id="introScreen">
-  <div class="intro-wrap">
-    <h1 class="intro-heading">Placement<br><em>test</em></h1>
-    <p class="intro-sub">Before you start practising, SmartKart needs to find your current level. This short test measures your knowledge across each subject so every practice question is matched to the right difficulty for you — from day one.</p>
+ <div class="intro-wrap">
+ <h1 class="intro-heading">Placement<br><em>test</em></h1>
+ <p class="intro-sub">Before you start practising, Lumos needs to find your current level. This short test measures your knowledge across each subject so every practice question is matched to the right difficulty for you — from day one.</p>
 
-    <div class="intro-stats">
-      <div class="intro-stat">
-        <div class="intro-stat-num" id="iStatQCount">—</div>
-        <div class="intro-stat-lbl">Questions per subject</div>
-      </div>
-      <div class="intro-stat">
-        <div class="intro-stat-num" id="iStatSubjects">—</div>
-        <div class="intro-stat-lbl">Subjects</div>
-      </div>
-      <div class="intro-stat">
-        <div class="intro-stat-num" id="iStatTime">—</div>
-        <div class="intro-stat-lbl">Est. minutes</div>
-      </div>
-    </div>
+ <div class="intro-stats">
+ <div class="intro-stat">
+ <div class="intro-stat-num" id="iStatQCount">—</div>
+ <div class="intro-stat-lbl">Questions per subject</div>
+ </div>
+ <div class="intro-stat">
+ <div class="intro-stat-num" id="iStatSubjects">—</div>
+ <div class="intro-stat-lbl">Subjects</div>
+ </div>
+ <div class="intro-stat">
+ <div class="intro-stat-num" id="iStatTime">—</div>
+ <div class="intro-stat-lbl">Est. minutes</div>
+ </div>
+ </div>
 
-    <div class="intro-what-box">
-      <div class="intro-section-label" style="margin-bottom:12px;">Subjects in this test</div>
-      <div class="intro-subject-rows" id="introSubjectRows"></div>
-    </div>
+ <div class="intro-what-box">
+ <div class="intro-section-label" style="margin-bottom:12px;">Subjects in this test</div>
+ <div class="intro-subject-rows" id="introSubjectRows"></div>
+ </div>
 
-    <div class="intro-section-label">How it works</div>
-    <div class="intro-how-steps">
-      <div class="intro-how-step">
-        <div class="intro-step-num">1</div>
-        <div>
-          <div class="intro-step-title">Answer each question</div>
-          <div class="intro-step-desc">All questions are multiple choice — select the best answer from four options. Each question has a <strong>60-second timer</strong>. If the timer runs out the test moves on automatically.</div>
-        </div>
-      </div>
-      <div class="intro-how-step">
-        <div class="intro-step-num">2</div>
-        <div>
-          <div class="intro-step-title">Finish each subject in turn</div>
-          <div class="intro-step-desc">After completing all questions in a subject you'll see a brief score summary before the next subject begins. You cannot go back to a previous subject once it's done.</div>
-        </div>
-      </div>
-      <div class="intro-how-step">
-        <div class="intro-step-num">3</div>
-        <div>
-          <div class="intro-step-title">Receive your personalised report</div>
-          <div class="intro-step-desc">At the end you'll get a full subject-by-subject breakdown, a detailed review of every question you missed, and specific recommendations for where to focus your practice first.</div>
-        </div>
-      </div>
-    </div>
+ <div class="intro-section-label">How it works</div>
+ <div class="intro-how-steps">
+ <div class="intro-how-step">
+ <div class="intro-step-num">1</div>
+ <div>
+ <div class="intro-step-title">Answer each question</div>
+ <div class="intro-step-desc">All questions are multiple choice — select the best answer from four options. Each question has a <strong>60-second timer</strong>. If the timer runs out the test moves on automatically.</div>
+ </div>
+ </div>
+ <div class="intro-how-step">
+ <div class="intro-step-num">2</div>
+ <div>
+ <div class="intro-step-title">Finish each subject in turn</div>
+ <div class="intro-step-desc">After completing all questions in a subject you'll see a brief score summary before the next subject begins. You cannot go back to a previous subject once it's done.</div>
+ </div>
+ </div>
+ <div class="intro-how-step">
+ <div class="intro-step-num">3</div>
+ <div>
+ <div class="intro-step-title">Receive your personalised report</div>
+ <div class="intro-step-desc">At the end you'll get a full subject-by-subject breakdown, a detailed review of every question you missed, and specific recommendations for where to focus your practice first.</div>
+ </div>
+ </div>
+ </div>
 
-    <div class="tip-box">
-      <strong>Important to know before you begin:</strong>
-      <ul>
-        <li>There is <strong>no penalty</strong> for wrong answers — guess if you're unsure rather than leaving the timer run out</li>
-        <li>Do not use notes, a calculator, or search the internet — the result is only useful if it reflects your current knowledge</li>
-        <li>Find a quiet spot and set aside about <span id="tipTime">20–30</span> minutes so you can complete it without interruption</li>
-        <li>Your results are saved automatically and used to personalise your SmartKart practice from this point on</li>
-        <li>You can retake the placement test at any time from your profile page</li>
-      </ul>
-    </div>
+ <div class="tip-box">
+ <strong>Important to know before you begin:</strong>
+ <ul>
+ <li>There is <strong>no penalty</strong> for wrong answers — guess if you're unsure rather than leaving the timer run out</li>
+ <li>Do not use notes, a calculator, or search the internet — the result is only useful if it reflects your current knowledge</li>
+ <li>Find a quiet spot and set aside about <span id="tipTime">20–30</span> minutes so you can complete it without interruption</li>
+ <li>Your results are saved automatically and used to personalise your Lumos practice from this point on</li>
+ <li>You can retake the placement test at any time from your profile page</li>
+ </ul>
+ </div>
 
-    <button class="btn-begin" onclick="startTest()">I'm ready — Begin the Placement Test →</button>
-  </div>
+ <button class="btn-begin" onclick="startTest()">I'm ready — Begin the Placement Test →</button>
+ </div>
 </div>
 
 <!-- ══ QUIZ ══ -->
 <div class="screen" id="quizScreen">
-  <div class="quiz-progress-bar-wrap">
-    <div class="quiz-progress-bar-fill" id="quizProgressBar" style="width:0%"></div>
-  </div>
-  <div class="quiz-main">
-    <div class="quiz-header">
-      <div class="quiz-subject-badge">
-        <span class="quiz-subject-icon" id="quizSubjIcon"></span>
-        <span class="quiz-subject-name" id="quizSubjName"></span>
-      </div>
-      <span class="quiz-qcount" id="quizQCount"></span>
-      <div class="quiz-timer-wrap">
-        <svg class="quiz-timer-svg" viewBox="0 0 64 64">
-          <circle class="timer-bg" cx="32" cy="32" r="26"/>
-          <circle class="timer-fg" id="timerCircle" cx="32" cy="32" r="26"
+ <div class="quiz-progress-bar-wrap">
+ <div class="quiz-progress-bar-fill" id="quizProgressBar" style="width:0%"></div>
+ </div>
+ <div class="quiz-main">
+ <div class="quiz-header">
+ <div class="quiz-subject-badge">
+ <span class="quiz-subject-icon" id="quizSubjIcon"></span>
+ <span class="quiz-subject-name" id="quizSubjName"></span>
+ </div>
+ <span class="quiz-qcount" id="quizQCount"></span>
+ <div class="quiz-timer-wrap">
+ <svg class="quiz-timer-svg" viewBox="0 0 64 64">
+ <circle class="timer-bg" cx="32" cy="32" r="26"/>
+ <circle class="timer-fg" id="timerCircle" cx="32" cy="32" r="26"
             stroke-dasharray="163.4" stroke-dashoffset="0"
             transform="rotate(-90 32 32)"/>
-        </svg>
-        <span class="quiz-timer-num" id="timerNum">60</span>
-      </div>
-    </div>
-    <div class="quiz-question-wrap" id="quizQuestionWrap">
-      <div class="quiz-q-text" id="quizQText"></div>
-      <div class="quiz-options" id="quizOptions"></div>
-      <div class="quiz-feedback" id="quizFeedback"></div>
-      <button class="quiz-next-btn" id="quizNextBtn" onclick="advanceQuestion()">Next →</button>
-    </div>
-  </div>
+ </svg>
+ <span class="quiz-timer-num" id="timerNum">60</span>
+ </div>
+ </div>
+ <div class="quiz-question-wrap" id="quizQuestionWrap">
+ <div class="quiz-q-text" id="quizQText"></div>
+ <div class="quiz-options" id="quizOptions"></div>
+ <div class="quiz-feedback" id="quizFeedback"></div>
+ <button class="quiz-next-btn" id="quizNextBtn" onclick="advanceQuestion()">Next →</button>
+ </div>
+ </div>
 </div>
 
 <!-- ══ SUBJECT TRANSITION ══ -->
 <div class="screen" id="subjectTransScreen">
-  <div class="subj-trans-wrap">
-    <div class="subj-trans-check">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-    </div>
-    <div class="subj-trans-title" id="transTitle">Subject Complete!</div>
-    <div class="subj-trans-subj" id="transSubj"></div>
-    <div class="subj-trans-score-label" id="transScoreLabel"></div>
-    <div class="subj-trans-score-bar-wrap">
-      <div class="subj-trans-score-bar" id="transScoreBar" style="width:0%"></div>
-    </div>
-    <div class="subj-trans-score-sub" id="transScoreSub"></div>
-    <div class="subj-trans-next" id="transNext"></div>
-    <button class="btn-continue" id="transContinueBtn" onclick="continueAfterTransition()"></button>
-  </div>
+ <div class="subj-trans-wrap">
+ <div class="subj-trans-check">
+ <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+ </div>
+ <div class="subj-trans-title" id="transTitle">Subject Complete!</div>
+ <div class="subj-trans-subj" id="transSubj"></div>
+ <div class="subj-trans-score-label" id="transScoreLabel"></div>
+ <div class="subj-trans-score-bar-wrap">
+ <div class="subj-trans-score-bar" id="transScoreBar" style="width:0%"></div>
+ </div>
+ <div class="subj-trans-score-sub" id="transScoreSub"></div>
+ <div class="subj-trans-next" id="transNext"></div>
+ <button class="btn-continue" id="transContinueBtn" onclick="continueAfterTransition()"></button>
+ </div>
 </div>
 
 <!-- ══ RESULTS ══ -->
 <div class="screen" id="resultsScreen">
-  <div class="results-wrap">
-    <h1 class="results-heading">Your results<br><em>are in</em></h1>
-    <p class="results-sub" id="resultsSub">Here's how you went across each subject. Practice is now tuned to your level.</p>
+ <div class="results-wrap">
+ <h1 class="results-heading">Your results<br><em>are in</em></h1>
+ <p class="results-sub" id="resultsSub">Here's how you went across each subject. Practice is now tuned to your level.</p>
 
-    <div class="results-overall" id="resultsOverall">
-      <div class="results-overall-chart">
-        <canvas id="overallChart"></canvas>
-        <div class="results-overall-pct">
-          <span id="overallPct">—</span>
-          <span>OVERALL</span>
-        </div>
-      </div>
-      <div class="results-overall-info">
-        <div class="results-overall-title" id="overallTitle">—</div>
-        <div class="results-overall-stat" id="overallStat1">—</div>
-        <div class="results-overall-stat" id="overallStat2">—</div>
-        <div class="results-diff-badge" id="overallDiffBadge">—</div>
-      </div>
-    </div>
+ <div class="results-overall" id="resultsOverall">
+ <div class="results-overall-chart">
+ <canvas id="overallChart"></canvas>
+ <div class="results-overall-pct">
+ <span id="overallPct">—</span>
+ <span>OVERALL</span>
+ </div>
+ </div>
+ <div class="results-overall-info">
+ <div class="results-overall-title" id="overallTitle">—</div>
+ <div class="results-overall-stat" id="overallStat1">—</div>
+ <div class="results-overall-stat" id="overallStat2">—</div>
+ <div class="results-diff-badge" id="overallDiffBadge">—</div>
+ </div>
+ </div>
 
-    <div class="results-section-title">Subject Breakdown</div>
-    <div class="results-subject-grid" id="resultsSubjectGrid"></div>
+ <div class="results-section-title">Subject Breakdown</div>
+ <div class="results-subject-grid" id="resultsSubjectGrid"></div>
 
-    <div id="recommendSection" style="margin-bottom:8px;"></div>
-    <div id="reviewSection" style="margin-bottom:28px;"></div>
+ <div id="recommendSection" style="margin-bottom:8px;"></div>
+ <div id="reviewSection" style="margin-bottom:28px;"></div>
 
-    <div class="results-actions">
-      <button class="btn-go-practice" onclick="window.location.href='/pages/practice.html'">Start Practising →</button>
-      <button class="btn-retake" onclick="retakePlacement()">Retake Test</button>
-    </div>
-    <div class="saving-note" id="savingNote" style="display:none">Saving your results…</div>
-  </div>
+ <div class="results-actions">
+ <button class="btn-go-practice" onclick="window.location.href='/pages/practice.html'">Start Practising →</button>
+ <button class="btn-retake" onclick="retakePlacement()">Retake Test</button>
+ </div>
+ <div class="saving-note" id="savingNote" style="display:none">Saving your results…</div>
+ </div>
 </div>
 
 <script src="/js/main.js"></script>
@@ -378,7 +379,7 @@ const QUESTIONS_PER_SUBJECT = 10;
 const TIME_PER_QUESTION = 60;
 const CIRCUMFERENCE = 163.4; // 2π × 26
 
-const SUBJECT_ICONS = { Reading:'📖', Writing:'✍️', Numeracy:'🔢', 'Language Conventions':'🔤', Science:'🔬', Reasoning:'🧠', Vocabulary:'📝' };
+const SUBJECT_ICONS = { Reading:'', Writing:'', Numeracy:'', 'Language Conventions':'', Science:'', Reasoning:'', Vocabulary:'' };
 
 // Placement uses MCQ subjects only (Writing is open-ended)
 const MCQ_SUBJECTS = ['Reading','Numeracy','Language Conventions','Science','Reasoning','Vocabulary'];
@@ -566,11 +567,11 @@ function buildIntroScreen() {
 
   const rows = document.getElementById('introSubjectRows');
   rows.innerHTML = testSubjects.map(s => `
-    <div class="intro-subject-row">
-      <span class="intro-subject-icon">${SUBJECT_ICONS[s] || '📚'}</span>
-      <span class="intro-subject-name">${s}</span>
-      <span class="intro-subject-count">${questionBank[s].length} questions · ~${Math.round(questionBank[s].length * 30 / 60)} min</span>
-    </div>`).join('');
+ <div class="intro-subject-row">
+ <span class="intro-subject-icon">${SUBJECT_ICONS[s] || ''}</span>
+ <span class="intro-subject-name">${s}</span>
+ <span class="intro-subject-count">${questionBank[s].length} questions · ~${Math.round(questionBank[s].length * 30 / 60)} min</span>
+ </div>`).join('');
 }
 
 // ── Start test ──
@@ -588,7 +589,7 @@ function showQuestion() {
   if (!q) { endSubject(); return; }
 
   // Header
-  document.getElementById('quizSubjIcon').textContent = SUBJECT_ICONS[subj] || '📚';
+  document.getElementById('quizSubjIcon').textContent = SUBJECT_ICONS[subj] || '';
   document.getElementById('quizSubjName').textContent = subj;
   const totalSoFar = testSubjects.slice(0, curSubjIdx).reduce((n,s) => n + questionBank[s].length, 0);
   const totalAll   = testSubjects.reduce((n,s) => n + questionBank[s].length, 0);
@@ -605,10 +606,10 @@ function showQuestion() {
 
   const optWrap = document.getElementById('quizOptions');
   optWrap.innerHTML = q.options.map((opt, i) => `
-    <button class="quiz-option" onclick="selectAnswer(${i})" id="opt${i}">
-      <span class="opt-letter">${'ABCD'[i]}</span>
-      <span>${opt}</span>
-    </button>`).join('');
+ <button class="quiz-option" onclick="selectAnswer(${i})" id="opt${i}">
+ <span class="opt-letter">${'ABCD'[i]}</span>
+ <span>${opt}</span>
+ </button>`).join('');
 
   document.getElementById('quizFeedback').textContent = '';
   document.getElementById('quizFeedback').className = 'quiz-feedback';
@@ -651,7 +652,7 @@ function timeoutQuestion() {
     if (i === q.answer) btn.classList.add('reveal');
   });
   const fb = document.getElementById('quizFeedback');
-  fb.textContent = "⏱ Time's up! The correct answer was " + 'ABCD'[q.answer] + '.';
+  fb.textContent = "Time's up! The correct answer was " + 'ABCD'[q.answer] + '.';
   fb.className = 'quiz-feedback wrong';
   document.getElementById('quizNextBtn').style.display = 'block';
 }
@@ -676,10 +677,10 @@ function selectAnswer(idx) {
 
   const fb = document.getElementById('quizFeedback');
   if (isCorrect) {
-    fb.textContent = '✓ Correct!';
+    fb.textContent = ' Correct!';
     fb.className = 'quiz-feedback correct';
   } else {
-    fb.textContent = '✗ Incorrect. The answer was ' + 'ABCD'[q.answer] + '.';
+    fb.textContent = ' Incorrect. The answer was ' + 'ABCD'[q.answer] + '.';
     fb.className = 'quiz-feedback wrong';
   }
 
@@ -788,23 +789,23 @@ async function showResults() {
     const r = subjectResults[subj];
     const barColor = r.pct >= 70 ? '#27ae60' : r.pct >= 40 ? '#e67e22' : '#c0392b';
     return `
-      <div class="results-subj-card">
-        <div class="results-subj-top">
-          <span class="results-subj-icon">${SUBJECT_ICONS[subj]||'📚'}</span>
-          <span class="results-subj-name">${subj}</span>
-          <div class="results-subj-chart">
-            <canvas id="chart_${subj.replace(/ /g,'_')}"></canvas>
-            <div class="results-subj-chart-pct">${r.pct}%</div>
-          </div>
-        </div>
-        <div class="results-subj-bar-wrap">
-          <div class="results-subj-bar" id="bar_${subj.replace(/ /g,'_')}" style="width:0%;background:${barColor}"></div>
-        </div>
-        <div class="results-subj-stats">
-          <span class="results-subj-score">${r.correct}/${r.total} correct</span>
-          <span class="results-subj-diff diff-${r.difficulty}">${r.difficulty.charAt(0).toUpperCase()+r.difficulty.slice(1)}</span>
-        </div>
-      </div>`;
+ <div class="results-subj-card">
+ <div class="results-subj-top">
+ <span class="results-subj-icon">${SUBJECT_ICONS[subj]||''}</span>
+ <span class="results-subj-name">${subj}</span>
+ <div class="results-subj-chart">
+ <canvas id="chart_${subj.replace(/ /g,'_')}"></canvas>
+ <div class="results-subj-chart-pct">${r.pct}%</div>
+ </div>
+ </div>
+ <div class="results-subj-bar-wrap">
+ <div class="results-subj-bar" id="bar_${subj.replace(/ /g,'_')}" style="width:0%;background:${barColor}"></div>
+ </div>
+ <div class="results-subj-stats">
+ <span class="results-subj-score">${r.correct}/${r.total} correct</span>
+ <span class="results-subj-diff diff-${r.difficulty}">${r.difficulty.charAt(0).toUpperCase()+r.difficulty.slice(1)}</span>
+ </div>
+ </div>`;
   }).join('');
 
   // Animate bars + draw subject charts
@@ -844,12 +845,12 @@ function buildRecommendations(subjectResults) {
   const sorted = Object.entries(subjectResults).sort((a, b) => a[1].pct - b[1].pct);
 
   const cards = sorted.map(([subj, r]) => {
-    const icon = SUBJECT_ICONS[subj] || '📚';
+    const icon = SUBJECT_ICONS[subj] || '';
     let cls, label, note;
     if (r.pct < 40) {
       cls = 'focus';
       label = 'Needs work';
-      note = `You answered ${r.correct}/${r.total} correctly (${r.pct}%). Start here — SmartKart will begin with easier questions to build your confidence.`;
+      note = `You answered ${r.correct}/${r.total} correctly (${r.pct}%). Start here — Lumos will begin with easier questions to build your confidence.`;
     } else if (r.pct < 70) {
       cls = 'mid';
       label = 'Room to grow';
@@ -861,17 +862,17 @@ function buildRecommendations(subjectResults) {
     }
 
     return `<div class="recommend-card ${cls}">
-      <div class="recommend-icon">${icon}</div>
-      <div class="recommend-info">
-        <div class="recommend-subj">${subj} <span style="font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:50px;margin-left:6px;background:${cls==='focus'?'rgba(192,57,43,.1)':cls==='mid'?'rgba(230,126,34,.1)':'rgba(39,174,96,.1)'};color:${cls==='focus'?'#c0392b':cls==='mid'?'#a04000':'#1a7940'}">${label}</span></div>
-        <div class="recommend-note">${note}</div>
-      </div>
-      <button class="recommend-btn" onclick="window.location.href='/pages/practice.html?subject=${encodeURIComponent(subj)}'">Practise →</button>
-    </div>`;
+ <div class="recommend-icon">${icon}</div>
+ <div class="recommend-info">
+ <div class="recommend-subj">${subj} <span style="font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:50px;margin-left:6px;background:${cls==='focus'?'rgba(192,57,43,.1)':cls==='mid'?'rgba(230,126,34,.1)':'rgba(39,174,96,.1)'};color:${cls==='focus'?'#c0392b':cls==='mid'?'#a04000':'#1a7940'}">${label}</span></div>
+ <div class="recommend-note">${note}</div>
+ </div>
+ <button class="recommend-btn" onclick="window.location.href='/pages/practice.html?subject=${encodeURIComponent(subj)}'">Practise →</button>
+ </div>`;
   }).join('');
 
   wrap.innerHTML = `<div class="recommend-heading" style="margin-top:28px;">Your recommended focus</div>
-    <div class="recommend-cards">${cards}</div>`;
+ <div class="recommend-cards">${cards}</div>`;
 }
 
 function buildReviewSection() {
@@ -891,32 +892,32 @@ function buildReviewSection() {
 
       let answerLine;
       if (a.correct) {
-        answerLine = `<span class="correct-ans">✓ ${correctOptText}</span>`;
+        answerLine = `<span class="correct-ans"> ${correctOptText}</span>`;
       } else if (a.skipped) {
-        answerLine = `⏱ Timed out — correct answer: <span class="correct-ans">${correctOptText}</span>`;
+        answerLine = `Timed out — correct answer: <span class="correct-ans">${correctOptText}</span>`;
       } else {
         const chosenText = (a.chosen >= 0 && q.options[a.chosen]) ? q.options[a.chosen] : '—';
         answerLine = `You chose: <span class="chosen-wrong">${chosenText}</span> &nbsp;·&nbsp; Correct: <span class="correct-ans">${correctOptText}</span>`;
       }
 
       return `<div class="review-q-row">
-        <div class="review-q-icon">${a.correct ? '✅' : '❌'}</div>
-        <div class="review-q-body">
-          <div class="review-q-text">Q${i+1}. ${q.text}</div>
-          <div class="review-q-answer">${answerLine}</div>
-        </div>
-      </div>`;
+ <div class="review-q-icon">${a.correct ? '' : ''}</div>
+ <div class="review-q-body">
+ <div class="review-q-text">Q${i+1}. ${q.text}</div>
+ <div class="review-q-answer">${answerLine}</div>
+ </div>
+ </div>`;
     }).join('');
 
     return `<div class="review-subj-block">
-      <div class="review-subj-hdr" onclick="toggleReview('${safeId}')">
-        <span style="font-size:1.1rem">${SUBJECT_ICONS[subj]||'📚'}</span>
-        <span class="review-subj-title">${subj}</span>
-        <span class="review-subj-score" style="background:${pct>=70?'rgba(39,174,96,.1)':pct>=40?'rgba(230,126,34,.1)':'rgba(192,57,43,.1)'};color:${color}">${correct}/${total} correct</span>
-        <span class="review-subj-toggle" id="toggle_${safeId}">▾</span>
-      </div>
-      <div class="review-questions" id="review_${safeId}">${rows}</div>
-    </div>`;
+ <div class="review-subj-hdr" onclick="toggleReview('${safeId}')">
+ <span style="font-size:1.1rem">${SUBJECT_ICONS[subj]||''}</span>
+ <span class="review-subj-title">${subj}</span>
+ <span class="review-subj-score" style="background:${pct>=70?'rgba(39,174,96,.1)':pct>=40?'rgba(230,126,34,.1)':'rgba(192,57,43,.1)'};color:${color}">${correct}/${total} correct</span>
+ <span class="review-subj-toggle" id="toggle_${safeId}">▾</span>
+ </div>
+ <div class="review-questions" id="review_${safeId}">${rows}</div>
+ </div>`;
   }).join('');
 
   wrap.innerHTML = `<div class="review-heading">Question-by-question review</div>${blocks}`;

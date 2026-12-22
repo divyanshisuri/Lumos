@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartKart — Plans 🌱</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+<title>Lumos — Plans </title>
 <link rel="stylesheet" href="../css/style.css"/>
 <link rel="stylesheet" href="../css/animations.css"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -152,221 +153,221 @@
 <body>
 
 <nav class="navbar">
-  <div class="nav-logo">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-    </svg>
-    SmartKart
-  </div>
-  <ul class="nav-links">
-    <li><a href="/index.html">Home</a></li>
-    <li><a href="/pages/books.html">Books</a></li>
-    <li><a href="/pages/practice.html">Practice</a></li>
-    <li><a href="/pages/progress.html">My Progress</a></li>
-    <li><a href="/pages/plans.html">Plans</a></li>
-    <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
-  </ul>
-  <div class="hamburger" onclick="toggleMenu()">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <line x1="3" y1="6" x2="21" y2="6"/>
-      <line x1="3" y1="12" x2="21" y2="12"/>
-      <line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </div>
+ <div class="nav-logo">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+ <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+ <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+ </svg>
+    Lumos
+ </div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/practice.html">Practice</a></li>
+ <li><a href="/pages/progress.html">My Progress</a></li>
+ <li><a href="/pages/plans.html">Plans</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+ <div class="hamburger" onclick="toggleMenu()">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+ <line x1="3" y1="6" x2="21" y2="6"/>
+ <line x1="3" y1="12" x2="21" y2="12"/>
+ <line x1="3" y1="18" x2="21" y2="18"/>
+ </svg>
+ </div>
 </nav>
 
 <div class="plans-hero">
-  <span class="badge">🌱 Simple Pricing</span>
-  <h1>Grow smarter with <span>the right plan</span></h1>
-  <p>Every plan includes adaptive practice questions from real SmartKart books. Cancel anytime.</p>
+ <span class="badge"> Simple Pricing</span>
+ <h1>Grow smarter with <span>the right plan</span></h1>
+ <p>Every plan includes adaptive practice questions from real Lumos books. Cancel anytime.</p>
 
 </div>
 
 <div style="background:linear-gradient(180deg,#eef5ee 0%,#f2ede4 100%); padding:8px 0 0;">
 <div class="plans-wrap">
 
-  <!-- BILLING TOGGLE -->
-  <div style="text-align:center; margin-bottom:40px;">
-    <div style="display:inline-flex; align-items:center; gap:0; background:var(--cream-dark); border:1.5px solid var(--border); border-radius:50px; padding:4px;">
-      <button id="btnMonthly" onclick="setBilling('monthly')" style="padding:10px 24px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s; background:var(--forest); color:white;">Monthly</button>
-      <button id="btnAnnual" onclick="setBilling('annual')" style="padding:10px 24px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s; background:transparent; color:var(--text-mid);">Annual <span style="background:var(--gold); color:var(--bistre); font-size:.62rem; font-weight:800; padding:2px 7px; border-radius:50px; margin-left:4px; letter-spacing:.04em;">SAVE 20%</span></button>
-    </div>
-    <p style="font-size:.8rem; color:var(--text-light); margin-top:10px;">Switch to annual billing and save up to $120/year</p>
-  </div>
+ <!-- BILLING TOGGLE -->
+ <div style="text-align:center; margin-bottom:40px;">
+ <div style="display:inline-flex; align-items:center; gap:0; background:var(--cream-dark); border:1.5px solid var(--border); border-radius:50px; padding:4px;">
+ <button id="btnMonthly" onclick="setBilling('monthly')" style="padding:10px 24px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s; background:var(--forest); color:white;">Monthly</button>
+ <button id="btnAnnual" onclick="setBilling('annual')" style="padding:10px 24px; border-radius:50px; border:none; font-family:var(--font-sans); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s; background:transparent; color:var(--text-mid);">Annual <span style="background:var(--gold); color:var(--bistre); font-size:.62rem; font-weight:800; padding:2px 7px; border-radius:50px; margin-left:4px; letter-spacing:.04em;">SAVE 20%</span></button>
+ </div>
+ <p style="font-size:.8rem; color:var(--text-light); margin-top:10px;">Switch to annual billing and save up to $120/year</p>
+ </div>
 
-  <div class="plans-grid">
-    <div class="plan-card" style="animation-delay:.05s">
-      <span class="plan-icon">🌱</span>
-      <div class="plan-name">Seedling</div>
-      <div class="plan-tagline">Perfect for getting started — dip your toes in with core subjects.</div>
-      <div class="plan-price-wrap">
-        <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="20" data-annual="16">20</span><sub>/mo</sub></div>
-        <div class="plan-per">billed monthly</div>
-        <div class="plan-annual" id="annual-seedling" style="display:none">$192/year — save $48</div>
-      </div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li><span class="feat-check">✓</span>3 subjects (Maths, Reading, Writing)</li>
-        <li><span class="feat-check">✓</span>50 adaptive questions per month</li>
-        <li><span class="feat-check">✓</span>Basic garden with 3 plant slots</li>
-        <li><span class="feat-check">✓</span>XP tracking & streaks</li>
-        <li><span class="feat-check">✓</span>Progress dashboard</li>
-        <li><span class="feat-check feat-x">✗</span>Reasoning & Science</li>
-        <li><span class="feat-check feat-x">✗</span>Vocabulary builder</li>
-        <li><span class="feat-check feat-x">✗</span>Marked writing feedback</li>
-      </ul>
-      <a href="login.html?tab=signup&plan=seedling" class="plan-btn plan-btn-outline">Start Seedling</a>
-    </div>
+ <div class="plans-grid">
+ <div class="plan-card" style="animation-delay:.05s">
+ <span class="plan-icon"></span>
+ <div class="plan-name">Seedling</div>
+ <div class="plan-tagline">Perfect for getting started — dip your toes in with core subjects.</div>
+ <div class="plan-price-wrap">
+ <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="20" data-annual="16">20</span><sub>/mo</sub></div>
+ <div class="plan-per">billed monthly</div>
+ <div class="plan-annual" id="annual-seedling" style="display:none">$192/year — save $48</div>
+ </div>
+ <div class="plan-divider"></div>
+ <ul class="plan-features">
+ <li><span class="feat-check"></span>3 subjects (Maths, Reading, Writing)</li>
+ <li><span class="feat-check"></span>50 adaptive questions per month</li>
+ <li><span class="feat-check"></span>Basic garden with 3 plant slots</li>
+ <li><span class="feat-check"></span>XP tracking & streaks</li>
+ <li><span class="feat-check"></span>Progress dashboard</li>
+ <li><span class="feat-check feat-x"></span>Reasoning & Science</li>
+ <li><span class="feat-check feat-x"></span>Vocabulary builder</li>
+ <li><span class="feat-check feat-x"></span>Marked writing feedback</li>
+ </ul>
+ <a href="login.html?tab=signup&plan=seedling" class="plan-btn plan-btn-outline">Start Seedling</a>
+ </div>
 
-    <div class="plan-card featured" style="animation-delay:.1s">
-      <span class="plan-icon">🌸</span>
-      <div class="plan-name">Blooming</div>
-      <div class="plan-tagline">Our most popular plan — full access to every subject and feature.</div>
-      <div class="plan-price-wrap">
-        <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="35" data-annual="28">35</span><sub>/mo</sub></div>
-        <div class="plan-per">billed monthly</div>
-        <div class="plan-annual" id="annual-blooming" style="display:none">$336/year — save $84</div>
-      </div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li><span class="feat-check">✓</span>All 6 subjects unlocked</li>
-        <li><span class="feat-check">✓</span>Unlimited adaptive questions</li>
-        <li><span class="feat-check">✓</span>Full garden — 12 plant slots</li>
-        <li><span class="feat-check">✓</span>XP, streaks & achievements</li>
-        <li><span class="feat-check">✓</span>Detailed progress by subject</li>
-        <li><span class="feat-check">✓</span>Vocabulary builder included</li>
-        <li><span class="feat-check">✓</span>2 marked writing tests/month</li>
-        <li><span class="feat-check feat-x">✗</span>1:1 tutor sessions</li>
-      </ul>
-      <a href="login.html?tab=signup&plan=blooming" class="plan-btn plan-btn-gold">Start Blooming</a>
-    </div>
+ <div class="plan-card featured" style="animation-delay:.1s">
+ <span class="plan-icon"></span>
+ <div class="plan-name">Blooming</div>
+ <div class="plan-tagline">Our most popular plan — full access to every subject and feature.</div>
+ <div class="plan-price-wrap">
+ <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="35" data-annual="28">35</span><sub>/mo</sub></div>
+ <div class="plan-per">billed monthly</div>
+ <div class="plan-annual" id="annual-blooming" style="display:none">$336/year — save $84</div>
+ </div>
+ <div class="plan-divider"></div>
+ <ul class="plan-features">
+ <li><span class="feat-check"></span>All 6 subjects unlocked</li>
+ <li><span class="feat-check"></span>Unlimited adaptive questions</li>
+ <li><span class="feat-check"></span>Full garden — 12 plant slots</li>
+ <li><span class="feat-check"></span>XP, streaks & achievements</li>
+ <li><span class="feat-check"></span>Detailed progress by subject</li>
+ <li><span class="feat-check"></span>Vocabulary builder included</li>
+ <li><span class="feat-check"></span>2 marked writing tests/month</li>
+ <li><span class="feat-check feat-x"></span>1:1 tutor sessions</li>
+ </ul>
+ <a href="login.html?tab=signup&plan=blooming" class="plan-btn plan-btn-gold">Start Blooming</a>
+ </div>
 
-    <div class="plan-card" style="animation-delay:.15s">
-      <span class="plan-icon">🌻</span>
-      <div class="plan-name">Champion</div>
-      <div class="plan-tagline">For serious exam prep — everything plus expert tutor sessions.</div>
-      <div class="plan-price-wrap">
-        <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="50" data-annual="40">50</span><sub>/mo</sub></div>
-        <div class="plan-per">billed monthly</div>
-        <div class="plan-annual" id="annual-champion" style="display:none">$480/year — save $120</div>
-      </div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li><span class="feat-check">✓</span>Everything in Blooming</li>
-        <li><span class="feat-check">✓</span>Priority new content access</li>
-        <li><span class="feat-check">✓</span>Unlimited marked writing tests</li>
-        <li><span class="feat-check">✓</span>Full garden — 24 plant slots</li>
-        <li><span class="feat-check">✓</span>Detailed exam readiness report</li>
-        <li><span class="feat-check">✓</span>1 x 30min tutor session/month</li>
-        <li><span class="feat-check">✓</span>GATE & NAPLAN mock exams</li>
-        <li><span class="feat-check">✓</span>Parent progress dashboard</li>
-      </ul>
-      <a href="login.html?tab=signup&plan=champion" class="plan-btn plan-btn-primary">Start Champion</a>
-    </div>
-  </div>
+ <div class="plan-card" style="animation-delay:.15s">
+ <span class="plan-icon"></span>
+ <div class="plan-name">Champion</div>
+ <div class="plan-tagline">For serious exam prep — everything plus expert tutor sessions.</div>
+ <div class="plan-price-wrap">
+ <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="50" data-annual="40">50</span><sub>/mo</sub></div>
+ <div class="plan-per">billed monthly</div>
+ <div class="plan-annual" id="annual-champion" style="display:none">$480/year — save $120</div>
+ </div>
+ <div class="plan-divider"></div>
+ <ul class="plan-features">
+ <li><span class="feat-check"></span>Everything in Blooming</li>
+ <li><span class="feat-check"></span>Priority new content access</li>
+ <li><span class="feat-check"></span>Unlimited marked writing tests</li>
+ <li><span class="feat-check"></span>Full garden — 24 plant slots</li>
+ <li><span class="feat-check"></span>Detailed exam readiness report</li>
+ <li><span class="feat-check"></span>1 x 30min tutor session/month</li>
+ <li><span class="feat-check"></span>GATE & NAPLAN mock exams</li>
+ <li><span class="feat-check"></span>Parent progress dashboard</li>
+ </ul>
+ <a href="login.html?tab=signup&plan=champion" class="plan-btn plan-btn-primary">Start Champion</a>
+ </div>
+ </div>
 
-  </div>
+ </div>
 </div>
 
 <!-- COMPARISON: table LEFT, key RIGHT -->
 <div class="compare-section">
-  <div class="compare-layout">
+ <div class="compare-layout">
 
-    <!-- LEFT: table -->
-    <div class="compare-table-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th>🌱 Seedling</th>
-            <th class="th-featured">🌸 Blooming</th>
-            <th>🌻 Champion</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Subjects</td><td><span class="check-val">3</span></td><td><span class="check-val">6</span></td><td><span class="check-val">6</span></td></tr>
-          <tr><td>Questions per month</td><td><span class="check-val">50</span></td><td><span class="check-val">Unlimited</span></td><td><span class="check-val">Unlimited</span></td></tr>
-          <tr><td>Garden plant slots</td><td><span class="check-val">3</span></td><td><span class="check-val">12</span></td><td><span class="check-val">24</span></td></tr>
-          <tr><td>XP & streaks</td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td></tr>
-          <tr><td>Achievements & badges</td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td></tr>
-          <tr><td>Vocabulary builder</td><td><span class="check-n">—</span></td><td><span class="check-y">✓</span></td><td><span class="check-y">✓</span></td></tr>
-          <tr><td>Marked writing tests</td><td><span class="check-n">—</span></td><td><span class="check-val">2/month</span></td><td><span class="check-val">Unlimited</span></td></tr>
-          <tr><td>GATE & NAPLAN mock exams</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-y">✓</span></td></tr>
-          <tr><td>Tutor sessions</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-val">1/month</span></td></tr>
-          <tr><td>Parent dashboard</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-y">✓</span></td></tr>
-        </tbody>
-      </table>
-    </div>
+ <!-- LEFT: table -->
+ <div class="compare-table-wrap">
+ <table class="compare-table">
+ <thead>
+ <tr>
+ <th>Feature</th>
+ <th> Seedling</th>
+ <th class="th-featured"> Blooming</th>
+ <th> Champion</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr><td>Subjects</td><td><span class="check-val">3</span></td><td><span class="check-val">6</span></td><td><span class="check-val">6</span></td></tr>
+ <tr><td>Questions per month</td><td><span class="check-val">50</span></td><td><span class="check-val">Unlimited</span></td><td><span class="check-val">Unlimited</span></td></tr>
+ <tr><td>Garden plant slots</td><td><span class="check-val">3</span></td><td><span class="check-val">12</span></td><td><span class="check-val">24</span></td></tr>
+ <tr><td>XP & streaks</td><td><span class="check-y"></span></td><td><span class="check-y"></span></td><td><span class="check-y"></span></td></tr>
+ <tr><td>Achievements & badges</td><td><span class="check-y"></span></td><td><span class="check-y"></span></td><td><span class="check-y"></span></td></tr>
+ <tr><td>Vocabulary builder</td><td><span class="check-n">—</span></td><td><span class="check-y"></span></td><td><span class="check-y"></span></td></tr>
+ <tr><td>Marked writing tests</td><td><span class="check-n">—</span></td><td><span class="check-val">2/month</span></td><td><span class="check-val">Unlimited</span></td></tr>
+ <tr><td>GATE & NAPLAN mock exams</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-y"></span></td></tr>
+ <tr><td>Tutor sessions</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-val">1/month</span></td></tr>
+ <tr><td>Parent dashboard</td><td><span class="check-n">—</span></td><td><span class="check-n">—</span></td><td><span class="check-y"></span></td></tr>
+ </tbody>
+ </table>
+ </div>
 
-    <!-- RIGHT: title + glossary key -->
-    <div class="compare-right">
-      <div class="compare-eyebrow">Feature Breakdown</div>
-      <div class="compare-title">What's actually included</div>
-      <div class="compare-sub">Every feature explained — tap below to understand what each row means before you choose.</div>
-      <div class="key-toggle" onclick="toggleKey(this)">
-        <span>📖 Feature key & glossary</span>
-        <span class="key-arrow">▼</span>
-      </div>
-      <div class="key-panel">
-        <div class="key-inner">
-          <div class="key-item"><div class="key-icon">📚</div><div><div class="key-label">Subjects</div><div class="key-desc">Curriculum areas — Maths, Reading, Writing, Reasoning, Vocabulary, Science.</div></div></div>
-          <div class="key-item"><div class="key-icon">❓</div><div><div class="key-label">Questions per month</div><div class="key-desc">How many adaptive questions you can attempt. Unlimited = no cap.</div></div></div>
-          <div class="key-item"><div class="key-icon">🌱</div><div><div class="key-label">Garden plant slots</div><div class="key-desc">Unique plants you can grow. Each correct answer waters your plant.</div></div></div>
-          <div class="key-item"><div class="key-icon">⭐</div><div><div class="key-label">XP & streaks</div><div class="key-desc">Earn XP for correct answers. Build daily streaks to level up faster.</div></div></div>
-          <div class="key-item"><div class="key-icon">🏆</div><div><div class="key-label">Achievements & badges</div><div class="key-desc">Unlock badges for milestones — first question, streaks, plants grown.</div></div></div>
-          <div class="key-item"><div class="key-icon">🔤</div><div><div class="key-label">Vocabulary builder</div><div class="key-desc">500+ GATE & NAPLAN words with definitions, examples and quizzes.</div></div></div>
-          <div class="key-item"><div class="key-icon">✍️</div><div><div class="key-label">Marked writing tests</div><div class="key-desc">Submit writing, get expert feedback within 5 business days.</div></div></div>
-          <div class="key-item"><div class="key-icon">📝</div><div><div class="key-label">GATE & NAPLAN mock exams</div><div class="key-desc">Full-length timed mocks mirroring the real exam, with score breakdown.</div></div></div>
-          <div class="key-item"><div class="key-icon">👩‍🏫</div><div><div class="key-label">Tutor sessions</div><div class="key-desc">30-min 1:1 online session with a qualified tutor, tailored to weak areas.</div></div></div>
-          <div class="key-item"><div class="key-icon">👨‍👩‍👧</div><div><div class="key-label">Parent dashboard</div><div class="key-desc">Separate parent view: progress, time spent, accuracy by subject.</div></div></div>
-        </div>
-      </div>
-    </div>
+ <!-- RIGHT: title + glossary key -->
+ <div class="compare-right">
+ <div class="compare-eyebrow">Feature Breakdown</div>
+ <div class="compare-title">What's actually included</div>
+ <div class="compare-sub">Every feature explained — tap below to understand what each row means before you choose.</div>
+ <div class="key-toggle" onclick="toggleKey(this)">
+ <span> Feature key & glossary</span>
+ <span class="key-arrow">▼</span>
+ </div>
+ <div class="key-panel">
+ <div class="key-inner">
+ <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Subjects</div><div class="key-desc">Curriculum areas — Maths, Reading, Writing, Reasoning, Vocabulary, Science.</div></div></div>
+ <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Questions per month</div><div class="key-desc">How many adaptive questions you can attempt. Unlimited = no cap.</div></div></div>
+ <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Garden plant slots</div><div class="key-desc">Unique plants you can grow. Each correct answer waters your plant.</div></div></div>
+ <div class="key-item"><div class="key-icon"></div><div><div class="key-label">XP & streaks</div><div class="key-desc">Earn XP for correct answers. Build daily streaks to level up faster.</div></div></div>
+ <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Achievements & badges</div><div class="key-desc">Unlock badges for milestones — first question, streaks, plants grown.</div></div></div>
+ <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Vocabulary builder</div><div class="key-desc">500+ GATE & NAPLAN words with definitions, examples and quizzes.</div></div></div>
+ <div class="key-item"><div class="key-icon"></div><div><div class="key-label">Marked writing tests</div><div class="key-desc">Submit writing, get expert feedback within 5 business days.</div></div></div>
+ <div class="key-item"><div class="key-icon"></div><div><div class="key-label">GATE & NAPLAN mock exams</div><div class="key-desc">Full-length timed mocks mirroring the real exam, with score breakdown.</div></div></div>
+ <div class="key-item"><div class="key-icon">‍</div><div><div class="key-label">Tutor sessions</div><div class="key-desc">30-min 1:1 online session with a qualified tutor, tailored to weak areas.</div></div></div>
+ <div class="key-item"><div class="key-icon">‍‍</div><div><div class="key-label">Parent dashboard</div><div class="key-desc">Separate parent view: progress, time spent, accuracy by subject.</div></div></div>
+ </div>
+ </div>
+ </div>
 
-  </div>
+ </div>
 </div>
 
 <!-- FAQ -->
 <div class="faq-section">
-  <div class="faq-inner">
-    <div class="faq-title">Frequently asked questions</div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Can I cancel anytime? <span class="arrow">▼</span></div>
-      <div class="faq-a"><p>Yes — cancel anytime with no lock-in contracts. Your access continues until the end of your billing period.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Can I switch plans? <span class="arrow">▼</span></div>
-      <div class="faq-a"><p>Absolutely. Upgrade or downgrade at any time. Upgrades take effect immediately; downgrades take effect at your next billing date.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Are the books included? <span class="arrow">▼</span></div>
-      <div class="faq-a"><p>The practice platform is separate from the physical books. All plans include digital practice questions drawn from SmartKart books. Physical books can be purchased separately from our Books page.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Is there a free trial? <span class="arrow">▼</span></div>
-      <div class="faq-a"><p>Yes — create a free account and get access to a limited set of questions across all subjects before choosing a plan.</p></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">What exams does SmartKart cover? <span class="arrow">▼</span></div>
-      <div class="faq-a"><p>SmartKart covers NAPLAN (Years 3–9), GATE, ASET, and general curriculum Maths, Reading, Writing, Reasoning, Vocabulary and Science for Australian students.</p></div>
-    </div>
-  </div>
+ <div class="faq-inner">
+ <div class="faq-title">Frequently asked questions</div>
+ <div class="faq-item">
+ <div class="faq-q" onclick="toggleFaq(this)">Can I cancel anytime? <span class="arrow">▼</span></div>
+ <div class="faq-a"><p>Yes — cancel anytime with no lock-in contracts. Your access continues until the end of your billing period.</p></div>
+ </div>
+ <div class="faq-item">
+ <div class="faq-q" onclick="toggleFaq(this)">Can I switch plans? <span class="arrow">▼</span></div>
+ <div class="faq-a"><p>Absolutely. Upgrade or downgrade at any time. Upgrades take effect immediately; downgrades take effect at your next billing date.</p></div>
+ </div>
+ <div class="faq-item">
+ <div class="faq-q" onclick="toggleFaq(this)">Are the books included? <span class="arrow">▼</span></div>
+ <div class="faq-a"><p>The practice platform is separate from the physical books. All plans include digital practice questions drawn from Lumos books. Physical books can be purchased separately from our Books page.</p></div>
+ </div>
+ <div class="faq-item">
+ <div class="faq-q" onclick="toggleFaq(this)">Is there a free trial? <span class="arrow">▼</span></div>
+ <div class="faq-a"><p>Yes — create a free account and get access to a limited set of questions across all subjects before choosing a plan.</p></div>
+ </div>
+ <div class="faq-item">
+ <div class="faq-q" onclick="toggleFaq(this)">What exams does Lumos cover? <span class="arrow">▼</span></div>
+ <div class="faq-a"><p>Lumos covers NAPLAN (Years 3–9), GATE, ASET, and general curriculum Maths, Reading, Writing, Reasoning, Vocabulary and Science for Australian students.</p></div>
+ </div>
+ </div>
 </div>
 
 <div class="cta-strip">
-  <h2>Start growing today 🌱</h2>
-  <p>Join thousands of Australian students practising smarter with SmartKart. No lock-in, cancel anytime.</p>
-  <div class="cta-btns">
-    <a href="login.html?tab=signup" class="btn-gold">🌻 Get Started Free</a>
-    <a href="practice.html" class="btn-white">Try a Question First</a>
-  </div>
+ <h2>Start growing today </h2>
+ <p>Start with the free plan. Move to a paid plan when you need more practice and more mocks. No lock-in, cancel anytime.</p>
+ <div class="cta-btns">
+ <a href="login.html?tab=signup" class="btn-gold"> Get Started Free</a>
+ <a href="practice.html" class="btn-white">Try a Question First</a>
+ </div>
 </div>
 
 <footer class="footer">
-  <div class="footer-logo">🌿 SmartKart</div>
-  <p>Helping Australian students grow, one question at a time.</p>
-  <p>© 2025 SmartKart. All rights reserved.</p>
+ <div class="footer-logo"> Lumos</div>
+ <p>Helping Australian students grow, one question at a time.</p>
+ <p>© 2025 Lumos. All rights reserved.</p>
 </footer>
 
 <script src="/js/main.js"></script>

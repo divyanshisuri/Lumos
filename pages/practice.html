@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartKart — Practice 🌱</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+<title>Lumos — Practice </title>
 <link rel="stylesheet" href="../css/style.css"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="/js/supabase.js"></script>
@@ -94,7 +95,8 @@ body { background: var(--cream); }
 .text-answer-wrap textarea { width:100%; border:1.5px solid var(--border); border-radius:12px; padding:14px; font-family:var(--font-sans); font-size:.94rem; resize:vertical; min-height:96px; transition:border .2s; outline:none; background:var(--white); color:var(--text); }
 .text-answer-wrap textarea:focus { border-color:var(--hunter); }
 .action-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-.btn-submit { background:var(--forest); color:white; padding:12px 26px; border-radius:50px; font-weight:700; font-size:.9rem; border:none; cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
+.option-btn { min-height: 56px; font-size: 1.05rem; padding: 14px 16px; }
+.btn-submit { min-height: 52px; font-size: 1rem; background:var(--forest); color:white; padding:12px 26px; border-radius:50px; font-weight:700; font-size:.9rem; border:none; cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
 .btn-submit:hover { background:var(--hunter); transform:translateY(-2px); box-shadow:0 6px 20px rgba(47,61,32,0.2); }
 .btn-submit:disabled { background:var(--border); cursor:default; transform:none; box-shadow:none; }
 .btn-skip { background:transparent; color:var(--text-light); padding:12px 17px; border-radius:50px; font-weight:600; font-size:.87rem; border:1.5px solid var(--border); cursor:pointer; font-family:var(--font-sans); transition:all .2s; }
@@ -263,263 +265,263 @@ body { background: var(--cream); }
 
 <!-- Announcement Banner -->
 <div id="annBanner" style="display:none;align-items:center;gap:10px;padding:9px 24px;font-size:.85rem;font-weight:500;font-family:var(--font-sans);border-bottom:1px solid transparent">
-  <span id="annText" style="flex:1"></span>
-  <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1">✕</button>
+ <span id="annText" style="flex:1"></span>
+ <button onclick="dismissAnn()" style="background:none;border:none;cursor:pointer;font-size:1rem;color:inherit;opacity:.65;padding:0;line-height:1"></button>
 </div>
 
 <!-- Parent Link Banner (soft notice, not a gate) -->
 <div id="parentLinkBanner" style="display:none" class="parent-link-banner">
-  <span class="parent-link-banner-text">👨‍👩‍👧 Your account isn't linked to a parent yet — a parent needs to be linked so you can access all exercises.</span>
-  <a href="/pages/profile.html" class="parent-link-banner-btn">Link a parent</a>
-  <button onclick="dismissParentBanner()" class="parent-link-banner-close" title="Dismiss">✕</button>
+ <span class="parent-link-banner-text">‍‍ Your account isn't linked to a parent yet — a parent needs to be linked so you can access all exercises.</span>
+ <a href="/pages/profile.html" class="parent-link-banner-btn">Link a parent</a>
+ <button onclick="dismissParentBanner()" class="parent-link-banner-close" title="Dismiss"></button>
 </div>
 
 <nav class="navbar">
-  <div class="nav-logo">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-    </svg>
-    SmartKart
-  </div>
-  <ul class="nav-links">
-    <li><a href="/index.html">Home</a></li>
-    <li><a href="/pages/books.html">Books</a></li>
-    <li><a href="/pages/practice.html">Practice</a></li>
-    <li><a href="/pages/progress.html">My Progress</a></li>
-    <li><a href="/pages/plans.html">Plans</a></li>
-    <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
-  </ul>
-  <span id="navXpBadge" style="font-size:.8rem;font-weight:700;color:var(--forest);background:rgba(47,61,32,0.08);padding:5px 12px;border-radius:50px;display:none;white-space:nowrap">⭐ 0</span>
-  <div class="hamburger" onclick="toggleMenu()">
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-      <line x1="3" y1="6" x2="21" y2="6"/>
-      <line x1="3" y1="12" x2="21" y2="12"/>
-      <line x1="3" y1="18" x2="21" y2="18"/>
-    </svg>
-  </div>
+ <div class="nav-logo">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+ <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+ <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+ </svg>
+    Lumos
+ </div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/practice.html">Practice</a></li>
+ <li><a href="/pages/progress.html">My Progress</a></li>
+ <li><a href="/pages/plans.html">Plans</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+ <span id="navXpBadge" style="font-size:.8rem;font-weight:700;color:var(--forest);background:rgba(47,61,32,0.08);padding:5px 12px;border-radius:50px;display:none;white-space:nowrap">0</span>
+ <div class="hamburger" onclick="toggleMenu()">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+ <line x1="3" y1="6" x2="21" y2="6"/>
+ <line x1="3" y1="12" x2="21" y2="12"/>
+ <line x1="3" y1="18" x2="21" y2="18"/>
+ </svg>
+ </div>
 </nav>
 
 <!-- ── Returning User Dashboard ── -->
 <div id="returningScreen" style="display:none" class="sel-wrap">
-  <div class="ret-card">
-    <div class="ret-stat-bar">
-      <div class="ret-stat">
-        <span style="font-size:1.1rem">🔥</span>
-        <span class="ret-stat-num" id="retStreak">0</span>
-        <span class="ret-stat-label">day streak</span>
-      </div>
-      <div class="ret-stat-div"></div>
-      <div class="ret-stat">
-        <span style="font-size:1rem">⭐</span>
-        <span class="ret-stat-num" id="retXp">0</span>
-        <span class="ret-stat-label">XP</span>
-      </div>
-      <a href="progress.html" class="ret-progress-link">Full Progress →</a>
-    </div>
-    <div class="ret-body">
-      <h1 class="ret-heading">Welcome back, <em id="retName">there</em></h1>
-      <p class="ret-sub">Ready to keep your streak going?</p>
+ <div class="ret-card">
+ <div class="ret-stat-bar">
+ <div class="ret-stat">
+ <span style="font-size:1.1rem"></span>
+ <span class="ret-stat-num" id="retStreak">0</span>
+ <span class="ret-stat-label">day streak</span>
+ </div>
+ <div class="ret-stat-div"></div>
+ <div class="ret-stat">
+ <span style="font-size:1rem"></span>
+ <span class="ret-stat-num" id="retXp">0</span>
+ <span class="ret-stat-label">XP</span>
+ </div>
+ <a href="progress.html" class="ret-progress-link">Full Progress →</a>
+ </div>
+ <div class="ret-body">
+ <h1 class="ret-heading">Welcome back, <em id="retName">there</em></h1>
+ <p class="ret-sub">Ready to keep your streak going?</p>
 
-      <div class="ret-section-label">Continue where you left off</div>
-      <div id="retLastCard" class="ret-last-card">
-        <div class="ret-last-inner">
-          <div class="ret-last-info">
-            <div class="ret-last-subject" id="retLastSubject">Loading…</div>
-            <div class="ret-last-year"   id="retLastYear"></div>
-            <div class="ret-last-time"   id="retLastTime"></div>
-          </div>
-          <div class="ret-last-arrow">→</div>
-        </div>
-      </div>
+ <div class="ret-section-label">Continue where you left off</div>
+ <div id="retLastCard" class="ret-last-card">
+ <div class="ret-last-inner">
+ <div class="ret-last-info">
+ <div class="ret-last-subject" id="retLastSubject">Loading…</div>
+ <div class="ret-last-year"   id="retLastYear"></div>
+ <div class="ret-last-time"   id="retLastTime"></div>
+ </div>
+ <div class="ret-last-arrow">→</div>
+ </div>
+ </div>
 
-      <div id="retRecentWrap" style="display:none">
-        <div class="ret-section-label" style="margin-top:22px">Recent Subjects</div>
-        <div class="ret-pills" id="retRecentPills"></div>
-      </div>
+ <div id="retRecentWrap" style="display:none">
+ <div class="ret-section-label" style="margin-top:22px">Recent Subjects</div>
+ <div class="ret-pills" id="retRecentPills"></div>
+ </div>
 
-      <hr class="ret-divider"/>
-      <div class="ret-new-section">
-        <button class="ret-expand-btn" id="retExpandBtn" onclick="toggleNewTopic()">+ Try something new</button>
-        <div id="retNewTopic" style="display:none;margin-top:16px">
-          <div class="sel-group">
-            <div class="sel-label">Subject</div>
-            <div class="sel-pills" id="retSubjectPills"></div>
-          </div>
-          <div class="sel-group" style="margin-top:14px">
-            <div class="sel-label">Year Level</div>
-            <div class="sel-pills" id="retYearPills"></div>
-          </div>
-          <div class="sel-group" style="margin-top:14px">
-            <div class="sel-label">Exam Type <span class="sel-optional">(optional)</span></div>
-            <div class="sel-pills" id="retExamPills"></div>
-          </div>
-          <button class="btn-start" id="retStartBtn" onclick="startPractice()">Start Practice →</button>
-        </div>
-      </div>
-    </div>
-  </div>
+ <hr class="ret-divider"/>
+ <div class="ret-new-section">
+ <button class="ret-expand-btn" id="retExpandBtn" onclick="toggleNewTopic()">+ Try something new</button>
+ <div id="retNewTopic" style="display:none;margin-top:16px">
+ <div class="sel-group">
+ <div class="sel-label">Subject</div>
+ <div class="sel-pills" id="retSubjectPills"></div>
+ </div>
+ <div class="sel-group" style="margin-top:14px">
+ <div class="sel-label">Year Level</div>
+ <div class="sel-pills" id="retYearPills"></div>
+ </div>
+ <div class="sel-group" style="margin-top:14px">
+ <div class="sel-label">Exam Type <span class="sel-optional">(optional)</span></div>
+ <div class="sel-pills" id="retExamPills"></div>
+ </div>
+ <button class="btn-start" id="retStartBtn" onclick="startPractice()">Start Practice →</button>
+ </div>
+ </div>
+ </div>
+ </div>
 </div>
 
 <!-- ── Selection Screen ── -->
 <div id="selectionScreen" class="sel-wrap">
-  <div class="sel-card">
-    <h1 class="sel-heading">What would you like to<br><em>practise today?</em></h1>
+ <div class="sel-card">
+ <h1 class="sel-heading">What would you like to<br><em>practise today?</em></h1>
 
-    <div class="sel-group">
-      <div class="sel-label">Subject</div>
-      <div class="sel-pills" id="subjectPills"></div>
-    </div>
+ <div class="sel-group">
+ <div class="sel-label">Subject</div>
+ <div class="sel-pills" id="subjectPills"></div>
+ </div>
 
-    <div class="sel-group">
-      <div class="sel-label">Year Level</div>
-      <div class="sel-pills" id="yearPills"></div>
-    </div>
+ <div class="sel-group">
+ <div class="sel-label">Year Level</div>
+ <div class="sel-pills" id="yearPills"></div>
+ </div>
 
-    <div class="sel-group">
-      <div class="sel-label">Exam Type <span class="sel-optional">(optional)</span></div>
-      <div class="sel-pills" id="examPills"></div>
-    </div>
+ <div class="sel-group">
+ <div class="sel-label">Exam Type <span class="sel-optional">(optional)</span></div>
+ <div class="sel-pills" id="examPills"></div>
+ </div>
 
-    <button class="btn-start" id="startBtn" onclick="startPractice()">Start Practice →</button>
-    <button class="btn-start" id="mockBtn" onclick="startMockExam()" style="margin-top:10px;background:var(--cream-dark);color:var(--forest)">Start Mock Exam</button>
-    <p style="font-size:.82rem;color:var(--text-light);margin-top:10px">Mock exams use the real section order and timer, with no hints. Format counts are marked verify before launch until your teacher confirms them. If you leave, your mock is saved on this device and can be resumed.</p>
-    <div id="resumeMockWrap" style="display:none;margin-top:10px"><button class="btn-start" onclick="resumeMockExam()">Resume saved mock</button></div>
-  </div>
+ <button class="btn-start" id="startBtn" onclick="startPractice()">Start Practice →</button>
+ <button class="btn-start" id="mockBtn" onclick="startMockExam()" style="margin-top:10px;background:var(--cream-dark);color:var(--forest)">Start Mock Exam</button>
+ <p style="font-size:.82rem;color:var(--text-light);margin-top:10px">Mock exams use the real section order and timer, with no hints. Format counts are marked verify before launch until your teacher confirms them. If you leave, your mock is saved on this device and can be resumed.</p>
+ <div id="resumeMockWrap" style="display:none;margin-top:10px"><button class="btn-start" onclick="resumeMockExam()">Resume saved mock</button></div>
+ </div>
 </div>
 
 <!-- ── Practice Area ── -->
 <div id="practiceArea" style="display:none">
-  <div class="topic-bar">
-    <span class="topic-tag" id="topicSubject"></span>
-    <span class="topic-tag" id="topicYear"></span>
-    <span class="topic-tag" id="topicExam" style="display:none"></span>
-    <button class="btn-change-topic" onclick="goBack()">← Change Topic</button>
-  </div>
+ <div class="topic-bar">
+ <span class="topic-tag" id="topicSubject"></span>
+ <span class="topic-tag" id="topicYear"></span>
+ <span class="topic-tag" id="topicExam" style="display:none"></span>
+ <button class="btn-change-topic" onclick="goBack()">← Change Topic</button>
+ </div>
 
-  <div class="practice-wrap">
-    <!-- Subject + Year Sidebar -->
-    <aside class="subject-panel">
-      <div class="panel-title">📚 Subjects</div>
-      <button class="subject-btn active" data-subject="Reading" onclick="setSubject('Reading',this)" style="animation-delay:.05s"><span class="icon">📖</span>Reading<span class="count">—</span></button>
-      <button class="subject-btn" data-subject="Writing" onclick="setSubject('Writing',this)" style="animation-delay:.1s"><span class="icon">✍️</span>Writing<span class="count">—</span></button>
-      <button class="subject-btn" data-subject="Numeracy" onclick="setSubject('Numeracy',this)" style="animation-delay:.15s"><span class="icon">🔢</span>Numeracy<span class="count">—</span></button>
-      <button class="subject-btn" data-subject="Language Conventions" onclick="setSubject('Language Conventions',this)" style="animation-delay:.2s"><span class="icon">🔤</span>Lang. Conv.<span class="count">—</span></button>
-      <button class="subject-btn" data-subject="Science" onclick="setSubject('Science',this)" style="animation-delay:.25s"><span class="icon">🔬</span>Science<span class="count">—</span></button>
-      <button class="subject-btn" data-subject="Reasoning" onclick="setSubject('Reasoning',this)" style="animation-delay:.3s"><span class="icon">🧠</span>Reasoning<span class="count">—</span></button>
-      <button class="subject-btn" data-subject="Vocabulary" onclick="setSubject('Vocabulary',this)" style="animation-delay:.35s"><span class="icon">📝</span>Vocabulary<span class="count">—</span></button>
+ <div class="practice-wrap">
+ <!-- Subject + Year Sidebar -->
+ <aside class="subject-panel">
+ <div class="panel-title"> Subjects</div>
+ <button class="subject-btn active" data-subject="Reading" onclick="setSubject('Reading',this)" style="animation-delay:.05s"><span class="icon"></span>Reading<span class="count">—</span></button>
+ <button class="subject-btn" data-subject="Writing" onclick="setSubject('Writing',this)" style="animation-delay:.1s"><span class="icon"></span>Writing<span class="count">—</span></button>
+ <button class="subject-btn" data-subject="Numeracy" onclick="setSubject('Numeracy',this)" style="animation-delay:.15s"><span class="icon"></span>Numeracy<span class="count">—</span></button>
+ <button class="subject-btn" data-subject="Language Conventions" onclick="setSubject('Language Conventions',this)" style="animation-delay:.2s"><span class="icon"></span>Lang. Conv.<span class="count">—</span></button>
+ <button class="subject-btn" data-subject="Science" onclick="setSubject('Science',this)" style="animation-delay:.25s"><span class="icon"></span>Science<span class="count">—</span></button>
+ <button class="subject-btn" data-subject="Reasoning" onclick="setSubject('Reasoning',this)" style="animation-delay:.3s"><span class="icon"></span>Reasoning<span class="count">—</span></button>
+ <button class="subject-btn" data-subject="Vocabulary" onclick="setSubject('Vocabulary',this)" style="animation-delay:.35s"><span class="icon"></span>Vocabulary<span class="count">—</span></button>
 
-      <div class="sidebar-divider"></div>
-      <div class="panel-title">📅 Year Level</div>
-      <div class="year-btn-group" id="yearBtnGroup"></div>
-    </aside>
+ <div class="sidebar-divider"></div>
+ <div class="panel-title"> Year Level</div>
+ <div class="year-btn-group" id="yearBtnGroup"></div>
+ </aside>
 
-    <!-- Question Area -->
-    <main class="question-area">
-      <div class="xp-bar-wrap">
-        <span class="xp-label">🌱 XP</span>
-        <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
-        <span class="xp-score" id="xpScore">0 XP</span>
-        <span class="streak-badge" id="streakBadge">🔥 0</span>
-      </div>
+ <!-- Question Area -->
+ <main class="question-area">
+ <div class="xp-bar-wrap">
+ <span class="xp-label"> XP</span>
+ <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+ <span class="xp-score" id="xpScore">0 XP</span>
+ <span class="streak-badge" id="streakBadge"> 0</span>
+ </div>
 
-      <!-- Question Card -->
-      <div class="q-card" id="questionCard">
-        <div class="q-meta">
-          <span class="q-subject-tag" id="qSubjectTag">Reading</span>
-          <span class="q-difficulty diff-easy" id="qDiff">Easy</span>
-          <span class="q-number" id="qNumber">Q 1</span>
-          <span class="q-progress" id="qProgress"></span>
-        </div>
-        <div class="q-passage" id="qPassage" style="display:none"></div>
-        <div class="q-text" id="qText">Loading question…</div>
-        <div id="qSource" style="display:none;font-size:.85rem;margin:8px 0"></div>
-        <label id="writingFeedbackToggleWrap" style="display:none;font-size:.85rem;margin:8px 0;gap:8px;align-items:center"><input type="checkbox" id="writingFeedbackToggle" onchange="saveWritingFeedbackPref()"/> Writing feedback <span style="color:var(--text-light)">(parent setting, off by default)</span></label>
-        <div id="mockBar" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0"><span id="mockTimer"></span><span id="mockSection"></span><button class="btn-hint" onclick="flagMockItem()">Flag for review</button><button class="btn-hint" onclick="prevMockItem()">Previous</button><button class="btn-hint" onclick="nextMockItem()">Next</button><button class="btn-hint" onclick="finishMockExam()">Finish mock</button></div>
-        <div class="hint-box" id="hintBox"></div>
-        <div class="options-grid" id="optionsGrid"></div>
-        <div class="text-answer-wrap" id="textAnswerWrap" style="display:none">
-          <textarea id="textAnswer" placeholder="Write your answer here…" oninput="onWritingInput(this)"></textarea>
-          <div class="writing-meta" id="writingMeta" style="display:none">
-            <span>📝 <span class="wc-num" id="wordCountNum">0</span> words</span>
-            <span class="wc-target">Aim for 80–150 words for a strong response</span>
-          </div>
-        </div>
-        <div class="action-row">
-          <button class="btn-submit" id="submitBtn" onclick="submitAnswer()">Check Answer ✅</button>
-          <button class="btn-hint" id="hintBtn" onclick="showHint()">💡 Hint</button>
-          <button class="btn-skip" onclick="nextQuestion()">Skip →</button>
-        </div>
-        <div class="feedback-box" id="feedbackBox">
-          <div class="feedback-title" id="feedbackTitle"></div>
-          <div class="feedback-explain" id="feedbackExplain"></div>
-          <button class="btn-submit" onclick="nextQuestion()" style="margin-top:14px">Next Question →</button>
-        </div>
-        <div class="rubric-panel" id="writingRubric" style="display:none"></div>
-      </div>
+ <!-- Question Card -->
+ <div class="q-card" id="questionCard">
+ <div class="q-meta">
+ <span class="q-subject-tag" id="qSubjectTag">Reading</span>
+ <span class="q-difficulty diff-easy" id="qDiff">Easy</span>
+ <span class="q-number" id="qNumber">Q 1</span>
+ <span class="q-progress" id="qProgress"></span>
+ </div>
+ <div class="q-passage" id="qPassage" style="display:none"></div>
+ <div class="q-text" id="qText">Loading question…</div>
+ <div id="qSource" style="display:none;font-size:.85rem;margin:8px 0"></div>
+ <label id="writingFeedbackToggleWrap" style="display:none;font-size:.85rem;margin:8px 0;gap:8px;align-items:center"><input type="checkbox" id="writingFeedbackToggle" onchange="saveWritingFeedbackPref()"/> Writing feedback <span style="color:var(--text-light)">(parent setting, off by default)</span></label>
+ <div id="mockBar" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0"><span id="mockTimer"></span><span id="mockSection"></span><button class="btn-hint" onclick="flagMockItem()">Flag for review</button><button class="btn-hint" onclick="prevMockItem()">Previous</button><button class="btn-hint" onclick="nextMockItem()">Next</button><button class="btn-hint" onclick="finishMockExam()">Finish mock</button></div>
+ <div class="hint-box" id="hintBox"></div>
+ <div class="options-grid" id="optionsGrid"></div>
+ <div class="text-answer-wrap" id="textAnswerWrap" style="display:none">
+ <textarea id="textAnswer" placeholder="Write your answer here…" oninput="onWritingInput(this)"></textarea>
+ <div class="writing-meta" id="writingMeta" style="display:none">
+ <span> <span class="wc-num" id="wordCountNum">0</span> words</span>
+ <span class="wc-target">Aim for 80–150 words for a strong response</span>
+ </div>
+ </div>
+ <div class="action-row">
+ <button class="btn-submit" id="submitBtn" onclick="submitAnswer()">Check Answer </button>
+ <button class="btn-hint" id="hintBtn" onclick="showHint()"> Hint</button>
+ <button class="btn-skip" onclick="nextQuestion()">Skip →</button>
+ </div>
+ <div class="feedback-box" id="feedbackBox">
+ <div class="feedback-title" id="feedbackTitle"></div>
+ <div class="feedback-explain" id="feedbackExplain"></div>
+ <button class="btn-submit" onclick="nextQuestion()" style="margin-top:14px">Next Question →</button>
+ </div>
+ <div class="rubric-panel" id="writingRubric" style="display:none"></div>
+ </div>
 
-      <!-- Completion Card -->
-      <div class="completion-card" id="completionCard" style="display:none">
-        <div class="comp-icon">🌻</div>
-        <div class="comp-title">Topic Complete!</div>
-        <div class="comp-sub">You've answered all questions for this topic. Excellent work!</div>
-        <div class="comp-stats">
-          <div class="comp-stat"><div class="comp-stat-val" id="compCorrect">0</div><div class="comp-stat-label">Correct</div></div>
-          <div class="comp-stat"><div class="comp-stat-val" id="compWrong">0</div><div class="comp-stat-label">Wrong</div></div>
-          <div class="comp-stat"><div class="comp-stat-val" id="compAcc">—</div><div class="comp-stat-label">Accuracy</div></div>
-          <div class="comp-stat"><div class="comp-stat-val" id="compXP">0</div><div class="comp-stat-label">XP Earned</div></div>
-        </div>
-        <div class="comp-actions">
-          <button class="btn-retry" onclick="retrySession()">Try Again 🔁</button>
-          <button class="btn-new-topic" onclick="goBack()">New Topic →</button>
-        </div>
-      </div>
+ <!-- Completion Card -->
+ <div class="completion-card" id="completionCard" style="display:none">
+ <div class="comp-icon"></div>
+ <div class="comp-title">Topic Complete!</div>
+ <div class="comp-sub">You've answered all questions for this topic. Excellent work!</div>
+ <div class="comp-stats">
+ <div class="comp-stat"><div class="comp-stat-val" id="compCorrect">0</div><div class="comp-stat-label">Correct</div></div>
+ <div class="comp-stat"><div class="comp-stat-val" id="compWrong">0</div><div class="comp-stat-label">Wrong</div></div>
+ <div class="comp-stat"><div class="comp-stat-val" id="compAcc">—</div><div class="comp-stat-label">Accuracy</div></div>
+ <div class="comp-stat"><div class="comp-stat-val" id="compXP">0</div><div class="comp-stat-label">XP Earned</div></div>
+ </div>
+ <div class="comp-actions">
+ <button class="btn-retry" onclick="retrySession()">Try Again </button>
+ <button class="btn-new-topic" onclick="goBack()">New Topic →</button>
+ </div>
+ </div>
 
-      <!-- Sample Mode Signup Wall -->
-      <div class="completion-card" id="sampleSignupWall" style="display:none">
-        <div class="comp-icon">🎉</div>
-        <div class="comp-title">5 Free Questions Done!</div>
-        <div class="comp-sub">You scored <strong><span id="wallCorrectStat">0</span> out of 5</strong> — nice work! Create a free account to unlock unlimited practice across all subjects and year levels.</div>
-        <div class="comp-stats">
-          <div class="comp-stat"><div class="comp-stat-val" id="wallCorrect">0</div><div class="comp-stat-label">Correct</div></div>
-          <div class="comp-stat"><div class="comp-stat-val" id="wallWrong">0</div><div class="comp-stat-label">Wrong</div></div>
-          <div class="comp-stat"><div class="comp-stat-val" id="wallAcc">—</div><div class="comp-stat-label">Accuracy</div></div>
-        </div>
-        <div style="background:rgba(47,61,32,.04);border-radius:14px;padding:16px 20px;margin:0 auto 24px;max-width:320px;text-align:left;">
-          <div style="font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;">Unlock with a free account</div>
-          <div style="display:flex;flex-direction:column;gap:8px;font-size:.86rem;color:var(--text-mid);">
-            <div>→ Unlimited questions across 7 subjects</div>
-            <div>→ NAPLAN, ASET &amp; HAST-P exam prep</div>
-            <div>→ Garden &amp; XP to keep you motivated</div>
-            <div>→ Subject-by-subject progress tracking</div>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
-          <a href="/pages/login.html?mode=signup" style="display:block;width:100%;max-width:280px;background:var(--forest);color:white;padding:15px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1rem;text-align:center;transition:background .2s;" onmouseover="this.style.background='var(--hunter)'" onmouseout="this.style.background='var(--forest)'">Create Free Account →</a>
-          <a href="/pages/login.html" style="font-size:.84rem;color:var(--text-light);text-decoration:underline;text-underline-offset:3px;">Already have an account? Log in</a>
-        </div>
-      </div>
-    </main>
+ <!-- Sample Mode Signup Wall -->
+ <div class="completion-card" id="sampleSignupWall" style="display:none">
+ <div class="comp-icon"></div>
+ <div class="comp-title">5 Free Questions Done!</div>
+ <div class="comp-sub">You scored <strong><span id="wallCorrectStat">0</span> out of 5</strong> — nice work! Create a free account to unlock unlimited practice across all subjects and year levels.</div>
+ <div class="comp-stats">
+ <div class="comp-stat"><div class="comp-stat-val" id="wallCorrect">0</div><div class="comp-stat-label">Correct</div></div>
+ <div class="comp-stat"><div class="comp-stat-val" id="wallWrong">0</div><div class="comp-stat-label">Wrong</div></div>
+ <div class="comp-stat"><div class="comp-stat-val" id="wallAcc">—</div><div class="comp-stat-label">Accuracy</div></div>
+ </div>
+ <div style="background:rgba(47,61,32,.04);border-radius:14px;padding:16px 20px;margin:0 auto 24px;max-width:320px;text-align:left;">
+ <div style="font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--text-light);margin-bottom:10px;">Unlock with a free account</div>
+ <div style="display:flex;flex-direction:column;gap:8px;font-size:.86rem;color:var(--text-mid);">
+ <div>→ Unlimited questions across 7 subjects</div>
+ <div>→ NAPLAN, ASET &amp; HAST-P exam prep</div>
+ <div>→ Garden &amp; XP to keep you motivated</div>
+ <div>→ Subject-by-subject progress tracking</div>
+ </div>
+ </div>
+ <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+ <a href="/pages/login.html?mode=signup" style="display:block;width:100%;max-width:280px;background:var(--forest);color:white;padding:15px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1rem;text-align:center;transition:background .2s;" onmouseover="this.style.background='var(--hunter)'" onmouseout="this.style.background='var(--forest)'">Create Free Account →</a>
+ <a href="/pages/login.html" style="font-size:.84rem;color:var(--text-light);text-decoration:underline;text-underline-offset:3px;">Already have an account? Log in</a>
+ </div>
+ </div>
+ </main>
 
-    <!-- Garden Panel -->
-    <aside class="garden-panel">
-      <h3>🌱 Your Garden</h3>
-      <div class="live-plant" id="livePlant">🌱</div>
-      <div class="plant-name" id="plantName">Seedling</div>
-      <div class="plant-stage" id="plantStage">Stage 1 of 5</div>
-      <div class="watering-bar-wrap">
-        <div class="watering-label"><span>Water 💧</span><span id="waterPct">0%</span></div>
-        <div class="watering-bar"><div class="watering-fill" id="waterFill" style="width:0%"></div></div>
-      </div>
-      <div class="stats-mini">
-        <div class="stat-row"><span class="stat-label">✅ Correct</span><span class="stat-val" id="statCorrect">0</span></div>
-        <div class="stat-row"><span class="stat-label">❌ Wrong</span><span class="stat-val" id="statWrong">0</span></div>
-        <div class="stat-row"><span class="stat-label">🎯 Accuracy</span><span class="stat-val" id="statAcc">—</span></div>
-        <div class="stat-row"><span class="stat-label">⭐ Plants</span><span class="stat-val" id="statPlants">0</span></div>
-      </div>
-      <button class="garden-btn" onclick="window.location='progress.html'">🌻 Full Garden →</button>
-    </aside>
-  </div>
+ <!-- Garden Panel -->
+ <aside class="garden-panel">
+ <h3> Your Garden</h3>
+ <div class="live-plant" id="livePlant"></div>
+ <div class="plant-name" id="plantName">Seedling</div>
+ <div class="plant-stage" id="plantStage">Stage 1 of 5</div>
+ <div class="watering-bar-wrap">
+ <div class="watering-label"><span>Water </span><span id="waterPct">0%</span></div>
+ <div class="watering-bar"><div class="watering-fill" id="waterFill" style="width:0%"></div></div>
+ </div>
+ <div class="stats-mini">
+ <div class="stat-row"><span class="stat-label"> Correct</span><span class="stat-val" id="statCorrect">0</span></div>
+ <div class="stat-row"><span class="stat-label"> Wrong</span><span class="stat-val" id="statWrong">0</span></div>
+ <div class="stat-row"><span class="stat-label"> Accuracy</span><span class="stat-val" id="statAcc">—</span></div>
+ <div class="stat-row"><span class="stat-label">Plants</span><span class="stat-val" id="statPlants">0</span></div>
+ </div>
+ <button class="garden-btn" onclick="window.location='progress.html'"> Full Garden →</button>
+ </aside>
+ </div>
 </div>
 
 <div class="confetti-wrap" id="confettiWrap"></div>
@@ -569,13 +571,13 @@ const YEAR_MAP   = {
   'Years 9-10':         ['Year 9','Year 10','Years 9-10'],
 };
 const plantStages = [
-  {emoji:'🌱',name:'Seedling',stage:'Stage 1 of 5'},
-  {emoji:'🌿',name:'Sprout',stage:'Stage 2 of 5'},
-  {emoji:'🪴',name:'Young Plant',stage:'Stage 3 of 5'},
-  {emoji:'🌸',name:'Blooming',stage:'Stage 4 of 5'},
-  {emoji:'🌻',name:'Full Bloom',stage:'Stage 5 of 5 🎉'},
+  {emoji:'',name:'Seedling',stage:'Stage 1 of 5'},
+  {emoji:'',name:'Sprout',stage:'Stage 2 of 5'},
+  {emoji:'',name:'Young Plant',stage:'Stage 3 of 5'},
+  {emoji:'',name:'Blooming',stage:'Stage 4 of 5'},
+  {emoji:'',name:'Full Bloom',stage:'Stage 5 of 5 '},
 ];
-const subjectIcons = {'Reading':'📖','Writing':'✍️','Numeracy':'🔢','Language Conventions':'🔤','Science':'🔬','Reasoning':'🧠','Vocabulary':'📝'};
+const subjectIcons = {'Reading':'','Writing':'','Numeracy':'','Language Conventions':'','Science':'','Reasoning':'','Vocabulary':''};
 
 // ── 5 hardcoded sample questions (always the same, for logged-out users) ──
 const SAMPLE_QUESTIONS = [
@@ -971,7 +973,7 @@ function loadQuestion() {
   currentQIdx = idx;
   const q    = allQuestions[idx];
   if (isSampleMode && q._subject) state.subject = q._subject;
-  const icon = subjectIcons[state.subject] || '📚';
+  const icon = subjectIcons[state.subject] || '';
   const remaining = allQuestions.length - sessionAnsweredIndices.size;
   document.getElementById('qSubjectTag').textContent  = `${icon} ${state.subject}`;
   document.getElementById('qDiff').textContent        = q.difficulty;
@@ -1020,7 +1022,7 @@ function loadQuestion() {
   document.getElementById('hintBox').style.display       = 'none';
   document.getElementById('hintBtn').style.display       = isWriting ? 'none' : '';
   document.getElementById('submitBtn').disabled    = false;
-  document.getElementById('submitBtn').textContent = isWriting ? 'Submit Writing ✍️' : 'Check Answer ✅';
+  document.getElementById('submitBtn').textContent = isWriting ? 'Submit Writing ' : 'Check Answer ';
   state.answered = false; state.selectedOption = null;
   updateUI();
 }
@@ -1058,7 +1060,7 @@ async function submitAnswer() {
       updateUI(); updateNavXP(state.totalXp);
       if (currentUser) await recordAnswer(q, true, flatXp);
       else window.SK.update({ xp:state.totalXp, streak:state.streak, correct:state.correct, wrong:state.wrong, plantsGrown:state.plantsGrown, waterPct:state.waterPct, plantLevel:state.plantLevel, lastSeen:new Date().toDateString() });
-      btn.disabled = false; btn.textContent = 'Submit Writing ✍️';
+      btn.disabled = false; btn.textContent = 'Submit Writing ';
       return;
     }
     const result = assessWriting(q.text, writingText);
@@ -1098,14 +1100,14 @@ async function submitAnswer() {
     state.totalXp += xpGain; state.xp = state.totalXp % 100; sessionXP += xpGain;
     state.waterPct = Math.min(state.waterPct + 20, 100);
     fb.className = 'feedback-box correct-fb';
-    document.getElementById('feedbackTitle').textContent   = `✅ Correct! +${xpGain} XP`;
+    document.getElementById('feedbackTitle').textContent   = ` Correct! +${xpGain} XP`;
     document.getElementById('feedbackExplain').textContent = q.explain;
     if (state.waterPct >= 100) growPlant();
     confettiBurst(); showFloatingXP(`+${xpGain} XP`);
   } else {
     state.wrong++; state.streak = 0; sessionWrong++;
     fb.className = 'feedback-box wrong-fb';
-    document.getElementById('feedbackTitle').textContent   = '❌ Not quite!';
+    document.getElementById('feedbackTitle').textContent   = ' Not quite!';
     document.getElementById('feedbackExplain').textContent = q.explain;
   }
   fb.style.display = 'block';
@@ -1155,12 +1157,12 @@ function onWritingInput(ta) {
 }
 
 const RUBRIC_CRITERIA = [
-  { key:'text_structure',    label:'Text Structure',    icon:'🏗️', max:4 },
-  { key:'ideas',             label:'Ideas & Content',   icon:'💡', max:5 },
-  { key:'vocabulary',        label:'Vocabulary',        icon:'📝', max:5 },
-  { key:'sentence_structure',label:'Sentence Structure',icon:'📐', max:6 },
-  { key:'punctuation',       label:'Punctuation',       icon:'❗', max:5 },
-  { key:'spelling',          label:'Spelling',          icon:'🔤', max:6 },
+  { key:'text_structure',    label:'Text Structure',    icon:'', max:4 },
+  { key:'ideas',             label:'Ideas & Content',   icon:'', max:5 },
+  { key:'vocabulary',        label:'Vocabulary',        icon:'', max:5 },
+  { key:'sentence_structure',label:'Sentence Structure',icon:'', max:6 },
+  { key:'punctuation',       label:'Punctuation',       icon:'', max:5 },
+  { key:'spelling',          label:'Spelling',          icon:'', max:6 },
 ];
 
 function assessWriting(prompt, response) {
@@ -1191,35 +1193,35 @@ function displayRubric(result, xpGain, totalScore, maxScore) { /* local rubric o
   const panel = document.getElementById('writingRubric');
   panel.style.display = 'block';
   panel.innerHTML = `
-    <div class="rubric-hdr">
-      <div class="rubric-title">✍️ Practice feedback, not an official mark</div>
-      <div class="rubric-overall-score">
+ <div class="rubric-hdr">
+ <div class="rubric-title"> Practice feedback, not an official mark</div>
+ <div class="rubric-overall-score">
         ${totalScore}<span style="font-size:.85rem;color:var(--text-light)">/${maxScore}</span>
-        <span class="rubric-pct-badge" style="background:${pctBg};color:${pctColor}">${pct}%</span>
-      </div>
-    </div>
-    <div class="rubric-feedback-text">${result.overall_feedback || ''}</div>
-    <div class="rubric-criteria">
+ <span class="rubric-pct-badge" style="background:${pctBg};color:${pctColor}">${pct}%</span>
+ </div>
+ </div>
+ <div class="rubric-feedback-text">${result.overall_feedback || ''}</div>
+ <div class="rubric-criteria">
       ${RUBRIC_CRITERIA.map(c => {
         const d   = result[c.key] || { score:0, max:c.max, feedback:'' };
         const bp  = c.max > 0 ? (d.score / c.max * 100) : 0;
         const bc  = bp >= 70 ? '#27ae60' : bp >= 40 ? '#e67e22' : '#c0392b';
         return `<div class="rubric-crit">
-          <div class="rubric-crit-row">
-            <span class="rubric-crit-icon">${c.icon}</span>
-            <span class="rubric-crit-name">${c.label}</span>
-            <span class="rubric-crit-score">${d.score}/${d.max}</span>
-          </div>
-          <div class="rubric-crit-bar"><div class="rubric-crit-fill" style="width:${bp}%;background:${bc}"></div></div>
+ <div class="rubric-crit-row">
+ <span class="rubric-crit-icon">${c.icon}</span>
+ <span class="rubric-crit-name">${c.label}</span>
+ <span class="rubric-crit-score">${d.score}/${d.max}</span>
+ </div>
+ <div class="rubric-crit-bar"><div class="rubric-crit-fill" style="width:${bp}%;background:${bc}"></div></div>
           ${d.feedback ? `<div class="rubric-crit-note">${d.feedback}</div>` : ''}
-        </div>`;
+ </div>`;
       }).join('')}
-    </div>
-    <div class="rubric-xp-row">
-      <span class="rubric-xp-badge">+${xpGain} XP</span>
-      <span class="rubric-xp-note">earned for this response</span>
-    </div>
-    <button class="btn-submit" onclick="nextQuestion()" style="margin-top:4px">Next Question →</button>
+ </div>
+ <div class="rubric-xp-row">
+ <span class="rubric-xp-badge">+${xpGain} XP</span>
+ <span class="rubric-xp-note">earned for this response</span>
+ </div>
+ <button class="btn-submit" onclick="nextQuestion()" style="margin-top:4px">Next Question →</button>
   `;
   // Animate bars after render
   requestAnimationFrame(() => {
@@ -1239,7 +1241,7 @@ function showHint() {
     state.totalXp = E.applyHint(state.totalXp); sessionXP = E.applyHint(sessionXP);
     updateUI(); updateNavXP(state.totalXp);
   }
-  el.textContent = '💡 ' + (q.hint || 'Think carefully about each option!') + (E ? ` (Hint cost ${E.HINT_COST_XP} XP)` : '');
+  el.textContent = ' ' + (q.hint || 'Think carefully about each option!') + (E ? ` (Hint cost ${E.HINT_COST_XP} XP)` : '');
   el.style.display = 'block';
 }
 
@@ -1289,10 +1291,10 @@ function startSampleMode() {
   const subOverlay = document.createElement('div');
   subOverlay.style.cssText = 'position:absolute;inset:0;background:rgba(244,241,235,.93);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;z-index:10;gap:10px;';
   subOverlay.innerHTML = `
-    <div style="font-size:1.5rem;">📚</div>
-    <div style="font-family:var(--font-serif);font-size:.95rem;color:var(--forest);">7 Subjects Available</div>
-    <p style="font-size:.79rem;color:var(--text-light);line-height:1.6;margin:0;">Reading · Writing · Numeracy · Language Conventions · Science · Reasoning · Vocabulary</p>
-    <a href="/pages/login.html" style="background:var(--forest);color:white;padding:9px 18px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.8rem;">Sign Up Free →</a>
+ <div style="font-size:1.5rem;"></div>
+ <div style="font-family:var(--font-serif);font-size:.95rem;color:var(--forest);">7 Subjects Available</div>
+ <p style="font-size:.79rem;color:var(--text-light);line-height:1.6;margin:0;">Reading · Writing · Numeracy · Language Conventions · Science · Reasoning · Vocabulary</p>
+ <a href="/pages/login.html" style="background:var(--forest);color:white;padding:9px 18px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.8rem;">Sign Up Free →</a>
   `;
   subjectPanel.appendChild(subOverlay);
 
@@ -1302,10 +1304,10 @@ function startSampleMode() {
   const gardenOverlay = document.createElement('div');
   gardenOverlay.style.cssText = 'position:absolute;inset:0;background:rgba(244,241,235,.93);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;z-index:10;gap:10px;';
   gardenOverlay.innerHTML = `
-    <div style="font-size:2.6rem;filter:grayscale(1);opacity:.4;">🌻</div>
-    <div style="font-family:var(--font-serif);font-size:1rem;color:var(--forest);">Your Garden</div>
-    <p style="font-size:.8rem;color:var(--text-light);line-height:1.6;margin:0;">Sign up to grow plants, earn XP and track your progress across every subject!</p>
-    <a href="/pages/login.html" style="display:block;width:100%;background:var(--forest);color:white;padding:10px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.82rem;text-align:center;box-sizing:border-box;">Create Free Account →</a>
+ <div style="font-size:2.6rem;filter:grayscale(1);opacity:.4;"></div>
+ <div style="font-family:var(--font-serif);font-size:1rem;color:var(--forest);">Your Garden</div>
+ <p style="font-size:.8rem;color:var(--text-light);line-height:1.6;margin:0;">Sign up to grow plants, earn XP and track your progress across every subject!</p>
+ <a href="/pages/login.html" style="display:block;width:100%;background:var(--forest);color:white;padding:10px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.82rem;text-align:center;box-sizing:border-box;">Create Free Account →</a>
   `;
   gardenPanel.appendChild(gardenOverlay);
 
@@ -1401,7 +1403,7 @@ function growPlant() {
 function updateUI() {
   document.getElementById('xpFill').style.width      = state.xp + '%';
   document.getElementById('xpScore').textContent     = `${state.totalXp} XP`;
-  document.getElementById('streakBadge').textContent = `🔥 ${state.streak}`;
+  document.getElementById('streakBadge').textContent = ` ${state.streak}`;
   document.getElementById('waterFill').style.width   = state.waterPct + '%';
   document.getElementById('waterPct').textContent    = state.waterPct + '%';
   document.getElementById('statCorrect').textContent = state.correct;
@@ -1416,7 +1418,7 @@ function updateUI() {
 }
 function updateNavXP(totalXp) {
   const b = document.getElementById('navXpBadge');
-  if (b) { b.textContent = `⭐ ${totalXp}`; b.style.display = 'inline-block'; }
+  if (b) { b.textContent = `${totalXp}`; b.style.display = 'inline-block'; }
 }
 function showFloatingXP(text) {
   const el = document.createElement('div'); el.textContent = text;
@@ -1424,7 +1426,7 @@ function showFloatingXP(text) {
   document.body.appendChild(el); setTimeout(() => el.remove(), 900);
 }
 function showLevelUpBanner() {
-  const el = document.createElement('div'); el.textContent = '🌻 New Plant Grown! Your garden expanded!';
+  const el = document.createElement('div'); el.textContent = ' New Plant Grown! Your garden expanded!';
   el.style.cssText = 'position:fixed;top:88px;left:50%;transform:translateX(-50%);background:var(--forest);color:white;font-family:var(--font-sans);font-weight:700;font-size:.95rem;padding:14px 32px;border-radius:50px;box-shadow:var(--shadow-lg);animation:fadeUp .4s ease;z-index:400;';
   document.body.appendChild(el); setTimeout(() => el.remove(), 3000);
 }
@@ -1495,7 +1497,7 @@ function buildReturningDashboard(history, stats, userName) {
 
   const last = history[0];
   if (last) {
-    const icon = subjectIcons[last.subject] || '📚';
+    const icon = subjectIcons[last.subject] || '';
     document.getElementById('retLastSubject').textContent = `${icon} ${last.subject}`;
     document.getElementById('retLastYear').textContent    = last.year || 'All year levels';
     document.getElementById('retLastTime').textContent    = last.answered_at ? `Last practiced ${formatTimeAgo(last.answered_at)}` : '';
@@ -1508,7 +1510,7 @@ function buildReturningDashboard(history, stats, userName) {
   if (recent.length) {
     document.getElementById('retRecentWrap').style.display = 'block';
     document.getElementById('retRecentPills').innerHTML = recent.map(h => {
-      const icon = subjectIcons[h.subject] || '📚';
+      const icon = subjectIcons[h.subject] || '';
       const label = h.year ? `${icon} ${h.subject} · ${h.year}` : `${icon} ${h.subject}`;
       return `<button class="ret-recent-pill" onclick="quickStart('${h.subject}','${h.year||''}')">${label}</button>`;
     }).join('');
@@ -1635,23 +1637,23 @@ initPage();
 
 <!-- ── Placement Gate Overlay ── -->
 <div id="placementGate" style="display:none" class="placement-gate">
-  <div class="placement-gate-card">
-    <div class="placement-gate-icon">🎯</div>
-    <h2 class="placement-gate-heading">First, let's find<br><em>your starting level</em></h2>
-    <p class="placement-gate-sub">A short placement test helps us match every question to exactly the right difficulty for you. It only takes about 10 minutes.</p>
-    <div class="placement-gate-features">
-      <div class="placement-gate-feature">10 questions per subject, 60 seconds each</div>
-      <div class="placement-gate-feature">Results shown immediately with subject breakdown</div>
-      <div class="placement-gate-feature">Practice difficulty auto-adjusts from your results</div>
-      <div class="placement-gate-feature">Your teacher can also view your placement results</div>
-    </div>
-    <button class="btn-gate-primary" onclick="window.location.href='/pages/placement.html'">
+ <div class="placement-gate-card">
+ <div class="placement-gate-icon"></div>
+ <h2 class="placement-gate-heading">First, let's find<br><em>your starting level</em></h2>
+ <p class="placement-gate-sub">A short placement test helps us match every question to exactly the right difficulty for you. It only takes about 10 minutes.</p>
+ <div class="placement-gate-features">
+ <div class="placement-gate-feature">10 questions per subject, 60 seconds each</div>
+ <div class="placement-gate-feature">Results shown immediately with subject breakdown</div>
+ <div class="placement-gate-feature">Practice difficulty auto-adjusts from your results</div>
+ <div class="placement-gate-feature">Your teacher can also view your placement results</div>
+ </div>
+ <button class="btn-gate-primary" onclick="window.location.href='/pages/placement.html'">
       Start Placement Test →
-    </button>
-    <button class="btn-gate-skip" onclick="dismissPlacementGate()">
+ </button>
+ <button class="btn-gate-skip" onclick="dismissPlacementGate()">
       Skip for now — I'll do it later
-    </button>
-  </div>
+ </button>
+ </div>
 </div>
 </body>
 </html>

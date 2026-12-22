@@ -103,7 +103,7 @@ body {
   padding: 80px 80px 60px;
   gap: 48px;
   min-height: 88vh;
-  background: linear-gradient(150deg, #f2ede4 0%, #e8f0e0 55%, #f0e8d8 100%);
+  background: var(--cream-dark);
   position: relative;
   overflow: hidden;
 }
@@ -261,7 +261,7 @@ body {
 
 /* ── BOOKSHELF ── */
 .bookshelf-section {
-  background: linear-gradient(135deg, #1e1208 0%, #3b2c20 45%, #2e1f10 100%);
+  background: var(--cream-dark);
   padding: 72px 80px;
   position: relative;
   overflow: hidden;
@@ -269,13 +269,7 @@ body {
 .bookshelf-section::before {
   content: '';
   position: absolute; inset: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255,255,255,0.012) 0px,
-    rgba(255,255,255,0.012) 1px,
-    transparent 1px,
-    transparent 60px
-  );
+  background: repeating-var(--cream-dark);
   pointer-events: none;
 }
 .bookshelf-inner {
@@ -329,7 +323,7 @@ body {
 }
 .shelf-plank {
   height: 12px;
-  background: linear-gradient(180deg, #c8a870 0%, #a07840 50%, #805828 100%);
+  background: var(--cream-dark);
   border-radius: 3px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
   position: relative;
@@ -369,16 +363,16 @@ body {
   border-radius: 2px 0 0 2px;
 }
 .book:hover { transform: translateY(-10px); }
-.book-1  { width: 46px; height: 120px; background: linear-gradient(180deg,#2c6e4a,#1a4a30); }
-.book-2  { width: 38px; height: 100px; background: linear-gradient(180deg,#7a3010,#5a1a00); }
-.book-3  { width: 34px; height: 138px; background: linear-gradient(180deg,#4a6741,#2d4a28); }
-.book-4  { width: 50px; height: 112px; background: linear-gradient(180deg,#b8922a,#8a6810); color:#1a0e00; }
-.book-5  { width: 38px; height: 130px; background: linear-gradient(180deg,#6a3a7a,#4a1a5a); }
-.book-6  { width: 42px; height: 96px;  background: linear-gradient(180deg,#b04a1a,#7a2a00); }
-.book-7  { width: 48px; height: 116px; background: linear-gradient(180deg,#2a5a7a,#1a3a5a); }
-.book-8  { width: 36px; height: 106px; background: linear-gradient(180deg,#3a7a3a,#1a5a1a); }
-.book-9  { width: 44px; height: 124px; background: linear-gradient(180deg,#7a4a2a,#5a2a0a); }
-.book-10 { width: 40px; height: 100px; background: linear-gradient(180deg,#5a3a7a,#3a1a5a); }
+.book-1  { width: 46px; height: 120px; background: var(--cream-dark); }
+.book-2  { width: 38px; height: 100px; background: var(--cream-dark); }
+.book-3  { width: 34px; height: 138px; background: var(--cream-dark); }
+.book-4  { width: 50px; height: 112px; background: var(--cream-dark); color:#1a0e00; }
+.book-5  { width: 38px; height: 130px; background: var(--cream-dark); }
+.book-6  { width: 42px; height: 96px;  background: var(--cream-dark); }
+.book-7  { width: 48px; height: 116px; background: var(--cream-dark); }
+.book-8  { width: 36px; height: 106px; background: var(--cream-dark); }
+.book-9  { width: 44px; height: 124px; background: var(--cream-dark); }
+.book-10 { width: 40px; height: 100px; background: var(--cream-dark); }
 
 /* ── SUBJECTS ── */
 .subjects {
@@ -703,3 +697,7 @@ html.reduce-motion *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
 }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+:root { --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --text-sm: 0.875rem; --text-base: 1rem; --text-lg: 1.25rem; --text-xl: 1.6rem; }

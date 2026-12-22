@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SmartKart — Profile</title>
-  <link rel="stylesheet" href="../css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script src="/js/supabase.js"></script>
-  <style>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Lumos — Profile</title>
+ <link rel="stylesheet" href="../css/style.css" />
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+ <script src="/js/supabase.js"></script>
+ <style>
     :root {
       --c-forest:   #1e2d1a;
       --c-green:    #2e4a27;
@@ -282,239 +282,239 @@
       .role-banner { flex-wrap: wrap; }
       .role-banner-btn { margin-left: 0; }
     }
-  </style>
+ </style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="nav-logo">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
-        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-      </svg>
-      SmartKart
-    </div>
-    <ul class="nav-links">
-      <li><a href="/index.html">Home</a></li>
-      <li><a href="/pages/books.html">Books</a></li>
-      <li><a href="/pages/practice.html">Practice</a></li>
-      <li><a href="/pages/progress.html">My Progress</a></li>
-      <li><a href="/pages/plans.html">Plans</a></li>
-      <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
-    </ul>
-    <div class="hamburger">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"/>
-        <line x1="3" y1="12" x2="21" y2="12"/>
-        <line x1="3" y1="18" x2="21" y2="18"/>
-      </svg>
-    </div>
-  </nav>
+ <nav class="navbar">
+ <div class="nav-logo">
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#4a6741">
+ <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+ <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+ </svg>
+      Lumos
+ </div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/practice.html">Practice</a></li>
+ <li><a href="/pages/progress.html">My Progress</a></li>
+ <li><a href="/pages/plans.html">Plans</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+ <div class="hamburger">
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+ <line x1="3" y1="6" x2="21" y2="6"/>
+ <line x1="3" y1="12" x2="21" y2="12"/>
+ <line x1="3" y1="18" x2="21" y2="18"/>
+ </svg>
+ </div>
+ </nav>
 
-  <div class="profile-wrap">
+ <div class="profile-wrap">
 
-    <!-- SIDEBAR -->
-    <aside class="profile-sidebar">
-      <div class="sidebar-eyebrow">Settings</div>
-      <nav class="sidebar-nav">
-        <button class="sidebar-link active" onclick="showSection('account')">Account</button>
-        <button class="sidebar-link" id="roleNavBtn" onclick="showSection('role')" style="display:none">My Role</button>
-        <button class="sidebar-link" onclick="showSection('plan')">Plan</button>
-        <button class="sidebar-link" onclick="showSection('preferences')">Preferences</button>
-        <button class="sidebar-link" onclick="showSection('notifications')">Notifications</button>
-      </nav>
-    </aside>
+ <!-- SIDEBAR -->
+ <aside class="profile-sidebar">
+ <div class="sidebar-eyebrow">Settings</div>
+ <nav class="sidebar-nav">
+ <button class="sidebar-link active" onclick="showSection('account')">Account</button>
+ <button class="sidebar-link" id="roleNavBtn" onclick="showSection('role')" style="display:none">My Role</button>
+ <button class="sidebar-link" onclick="showSection('plan')">Plan</button>
+ <button class="sidebar-link" onclick="showSection('preferences')">Preferences</button>
+ <button class="sidebar-link" onclick="showSection('notifications')">Notifications</button>
+ </nav>
+ </aside>
 
-    <!-- MAIN CONTENT -->
-    <main>
+ <!-- MAIN CONTENT -->
+ <main>
 
-      <!-- ── ACCOUNT ── -->
-      <section id="sec-account" class="profile-section active">
+ <!-- ── ACCOUNT ── -->
+ <section id="sec-account" class="profile-section active">
 
-        <div class="section-card">
-          <h2>Account</h2>
-          <p class="section-desc">Your personal information</p>
-          <div class="avatar-row">
-            <div class="avatar-circle" id="avatarCircle">
-              <span id="avatarInitials">?</span>
-            </div>
-            <div>
-              <div class="avatar-name" id="avatarName">Loading...</div>
-              <div class="avatar-role" id="avatarRole"></div>
-            </div>
-          </div>
-          <div class="field-group">
-            <label>Display Name</label>
-            <input type="text" id="fieldName" placeholder="Your name" />
-          </div>
-          <div class="field-group">
-            <label>Email</label>
-            <input type="email" id="fieldEmail" readonly />
-            <div class="field-note">Contact support to change your email address.</div>
-          </div>
-          <div class="btn-row">
-            <button class="btn-primary" onclick="saveAccount()">Save Changes</button>
-            <span class="status-ok" id="accountOk">Saved</span>
-            <span class="status-err" id="accountErr"></span>
-          </div>
-        </div>
+ <div class="section-card">
+ <h2>Account</h2>
+ <p class="section-desc">Your personal information</p>
+ <div class="avatar-row">
+ <div class="avatar-circle" id="avatarCircle">
+ <span id="avatarInitials">?</span>
+ </div>
+ <div>
+ <div class="avatar-name" id="avatarName">Loading...</div>
+ <div class="avatar-role" id="avatarRole"></div>
+ </div>
+ </div>
+ <div class="field-group">
+ <label>Display Name</label>
+ <input type="text" id="fieldName" placeholder="Your name" />
+ </div>
+ <div class="field-group">
+ <label>Email</label>
+ <input type="email" id="fieldEmail" readonly />
+ <div class="field-note">Contact support to change your email address.</div>
+ </div>
+ <div class="btn-row">
+ <button class="btn-primary" onclick="saveAccount()">Save Changes</button>
+ <span class="status-ok" id="accountOk">Saved</span>
+ <span class="status-err" id="accountErr"></span>
+ </div>
+ </div>
 
-        <div class="section-card">
-          <h2>Password</h2>
-          <p class="section-desc">We'll email you a secure link to reset your password.</p>
-          <div class="btn-row">
-            <button class="btn-outline" onclick="sendPasswordReset()">Send Reset Link</button>
-            <span class="status-ok" id="pwOk">Check your email for a reset link</span>
-            <span class="status-err" id="pwErr"></span>
-          </div>
-        </div>
+ <div class="section-card">
+ <h2>Password</h2>
+ <p class="section-desc">We'll email you a secure link to reset your password.</p>
+ <div class="btn-row">
+ <button class="btn-outline" onclick="sendPasswordReset()">Send Reset Link</button>
+ <span class="status-ok" id="pwOk">Check your email for a reset link</span>
+ <span class="status-err" id="pwErr"></span>
+ </div>
+ </div>
 
-        <div class="section-card">
-          <h2>Danger Zone</h2>
-          <p class="section-desc"></p>
-          <div class="danger-zone">
-            <h3>Delete Account</h3>
-            <p>Permanently remove your SmartKart account and all associated data. This action cannot be undone.</p>
-            <button class="btn-danger" onclick="deleteAccount()">Delete My Account</button>
-            <span class="status-err" id="deleteErr" style="margin-left:12px"></span>
-          </div>
-        </div>
+ <div class="section-card">
+ <h2>Danger Zone</h2>
+ <p class="section-desc"></p>
+ <div class="danger-zone">
+ <h3>Delete Account</h3>
+ <p>Permanently remove your Lumos account and all associated data. This action cannot be undone.</p>
+ <button class="btn-danger" onclick="deleteAccount()">Delete My Account</button>
+ <span class="status-err" id="deleteErr" style="margin-left:12px"></span>
+ </div>
+ </div>
 
-      </section>
+ </section>
 
-      <!-- ── MY ROLE ── -->
-      <section id="sec-role" class="profile-section">
-        <div id="roleContent">
-          <div class="section-card">
-            <h2>My Role</h2>
-            <p class="section-desc">Loading your role information...</p>
-          </div>
-        </div>
-      </section>
+ <!-- ── MY ROLE ── -->
+ <section id="sec-role" class="profile-section">
+ <div id="roleContent">
+ <div class="section-card">
+ <h2>My Role</h2>
+ <p class="section-desc">Loading your role information...</p>
+ </div>
+ </div>
+ </section>
 
-      <!-- ── PLAN ── -->
-      <section id="sec-plan" class="profile-section">
+ <!-- ── PLAN ── -->
+ <section id="sec-plan" class="profile-section">
 
-        <div class="section-card">
-          <h2>Your Plan</h2>
-          <p class="section-desc">Current subscription and what's included.</p>
+ <div class="section-card">
+ <h2>Your Plan</h2>
+ <p class="section-desc">Current subscription and what's included.</p>
 
-          <div class="plan-badge">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-            <span id="planName">Free</span>
-          </div>
+ <div class="plan-badge">
+ <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+ <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+ </svg>
+ <span id="planName">Free</span>
+ </div>
 
-          <ul class="plan-features" id="planFeatures"></ul>
+ <ul class="plan-features" id="planFeatures"></ul>
 
-          <div id="planUpgradeCta">
-            <a href="plans.html" class="btn-primary">Upgrade Plan
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </div>
+ <div id="planUpgradeCta">
+ <a href="plans.html" class="btn-primary">Upgrade Plan
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+ </a>
+ </div>
 
-          <div id="planManage" style="display:none">
-            <p class="section-desc" id="planExpiry"></p>
-            <button class="btn-outline">Manage Billing</button>
-          </div>
-        </div>
+ <div id="planManage" style="display:none">
+ <p class="section-desc" id="planExpiry"></p>
+ <button class="btn-outline">Manage Billing</button>
+ </div>
+ </div>
 
-      </section>
+ </section>
 
-      <!-- ── PREFERENCES ── -->
-      <section id="sec-preferences" class="profile-section">
+ <!-- ── PREFERENCES ── -->
+ <section id="sec-preferences" class="profile-section">
 
-        <div class="section-card">
-          <h2>Preferences</h2>
-          <p class="section-desc">Customize your experience across all SmartKart pages.</p>
+ <div class="section-card">
+ <h2>Preferences</h2>
+ <p class="section-desc">Customize your experience across all Lumos pages.</p>
 
-          <div class="pref-row">
-            <div class="pref-label">Theme</div>
-            <div class="pill-toggle" id="themeToggle">
-              <button data-val="light" onclick="setTheme('light')">Light</button>
-              <button data-val="system" onclick="setTheme('system')">System</button>
-              <button data-val="dark" onclick="setTheme('dark')">Dark</button>
-            </div>
-          </div>
+ <div class="pref-row">
+ <div class="pref-label">Theme</div>
+ <div class="pill-toggle" id="themeToggle">
+ <button data-val="light" onclick="setTheme('light')">Light</button>
+ <button data-val="system" onclick="setTheme('system')">System</button>
+ <button data-val="dark" onclick="setTheme('dark')">Dark</button>
+ </div>
+ </div>
 
-          <div class="pref-row">
-            <div class="pref-label">Font Size</div>
-            <div class="pill-toggle" id="fontToggle">
-              <button data-val="small" onclick="setFontSize('small')">Small</button>
-              <button data-val="medium" onclick="setFontSize('medium')">Medium</button>
-              <button data-val="large" onclick="setFontSize('large')">Large</button>
-            </div>
-          </div>
+ <div class="pref-row">
+ <div class="pref-label">Font Size</div>
+ <div class="pill-toggle" id="fontToggle">
+ <button data-val="small" onclick="setFontSize('small')">Small</button>
+ <button data-val="medium" onclick="setFontSize('medium')">Medium</button>
+ <button data-val="large" onclick="setFontSize('large')">Large</button>
+ </div>
+ </div>
 
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-label">Reduce Animations</div>
-              <div class="toggle-sub">Disables transitions and animations sitewide</div>
-            </div>
-            <label class="toggle-switch">
-              <input type="checkbox" id="reduceMotionToggle" onchange="setReduceMotion(this.checked)" />
-              <span class="toggle-track"></span>
-            </label>
-          </div>
-        </div>
+ <div class="toggle-row">
+ <div>
+ <div class="toggle-label">Reduce Animations</div>
+ <div class="toggle-sub">Disables transitions and animations sitewide</div>
+ </div>
+ <label class="toggle-switch">
+ <input type="checkbox" id="reduceMotionToggle" onchange="setReduceMotion(this.checked)" />
+ <span class="toggle-track"></span>
+ </label>
+ </div>
+ </div>
 
-      </section>
+ </section>
 
-      <!-- ── NOTIFICATIONS ── -->
-      <section id="sec-notifications" class="profile-section">
+ <!-- ── NOTIFICATIONS ── -->
+ <section id="sec-notifications" class="profile-section">
 
-        <div class="section-card">
-          <h2>Notifications</h2>
-          <p class="section-desc">Choose how SmartKart keeps you updated.</p>
+ <div class="section-card">
+ <h2>Notifications</h2>
+ <p class="section-desc">Choose how Lumos keeps you updated.</p>
 
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-label">Weekly Progress Report</div>
-              <div class="toggle-sub">Email summary of your activity each week</div>
-            </div>
-            <label class="toggle-switch">
-              <input type="checkbox" id="notifWeekly" />
-              <span class="toggle-track"></span>
-            </label>
-          </div>
+ <div class="toggle-row">
+ <div>
+ <div class="toggle-label">Weekly Progress Report</div>
+ <div class="toggle-sub">Email summary of your activity each week</div>
+ </div>
+ <label class="toggle-switch">
+ <input type="checkbox" id="notifWeekly" />
+ <span class="toggle-track"></span>
+ </label>
+ </div>
 
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-label">Daily Practice Reminder</div>
-              <div class="toggle-sub">Browser notification to keep your streak going</div>
-            </div>
-            <label class="toggle-switch">
-              <input type="checkbox" id="notifDaily" onchange="handleDailyToggle(this.checked)" />
-              <span class="toggle-track"></span>
-            </label>
-          </div>
+ <div class="toggle-row">
+ <div>
+ <div class="toggle-label">Daily Practice Reminder</div>
+ <div class="toggle-sub">Browser notification to keep your streak going</div>
+ </div>
+ <label class="toggle-switch">
+ <input type="checkbox" id="notifDaily" onchange="handleDailyToggle(this.checked)" />
+ <span class="toggle-track"></span>
+ </label>
+ </div>
 
-          <div class="toggle-row">
-            <div>
-              <div class="toggle-label">New Book Announcements</div>
-              <div class="toggle-sub">Be first to know when new books are added</div>
-            </div>
-            <label class="toggle-switch">
-              <input type="checkbox" id="notifBooks" />
-              <span class="toggle-track"></span>
-            </label>
-          </div>
+ <div class="toggle-row">
+ <div>
+ <div class="toggle-label">New Book Announcements</div>
+ <div class="toggle-sub">Be first to know when new books are added</div>
+ </div>
+ <label class="toggle-switch">
+ <input type="checkbox" id="notifBooks" />
+ <span class="toggle-track"></span>
+ </label>
+ </div>
 
-          <div style="margin-top:24px" class="btn-row">
-            <button class="btn-primary" onclick="saveNotifications()">Save Preferences</button>
-            <span class="status-ok" id="notifOk">Saved</span>
-            <span class="status-err" id="notifErr"></span>
-          </div>
-        </div>
+ <div style="margin-top:24px" class="btn-row">
+ <button class="btn-primary" onclick="saveNotifications()">Save Preferences</button>
+ <span class="status-ok" id="notifOk">Saved</span>
+ <span class="status-err" id="notifErr"></span>
+ </div>
+ </div>
 
-      </section>
+ </section>
 
-    </main>
-  </div>
+ </main>
+ </div>
 
-  <script src="/js/main.js"></script>
-  <script>
+ <script src="/js/main.js"></script>
+ <script>
     let sb, currentUser;
 
     // ── INIT ──
@@ -559,7 +559,7 @@
         document.getElementById('avatarInitials').textContent = getInitials(name);
       }
       document.getElementById('avatarName').textContent = name;
-      const roleLabel = { student: 'Student 🎓', parent: 'Parent 👨‍👩‍👧', teacher: 'Teacher 👩‍🏫' }[role] || role;
+      const roleLabel = { student: 'Student ', parent: 'Parent ‍‍', teacher: 'Teacher ‍' }[role] || role;
       document.getElementById('avatarRole').textContent = roleLabel;
 
       // Account form
@@ -599,26 +599,26 @@
         const cls = classes?.[0];
 
         el.innerHTML = `
-          <div class="section-card">
-            <h2>My Classroom</h2>
-            <p class="section-desc">Your teacher profile and class details.</p>
-            <div class="role-banner">
-              <div class="role-banner-icon">👩‍🏫</div>
-              <div>
-                <div class="role-banner-title">${teacher?.school_name || 'Your School'}</div>
-                <div class="role-banner-sub">${(teacher?.subjects || []).join(' · ') || 'No subjects set'} &nbsp;·&nbsp; Year ${(teacher?.year_levels || []).join(', ') || '—'}</div>
-              </div>
-              <a href="/pages/teacher-dashboard.html" class="role-banner-btn">Open Dashboard →</a>
-            </div>
+ <div class="section-card">
+ <h2>My Classroom</h2>
+ <p class="section-desc">Your teacher profile and class details.</p>
+ <div class="role-banner">
+ <div class="role-banner-icon">‍</div>
+ <div>
+ <div class="role-banner-title">${teacher?.school_name || 'Your School'}</div>
+ <div class="role-banner-sub">${(teacher?.subjects || []).join(' · ') || 'No subjects set'} &nbsp;·&nbsp; Year ${(teacher?.year_levels || []).join(', ') || '—'}</div>
+ </div>
+ <a href="/pages/teacher-dashboard.html" class="role-banner-btn">Open Dashboard →</a>
+ </div>
             ${cls ? `
-              <div style="font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#888;margin-bottom:10px">Class Access Code</div>
-              <div class="code-display-box">
-                <div class="code-display-val">${cls.access_code}</div>
-                <button class="btn-copy" onclick="navigator.clipboard.writeText('${cls.access_code}').then(()=>showStatus('accountOk','Code copied!'))">📋 Copy</button>
-              </div>
-              <div style="font-size:.78rem;color:#aaa;margin-bottom:20px">Share this with students to join <strong>${cls.name}</strong>.</div>
-            ` : `<div class="role-empty-state"><div class="role-empty-icon">🏫</div><div class="role-empty-title">No class set up yet</div><div class="role-empty-sub">Complete your teacher onboarding to create your first class.</div><a href="/pages/teacher-onboarding.html" class="btn-primary" style="display:inline-flex">Set Up Classroom →</a></div>`}
-          </div>`;
+ <div style="font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#888;margin-bottom:10px">Class Access Code</div>
+ <div class="code-display-box">
+ <div class="code-display-val">${cls.access_code}</div>
+ <button class="btn-copy" onclick="navigator.clipboard.writeText('${cls.access_code}').then(()=>showStatus('accountOk','Code copied!'))"> Copy</button>
+ </div>
+ <div style="font-size:.78rem;color:#aaa;margin-bottom:20px">Share this with students to join <strong>${cls.name}</strong>.</div>
+            ` : `<div class="role-empty-state"><div class="role-empty-icon"></div><div class="role-empty-title">No class set up yet</div><div class="role-empty-sub">Complete your teacher onboarding to create your first class.</div><a href="/pages/teacher-onboarding.html" class="btn-primary" style="display:inline-flex">Set Up Classroom →</a></div>`}
+ </div>`;
 
       } else if (role === 'parent') {
         // Load children
@@ -629,51 +629,51 @@
         const childItems = (children || []).map(ch => {
           const init = (ch.child_name || '?')[0].toUpperCase();
           return `<div class="linked-item">
-            <div class="linked-item-avatar">${init}</div>
-            <div>
-              <div class="linked-item-name">${ch.child_name}</div>
-              <div class="linked-item-meta">${ch.child_year_level || ''}${ch.child_year_level && ch.child_subjects?.length ? ' · ' : ''}${(ch.child_subjects || []).slice(0,3).join(', ')}</div>
-            </div>
-            <span class="linked-item-status status-active">Active</span>
-          </div>`;
+ <div class="linked-item-avatar">${init}</div>
+ <div>
+ <div class="linked-item-name">${ch.child_name}</div>
+ <div class="linked-item-meta">${ch.child_year_level || ''}${ch.child_year_level && ch.child_subjects?.length ? ' · ' : ''}${(ch.child_subjects || []).slice(0,3).join(', ')}</div>
+ </div>
+ <span class="linked-item-status status-active">Active</span>
+ </div>`;
         }).join('');
 
         const linkItems = (links || []).map(lk => `
-          <div class="linked-item">
-            <div class="linked-item-avatar">✉️</div>
-            <div>
-              <div class="linked-item-name">${lk.student_email}</div>
-              <div class="linked-item-meta">Linked by email</div>
-            </div>
-            <span class="linked-item-status status-pending">${lk.status === 'pending' ? 'Pending' : 'Linked'}</span>
-          </div>`).join('');
+ <div class="linked-item">
+ <div class="linked-item-avatar"></div>
+ <div>
+ <div class="linked-item-name">${lk.student_email}</div>
+ <div class="linked-item-meta">Linked by email</div>
+ </div>
+ <span class="linked-item-status status-pending">${lk.status === 'pending' ? 'Pending' : 'Linked'}</span>
+ </div>`).join('');
 
         const hasAny = (children?.length || 0) + (links?.length || 0) > 0;
 
         el.innerHTML = `
-          <div class="section-card">
-            <h2>My Children</h2>
-            <p class="section-desc">Children linked to your account and their learning activity.</p>
-            <div class="role-banner">
-              <div class="role-banner-icon">👨‍👩‍👧</div>
-              <div>
-                <div class="role-banner-title">Parent Account</div>
-                <div class="role-banner-sub">${(children?.length || 0) + (links?.length || 0)} child${((children?.length||0)+(links?.length||0))!==1?'ren':''} linked</div>
-              </div>
-              <a href="/pages/progress.html" class="role-banner-btn">View Progress →</a>
-            </div>
+ <div class="section-card">
+ <h2>My Children</h2>
+ <p class="section-desc">Children linked to your account and their learning activity.</p>
+ <div class="role-banner">
+ <div class="role-banner-icon">‍‍</div>
+ <div>
+ <div class="role-banner-title">Parent Account</div>
+ <div class="role-banner-sub">${(children?.length || 0) + (links?.length || 0)} child${((children?.length||0)+(links?.length||0))!==1?'ren':''} linked</div>
+ </div>
+ <a href="/pages/progress.html" class="role-banner-btn">View Progress →</a>
+ </div>
             ${hasAny
               ? `<div class="linked-list">${childItems}${linkItems}</div>`
               : `<div class="role-empty-state">
-                  <div class="role-empty-icon">👶</div>
-                  <div class="role-empty-title">No children added yet</div>
-                  <div class="role-empty-sub">Add your child's details so you can track their learning progress and receive updates.</div>
-                </div>`
+ <div class="role-empty-icon"></div>
+ <div class="role-empty-title">No children added yet</div>
+ <div class="role-empty-sub">Add your child's details so you can track their learning progress and receive updates.</div>
+ </div>`
             }
-            <button class="btn-primary" onclick="window.location.href='/pages/onboarding.html'">
+ <button class="btn-primary" onclick="window.location.href='/pages/onboarding.html'">
               + Add a Child
-            </button>
-          </div>`;
+ </button>
+ </div>`;
 
       } else {
         // Student
@@ -689,48 +689,48 @@
           const statusClass = m.status === 'approved' ? 'status-active' : 'status-pending';
           const statusLabel = m.status === 'approved' ? 'Enrolled' : 'Pending';
           return `<div class="linked-item">
-            <div class="linked-item-avatar">🏫</div>
-            <div>
-              <div class="linked-item-name">${m.classes?.name || 'Class'}</div>
-              <div class="linked-item-meta">Joined via access code</div>
-            </div>
-            <span class="linked-item-status ${statusClass}">${statusLabel}</span>
-          </div>`;
+ <div class="linked-item-avatar"></div>
+ <div>
+ <div class="linked-item-name">${m.classes?.name || 'Class'}</div>
+ <div class="linked-item-meta">Joined via access code</div>
+ </div>
+ <span class="linked-item-status ${statusClass}">${statusLabel}</span>
+ </div>`;
         }).join('');
 
         const parentStatusHtml = hasParent
-          ? `<div class="linked-item"><div class="linked-item-avatar">✅</div><div><div class="linked-item-name">Parent linked</div><div class="linked-item-meta">Your parent/guardian is connected to your account.</div></div></div>`
+          ? `<div class="linked-item"><div class="linked-item-avatar"></div><div><div class="linked-item-name">Parent linked</div><div class="linked-item-meta">Your parent/guardian is connected to your account.</div></div></div>`
           : pendingParent
-          ? `<div class="linked-item"><div class="linked-item-avatar">⏳</div><div><div class="linked-item-name">Parent link pending</div><div class="linked-item-meta">Your parent has requested to link your account. Waiting for confirmation.</div></div><span class="linked-item-status status-pending">Pending</span></div>`
+          ? `<div class="linked-item"><div class="linked-item-avatar">Pending</div><div><div class="linked-item-name">Parent link pending</div><div class="linked-item-meta">Your parent has requested to link your account. Waiting for confirmation.</div></div><span class="linked-item-status status-pending">Pending</span></div>`
           : `<div class="role-empty-state">
-              <div class="role-empty-icon">👨‍👩‍👧</div>
-              <div class="role-empty-title">No parent linked yet</div>
-              <div class="role-empty-sub">Ask your parent to sign up for SmartKart and link your account, or ask your teacher to send them an invitation.</div>
-            </div>`;
+ <div class="role-empty-icon">‍‍</div>
+ <div class="role-empty-title">No parent linked yet</div>
+ <div class="role-empty-sub">Ask your parent to sign up for Lumos and link your account, or ask your teacher to send them an invitation.</div>
+ </div>`;
 
         el.innerHTML = `
-          <div class="section-card">
-            <h2>My Details</h2>
-            <p class="section-desc">Your student profile and class connections.</p>
-            <div class="role-banner">
-              <div class="role-banner-icon">🎓</div>
-              <div>
-                <div class="role-banner-title">${prof?.display_name || 'Student'}</div>
-                <div class="role-banner-sub">${prof?.year_level || ''}${prof?.year_level && prof?.school ? ' · ' : ''}${prof?.school || ''}</div>
-              </div>
-              <a href="/pages/practice.html" class="role-banner-btn">Practice →</a>
-            </div>
-          </div>
-          <div class="section-card">
-            <h2>My Class</h2>
-            <p class="section-desc">Classes you have joined via access code.</p>
-            ${memberships?.length ? `<div class="linked-list">${classItems}</div>` : `<div class="role-empty-state"><div class="role-empty-icon">🏫</div><div class="role-empty-title">Not in a class yet</div><div class="role-empty-sub">Ask your teacher for their 6-character access code and enter it during onboarding.</div></div>`}
-          </div>
-          <div class="section-card">
-            <h2>Parent / Guardian</h2>
-            <p class="section-desc">Your linked parent or guardian account.</p>
-            <div class="linked-list">${parentStatusHtml}</div>
-          </div>`;
+ <div class="section-card">
+ <h2>My Details</h2>
+ <p class="section-desc">Your student profile and class connections.</p>
+ <div class="role-banner">
+ <div class="role-banner-icon"></div>
+ <div>
+ <div class="role-banner-title">${prof?.display_name || 'Student'}</div>
+ <div class="role-banner-sub">${prof?.year_level || ''}${prof?.year_level && prof?.school ? ' · ' : ''}${prof?.school || ''}</div>
+ </div>
+ <a href="/pages/practice.html" class="role-banner-btn">Practice →</a>
+ </div>
+ </div>
+ <div class="section-card">
+ <h2>My Class</h2>
+ <p class="section-desc">Classes you have joined via access code.</p>
+            ${memberships?.length ? `<div class="linked-list">${classItems}</div>` : `<div class="role-empty-state"><div class="role-empty-icon"></div><div class="role-empty-title">Not in a class yet</div><div class="role-empty-sub">Ask your teacher for their 6-character access code and enter it during onboarding.</div></div>`}
+ </div>
+ <div class="section-card">
+ <h2>Parent / Guardian</h2>
+ <p class="section-desc">Your linked parent or guardian account.</p>
+ <div class="linked-list">${parentStatusHtml}</div>
+ </div>`;
       }
     }
 
@@ -834,10 +834,10 @@
       document.getElementById('planName').textContent = isPaid ? 'Pro' : 'Free';
       const features = PLAN_FEATURES[isPaid ? 'pro' : 'free'];
       document.getElementById('planFeatures').innerHTML = features.map(f => `
-        <li>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+ <li>
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a6741" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           ${f}
-        </li>`).join('');
+ </li>`).join('');
       document.getElementById('planUpgradeCta').style.display = isPaid ? 'none' : '';
       document.getElementById('planManage').style.display = isPaid ? '' : 'none';
       if (isPaid && user.user_metadata?.plan_expiry) {
@@ -900,6 +900,6 @@
       localStorage.removeItem('sk_first_login');
       window.location.href = '../index.html';
     };
-  </script>
+ </script>
 </body>
 </html>
