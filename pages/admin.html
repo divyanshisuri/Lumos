@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SmartKart Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <script src="/js/supabase.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -158,73 +158,6 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
 
 @media(max-width:768px){ .admin-layout{grid-template-columns:1fr;} .sidebar{display:none;} .stats-grid{grid-template-columns:1fr 1fr;} }
 
-/* ── Generation Wizard ── */
-@keyframes spin { to{transform:rotate(360deg)} }
-.gen-steps { display:flex; align-items:center; margin-bottom:6px; }
-.gen-step-dot { width:26px; height:26px; border-radius:50%; border:2px solid var(--border); background:var(--card-bg); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.72rem; color:var(--text-muted); flex-shrink:0; transition:all .25s; z-index:1; }
-.gen-step-dot.active { border-color:var(--green); background:var(--green); color:#0f0f1a; }
-.gen-step-dot.done   { border-color:var(--green-dim); background:var(--green-dim); color:var(--green); }
-.gen-step-line { flex:1; height:2px; background:var(--border); transition:background .25s; }
-.gen-step-line.done { background:var(--green-dim); }
-.gen-step-lbls { display:flex; justify-content:space-between; margin-bottom:20px; }
-.gen-step-lbl { font-size:.62rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; width:26px; text-align:center; transition:color .25s; }
-.gen-step-lbl.active { color:var(--green); }
-.gen-pane { display:none; }
-.gen-pane.active { display:block; }
-.gen-actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; align-items:center; }
-
-/* PDF dropzone */
-.pdf-dz { border:2px dashed var(--border); border-radius:10px; padding:36px 20px; text-align:center; cursor:pointer; transition:all .18s; color:var(--text-muted); font-size:.9rem; }
-.pdf-dz:hover,.pdf-dz.drag-over { border-color:var(--green); color:var(--text); background:rgba(74,222,128,.04); }
-.pdf-dz-icon { font-size:2rem; margin-bottom:10px; }
-.pdf-preview-wrap { display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
-.pdf-canvas-box { flex-shrink:0; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#0f0f1a; max-width:160px; }
-.pdf-canvas-box canvas { display:block; width:160px; height:auto; }
-.pdf-meta { flex:1; min-width:160px; }
-.pdf-meta-name { font-weight:700; font-size:.88rem; color:var(--text); margin-bottom:4px; word-break:break-all; }
-.pdf-meta-size { font-size:.76rem; color:var(--text-muted); margin-bottom:12px; }
-.detect-result { background:#0f0f1a; border:1px solid var(--border); border-radius:8px; padding:11px 14px; font-size:.83rem; margin-top:10px; }
-.detect-row { display:flex; gap:8px; align-items:center; margin-bottom:5px; }
-.detect-row:last-child { margin-bottom:0; }
-.detect-lbl { color:var(--text-muted); font-size:.73rem; width:72px; flex-shrink:0; }
-.detect-val { color:var(--green); font-weight:700; }
-.detect-conf { font-size:.62rem; font-weight:700; padding:2px 7px; border-radius:50px; background:rgba(74,222,128,.1); color:var(--green); border:1px solid rgba(74,222,128,.25); margin-left:auto; }
-
-/* Progress steps */
-.gen-progress { display:flex; flex-direction:column; gap:14px; padding:8px 0 12px; }
-.gen-prog-item { display:flex; align-items:center; gap:12px; font-size:.88rem; }
-.gen-prog-icon { width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; flex-shrink:0; transition:all .25s; }
-.gen-prog-icon.waiting { background:var(--border); color:var(--text-muted); }
-.gen-prog-icon.running { background:rgba(74,222,128,.15); color:var(--green); animation:spin .8s linear infinite; }
-.gen-prog-icon.done    { background:var(--green-dim); color:var(--green); }
-.gen-prog-icon.error   { background:var(--red-dim); color:var(--red); }
-.gen-prog-lbl { color:var(--text-muted); transition:color .2s; }
-.gen-prog-item.running .gen-prog-lbl,.gen-prog-item.done .gen-prog-lbl { color:var(--text); }
-
-/* Editable question cards */
-.edit-q-cards { display:flex; flex-direction:column; gap:12px; margin-bottom:14px; max-height:560px; overflow-y:auto; padding-right:4px; }
-.edit-q-card { background:#0f0f1a; border:1px solid var(--border); border-radius:10px; transition:opacity .2s; }
-.edit-q-card.removed { opacity:.25; pointer-events:none; }
-.edit-q-hdr { display:flex; align-items:center; gap:8px; padding:11px 14px; border-bottom:1px solid var(--border); }
-.edit-q-num { font-weight:700; font-size:.78rem; color:var(--text-muted); }
-.edit-q-hdr-btns { margin-left:auto; display:flex; gap:6px; }
-.eq-btn { padding:4px 10px; border-radius:6px; border:1px solid var(--border); background:none; font-size:.74rem; cursor:pointer; font-family:var(--font); font-weight:600; transition:all .15s; }
-.eq-btn-edit { color:var(--blue); border-color:rgba(74,222,128,.3); background:rgba(74,222,128,.07); }
-.eq-btn-rm   { color:var(--red);  border-color:rgba(248,113,113,.3); background:rgba(248,113,113,.07); }
-.eq-btn:hover { opacity:.75; }
-.edit-q-preview { padding:12px 14px; font-size:.86rem; color:var(--text); cursor:pointer; line-height:1.5; }
-.edit-q-preview:hover { color:var(--green); }
-.edit-q-fields { padding:0 14px 14px; display:none; }
-.eq-lbl { font-size:.67rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.08em; display:block; margin-bottom:5px; margin-top:12px; }
-.eq-lbl:first-child { margin-top:0; }
-.eq-inp,.eq-sel,.eq-ta { width:100%; background:#1e1e2e; border:1px solid var(--border); border-radius:7px; padding:9px 12px; color:var(--text); font-family:var(--font); font-size:.86rem; outline:none; transition:border .15s; }
-.eq-inp:focus,.eq-sel:focus,.eq-ta:focus { border-color:var(--green); }
-.eq-ta { resize:vertical; min-height:62px; }
-.eq-opts-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.eq-opt-row { display:flex; gap:7px; align-items:center; }
-.eq-opt-letter { font-weight:700; font-size:.76rem; color:var(--text-muted); width:12px; flex-shrink:0; }
-.save-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:12px; border-top:1px solid var(--border); }
-.save-footer-count { font-size:.83rem; color:var(--text-muted); }
 </style>
 </head>
 <body>
@@ -312,99 +245,58 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
           <div class="page-sub">Browse, edit, and generate practice questions.</div>
         </div>
         <div class="card">
-          <div class="card-title">Generate Questions with AI</div>
-
-          <!-- Step indicator -->
-          <div class="gen-steps">
-            <div class="gen-step-dot active" id="gsd1">1</div>
-            <div class="gen-step-line" id="gsl1"></div>
-            <div class="gen-step-dot" id="gsd2">2</div>
-            <div class="gen-step-line" id="gsl2"></div>
-            <div class="gen-step-dot" id="gsd3">3</div>
-            <div class="gen-step-line" id="gsl3"></div>
-            <div class="gen-step-dot" id="gsd4">4</div>
-          </div>
-          <div class="gen-step-lbls">
-            <span class="gen-step-lbl active" id="gsLbl1">Upload</span>
-            <span class="gen-step-lbl" id="gsLbl2">Configure</span>
-            <span class="gen-step-lbl" id="gsLbl3">Generate</span>
-            <span class="gen-step-lbl" id="gsLbl4">Review</span>
-          </div>
-
-          <!-- Pane 1: Upload PDF -->
-          <div class="gen-pane active" id="genPane1">
-            <input type="file" id="genPdf" accept=".pdf" style="display:none" onchange="onPdfSelected()"/>
-            <div class="pdf-dz" id="pdfDz"
-              onclick="document.getElementById('genPdf').click()"
-              ondragover="event.preventDefault();this.classList.add('drag-over')"
-              ondragleave="this.classList.remove('drag-over')"
-              ondrop="onPdfDrop(event)">
-              <div class="pdf-dz-icon">📄</div>
-              <div>Drop an exam PDF here or <strong>click to browse</strong></div>
-              <div style="font-size:.76rem;margin-top:5px;opacity:.7">We'll preview it and auto-detect the subject and year level</div>
+          <div class="card-title">Add New Question</div>
+          <div class="form-grid">
+            <div>
+              <label class="form-label">Subject</label>
+              <select id="addSubject" class="form-select">
+                <option>Reading</option><option>Writing</option><option>Numeracy</option>
+                <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
+              </select>
             </div>
-            <div id="pdfPreviewWrap" style="display:none;margin-top:14px">
-              <div class="pdf-preview-wrap">
-                <div class="pdf-canvas-box"><canvas id="pdfCanvas"></canvas></div>
-                <div class="pdf-meta">
-                  <div class="pdf-meta-name" id="pdfFileName"></div>
-                  <div class="pdf-meta-size" id="pdfFileSize"></div>
-                  <div id="pdfDetectResult" style="display:none" class="detect-result"></div>
-                </div>
-              </div>
+            <div>
+              <label class="form-label">Year Level</label>
+              <select id="addYear" class="form-select">
+                <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
+                <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
+              </select>
             </div>
-            <div class="gen-actions" id="pdfActions">
-              <button class="btn-secondary" onclick="skipToManual()">Configure manually →</button>
+            <div>
+              <label class="form-label">Difficulty</label>
+              <select id="addDiff" class="form-select"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
             </div>
-          </div>
-
-          <!-- Pane 2: Configure -->
-          <div class="gen-pane" id="genPane2">
-            <div class="form-grid">
-              <div>
-                <label class="form-label">Subject</label>
-                <select id="genSubject" class="form-select">
-                  <option>Reading</option><option>Writing</option><option>Numeracy</option>
-                  <option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option>
-                </select>
-              </div>
-              <div>
-                <label class="form-label">Year Level</label>
-                <select id="genYear" class="form-select">
-                  <option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option>
-                  <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
-                </select>
-              </div>
-              <div>
-                <label class="form-label">Difficulty</label>
-                <select id="genDiff" class="form-select"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
-              </div>
-              <div>
-                <label class="form-label">Number of Questions</label>
-                <input id="genCount" type="number" value="10" min="1" max="30" class="form-input"/>
-              </div>
+            <div>
+              <label class="form-label">Correct Answer</label>
+              <select id="addCorrect" class="form-select"><option>A</option><option>B</option><option>C</option><option>D</option></select>
             </div>
-            <div class="gen-actions">
-              <button class="btn-secondary" onclick="goToGenStep(1)">← Back</button>
-              <button class="btn-primary" id="genBtn" onclick="generateQuestions()">Generate Questions →</button>
+            <div class="form-full">
+              <label class="form-label">Question Text</label>
+              <textarea id="addText" class="form-textarea" placeholder="Enter the question…" style="min-height:80px"></textarea>
+            </div>
+            <div>
+              <label class="form-label">Option A</label>
+              <input id="addA" class="form-input" placeholder="Option A"/>
+            </div>
+            <div>
+              <label class="form-label">Option B</label>
+              <input id="addB" class="form-input" placeholder="Option B"/>
+            </div>
+            <div>
+              <label class="form-label">Option C</label>
+              <input id="addC" class="form-input" placeholder="Option C"/>
+            </div>
+            <div>
+              <label class="form-label">Option D</label>
+              <input id="addD" class="form-input" placeholder="Option D"/>
+            </div>
+            <div class="form-full">
+              <label class="form-label">Explanation (optional)</label>
+              <textarea id="addExplain" class="form-textarea" placeholder="Why is the correct answer correct?"></textarea>
             </div>
           </div>
-
-          <!-- Pane 3: Generating -->
-          <div class="gen-pane" id="genPane3">
-            <div class="gen-progress" id="genProgress"></div>
-          </div>
-
-          <!-- Pane 4: Review & Edit -->
-          <div class="gen-pane" id="genPane4">
-            <div class="edit-q-cards" id="genEditCards"></div>
-            <div class="save-footer">
-              <span class="save-footer-count" id="saveFooterCount"></span>
-              <div class="gen-actions" style="margin-top:0">
-                <button class="btn-secondary" onclick="goToGenStep(1)">Start Over</button>
-                <button class="btn-primary" id="savePendingBtn" onclick="saveGenerated()">Save Questions</button>
-              </div>
-            </div>
+          <div class="form-actions">
+            <button class="btn-primary" id="addQBtn" onclick="addQuestion()">Add Question</button>
+            <button class="btn-secondary" onclick="clearAddForm()">Clear</button>
           </div>
         </div>
         <div class="card">
@@ -525,22 +417,6 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
           <div class="card-title">Data Management</div>
           <div class="form-actions"><button class="btn-danger" onclick="clearAllQuestions()">Clear All Questions</button></div>
           <p style="font-size:.8rem;color:var(--text-muted);margin-top:10px">Permanently deletes all rows from the questions table. Cannot be undone.</p>
-        </div>
-        <div class="card">
-          <div class="card-title" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center" onclick="toggleApiAcc()">
-            <span>AI API Configuration</span>
-            <span id="apiAccArrow" style="color:var(--text-muted)">+</span>
-          </div>
-          <div id="apiAccBody" style="display:none;padding-top:14px">
-            <p style="font-size:.83rem;color:var(--text-muted);margin-bottom:14px">Your API key is stored only in this browser's localStorage. It is never sent to SmartKart servers.</p>
-            <label class="form-label">Anthropic API Key</label>
-            <input id="apiKeyInput" type="password" class="form-input" placeholder="sk-ant-…" style="margin-bottom:12px;max-width:420px"/>
-            <div class="form-actions">
-              <button class="btn-primary" onclick="saveApiKey()">Save API Key</button>
-              <button class="btn-secondary" onclick="clearApiKey()">Clear</button>
-            </div>
-            <div id="apiKeyStatus" style="font-size:.8rem;color:var(--text-muted);margin-top:8px"></div>
-          </div>
         </div>
       </div>
 
@@ -774,217 +650,37 @@ function exportQuestions() {
   a.download = 'smartkart-questions.json'; a.click();
 }
 
-// ── Generation Wizard ──
-if (typeof pdfjsLib !== 'undefined') pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-let _pending = [];
-let _pdfData = null;
-
-function goToGenStep(n) {
-  for (let i = 1; i <= 4; i++) {
-    document.getElementById('gsd'+i).className  = 'gen-step-dot'+(i<n?' done':i===n?' active':'');
-    document.getElementById('gsLbl'+i).className = 'gen-step-lbl'+(i===n?' active':'');
-    document.getElementById('genPane'+i).className = 'gen-pane'+(i===n?' active':'');
-    if (i < 4) document.getElementById('gsl'+i).className = 'gen-step-line'+(i<n?' done':'');
-  }
-}
-
-function onPdfDrop(e) {
-  e.preventDefault();
-  document.getElementById('pdfDz').classList.remove('drag-over');
-  const f = e.dataTransfer.files[0];
-  if (f?.type === 'application/pdf') processPdf(f);
-  else toast('Please drop a PDF file.','error');
-}
-function onPdfSelected() {
-  const f = document.getElementById('genPdf').files[0];
-  if (f) processPdf(f);
-}
-
-async function processPdf(file) {
-  document.getElementById('pdfDz').style.display = 'none';
-  document.getElementById('pdfPreviewWrap').style.display = 'block';
-  document.getElementById('pdfFileName').textContent = file.name;
-  document.getElementById('pdfFileSize').textContent = (file.size/1024).toFixed(0)+' KB';
-  // Render first page
-  try {
-    const url = URL.createObjectURL(file);
-    const doc = await pdfjsLib.getDocument(url).promise;
-    const page = await doc.getPage(1);
-    const vp = page.getViewport({scale:1.4});
-    const canvas = document.getElementById('pdfCanvas');
-    canvas.width = vp.width; canvas.height = vp.height;
-    await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
-    URL.revokeObjectURL(url);
-    document.getElementById('pdfFileSize').textContent += ' · '+doc.numPages+' page'+(doc.numPages!==1?'s':'');
-  } catch(e) { document.getElementById('pdfCanvas').style.display='none'; }
-  // Read base64
-  _pdfData = await new Promise((res,rej) => { const fr=new FileReader(); fr.onload=e=>res(e.target.result.split(',')[1]); fr.onerror=rej; fr.readAsDataURL(file); });
-  document.getElementById('pdfActions').innerHTML = `
-    <button class="btn-secondary" onclick="clearPdf()">Change PDF</button>
-    <button class="btn-primary" id="btnDetect" onclick="autoDetect()">Auto-Detect Settings →</button>
-    <button class="btn-secondary" onclick="skipToManual()">Configure Manually →</button>`;
-}
-
-function clearPdf() {
-  _pdfData = null;
-  document.getElementById('genPdf').value = '';
-  document.getElementById('pdfDz').style.display = 'block';
-  document.getElementById('pdfPreviewWrap').style.display = 'none';
-  document.getElementById('pdfDetectResult').style.display = 'none';
-  document.getElementById('pdfActions').innerHTML = `<button class="btn-secondary" onclick="skipToManual()">Configure manually →</button>`;
-}
-function skipToManual() { goToGenStep(2); }
-
-async function autoDetect() {
-  const apiKey = localStorage.getItem('sk_admin_api_key');
-  if (!apiKey) { toast('No API key — go to Settings first.','error'); return; }
-  const btn = document.getElementById('btnDetect');
-  btn.disabled = true; btn.textContent = '⟳ Detecting…';
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method:'POST',
-      headers:{'x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','anthropic-beta':'pdfs-2024-09-25','content-type':'application/json'},
-      body: JSON.stringify({ model:'claude-haiku-4-5-20251001', max_tokens:200, messages:[{role:'user',content:[
-        {type:'document',source:{type:'base64',media_type:'application/pdf',data:_pdfData}},
-        {type:'text',text:'Identify this Australian exam document. Return ONLY valid JSON with no other text: {"subject":"<Reading|Writing|Numeracy|Language Conventions|Science|Reasoning|Vocabulary>","year_level":"<Year 3|Year 5|Year 7|Year 9|Years 4-5 (HAST-P)|Years 5-6|Years 7-8|Years 9-10>","exam_type":"<NAPLAN|ASET|HAST-P|General>","confidence":"<high|medium|low>"}'}
-      ]}]})
-    });
-    const json = await res.json();
-    if (!res.ok) throw new Error(json.error?.message||'API error');
-    const text = json.content[0].text;
-    const match = text.match(/\{[\s\S]*?\}/);
-    if (!match) throw new Error('No JSON in response');
-    const d = JSON.parse(match[0]);
-    // Apply detected values
-    const subSel = document.getElementById('genSubject');
-    const yrSel  = document.getElementById('genYear');
-    for (const o of subSel.options) if (o.value === d.subject) { subSel.value = d.subject; break; }
-    for (const o of yrSel.options)  if (o.value === d.year_level) { yrSel.value = d.year_level; break; }
-    document.getElementById('pdfDetectResult').style.display = 'block';
-    document.getElementById('pdfDetectResult').innerHTML = `
-      <div style="font-size:.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Auto-detected <span class="detect-conf">${d.confidence||'?'} confidence</span></div>
-      <div class="detect-row"><span class="detect-lbl">Subject</span><span class="detect-val">${d.subject||'—'}</span></div>
-      <div class="detect-row"><span class="detect-lbl">Year Level</span><span class="detect-val">${d.year_level||'—'}</span></div>
-      <div class="detect-row"><span class="detect-lbl">Exam Type</span><span class="detect-val">${d.exam_type||'—'}</span></div>`;
-    goToGenStep(2);
-  } catch(e) {
-    toast('Detection failed: '+e.message,'error');
-    btn.disabled = false; btn.textContent = 'Auto-Detect Settings →';
-    goToGenStep(2);
-  }
-}
-
-const PROG_STEPS = ['Reading PDF content','Analysing document','Generating questions','Formatting & validating'];
-function buildProgress() {
-  document.getElementById('genProgress').innerHTML = PROG_STEPS.map((lbl,i) =>
-    `<div class="gen-prog-item" id="gpi${i}"><div class="gen-prog-icon waiting">○</div><span class="gen-prog-lbl">${lbl}</span></div>`).join('');
-}
-function setProgStep(i, status) {
-  const el = document.getElementById('gpi'+i); if (!el) return;
-  el.querySelector('.gen-prog-icon').className = 'gen-prog-icon '+status;
-  el.querySelector('.gen-prog-icon').textContent = status==='done'?'✓':status==='error'?'✗':'○';
-  el.className = 'gen-prog-item'+(status!=='waiting'?' '+status:'');
-}
-
-async function generateQuestions() {
-  const apiKey = localStorage.getItem('sk_admin_api_key');
-  if (!apiKey) { toast('No API key — go to Settings first.','error'); return; }
-  const subject = document.getElementById('genSubject').value;
-  const year    = document.getElementById('genYear').value;
-  const diff    = document.getElementById('genDiff').value;
-  const count   = parseInt(document.getElementById('genCount').value)||10;
-  goToGenStep(3); buildProgress();
-  setProgStep(0,'running');
-  const sys = `You are an expert Australian exam question generator. Generate exactly ${count} multiple choice questions for ${subject} at ${year} level, difficulty: ${diff}. Return ONLY a JSON array, no markdown or preamble. Each object: question_text (string), options (object with keys A B C D), correct_answer (one of A B C D), explanation (1-2 sentences), difficulty ("${diff}").`;
-  const userContent = [];
-  if (_pdfData) {
-    userContent.push({type:'document',source:{type:'base64',media_type:'application/pdf',data:_pdfData}});
-    setProgStep(0,'done'); setProgStep(1,'running');
-    await new Promise(r=>setTimeout(r,200));
-    setProgStep(1,'done');
-  } else {
-    setProgStep(0,'done'); setProgStep(1,'done');
-  }
-  userContent.push({type:'text',text:`Generate ${count} ${diff} ${subject} questions for ${year}.${_pdfData?' Base them on the uploaded exam document.':''}`});
-  setProgStep(2,'running');
-  try {
-    const headers = {'x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','content-type':'application/json'};
-    if (_pdfData) headers['anthropic-beta'] = 'pdfs-2024-09-25';
-    const res = await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers,body:JSON.stringify({model:'claude-opus-4-8',max_tokens:4096,system:sys,messages:[{role:'user',content:userContent}]})});
-    const json = await res.json();
-    if (!res.ok) { toast(json.error?.message||'API error','error'); setProgStep(2,'error'); setTimeout(()=>goToGenStep(2),1500); return; }
-    setProgStep(2,'done'); setProgStep(3,'running');
-    const m = (json.content[0].text||'').match(/\[[\s\S]*\]/);
-    if (!m) { toast('Unexpected response format.','error'); setProgStep(3,'error'); setTimeout(()=>goToGenStep(2),1500); return; }
-    _pending = JSON.parse(m[0]).map(q=>({...q,subject,year_level:year}));
-    setProgStep(3,'done');
-    await new Promise(r=>setTimeout(r,350));
-    renderEditCards();
-    goToGenStep(4);
-  } catch(e) {
-    toast(e.message,'error'); setProgStep(2,'error'); setTimeout(()=>goToGenStep(2),1500);
-  }
-}
-
-function renderEditCards() {
-  document.getElementById('genEditCards').innerHTML = _pending.map((q,i) => `
-    <div class="edit-q-card" id="eqc${i}">
-      <div class="edit-q-hdr">
-        <span class="edit-q-num">Q${i+1}</span>
-        <span class="tag tag-${(q.difficulty||'medium').toLowerCase()}" style="font-size:.65rem;padding:2px 8px">${q.difficulty||'medium'}</span>
-        <div class="edit-q-hdr-btns">
-          <button class="eq-btn eq-btn-edit" onclick="toggleExpand(${i})">Edit ✏️</button>
-          <button class="eq-btn eq-btn-rm"   onclick="removeQ(${i})">Remove</button>
-        </div>
-      </div>
-      <div class="edit-q-preview" onclick="toggleExpand(${i})">${q.question_text}</div>
-      <div class="edit-q-fields" id="eqf${i}">
-        <span class="eq-lbl">Question Text</span>
-        <textarea class="eq-ta" onchange="_pending[${i}].question_text=this.value">${q.question_text||''}</textarea>
-        <span class="eq-lbl">Options</span>
-        <div class="eq-opts-grid">
-          ${['A','B','C','D'].map(k=>`<div class="eq-opt-row"><span class="eq-opt-letter" style="color:${k===q.correct_answer?'var(--green)':'var(--text-muted)'}">${k}</span><input class="eq-inp" value="${(q.options||{})[k]||''}" onchange="_pending[${i}].options['${k}']=this.value"/></div>`).join('')}
-        </div>
-        <span class="eq-lbl">Correct Answer</span>
-        <select class="eq-sel" onchange="_pending[${i}].correct_answer=this.value">
-          ${['A','B','C','D'].map(k=>`<option${k===q.correct_answer?' selected':''}>${k}</option>`).join('')}
-        </select>
-        <span class="eq-lbl">Explanation</span>
-        <textarea class="eq-ta" onchange="_pending[${i}].explanation=this.value">${q.explanation||''}</textarea>
-      </div>
-    </div>`).join('');
-  updateSaveFooter();
-}
-
-function toggleExpand(i) {
-  const f = document.getElementById('eqf'+i);
-  if (f) f.style.display = f.style.display==='block' ? 'none' : 'block';
-}
-function removeQ(i) {
-  _pending[i]._removed = true;
-  const card = document.getElementById('eqc'+i);
-  if (card) card.classList.add('removed');
-  updateSaveFooter();
-}
-function updateSaveFooter() {
-  const n = _pending.filter(q=>!q._removed).length;
-  document.getElementById('saveFooterCount').textContent = n+' question'+(n!==1?'s':'')+' ready to save';
-  document.getElementById('savePendingBtn').textContent = 'Save '+n+' Question'+(n!==1?'s':'');
-}
-
-async function saveGenerated() {
-  const toSave = _pending.filter(q=>!q._removed).map(({_removed,...q})=>q);
-  if (!toSave.length) { toast('No questions to save.','error'); return; }
-  const btn = document.getElementById('savePendingBtn');
+// Add Question
+async function addQuestion() {
+  const text = document.getElementById('addText').value.trim();
+  const a = document.getElementById('addA').value.trim();
+  const b = document.getElementById('addB').value.trim();
+  const c = document.getElementById('addC').value.trim();
+  const d = document.getElementById('addD').value.trim();
+  if (!text || !a || !b || !c || !d) { toast('Fill in question text and all four options.', 'error'); return; }
+  const row = {
+    subject:        document.getElementById('addSubject').value,
+    year_level:     document.getElementById('addYear').value,
+    difficulty:     document.getElementById('addDiff').value,
+    correct_answer: document.getElementById('addCorrect').value,
+    question_text:  text,
+    options:        { A: a, B: b, C: c, D: d },
+    explanation:    document.getElementById('addExplain').value.trim() || null
+  };
+  const btn = document.getElementById('addQBtn');
   btn.disabled = true; btn.textContent = 'Saving…';
   try {
-    const { error } = await _sb.from('questions').insert(toSave);
-    if (error) { toast(error.message,'error'); btn.disabled=false; updateSaveFooter(); return; }
-    toast(`Saved ${toSave.length} question${toSave.length!==1?'s':''}.`);
-    _pending=[]; _pdfData=null;
-    clearPdf(); goToGenStep(1); loadQuestions();
-  } catch(e) { toast(e.message,'error'); btn.disabled=false; updateSaveFooter(); }
+    const { error } = await _sb.from('questions').insert([row]);
+    if (error) { toast(error.message, 'error'); return; }
+    toast('Question added.');
+    clearAddForm();
+    loadQuestions();
+  } catch(e) { toast(e.message, 'error'); }
+  finally { btn.disabled = false; btn.textContent = 'Add Question'; }
+}
+
+function clearAddForm() {
+  ['addText','addA','addB','addC','addD','addExplain'].forEach(id => document.getElementById(id).value = '');
 }
 
 // Announcements
@@ -1096,7 +792,6 @@ function editUrl(id) {
 function loadSettings() {
   document.getElementById('siteName').value = localStorage.getItem('sk_site_name')||'SmartKart';
   document.getElementById('maintenanceToggle').checked = !!localStorage.getItem('sk_maintenance');
-  loadApiKeyStatus();
 }
 function saveSettings() { localStorage.setItem('sk_site_name',document.getElementById('siteName').value); toast('Saved.'); }
 function toggleMaintenance() { const on=document.getElementById('maintenanceToggle').checked; if(on)localStorage.setItem('sk_maintenance','1');else localStorage.removeItem('sk_maintenance'); toast('Maintenance '+(on?'enabled':'disabled')+'.'); }
@@ -1105,10 +800,6 @@ async function clearAllQuestions() {
   try { await _sb.from('questions').delete().neq('id','00000000-0000-0000-0000-000000000000'); toast('Cleared.'); }
   catch(e){toast(e.message,'error');}
 }
-function toggleApiAcc() { const b=document.getElementById('apiAccBody'); const a=document.getElementById('apiAccArrow'); b.style.display=b.style.display==='none'?'block':'none'; a.textContent=b.style.display==='none'?'+':'−'; }
-function saveApiKey() { const k=document.getElementById('apiKeyInput').value.trim(); if(!k){toast('Key empty.','error');return;} localStorage.setItem('sk_admin_api_key',k); document.getElementById('apiKeyInput').value=''; loadApiKeyStatus(); toast('API key saved.'); }
-function clearApiKey() { localStorage.removeItem('sk_admin_api_key'); loadApiKeyStatus(); toast('Cleared.'); }
-function loadApiKeyStatus() { const k=localStorage.getItem('sk_admin_api_key'); document.getElementById('apiKeyStatus').textContent=k?'Key configured: …'+k.slice(-6):'No API key configured.'; }
 </script>
 </body>
 </html>
