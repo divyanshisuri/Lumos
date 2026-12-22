@@ -852,6 +852,7 @@
             const pass = document.getElementById('signupPass').value;
             const confirm = document.getElementById('signupPassConfirm').value;
             const role = document.getElementById('signupRole').value;
+            sessionStorage.setItem('lumos_signup_role', role);
 
             if (!name) { showErr('signupError', 'Please enter your name.'); return; }
             if (!email) { showErr('signupError', 'Please enter your email.'); return; }
@@ -877,7 +878,7 @@
                 const { data, error } = await sb.auth.signUp({
                     email,
                     password: pass,
-                    options: { data: { name, role } }
+                    options: { data: { name } }
                 });
 
                 if (error) throw error;
@@ -1004,7 +1005,7 @@
             localStorage.setItem('sk_user', JSON.stringify({
                 name: user.user_metadata?.name || 'Student',
                 email: user.email,
-                role: user.user_metadata?.role || 'student',
+                role: user.app_metadata?.role || 'student',
                 loggedIn: true
             }));
             // Route new users to onboarding

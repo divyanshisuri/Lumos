@@ -527,7 +527,7 @@ function showScreen(id) {
   for (const subj of enrolled) {
     let qs = [];
     try {
-      const { data } = await _sb.from('questions').select('*').eq('subject', subj).limit(QUESTIONS_PER_SUBJECT * 3);
+      const { data } = await _sb.from('questions').select('*').eq('subject', subj).eq('status', 'published').limit(QUESTIONS_PER_SUBJECT * 3);
       if (data?.length >= 3) {
         qs = shuffleArray(data).slice(0, QUESTIONS_PER_SUBJECT).map(normalizeQuestion).filter(q => q.options.length >= 2);
       }

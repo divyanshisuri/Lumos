@@ -381,7 +381,7 @@ const form = {
     document.getElementById('pEmail').value = currentUser.email || '';
 
     // Skip role step if role is already known (from signup or profiles)
-    const knownRole = prof?.role || currentUser.user_metadata?.role;
+    const knownRole = currentUser.app_metadata?.role || prof?.role || sessionStorage.getItem('lumos_signup_role');
     if (knownRole === 'student' || knownRole === 'parent') {
       selectedRole = knownRole;
       document.getElementById('nextBtn1').disabled = false;

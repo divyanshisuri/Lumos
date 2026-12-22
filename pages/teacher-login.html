@@ -546,7 +546,7 @@
         if (confirm !== pass) { setFieldErr('signupConfirmErr','signupPassConfirm','Passwords do not match.'); document.getElementById('signupPassConfirm').focus(); return; }
         setLoading('signupBtn', true, 'Create Teacher Account');
         try {
-            const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name, role: 'teacher' } } });
+            const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name } } });
             if (error) throw error;
             if (data.session) {
                 showToast('Welcome, ' + name.split(' ')[0] + '! Let\'s set up your classroom.');
@@ -559,7 +559,7 @@
     }
 
     async function goHome(user) {
-        localStorage.setItem('sk_user', JSON.stringify({ name: user.user_metadata?.name || 'Teacher', email: user.email, role: 'teacher', loggedIn: true }));
+        localStorage.setItem('sk_user', JSON.stringify({ name: user.user_metadata?.name || 'Teacher', email: user.email, role: user.app_metadata?.role || 'student', loggedIn: true }));
         if (sb) {
             try {
                 const { data: prof } = await sb.from('profiles').select('onboarding_complete').eq('user_id', user.id).maybeSingle();

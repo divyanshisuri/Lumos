@@ -731,12 +731,22 @@ async function startPractice() {
 // ── Question Loading ──
 function normalizeQuestion(q) {
   if (!q.question_text) return q;
+  const letters = ['A','B','C','D','E','F'];
+  const options = Array.isArray(q.options)
+    ? q.options
+    : letters.map(k => q.options?.[k]).filter(v => v != null);
+  const answer = typeof q.answer_index === 'number'
+    ? q.answer_index
+    : letters.indexOf(q.correct_answer);
+  const difficulty = typeof q.difficulty === 'number'
+    ? (q.difficulty <= 2 ? 'Easy' : q.difficulty === 3 ? 'Medium' : 'Hard')
+    : cap(String(q.difficulty || 'Medium'));
   return {
     _id: q.id, _subject: q.subject, _isDb: true,
-    text: q.question_text, type: 'mcq',
-    options: ['A','B','C','D'].map(k => q.options[k]),
-    answer: ['A','B','C','D'].indexOf(q.correct_answer),
-    difficulty: cap(q.difficulty), hint: '', explain: q.explanation,
+    text: q.question_text, type: q.question_type || 'mcq',
+    options,
+    answer,
+    difficulty, hint: q.hint || '', explain: q.explanation,
   };
 }
 
@@ -757,7 +767,7 @@ async function loadSessionQuestions() {
   if (window._supabase) {
     try {
       const yearVals = YEAR_MAP[selectedYear] || [selectedYear];
-      let q = window._supabase.from('questions').select('*').eq('subject', selectedSubject);
+      let q = window._supabase.from('questions').select('*').eq('subject', selectedSubject).eq('status', 'published');
       q = yearVals.length === 1 ? q.eq('year_level', yearVals[0]) : q.in('year_level', yearVals);
       const { data, error } = await q.limit(100);
       if (!error && data && data.length) {

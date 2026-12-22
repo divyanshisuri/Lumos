@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartKart Admin</title>
+<title>Lumos Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
 <script src="/js/supabase.js"></script>
@@ -162,14 +162,14 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
 </head>
 <body>
 
-<!-- Password Gate -->
 <div id="gate">
   <div class="gate-card">
-    <h1>SmartKart Admin</h1>
-    <p>Enter your administrator password to continue.</p>
-    <input id="gateInput" type="password" class="gate-input" placeholder="Password"/>
-    <button class="gate-btn" onclick="checkGate()">Access Dashboard</button>
-    <div class="gate-err" id="gateErr"></div>
+    <h1>Lumos Admin</h1>
+    <p id="gateMsg">Checking your admin access…</p>
+    <div id="gateLinks" style="display:none">
+      <a href="/pages/login.html" class="gate-btn" style="display:block;text-decoration:none;text-align:center">Log in</a>
+      <p style="margin-top:14px"><a href="/index.html">Back to home</a></p>
+    </div>
   </div>
 </div>
 
@@ -178,7 +178,7 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
   <div class="admin-layout">
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <div class="logo-name">SmartKart</div>
+        <div class="logo-name">Lumos</div>
         <div class="logo-sub">Administration</div>
       </div>
       <nav class="sidebar-nav">
@@ -405,7 +405,7 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
           <div class="card-title">General</div>
           <div style="max-width:420px">
             <label class="form-label">Site Name</label>
-            <input id="siteName" class="form-input" value="SmartKart" style="margin-bottom:16px"/>
+            <input id="siteName" class="form-input" value="Lumos" style="margin-bottom:16px"/>
             <div class="toggle-wrap" style="margin-bottom:16px">
               <label class="toggle"><input type="checkbox" id="maintenanceToggle" onchange="toggleMaintenance()"/><span class="toggle-slider"></span></label>
               <span style="font-size:.9rem">Maintenance Mode</span>
@@ -487,22 +487,33 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
 <div id="toast"></div>
 
 <script>
-const ADMIN_PW = 'smartkart2025';
 const _sb = window._supabase;
 
-// Gate
-function checkGate() {
-  if (document.getElementById('gateInput').value === ADMIN_PW) {
-    document.getElementById('gate').style.display = 'none';
-    document.getElementById('shell').style.display = 'block';
-    loadDashboard();
-  } else {
-    document.getElementById('gateErr').textContent = 'Incorrect password.';
-    document.getElementById('gateInput').value = '';
-    document.getElementById('gateInput').focus();
+async function verifyAdmin() {
+  const msg = document.getElementById('gateMsg');
+  const links = document.getElementById('gateLinks');
+  if (!_sb) {
+    msg.textContent = 'Supabase is not connected, so admin access cannot be checked.';
+    links.style.display = 'block';
+    return;
   }
+  const { data } = await _sb.auth.getSession();
+  const user = data?.session?.user;
+  if (!user) {
+    window.location.href = '/pages/login.html';
+    return;
+  }
+  const role = user.app_metadata?.role || 'student';
+  if (role !== 'admin') {
+    msg.textContent = 'This account does not have admin access.';
+    links.style.display = 'block';
+    return;
+  }
+  document.getElementById('gate').style.display = 'none';
+  document.getElementById('shell').style.display = 'block';
+  loadDashboard();
 }
-document.getElementById('gateInput').addEventListener('keydown', e => { if(e.key==='Enter') checkGate(); });
+verifyAdmin();
 
 // Section nav
 function showSection(id) {
@@ -592,7 +603,7 @@ function renderQTable(rows) {
           <td><input type="checkbox" class="q-chk" data-id="${q.id}" onchange="toggleSel('${q.id}',this.checked)"/></td>
           <td style="font-weight:600">${q.subject}</td>
           <td style="color:var(--text-muted)">${q.year_level||'—'}</td>
-          <td><span class="tag tag-${(q.difficulty||'easy').toLowerCase()}">${q.difficulty||'—'}</span></td>
+          <td><span class="tag tag-${String(q.difficulty ?? 'easy').toLowerCase()}">${q.difficulty ?? '—'}</span></td>
           <td class="preview-text">${(q.question_text||'').substring(0,55)}…</td>
           <td><div class="tbl-actions">
             <button class="btn-edit" onclick="openEditModal('${q.id}')">Edit</button>
@@ -647,7 +658,7 @@ async function saveEdit() {
 function exportQuestions() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(qData,null,2)],{type:'application/json'}));
-  a.download = 'smartkart-questions.json'; a.click();
+  a.download = 'lumos-questions.json'; a.click();
 }
 
 // Add Question
@@ -790,7 +801,7 @@ function editUrl(id) {
 
 // Settings
 function loadSettings() {
-  document.getElementById('siteName').value = localStorage.getItem('sk_site_name')||'SmartKart';
+  document.getElementById('siteName').value = localStorage.getItem('sk_site_name')||'Lumos';
   document.getElementById('maintenanceToggle').checked = !!localStorage.getItem('sk_maintenance');
 }
 function saveSettings() { localStorage.setItem('sk_site_name',document.getElementById('siteName').value); toast('Saved.'); }

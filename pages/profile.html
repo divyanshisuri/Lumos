@@ -548,7 +548,7 @@
       } catch(e) {}
 
       const name  = prof?.display_name || user.user_metadata?.name || 'Student';
-      const role  = prof?.role || user.user_metadata?.role || 'student';
+      const role  = user.app_metadata?.role || prof?.role || 'student';
       const email = user.email;
 
       // Avatar

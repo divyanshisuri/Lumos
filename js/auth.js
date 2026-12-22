@@ -31,7 +31,7 @@
   localStorage.setItem('sk_user', JSON.stringify({
     name:     user.user_metadata?.name || 'Student',
     email:    user.email,
-    role:     user.user_metadata?.role || 'student',
+    role:     user.app_metadata?.role || 'student',
     loggedIn: true
   }));
 
