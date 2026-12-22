@@ -284,7 +284,7 @@ body { background: var(--cream); }
  <div class="level-pct" id="levelPct">100 XP to next level</div>
  <a href="practice.html" class="btn-primary" style="display:block;margin-top:16px;text-align:center;">Keep Growing </a>
  </div>
- <div class="section-card"><h2> Leaderboard</h2><div id="leaderboard"></div></div>
+ <div class="section-card"><h2>Results and next steps</h2><div id="resultsPanel"><p style="color:var(--text-light)">Finish a mock exam to see section scores, weakest skills, and three next steps here.</p></div><div id="weeklyEmail" style="margin-top:16px"></div></div>
  <div class="section-card" style="text-align:center">
  <h2 style="justify-content:center"> Next Unlock</h2>
  <div style="font-size:3rem;filter:grayscale(1);opacity:.3;margin:6px 0"></div>
@@ -363,6 +363,10 @@ body { background: var(--cream); }
 </div>
 
 <script src="/js/main.js"></script>
+<script type="module">
+import * as LumosResults from '/js/results.mjs';
+window.LumosResults = LumosResults;
+</script>
 <script>
 // ── Parent dashboard logic ──
 const SUBJ_ICONS = { Reading:'', Writing:'', Numeracy:'', 'Language Conventions':'', Science:'', Reasoning:'', Vocabulary:'' };
@@ -661,7 +665,7 @@ async function renderParentDashboard(session) {
   if (session && window._supabase) {
     try {
       const { data: prof } = await window._supabase.from('profiles').select('role').eq('user_id', session.user.id).maybeSingle();
-      if (prof?.role === 'parent') {
+      if ((session.user.app_metadata?.role || prof?.role) === 'parent') {
         await renderParentDashboard(session);
         return;
       }
@@ -669,6 +673,7 @@ async function renderParentDashboard(session) {
   }
 
   // ── Load user_stats from Supabase ──
+  const currentUserId = session?.user?.id || null;
   let userStats = null;
   if (session && window._supabase) {
     const { data } = await window._supabase
@@ -765,13 +770,48 @@ async function renderParentDashboard(session) {
     {emoji:'',name:'Rocket Start',  desc:'7-day streak',               earned: streak >= 7},
   ];
 
-  const leaderboard = [
-    {rank:1,avatar:'‍',name:'Alex T.',  score:'1,240 XP', you:false},
-    {rank:2,avatar:'‍',name:'Sarah M.',  score:'1,100 XP', you:false},
-    {rank:3,avatar:'', name:'Jordan K.', score:'980 XP',   you:false},
-    {rank:4,avatar:'', name:'You',        score:totalXP+' XP', you:true},
-    {rank:5,avatar:'', name:'Priya S.',   score:'720 XP',   you:false},
-  ];
+
+
+  async function renderResultsPanel() {
+    const panel = document.getElementById('resultsPanel');
+    const mail = document.getElementById('weeklyEmail');
+    const R = window.LumosResults;
+    if (!panel || !R) return;
+    let summary = R.summariseAttempt([], {});
+    let weakest = [];
+    // Prefer real answers when reachable; fall back to subject accuracy already on this page.
+    try {
+      if (_sb && currentUserId) {
+        const { data: ans } = await _sb.from('answers').select('*').eq('student_user_id', currentUserId).order('created_at', { ascending: false }).limit(200);
+        if (ans && ans.length) {
+          const ids = [...new Set(ans.map(a => a.question_id).filter(Boolean))];
+          const { data: qs } = ids.length ? await _sb.from('questions').select('id,subject,skill_slug').in('id', ids) : { data: [] };
+          const byId = {}; (qs || []).forEach(q => byId[q.id] = q);
+          summary = R.summariseAttempt(ans, byId);
+        }
+      }
+    } catch(e) {}
+    if (!summary.total) {
+      const perSkill = {};
+      subjects.forEach(s => { perSkill[s.key] = { correct: Math.round(s.pct), total: 100 }; });
+      weakest = R.weakestSkills(perSkill, 3).filter(w => w.total);
+      summary = { correct: correctAns, total: totalAns, accuracy: totalAns ? correctAns / totalAns : 0, perSection: {}, avgSecondsPerQuestion: 0 };
+    } else weakest = R.weakestSkills(summary.perSkill, 3);
+    const books = subjects.map(s => ({ skill: s.key, title: s.label + ' in the Lumos books', page: null }));
+    const steps = R.nextSteps(weakest, books);
+    const sections = Object.entries(summary.perSection || {}).map(([k, v]) => `<div>${k}: ${v.correct}/${v.total}${v.seconds ? ` · about ${Math.round(v.seconds / Math.max(1, v.total))} seconds a question` : ''}</div>`).join('');
+    panel.innerHTML = `
+      <p><strong>Latest results:</strong> ${summary.total ? `${summary.correct} of ${summary.total} correct (${Math.round((summary.accuracy || 0) * 100)}%)` : 'No scored answers yet.'}</p>
+      ${sections}
+      ${summary.avgSecondsPerQuestion ? `<p>Average time: about ${Math.round(summary.avgSecondsPerQuestion)} seconds a question.</p>` : ''}
+      <p style="margin-top:10px"><strong>Weakest skills:</strong> ${weakest.length ? weakest.map(w => w.skill).join(', ') : 'Keep practising to find out.'}</p>
+      <p style="margin-top:10px"><strong>Three next steps</strong></p>
+      <ol style="margin-left:18px;line-height:1.7">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      <p style="margin-top:10px">Matching practice: ${weakest.length ? weakest.map(w => w.skill).join(', ') : 'any subject'} — open the matching book chapter from the Books page, then try sample questions.</p>`;
+    const parent = R.parentSummary({ stats: userStats || { total_xp: totalXP, day_streak: streak, correct_answers: correctAns, total_answers: totalAns, plants_unlocked: plantsGrown }, children: [], garden: { plantsGrown } });
+    const email = R.buildWeeklyEmail({ nickname: 'your child', summary: parent, weakest, steps });
+    mail.innerHTML = `<p><strong>Weekly email preview (not sent)</strong></p><p style="font-size:.85rem;color:var(--text-light)">${email.subject}</p><pre style="white-space:pre-wrap;font-size:.85rem;line-height:1.6;border:1px solid var(--border);border-radius:10px;padding:12px">${email.body}</pre>`;
+  }
 
   function renderGarden() {
     const grid  = document.getElementById('gardenGrid');
@@ -837,17 +877,6 @@ async function renderParentDashboard(session) {
     }
   }
 
-  function renderLeaderboard() {
-    const wrap = document.getElementById('leaderboard');
-    wrap.innerHTML = '';
-    leaderboard.forEach(p => {
-      const row = document.createElement('div');
-      row.className = `lb-row${p.you ? ' lb-you' : ''}`;
-      const medal = p.rank === 1 ? '' : p.rank === 2 ? '' : p.rank === 3 ? '' : p.rank;
-      row.innerHTML = `<div class="lb-rank">${medal}</div><div class="lb-avatar">${p.avatar}</div><div class="lb-info"><div class="lb-name">${p.name}${p.you ? ' (You)' : ''}</div><div class="lb-score">${p.score}</div></div>`;
-      wrap.appendChild(row);
-    });
-  }
 
   function openTooltip(plant) {
     document.getElementById('ttPlant').textContent = plant.emoji;
@@ -863,7 +892,7 @@ async function renderParentDashboard(session) {
     if (e.target === this) window.closeTooltip();
   });
 
-  renderGarden(); renderSubjects(); renderBadges(); renderCalendar(); renderLeaderboard();
+  renderGarden(); renderSubjects(); renderBadges(); renderCalendar(); renderResultsPanel();
 })();
 </script>
 </body>

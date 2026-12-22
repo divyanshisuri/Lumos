@@ -953,7 +953,7 @@ function finishMockExam() {
   document.getElementById('compAcc').textContent = score.total ? Math.round(score.correct / score.total * 100) + '%' : '—';
   document.getElementById('compXP').textContent = sessionXP;
   const sub = cc.querySelector('.comp-sub');
-  if (sub) sub.textContent = 'Mock finished. ' + Object.entries(score.perSection).map(([k, v]) => k + ': ' + v.correct + '/' + v.total).join(' · ') + '. A special plant bloomed in your garden.';
+  if (sub) sub.textContent = 'Mock finished. ' + Object.entries(score.perSection).map(([k, v]) => k + ': ' + v.correct + '/' + v.total).join(' · ') + '. A special plant bloomed in your garden. See the full section scores, weakest skills, and three next steps on the Progress page.';
   mockState = null;
 }
 

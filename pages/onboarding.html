@@ -715,6 +715,12 @@ async function saveAndGo(dest) {
           });
           if (lnkErr) console.warn('Link error:', lnkErr.message);
         } else if (!ch.linkMode) {
+          await _sb.from('students').insert({
+            parent_id:    currentUser.id,
+            nickname:     (ch.name || 'Child').split(' ')[0],
+            year_level:   ch.yearLevel || '',
+            target_tests: [...ch.subjects],
+          }).then(() => {}).catch(e => console.warn('Student profile save error:', e.message));
           await _sb.from('parent_child').insert({
             parent_id:        currentUser.id,
             child_name:       ch.name,
