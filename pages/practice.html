@@ -382,6 +382,9 @@ body { background: var(--cream); }
     </div>
 
     <button class="btn-start" id="startBtn" onclick="startPractice()">Start Practice →</button>
+    <button class="btn-start" id="mockBtn" onclick="startMockExam()" style="margin-top:10px;background:var(--cream-dark);color:var(--forest)">Start Mock Exam</button>
+    <p style="font-size:.82rem;color:var(--text-light);margin-top:10px">Mock exams use the real section order and timer, with no hints. Format counts are marked verify before launch until your teacher confirms them. If you leave, your mock is saved on this device and can be resumed.</p>
+    <div id="resumeMockWrap" style="display:none;margin-top:10px"><button class="btn-start" onclick="resumeMockExam()">Resume saved mock</button></div>
   </div>
 </div>
 
@@ -430,6 +433,9 @@ body { background: var(--cream); }
         </div>
         <div class="q-passage" id="qPassage" style="display:none"></div>
         <div class="q-text" id="qText">Loading question…</div>
+        <div id="qSource" style="display:none;font-size:.85rem;margin:8px 0"></div>
+        <label id="writingFeedbackToggleWrap" style="display:none;font-size:.85rem;margin:8px 0;gap:8px;align-items:center"><input type="checkbox" id="writingFeedbackToggle" onchange="saveWritingFeedbackPref()"/> Writing feedback <span style="color:var(--text-light)">(parent setting, off by default)</span></label>
+        <div id="mockBar" style="display:none;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0"><span id="mockTimer"></span><span id="mockSection"></span><button class="btn-hint" onclick="flagMockItem()">Flag for review</button><button class="btn-hint" onclick="prevMockItem()">Previous</button><button class="btn-hint" onclick="nextMockItem()">Next</button><button class="btn-hint" onclick="finishMockExam()">Finish mock</button></div>
         <div class="hint-box" id="hintBox"></div>
         <div class="options-grid" id="optionsGrid"></div>
         <div class="text-answer-wrap" id="textAnswerWrap" style="display:none">
@@ -543,6 +549,10 @@ body { background: var(--cream); }
 <script src="/data/questions/reasoning/year-7.js"></script>
 <script src="/data/questions/vocabulary/year-3.js"></script>
 <script src="/data/questions/vocabulary/year-7.js"></script>
+<script type="module">
+import * as LumosPractice from '/js/practice-engine.mjs';
+window.LumosPractice = LumosPractice;
+</script>
 <script>
 // ── Constants ──
 const SUBJECTS   = ['Reading','Writing','Numeracy','Language Conventions','Science','Reasoning','Vocabulary'];
@@ -700,6 +710,8 @@ function selectPill(type, val, el) {
 }
 
 function checkStartReady() {
+  const rw = document.getElementById('resumeMockWrap');
+  if (rw) rw.style.display = localStorage.getItem('lumos_mock_autosave') ? 'block' : 'none';
   const ready = !!(selectedSubject && selectedYear);
   ['startBtn','retStartBtn'].forEach(id => {
     const b = document.getElementById(id);
@@ -747,6 +759,9 @@ function normalizeQuestion(q) {
     options,
     answer,
     difficulty, hint: q.hint || '', explain: q.explanation,
+    skill_slug: q.skill_slug || q.subject, passage: q.passages?.body || q.passage || null,
+    book_title: q.books?.title || q.book_title || '', book_page: q.book_page || null,
+    book_id: q.book_id || null,
   };
 }
 
@@ -767,13 +782,14 @@ async function loadSessionQuestions() {
   if (window._supabase) {
     try {
       const yearVals = YEAR_MAP[selectedYear] || [selectedYear];
-      let q = window._supabase.from('questions').select('*').eq('subject', selectedSubject).eq('status', 'published');
+      let q = window._supabase.from('questions').select('*, passages(body), books(title)').eq('subject', selectedSubject).eq('status', 'published');
       q = yearVals.length === 1 ? q.eq('year_level', yearVals[0]) : q.in('year_level', yearVals);
       const { data, error } = await q.limit(100);
       if (!error && data && data.length) {
         _questionCache[cacheKey] = data.map(normalizeQuestion);
         allQuestions = shuffle(_questionCache[cacheKey]);
         updateSubjectCount(selectedSubject, data.length);
+        orderSessionQuestions();
         return;
       }
     } catch(e) {}
@@ -782,6 +798,151 @@ async function loadSessionQuestions() {
   const fallback = getFallbackQuestions(selectedSubject, selectedYear);
   _questionCache[cacheKey] = fallback;
   allQuestions = shuffle(fallback);
+  orderSessionQuestions();
+}
+
+
+// ── M4: adaptive order, mistakes, hints, writing toggle, mock ──
+let hintUsedFor = null;
+let mockState = null;
+let mockTimerId = null;
+function skillStats() { try { return JSON.parse(localStorage.getItem('lumos_skill_stats') || '{}'); } catch(e) { return {}; } }
+function saveSkillStats(s) { try { localStorage.setItem('lumos_skill_stats', JSON.stringify(s)); } catch(e) {} }
+function mistakeMap() { try { return JSON.parse(localStorage.getItem('lumos_mistakes') || '{}'); } catch(e) { return {}; } }
+function saveMistakeMap(m) { try { localStorage.setItem('lumos_mistakes', JSON.stringify(m)); } catch(e) {} }
+function orderSessionQuestions() {
+  const E = window.LumosPractice; if (!E) return;
+  const stats = skillStats();
+  const ordered = E.orderAdaptive(allQuestions, stats);
+  const mistakes = E.mistakeQueue(ordered, mistakeMap());
+  const rest = ordered.filter(q => !mistakes.includes(q));
+  allQuestions = [...mistakes, ...rest];
+}
+function recordSkill(q, isCorrect) {
+  const E = window.LumosPractice; if (!E) return;
+  const skill = E.skillOf(q);
+  const stats = skillStats(); const s = stats[skill] || { correct: 0, total: 0 };
+  stats[skill] = { correct: s.correct + (isCorrect ? 1 : 0), total: s.total + 1 }; saveSkillStats(stats);
+  const key = E.questionKey(q);
+  saveMistakeMap(E.recordMistake(mistakeMap(), key, isCorrect));
+}
+function writingFeedbackOn() { return localStorage.getItem('lumos_writing_feedback') === 'on'; }
+function saveWritingFeedbackPref() { localStorage.setItem('lumos_writing_feedback', document.getElementById('writingFeedbackToggle').checked ? 'on' : 'off'); }
+
+const MOCK_FORMATS = {
+  'NAPLAN': [{ name: 'Reading', subject: 'Reading', question_count: 10, time_minutes: 30 }, { name: 'Numeracy', subject: 'Numeracy', question_count: 10, time_minutes: 30 }],
+  'NSW OC': [{ name: 'Reading', subject: 'Reading', question_count: 14, time_minutes: 40 }, { name: 'Mathematical Reasoning', subject: 'Numeracy', question_count: 35, time_minutes: 40 }, { name: 'Thinking Skills', subject: 'Reasoning', question_count: 30, time_minutes: 30 }],
+  'NSW Selective': [{ name: 'Reading', subject: 'Reading', question_count: 10, time_minutes: 30 }, { name: 'Mathematical Reasoning', subject: 'Numeracy', question_count: 10, time_minutes: 30 }, { name: 'Thinking Skills', subject: 'Reasoning', question_count: 10, time_minutes: 30 }, { name: 'Writing', subject: 'Writing', question_count: 1, time_minutes: 30 }],
+  'WA ASET': [{ name: 'Component 1', subject: 'Reading', question_count: 10, time_minutes: 30 }, { name: 'Component 2', subject: 'Numeracy', question_count: 10, time_minutes: 30 }, { name: 'Component 3', subject: 'Reasoning', question_count: 10, time_minutes: 30 }, { name: 'Writing', subject: 'Writing', question_count: 1, time_minutes: 30 }],
+  'ASET': [{ name: 'Component 1', subject: 'Reading', question_count: 10, time_minutes: 30 }, { name: 'Writing', subject: 'Writing', question_count: 1, time_minutes: 30 }],
+};
+async function poolForSubject(subject) {
+  if (window._supabase) {
+    try {
+      const yearVals = YEAR_MAP[selectedYear] || [selectedYear];
+      let q = window._supabase.from('questions').select('*, passages(body), books(title)').eq('subject', subject).eq('status', 'published');
+      q = yearVals.length === 1 ? q.eq('year_level', yearVals[0]) : q.in('year_level', yearVals);
+      const { data, error } = await q.limit(100);
+      if (!error && data && data.length) return shuffle(data.map(normalizeQuestion));
+    } catch(e) {}
+  }
+  return shuffle(getFallbackQuestions(subject, selectedYear));
+}
+async function startMockExam() {
+  if (!selectedYear) { pulse(document.getElementById('mockBtn'), 'Pick a year first'); return; }
+  const E = window.LumosPractice; if (!E) return;
+  const format = MOCK_FORMATS[selectedExam] || MOCK_FORMATS['NAPLAN'];
+  const pools = {};
+  for (const s of format) pools[s.name] = await poolForSubject(s.subject);
+  mockState = E.buildMock(format, pools);
+  if (!mockState.items.length) { alert('No published questions are available for a mock yet.'); return; }
+  document.getElementById('selectionScreen').style.display = 'none';
+  document.getElementById('returningScreen').style.display = 'none';
+  document.getElementById('practiceArea').style.display = 'block';
+  document.getElementById('questionCard').style.display = 'block';
+  document.getElementById('completionCard').style.display = 'none';
+  document.getElementById('mockBar').style.display = 'flex';
+  document.getElementById('hintBtn').style.display = 'none';
+  startMockTimer(); renderMockItem();
+}
+function saveMock() { const E = window.LumosPractice; if (E && mockState) { const core = JSON.parse(E.serialiseMock(mockState)); localStorage.setItem('lumos_mock_autosave', JSON.stringify({ ...core, exam: selectedExam || 'NAPLAN', year: selectedYear, texts: mockState.items.map(i => i.question?.text || '') })); } }
+function startMockTimer() {
+  clearInterval(mockTimerId);
+  mockTimerId = setInterval(() => {
+    if (!mockState || mockState.finished) { clearInterval(mockTimerId); return; }
+    mockState.secondsLeft = Math.max(0, mockState.secondsLeft - 1);
+    const m = Math.floor(mockState.secondsLeft / 60), s = mockState.secondsLeft % 60;
+    document.getElementById('mockTimer').textContent = m + ':' + String(s).padStart(2, '0');
+    saveMock();
+    if (mockState.secondsLeft === 0) finishMockExam();
+  }, 1000);
+}
+function renderMockItem() {
+  const item = mockState.items[mockState.index]; if (!item) return finishMockExam();
+  const q = item.question;
+  allQuestions = mockState.items.map(i => i.question); currentQIdx = mockState.index;
+  document.getElementById('mockSection').textContent = item.section + ' · Question ' + (mockState.index + 1) + ' of ' + mockState.items.length + (item.flagged ? ' · Flagged' : '');
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('qDiff').textContent = q.difficulty;
+  const passEl = document.getElementById('qPassage');
+  if (q.passage) { passEl.textContent = q.passage; passEl.style.display = 'block'; } else passEl.style.display = 'none';
+  const grid = document.getElementById('optionsGrid'); grid.innerHTML = ''; grid.style.display = 'flex';
+  document.getElementById('textAnswerWrap').style.display = 'none';
+  (q.options || []).forEach((opt, i) => {
+    const b = document.createElement('button'); b.className = 'option-btn' + (item.answer === i ? ' selected' : '');
+    b.innerHTML = `<span class="opt-letter">${'ABCD'[i]}</span>${opt}`;
+    b.onclick = () => { item.answer = i; state.selectedOption = i; saveMock(); renderMockItem(); };
+    grid.appendChild(b);
+  });
+  document.getElementById('feedbackBox').style.display = 'none';
+  document.getElementById('hintBtn').style.display = 'none';
+  saveMock();
+}
+function flagMockItem() { const it = mockState.items[mockState.index]; it.flagged = !it.flagged; saveMock(); renderMockItem(); }
+function prevMockItem() { if (mockState.index > 0) { mockState.index--; saveMock(); renderMockItem(); } }
+function nextMockItem() { if (mockState.index < mockState.items.length - 1) { mockState.index++; saveMock(); renderMockItem(); } }
+async function resumeMockExam() {
+  const E = window.LumosPractice; const raw = localStorage.getItem('lumos_mock_autosave'); if (!E || !raw) return;
+  const saved = JSON.parse(raw);
+  selectedExam = saved.exam || selectedExam; selectedYear = saved.year || selectedYear;
+  const format = MOCK_FORMATS[selectedExam] || MOCK_FORMATS['NAPLAN'];
+  const pools = {};
+  for (const s of format) pools[s.name] = await poolForSubject(s.subject);
+  const fresh = E.buildMock(format, pools);
+  const byKey = new Map();
+  fresh.items.forEach(it => { byKey.set(it.question?._id || it.question?.text, it); byKey.set(it.question?.text, it); });
+  const items = [];
+  saved.items.forEach((si, i) => {
+    const hit = byKey.get(si.qid) || byKey.get(saved.texts?.[i]);
+    if (hit) items.push({ section: si.section, question: hit.question, flagged: si.flagged, answer: si.answer });
+  });
+  if (!items.length) { alert('Your saved mock questions are no longer available. It has been cleared.'); localStorage.removeItem('lumos_mock_autosave'); return; }
+  mockState = { items, index: Math.min(saved.index || 0, items.length - 1), startedAt: saved.startedAt || Date.now(), secondsLeft: saved.secondsLeft ?? 0, finished: false };
+  document.getElementById('selectionScreen').style.display = 'none';
+  document.getElementById('returningScreen').style.display = 'none';
+  document.getElementById('practiceArea').style.display = 'block';
+  document.getElementById('questionCard').style.display = 'block';
+  document.getElementById('completionCard').style.display = 'none';
+  document.getElementById('mockBar').style.display = 'flex';
+  startMockTimer(); renderMockItem();
+}
+function finishMockExam() {
+  const E = window.LumosPractice; if (!E || !mockState) return;
+  clearInterval(mockTimerId); mockState.finished = true;
+  const score = E.mockScore(mockState);
+  localStorage.removeItem('lumos_mock_autosave');
+  const garden = E.gardenAfterMock({ waterPct: state.waterPct, plantsGrown: state.plantsGrown, specialPlants: 0, wilt: 0 });
+  state.plantsGrown = garden.plantsGrown;
+  window.SK.update({ plantsGrown: state.plantsGrown, waterPct: garden.waterPct });
+  document.getElementById('questionCard').style.display = 'none';
+  const cc = document.getElementById('completionCard'); cc.style.display = 'block';
+  document.getElementById('compCorrect').textContent = score.correct;
+  document.getElementById('compWrong').textContent = score.total - score.correct;
+  document.getElementById('compAcc').textContent = score.total ? Math.round(score.correct / score.total * 100) + '%' : '—';
+  document.getElementById('compXP').textContent = sessionXP;
+  const sub = cc.querySelector('.comp-sub');
+  if (sub) sub.textContent = 'Mock finished. ' + Object.entries(score.perSection).map(([k, v]) => k + ': ' + v.correct + '/' + v.total).join(' · ') + '. A special plant bloomed in your garden.';
+  mockState = null;
 }
 
 function updateSubjectCount(subject, count) {
@@ -818,6 +979,12 @@ function loadQuestion() {
   document.getElementById('qNumber').textContent      = `Q ${sessionAnsweredIndices.size + 1}`;
   document.getElementById('qProgress').textContent    = `${remaining} left`;
   document.getElementById('qText').textContent        = q.text;
+  const srcEl = document.getElementById('qSource');
+  const E0 = window.LumosPractice;
+  const label = E0 ? E0.fromBookLabel(q) : '';
+  if (label) { srcEl.innerHTML = ''; const a = document.createElement('a'); a.href = '/pages/books.html'; a.textContent = label; srcEl.appendChild(a); srcEl.style.display = 'block'; } else srcEl.style.display = 'none';
+  const wtw = document.getElementById('writingFeedbackToggleWrap');
+  if (wtw) { const isW = (state.subject === 'Writing' && q.type !== 'mcq'); wtw.style.display = isW ? 'flex' : 'none'; document.getElementById('writingFeedbackToggle').checked = writingFeedbackOn(); }
   const passEl = document.getElementById('qPassage');
   if (q.passage) { passEl.textContent = q.passage; passEl.style.display = 'block'; } else passEl.style.display = 'none';
   const optGrid  = document.getElementById('optionsGrid');
@@ -865,6 +1032,7 @@ function selectOption(i) {
 }
 
 async function submitAnswer() {
+  if (mockState) { nextMockItem(); return; }
   if (state.answered) return;
   const q = allQuestions[currentQIdx];
   if (q.type === 'mcq' && state.selectedOption === null) { pulse(document.getElementById('submitBtn'), 'Pick an option!'); return; }
@@ -878,6 +1046,21 @@ async function submitAnswer() {
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
     btn.innerHTML = '<span class="rubric-spinner"></span>Assessing…';
+    recordSkill(q, true);
+    if (!writingFeedbackOn()) {
+      state.correct++; state.streak++; sessionCorrect++;
+      const flatXp = 10; state.totalXp += flatXp; state.xp = state.totalXp % 100; sessionXP += flatXp;
+      state.waterPct = Math.min(state.waterPct + 20, 100);
+      if (state.waterPct >= 100) growPlant();
+      const fb2 = document.getElementById('feedbackBox'); fb2.className = 'feedback-box correct-fb'; fb2.style.display = 'block';
+      document.getElementById('feedbackTitle').textContent = 'Saved. Writing feedback is off.';
+      document.getElementById('feedbackExplain').textContent = 'A parent can turn writing feedback on above. No name is sent with your writing.';
+      updateUI(); updateNavXP(state.totalXp);
+      if (currentUser) await recordAnswer(q, true, flatXp);
+      else window.SK.update({ xp:state.totalXp, streak:state.streak, correct:state.correct, wrong:state.wrong, plantsGrown:state.plantsGrown, waterPct:state.waterPct, plantLevel:state.plantLevel, lastSeen:new Date().toDateString() });
+      btn.disabled = false; btn.textContent = 'Submit Writing ✍️';
+      return;
+    }
     const result = assessWriting(q.text, writingText);
     const CRIT_MAX = { text_structure:4, ideas:5, vocabulary:5, sentence_structure:6, punctuation:5, spelling:6 };
     const total    = Object.keys(CRIT_MAX).reduce((s, k) => s + (result[k]?.score || 0), 0);
@@ -900,6 +1083,7 @@ async function submitAnswer() {
   document.getElementById('submitBtn').disabled = true;
   sessionAnsweredIndices.add(currentQIdx);
   const isCorrect = q.type === 'text' ? true : state.selectedOption === q.answer;
+  recordSkill(q, isCorrect);
   const xpGain   = q.difficulty === 'Hard' ? 20 : q.difficulty === 'Medium' ? 15 : 10;
   if (q.type === 'mcq') {
     document.querySelectorAll('.option-btn').forEach((b, i) => {
@@ -999,7 +1183,7 @@ function scoreWriting(response) {
   };
 }
 
-function displayRubric(result, xpGain, totalScore, maxScore) {
+function displayRubric(result, xpGain, totalScore, maxScore) { /* local rubric only; no name or writing is sent to an AI service from this page */
   const pct = maxScore > 0 ? Math.round(totalScore / maxScore * 100) : 0;
   const pctColor = pct >= 70 ? '#27ae60' : pct >= 40 ? '#e67e22' : '#c0392b';
   const pctBg    = pct >= 70 ? 'rgba(39,174,96,.1)' : pct >= 40 ? 'rgba(230,126,34,.1)' : 'rgba(192,57,43,.1)';
@@ -1008,7 +1192,7 @@ function displayRubric(result, xpGain, totalScore, maxScore) {
   panel.style.display = 'block';
   panel.innerHTML = `
     <div class="rubric-hdr">
-      <div class="rubric-title">✍️ Writing Assessment</div>
+      <div class="rubric-title">✍️ Practice feedback, not an official mark</div>
       <div class="rubric-overall-score">
         ${totalScore}<span style="font-size:.85rem;color:var(--text-light)">/${maxScore}</span>
         <span class="rubric-pct-badge" style="background:${pctBg};color:${pctColor}">${pct}%</span>
@@ -1046,9 +1230,16 @@ function displayRubric(result, xpGain, totalScore, maxScore) {
 }
 
 function showHint() {
+  if (mockState) return;
   const q = allQuestions[currentQIdx];
   const el = document.getElementById('hintBox');
-  el.textContent = '💡 ' + (q.hint || 'Think carefully about each option!');
+  const E = window.LumosPractice;
+  if (E && hintUsedFor !== currentQIdx) {
+    hintUsedFor = currentQIdx;
+    state.totalXp = E.applyHint(state.totalXp); sessionXP = E.applyHint(sessionXP);
+    updateUI(); updateNavXP(state.totalXp);
+  }
+  el.textContent = '💡 ' + (q.hint || 'Think carefully about each option!') + (E ? ` (Hint cost ${E.HINT_COST_XP} XP)` : '');
   el.style.display = 'block';
 }
 

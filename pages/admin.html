@@ -196,6 +196,10 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           Imports
         </button>
+        <button class="sidebar-link" data-section="generate" onclick="showSection('generate')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          AI Generation
+        </button>
         <button class="sidebar-link" data-section="announcements" onclick="showSection('announcements')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           Announcements
@@ -372,6 +376,37 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
           <div id="impPreview"><div class="empty-state">No import loaded yet.</div></div>
           <div class="form-actions" style="margin-top:14px"><button class="btn-primary" id="impSaveBtn" onclick="saveImportDrafts()" disabled>Save all as draft</button></div>
           <div id="impSaveNote" style="font-size:.85rem;margin-top:10px"></div>
+        </div>
+      </div>
+
+
+      <!-- AI Generation -->
+      <div id="generate" class="section">
+        <div class="page-header">
+          <div class="page-title">AI Generation</div>
+          <div class="page-sub">Original questions only. Results land in review with badges for failed checks. Nothing publishes automatically. Keyboard: A approve, E edit, R regenerate, X reject on the focused card.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Generate questions</div>
+          <div class="form-grid">
+            <div><label class="form-label">Subject</label><select id="genSubject" class="form-select"><option>Reading</option><option>Writing</option><option selected>Numeracy</option><option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option></select></div>
+            <div><label class="form-label">Exam</label><input id="genExam" class="form-input" placeholder="NAPLAN"/></div>
+            <div><label class="form-label">Section</label><input id="genSection" class="form-input" placeholder="Numeracy"/></div>
+            <div><label class="form-label">Year</label><select id="genYear" class="form-select"><option>Year 3</option><option selected>Year 5</option><option>Year 7</option><option>Year 9</option></select></div>
+            <div><label class="form-label">Skill slug</label><input id="genSkill" class="form-input" placeholder="numeracy"/></div>
+            <div><label class="form-label">Difficulty (1-5)</label><select id="genDiff" class="form-select"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+            <div><label class="form-label">Count (max 20)</label><input id="genCount" type="number" min="1" max="20" value="10" class="form-input"/></div>
+            <div><label class="form-label">Provider</label><select id="genProvider" class="form-select"><option value="mock" selected>Mock (safe, no cost)</option><option value="claude">Claude via configured endpoint</option></select></div>
+            <div class="form-full"><label class="form-label">Passage (optional)</label><textarea id="genPassage" class="form-textarea"></textarea></div>
+            <div class="form-full"><label class="form-label">Style examples from your books (tone only, optional)</label><textarea id="genStyle" class="form-textarea"></textarea></div>
+          </div>
+          <div class="form-actions"><button class="btn-primary" onclick="runGeneration()">Generate questions</button><button class="btn-secondary" onclick="runFactGeneration()">Generate 5 garden facts</button></div>
+          <div id="genNote" style="font-size:.85rem;margin-top:10px"></div>
+          <div id="genCost" style="font-size:.85rem;margin-top:6px"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Review</div>
+          <div id="genReview"><div class="empty-state">Nothing generated yet.</div></div>
         </div>
       </div>
 
@@ -563,6 +598,8 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
 <script type="module">
 import * as LumosImporter from '/js/importer.mjs';
 window.LumosImporter = LumosImporter;
+import * as LumosAI from '/js/ai-provider.mjs';
+window.LumosAI = LumosAI;
 </script>
 <script>
 const _sb = window._supabase;
@@ -894,6 +931,117 @@ async function saveImportDrafts() {
   note.textContent = 'Saved ' + rows.length + ' question(s) as draft. Review them under Questions before publishing.';
   toast('Import saved as draft.');
 }
+
+
+// ── M3 AI generation ──
+let genItems = [];
+function genParams() {
+  return {
+    subject: document.getElementById('genSubject').value,
+    exam: document.getElementById('genExam').value.trim(),
+    section: document.getElementById('genSection').value.trim(),
+    year_level: document.getElementById('genYear').value,
+    skill: document.getElementById('genSkill').value.trim(),
+    difficulty: Number(document.getElementById('genDiff').value),
+    count: Number(document.getElementById('genCount').value),
+    passage: document.getElementById('genPassage').value.trim(),
+    style_examples: document.getElementById('genStyle').value.split('\n').map(s => s.trim()).filter(Boolean),
+  };
+}
+function aiProvider() {
+  const A = window.LumosAI;
+  const kind = document.getElementById('genProvider').value;
+  if (kind === 'claude' && window.LUMOS_AI_ENDPOINT) return A.createProvider({ provider: 'claude', endpoint: window.LUMOS_AI_ENDPOINT, apiKey: window.LUMOS_AI_KEY || '' });
+  return A.createProvider({ provider: 'mock' });
+}
+async function runGeneration() {
+  const A = window.LumosAI; const note = document.getElementById('genNote');
+  const params = genParams();
+  const errs = A.validateGenerationParams(params);
+  if (errs.length) { note.textContent = errs.join('. ') + '.'; return; }
+  const spent = Number(localStorage.getItem('lumos_ai_spent_month') || 0);
+  note.textContent = 'Generating…';
+  try {
+    const out = await A.generateWithRetry(aiProvider(), params, 'questions');
+    const existing = qData.map(q => q.question_text || '');
+    const checked = out.items.map(it => A.checkGeneratedQuestion({ ...it, year_level: params.year_level, skill_slug: params.skill, difficulty: params.difficulty }, existing));
+    const cost = A.estimateCostAud(checked, out.attempts);
+    if (!A.withinMonthlyCap(spent, cost)) { note.textContent = 'Monthly AI cap reached. Nothing was generated into review.'; return; }
+    localStorage.setItem('lumos_ai_spent_month', String(spent + cost));
+    document.getElementById('genCost').textContent = `Estimated cost this job: AUD $${cost.toFixed(2)}. This month (this browser): AUD $${(spent + cost).toFixed(2)} of AUD $${A.MONTHLY_CAP_AUD}.`;
+    genItems = checked.map((it, i) => ({ kind: 'question', data: it, status: 'in_review', localId: 'g' + Date.now() + i }));
+    note.textContent = `Generated ${genItems.length} question(s) into review. Failed checks are badged. Nothing is published.`;
+    if (_sb) {
+      for (const item of genItems) {
+        const row = { subject: params.subject, year_level: params.year_level, skill_slug: params.skill || null, question_text: item.data.question_text, question_type: 'mcq', options: Object.fromEntries((item.data.options || []).map((o, j) => ['ABCD'[j], o])), correct_answer: item.data.correct_answer, answer_index: item.data.answer_index, explanation: item.data.explanation || null, hint: item.data.hint || null, difficulty: params.difficulty, source: 'ai', status: 'in_review' };
+        const { data, error } = await _sb.from('questions').insert([row]).select('id').single();
+        if (!error && data) item.dbId = data.id;
+      }
+      note.textContent += ' Saved as in_review where the database accepted them.';
+    } else note.textContent += ' Supabase is not connected, so they are only in this page for now.';
+    try { const { data: u } = await _sb.auth.getUser(); await _sb.from('generation_jobs').insert([{ created_by: u?.user?.id || null, params, status: 'done', cost_aud: cost, detail: { count: genItems.length } }]); } catch(e) {}
+    renderGenReview();
+  } catch(e) { note.textContent = 'Generation failed: ' + e.message; }
+}
+async function runFactGeneration() {
+  const A = window.LumosAI; const note = document.getElementById('genNote');
+  try {
+    const out = await A.generateWithRetry(aiProvider(), { skill: document.getElementById('genSkill').value.trim() || 'garden', count: 5 }, 'facts');
+    genItems = out.items.map((f, i) => ({ kind: 'fact', data: A.checkFact(f), status: 'in_review', localId: 'f' + Date.now() + i }));
+    note.textContent = `Generated ${genItems.length} fact(s) into review. Each needs a source link. Nothing is published.`;
+    if (_sb) {
+      for (const item of genItems) {
+        const { data, error } = await _sb.from('fun_facts').insert([{ body: item.data.body, source_link: item.data.source_link, skill_slug: document.getElementById('genSkill').value.trim() || null, status: 'in_review' }]).select('id').single();
+        if (!error && data) item.dbId = data.id;
+      }
+    }
+    renderGenReview();
+  } catch(e) { note.textContent = 'Fact generation failed: ' + e.message; }
+}
+function renderGenReview() {
+  const wrap = document.getElementById('genReview');
+  if (!genItems.length) { wrap.innerHTML = '<div class="empty-state">Nothing to review.</div>'; return; }
+  wrap.innerHTML = genItems.map((item, i) => {
+    const d = item.data;
+    const flags = (d.flags || []).map(f => `<span class="tag" style="background:#fee2e2;color:#991b1b">${f}</span>`).join(' ');
+    const main = item.kind === 'fact' ? `<div style="font-weight:600">${d.body || ''}</div><div style="font-size:.85rem">${d.source_link || ''}</div>` : `<textarea data-gen-edit="${i}" class="form-textarea" style="width:100%">${d.question_text || ''}</textarea><div>${(d.options || []).map((o, j) => `<div>${'ABCD'[j]}. ${o}${j === d.answer_index ? ' ✓' : ''}</div>`).join('')}</div><div style="font-size:.85rem;margin-top:6px">Hint: ${d.hint || ''}<br/>Explanation: ${d.explanation || ''}</div>`;
+    return `<div class="gen-card" tabindex="0" data-gen-card="${i}" style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px"><div style="font-size:.8rem;color:var(--text-muted)">${item.kind} · ${item.status}</div>${main}<div style="margin-top:6px">${flags}</div><div class="form-actions" style="margin-top:10px"><button class="btn-primary" onclick="approveGen(${i})">Approve (A)</button><button class="btn-secondary" onclick="focusGenEdit(${i})">Edit (E)</button><button class="btn-secondary" onclick="regenGen(${i})">Regenerate (R)</button><button class="btn-danger" onclick="rejectGen(${i})">Reject (X)</button></div></div>`;
+  }).join('');
+}
+function focusGenEdit(i) { document.querySelector(`[data-gen-edit="${i}"]`)?.focus(); }
+async function approveGen(i) {
+  const item = genItems[i]; if (!item) return;
+  const ta = document.querySelector(`[data-gen-edit="${i}"]`); if (ta) item.data.question_text = ta.value;
+  item.status = 'published';
+  if (_sb && item.dbId) {
+    const table = item.kind === 'fact' ? 'fun_facts' : 'questions';
+    const { error } = await _sb.from(table).update({ status: 'published', ...(ta ? { question_text: ta.value } : {}) }).eq('id', item.dbId);
+    if (error) { toast(error.message, 'error'); return; }
+  }
+  toast('Approved. It can now reach students.'); renderGenReview();
+}
+async function rejectGen(i) {
+  const item = genItems[i]; if (!item) return;
+  item.status = 'retired';
+  if (_sb && item.dbId) { const table = item.kind === 'fact' ? 'fun_facts' : 'questions'; await _sb.from(table).update({ status: 'retired' }).eq('id', item.dbId); }
+  genItems.splice(i, 1); renderGenReview();
+}
+async function regenGen(i) {
+  const item = genItems[i]; if (!item || item.kind === 'fact') { await runFactGeneration(); return; }
+  const A = window.LumosAI; const params = { ...genParams(), count: 1 };
+  const out = await A.generateWithRetry(aiProvider(), params, 'questions');
+  item.data = A.checkGeneratedQuestion({ ...out.items[0], year_level: params.year_level }, qData.map(q => q.question_text || ''));
+  item.status = 'in_review'; renderGenReview();
+}
+document.addEventListener('keydown', (e) => {
+  const card = document.activeElement?.closest?.('[data-gen-card]');
+  if (!card || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  const i = Number(card.dataset.genCard);
+  if (e.key === 'a' || e.key === 'A') approveGen(i);
+  else if (e.key === 'e' || e.key === 'E') focusGenEdit(i);
+  else if (e.key === 'r' || e.key === 'R') regenGen(i);
+  else if (e.key === 'x' || e.key === 'X') rejectGen(i);
+});
 
 // Announcements
 async function loadAnnouncements() {
