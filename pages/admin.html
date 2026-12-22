@@ -192,6 +192,10 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3"/></svg>
           Questions
         </button>
+        <button class="sidebar-link" data-section="imports" onclick="showSection('imports')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Imports
+        </button>
         <button class="sidebar-link" data-section="announcements" onclick="showSection('announcements')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           Announcements
@@ -263,7 +267,7 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
             </div>
             <div>
               <label class="form-label">Difficulty</label>
-              <select id="addDiff" class="form-select"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+              <select id="addDiff" class="form-select"><option value="1">1 Easy</option><option value="2">2</option><option value="3" selected>3 Medium</option><option value="4">4</option><option value="5">5 Hard</option></select>
             </div>
             <div>
               <label class="form-label">Correct Answer</label>
@@ -293,6 +297,13 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
               <label class="form-label">Explanation (optional)</label>
               <textarea id="addExplain" class="form-textarea" placeholder="Why is the correct answer correct?"></textarea>
             </div>
+            <div><label class="form-label">Hint</label><input id="addHint" class="form-input" placeholder="Hint shown in practice"/></div>
+            <div><label class="form-label">Skill slug</label><input id="addSkill" class="form-input" placeholder="e.g. reading"/></div>
+            <div><label class="form-label">Status</label><select id="addStatus" class="form-select"><option value="draft">Draft</option><option value="in_review">In review</option><option value="published">Published</option><option value="retired">Retired</option></select></div>
+            <div><label class="form-label">Book page</label><input id="addBookPage" type="number" class="form-input" placeholder="Page"/></div>
+            <div class="form-full"><label class="form-label">Passage</label><textarea id="addPassage" class="form-textarea" placeholder="Passage text, if any"></textarea></div>
+            <div class="form-full"><label class="form-label">Image URL</label><input id="addImage" class="form-input" placeholder="https:// or image path"/></div>
+            <div class="form-full"><label class="form-label">Live preview</label><div id="addPreview" style="border:1px solid var(--border);border-radius:8px;padding:14px"></div></div>
           </div>
           <div class="form-actions">
             <button class="btn-primary" id="addQBtn" onclick="addQuestion()">Add Question</button>
@@ -313,11 +324,54 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
               <option>Years 4-5 (HAST-P)</option><option>Years 5-6</option><option>Years 7-8</option><option>Years 9-10</option>
             </select>
             <button class="btn-secondary" onclick="exportQuestions()">Export JSON</button>
+            <select id="bulkStatus" class="filter-select"><option value="published">Publish selected</option><option value="in_review">Move to review</option><option value="retired">Retire selected</option><option value="draft">Back to draft</option></select>
+            <button class="btn-secondary" onclick="bulkSetStatus()">Apply status</button>
+            <select id="bulkDiff" class="filter-select"><option value="1">Difficulty 1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select>
+            <button class="btn-secondary" onclick="bulkSetDifficulty()">Apply difficulty</button>
+            <input id="bulkSkill" class="filter-input" placeholder="Skill slug"/>
+            <button class="btn-secondary" onclick="bulkSetSkill()">Apply skill</button>
             <button class="btn-danger" id="bulkDeleteBtn" style="display:none" onclick="bulkDelete()">Delete Selected</button>
           </div>
           <div class="loading-bar" id="qLoadBar"></div>
           <div id="qTableWrap"><div class="empty-state">Select filters or wait for questions to load.</div></div>
           <div class="table-footer"><span class="table-count" id="qCount"></span></div>
+        </div>
+      </div>
+
+
+      <!-- Imports -->
+      <div id="imports" class="section">
+        <div class="page-header">
+          <div class="page-title">Imports</div>
+          <div class="page-sub">Everything imports as draft. Preview each question beside its source and fix red flags before saving.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">1. Get the template</div>
+          <div class="form-actions">
+            <button class="btn-secondary" onclick="downloadCsvTemplate()">Download CSV template</button>
+            <button class="btn-secondary" onclick="downloadJsonTemplate()">Download JSON template</button>
+          </div>
+          <p style="font-size:.85rem;color:var(--text-muted);margin-top:10px">ZIP with images: put the chapter file plus image files in one ZIP. Image names in questions use [image: file.png]. DOCX, HTML and PDF chapters can include an answer key below.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2. Load a file or paste a chapter</div>
+          <div class="form-grid">
+            <div><label class="form-label">Subject</label><select id="impSubject" class="form-select"><option>Reading</option><option>Writing</option><option>Numeracy</option><option>Language Conventions</option><option>Science</option><option>Reasoning</option><option>Vocabulary</option></select></div>
+            <div><label class="form-label">Year level</label><select id="impYear" class="form-select"><option>Year 3</option><option>Year 5</option><option>Year 7</option><option>Year 9</option></select></div>
+            <div><label class="form-label">Skill slug</label><input id="impSkill" class="form-input" placeholder="e.g. numeracy"/></div>
+            <div><label class="form-label">File (CSV, JSON, ZIP, DOCX, HTML, PDF, TXT)</label><input id="impFile" type="file" class="form-input" accept=".csv,.json,.zip,.docx,.html,.htm,.pdf,.txt"/></div>
+            <div class="form-full"><label class="form-label">Chapter text</label><textarea id="impText" class="form-textarea" style="min-height:140px" placeholder="1. Question stem&#10;A. First option&#10;B. Second option&#10;Answer: B"></textarea></div>
+            <div class="form-full"><label class="form-label">Answer key (optional, one per line: 1 B)</label><textarea id="impKey" class="form-textarea" placeholder="1 B&#10;2 A"></textarea></div>
+          </div>
+          <div class="form-actions"><button class="btn-primary" onclick="runImportPreview()">Preview import</button></div>
+          <div id="impNote" style="font-size:.85rem;margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. Preview beside source</div>
+          <div id="impSummary" style="margin-bottom:10px"></div>
+          <div id="impPreview"><div class="empty-state">No import loaded yet.</div></div>
+          <div class="form-actions" style="margin-top:14px"><button class="btn-primary" id="impSaveBtn" onclick="saveImportDrafts()" disabled>Save all as draft</button></div>
+          <div id="impSaveNote" style="font-size:.85rem;margin-top:10px"></div>
         </div>
       </div>
 
@@ -393,6 +447,20 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
           </div>
           <div id="booksTableWrap"></div>
         </div>
+        <div class="card">
+          <div class="card-title">Book details</div>
+          <div class="form-grid">
+            <div><label class="form-label">ASIN</label><input id="bookAsin" class="form-input" readonly/></div>
+            <div><label class="form-label">Title</label><input id="bookTitle" class="form-input"/></div>
+            <div><label class="form-label">Cover URL</label><input id="bookCover" class="form-input" placeholder="https://"/></div>
+            <div><label class="form-label">Amazon URL</label><input id="bookAmazon" class="form-input" placeholder="https://www.amazon.com.au/dp/…"/></div>
+            <div><label class="form-label">Unlock code (stored as a hash only)</label><input id="bookUnlock" class="form-input" placeholder="Leave blank to keep"/></div>
+            <div><label class="form-label">Free preview question IDs (comma separated)</label><input id="bookPreviewIds" class="form-input"/></div>
+            <div class="form-full"><label class="form-label">Sample pages (JSON list)</label><textarea id="bookSamples" class="form-textarea" placeholder='[{"page":1,"image":""}]'></textarea></div>
+          </div>
+          <div class="form-actions"><button class="btn-primary" onclick="saveBookDetails()">Save book</button></div>
+          <div id="bookSaveNote" style="font-size:.85rem;margin-top:8px"></div>
+        </div>
       </div>
 
       <!-- Settings -->
@@ -446,7 +514,7 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
       </div>
       <div>
         <label class="form-label">Difficulty</label>
-        <select id="editDiff" class="form-select"><option>easy</option><option>medium</option><option>hard</option></select>
+        <select id="editDiff" class="form-select"><option value="1">1 Easy</option><option value="2">2</option><option value="3">3 Medium</option><option value="4">4</option><option value="5">5 Hard</option></select>
       </div>
       <div>
         <label class="form-label">Correct Answer</label>
@@ -476,6 +544,12 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
         <label class="form-label">Explanation</label>
         <textarea id="editExplain" class="form-textarea"></textarea>
       </div>
+      <div><label class="form-label">Hint</label><input id="editHint" class="form-input"/></div>
+      <div><label class="form-label">Skill slug</label><input id="editSkill" class="form-input"/></div>
+      <div><label class="form-label">Status</label><select id="editStatus" class="form-select"><option value="draft">Draft</option><option value="in_review">In review</option><option value="published">Published</option><option value="retired">Retired</option></select></div>
+      <div><label class="form-label">Book page</label><input id="editBookPage" type="number" class="form-input"/></div>
+      <div class="form-full"><label class="form-label">Image URL</label><input id="editImage" class="form-input"/></div>
+      <div class="form-full"><label class="form-label">Live preview</label><div id="editPreview" style="border:1px solid var(--border);border-radius:8px;padding:14px"></div><div id="editDupWarn" style="color:var(--red);font-size:.85rem;margin-top:8px"></div></div>
     </div>
     <div style="display:flex;gap:10px;margin-top:20px">
       <button class="btn-primary" onclick="saveEdit()">Save Changes</button>
@@ -486,6 +560,10 @@ body { font-family: var(--font); background: var(--content-bg); color: var(--tex
 
 <div id="toast"></div>
 
+<script type="module">
+import * as LumosImporter from '/js/importer.mjs';
+window.LumosImporter = LumosImporter;
+</script>
 <script>
 const _sb = window._supabase;
 
@@ -523,6 +601,7 @@ function showSection(id) {
   document.querySelector(`[data-section="${id}"]`).classList.add('active');
   if (id === 'dashboard')     loadDashboard();
   else if (id === 'questions') loadQuestions();
+  else if (id === 'imports') {}
   else if (id === 'announcements') loadAnnouncements();
   else if (id === 'users')    loadUsers();
   else if (id === 'books')    renderBooks();
@@ -596,7 +675,7 @@ function renderQTable(rows) {
     <table class="admin-table">
       <thead><tr>
         <th><input type="checkbox" id="checkAll" onchange="toggleSelectAll(this.checked)"/></th>
-        <th>Subject</th><th>Year</th><th>Difficulty</th><th>Preview</th><th>Actions</th>
+        <th>Subject</th><th>Year</th><th>Difficulty</th><th>Status</th><th>Flags</th><th>Preview</th><th>Actions</th>
       </tr></thead>
       <tbody>
         ${rows.map(q => `<tr>
@@ -604,6 +683,8 @@ function renderQTable(rows) {
           <td style="font-weight:600">${q.subject}</td>
           <td style="color:var(--text-muted)">${q.year_level||'—'}</td>
           <td><span class="tag tag-${String(q.difficulty ?? 'easy').toLowerCase()}">${q.difficulty ?? '—'}</span></td>
+          <td>${q.status||'draft'}</td>
+          <td>${(q.flags||[]).map(f=>`<span class="tag" style="background:#fee2e2;color:#991b1b">${f}</span>`).join(' ')||'—'}</td>
           <td class="preview-text">${(q.question_text||'').substring(0,55)}…</td>
           <td><div class="tbl-actions">
             <button class="btn-edit" onclick="openEditModal('${q.id}')">Edit</button>
@@ -642,12 +723,19 @@ function openEditModal(id) {
   document.getElementById('editC').value       = q.options?.C||'';
   document.getElementById('editD').value       = q.options?.D||'';
   document.getElementById('editExplain').value = q.explanation||'';
+  document.getElementById('editHint').value = q.hint||'';
+  document.getElementById('editSkill').value = q.skill_slug||'';
+  document.getElementById('editStatus').value = q.status||'draft';
+  document.getElementById('editBookPage').value = q.book_page||'';
+  document.getElementById('editImage').value = q.media?.image||'';
+  renderEditPreview();
   openModal();
 }
 
 async function saveEdit() {
   const id = document.getElementById('editId').value;
-  const upd = { subject:document.getElementById('editSubject').value, year_level:document.getElementById('editYear').value, difficulty:document.getElementById('editDiff').value, correct_answer:document.getElementById('editCorrect').value, question_text:document.getElementById('editText').value, options:{A:document.getElementById('editA').value,B:document.getElementById('editB').value,C:document.getElementById('editC').value,D:document.getElementById('editD').value}, explanation:document.getElementById('editExplain').value };
+  const answerLetter = document.getElementById('editCorrect').value;
+  const upd = { subject:document.getElementById('editSubject').value, year_level:document.getElementById('editYear').value, difficulty:Number(document.getElementById('editDiff').value), correct_answer:answerLetter, answer_index:['A','B','C','D'].indexOf(answerLetter), question_text:document.getElementById('editText').value, options:{A:document.getElementById('editA').value,B:document.getElementById('editB').value,C:document.getElementById('editC').value,D:document.getElementById('editD').value}, explanation:document.getElementById('editExplain').value, hint:document.getElementById('editHint').value||null, skill_slug:document.getElementById('editSkill').value||null, status:document.getElementById('editStatus').value, book_page:document.getElementById('editBookPage').value?Number(document.getElementById('editBookPage').value):null, media:document.getElementById('editImage').value?{image:document.getElementById('editImage').value}:null };
   try {
     const { error } = await _sb.from('questions').update(upd).eq('id', id);
     if (error) { toast(error.message, 'error'); return; }
@@ -668,15 +756,27 @@ async function addQuestion() {
   const b = document.getElementById('addB').value.trim();
   const c = document.getElementById('addC').value.trim();
   const d = document.getElementById('addD').value.trim();
-  if (!text || !a || !b || !c || !d) { toast('Fill in question text and all four options.', 'error'); return; }
+  const isMcq = !!(a || b || c || d);
+  if (!text || (isMcq && !(a && b))) { toast('Fill in question text and at least two options.', 'error'); return; }
+  const dup = qData.some(x => (x.question_text||'').trim().toLowerCase() === text.toLowerCase());
+  if (dup && !confirm('A question with the same text exists. Add anyway?')) return;
+  const answerLetter2 = document.getElementById('addCorrect').value;
   const row = {
     subject:        document.getElementById('addSubject').value,
     year_level:     document.getElementById('addYear').value,
-    difficulty:     document.getElementById('addDiff').value,
-    correct_answer: document.getElementById('addCorrect').value,
+    difficulty:     Number(document.getElementById('addDiff').value),
+    correct_answer: isMcq ? answerLetter2 : null,
+    answer_index:   isMcq ? ['A','B','C','D'].indexOf(answerLetter2) : null,
     question_text:  text,
-    options:        { A: a, B: b, C: c, D: d },
-    explanation:    document.getElementById('addExplain').value.trim() || null
+    question_type:  isMcq ? 'mcq' : 'text',
+    options:        isMcq ? { A: a, B: b, C: c, D: d } : null,
+    explanation:    document.getElementById('addExplain').value.trim() || null,
+    hint:           document.getElementById('addHint').value.trim() || null,
+    skill_slug:     document.getElementById('addSkill').value.trim() || null,
+    status:         document.getElementById('addStatus').value,
+    book_page:      document.getElementById('addBookPage').value ? Number(document.getElementById('addBookPage').value) : null,
+    media:          document.getElementById('addImage').value.trim() ? { image: document.getElementById('addImage').value.trim() } : null,
+    source:         'manual'
   };
   const btn = document.getElementById('addQBtn');
   btn.disabled = true; btn.textContent = 'Saving…';
@@ -691,7 +791,108 @@ async function addQuestion() {
 }
 
 function clearAddForm() {
-  ['addText','addA','addB','addC','addD','addExplain'].forEach(id => document.getElementById(id).value = '');
+  ['addText','addA','addB','addC','addD','addExplain','addHint','addSkill','addBookPage','addPassage','addImage'].forEach(id => document.getElementById(id).value = ''); renderAddPreview();
+}
+
+
+// Bulk actions, previews, imports
+async function bulkUpdate(patch, label) {
+  if (!selectedIds.size) { toast('Select questions first.', 'error'); return; }
+  if (!_sb) { toast('Supabase not connected. Nothing was saved.', 'error'); return; }
+  const { error } = await _sb.from('questions').update(patch).in('id', [...selectedIds]);
+  if (error) { toast(error.message, 'error'); return; }
+  toast(label + ' for ' + selectedIds.size + ' question(s).'); loadQuestions();
+}
+function bulkSetStatus() { bulkUpdate({ status: document.getElementById('bulkStatus').value }, 'Status set'); }
+function bulkSetDifficulty() { bulkUpdate({ difficulty: Number(document.getElementById('bulkDiff').value) }, 'Difficulty set'); }
+function bulkSetSkill() { const s = document.getElementById('bulkSkill').value.trim(); if (!s) { toast('Enter a skill slug.', 'error'); return; } bulkUpdate({ skill_slug: s }, 'Skill set'); }
+
+function previewHtml(subject, text, options, answer) {
+  const opts = (options || []).map((o, i) => `<div style="padding:6px 0">${'ABCD'[i]}. ${o}${i === answer ? ' ✓' : ''}</div>`).join('');
+  return `<div style="font-size:.8rem;color:var(--text-muted)">${subject || ''}</div><div style="font-weight:600;margin:6px 0">${text || 'Question text…'}</div>${opts}`;
+}
+function renderAddPreview() {
+  const el = document.getElementById('addPreview'); if (!el) return;
+  const opts = ['addA','addB','addC','addD'].map(id => document.getElementById(id).value).filter(Boolean);
+  el.innerHTML = previewHtml(document.getElementById('addSubject').value, document.getElementById('addText').value, opts, ['A','B','C','D'].indexOf(document.getElementById('addCorrect').value));
+}
+function renderEditPreview() {
+  const el = document.getElementById('editPreview'); if (!el) return;
+  const opts = ['editA','editB','editC','editD'].map(id => document.getElementById(id).value).filter(Boolean);
+  el.innerHTML = previewHtml(document.getElementById('editSubject').value, document.getElementById('editText').value, opts, ['A','B','C','D'].indexOf(document.getElementById('editCorrect').value));
+  const text = document.getElementById('editText').value.trim().toLowerCase();
+  const id = document.getElementById('editId').value;
+  const dup = qData.some(x => x.id !== id && (x.question_text || '').trim().toLowerCase() === text && text);
+  document.getElementById('editDupWarn').textContent = dup ? 'Duplicate warning: another question has the same text.' : '';
+}
+['addText','addA','addB','addC','addD'].forEach(id => document.getElementById(id)?.addEventListener('input', renderAddPreview));
+['editText','editA','editB','editC','editD'].forEach(id => document.getElementById(id)?.addEventListener('input', renderEditPreview));
+renderAddPreview();
+
+let impRows = [];
+function downloadBlob(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+}
+function downloadCsvTemplate() { downloadBlob('lumos-question-template.csv', window.LumosImporter.csvTemplate(), 'text/csv'); }
+function downloadJsonTemplate() { downloadBlob('lumos-question-template.json', window.LumosImporter.jsonTemplate(), 'application/json'); }
+function impDefaults() {
+  return { subject: document.getElementById('impSubject').value, year_level: document.getElementById('impYear').value, skill: document.getElementById('impSkill').value.trim() };
+}
+async function runImportPreview() {
+  const I = window.LumosImporter;
+  const note = document.getElementById('impNote'); note.textContent = '';
+  const defaults = impDefaults();
+  const file = document.getElementById('impFile').files[0];
+  let rows = [];
+  try {
+    if (file) {
+      const buf = await file.arrayBuffer();
+      const name = file.name.toLowerCase();
+      if (name.endsWith('.csv')) rows = I.parseCsv(new TextDecoder().decode(buf), defaults);
+      else if (name.endsWith('.json')) rows = I.parseJsonTemplate(new TextDecoder().decode(buf));
+      else {
+        const out = await I.extractChapterText(file.name, buf);
+        if (out.note) note.textContent = out.note;
+        if (out.files) note.textContent += ' Files read: ' + out.files.join(', ') + '.';
+        rows = I.parseChapter(out.text, document.getElementById('impKey').value, defaults);
+        if (!out.text.trim()) note.textContent += ' No readable chapter text found in that file. Paste the chapter text instead.';
+      }
+    } else {
+      const text = document.getElementById('impText').value;
+      rows = I.parseChapter(text, document.getElementById('impKey').value, defaults);
+      if (!rows.length && text.trim()) rows = I.validateImport(I.parseCsv(text, defaults));
+    }
+  } catch (e) { note.textContent = 'Could not read that file: ' + e.message; return; }
+  impRows = I.validateImport(rows.map(r => ({ ...r, subject: r.subject || defaults.subject, year_level: r.year_level || defaults.year_level, skill: r.skill || defaults.skill })));
+  renderImportPreview();
+}
+function renderImportPreview() {
+  const flagged = impRows.filter(r => r.flags && r.flags.length).length;
+  document.getElementById('impSummary').textContent = impRows.length + ' question(s), ' + flagged + ' with red flags. Everything saves as draft.';
+  document.getElementById('impSaveBtn').disabled = !impRows.length;
+  document.getElementById('impPreview').innerHTML = impRows.length ? impRows.map((r, i) => `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px">
+      <div><div style="font-size:.78rem;color:var(--text-muted)">Question ${i + 1}${r.source_number ? ' (source ' + r.source_number + ')' : ''}</div>
+      <div style="font-weight:600">${r.question_text || ''}</div>
+      ${(r.options || []).map((o, j) => `<div>${'ABCD'[j]}. ${o}${j === r.answer_index ? ' ✓' : ''}</div>`).join('')}
+      <div style="margin-top:6px">${(r.flags || []).map(f => `<span class="tag" style="background:#fee2e2;color:#991b1b">${f}</span>`).join(' ')}</div></div>
+      <div style="font-size:.82rem;color:var(--text-muted);white-space:pre-wrap;max-height:180px;overflow:auto">${(r.source_text || r.passage || r.question_text || '').toString().substring(0, 900)}</div>
+    </div>`).join('') : '<div class="empty-state">No questions found. Check the format against the template.</div>';
+}
+async function saveImportDrafts() {
+  const note = document.getElementById('impSaveNote');
+  if (!_sb) { note.textContent = 'Supabase is not connected, so nothing was saved. The preview above is still here.'; return; }
+  const I = window.LumosImporter;
+  const rows = impRows.map(r => I.toDbRow(r, impDefaults()));
+  const batch = await _sb.from('questions').insert(rows).select('id');
+  if (batch.error) { note.textContent = 'Save failed: ' + batch.error.message + '. Nothing was marked saved.'; return; }
+  try {
+    const { data: u } = await _sb.auth.getUser();
+    await _sb.from('imports').insert([{ created_by: u?.user?.id || null, kind: 'chapter', status: 'draft', detail: { count: rows.length } }]);
+  } catch (e) {}
+  note.textContent = 'Saved ' + rows.length + ' question(s) as draft. Review them under Questions before publishing.';
+  toast('Import saved as draft.');
 }
 
 // Announcements
@@ -783,7 +984,7 @@ const BOOKS = [
 function renderBooks() {
   const f = document.getElementById('booksFilterSubject').value;
   const rows = f ? BOOKS.filter(b=>b.subject===f) : BOOKS;
-  document.getElementById('booksTableWrap').innerHTML = `<table class="admin-table"><thead><tr><th>Subject</th><th>Level</th><th>ASIN</th><th>Featured</th><th>Custom URL</th><th>Actions</th></tr></thead><tbody>${rows.map(b=>{const feat=!!localStorage.getItem('sk_book_feat_'+b.id);const url=localStorage.getItem('sk_book_url_'+b.id)||'';return `<tr><td style="font-weight:600">${b.subject}</td><td style="color:var(--text-muted)">${b.level}</td><td style="font-family:monospace;font-size:.8rem">${b.id}</td><td><span class="tag ${feat?'tag-success':'tag-inactive'}">${feat?'Featured':'—'}</span></td><td style="font-size:.79rem;color:var(--text-muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${url||'Default'}</td><td><div class="tbl-actions"><button class="btn-toggle" onclick="toggleFeatured('${b.id}')">${feat?'Unfeature':'Feature'}</button><button class="btn-edit" onclick="editUrl('${b.id}')">Edit URL</button></div></td></tr>`;}).join('')}</tbody></table>`;
+  document.getElementById('booksTableWrap').innerHTML = `<table class="admin-table"><thead><tr><th>Subject</th><th>Level</th><th>ASIN</th><th>Featured</th><th>Custom URL</th><th>Actions</th></tr></thead><tbody>${rows.map(b=>{const feat=!!localStorage.getItem('sk_book_feat_'+b.id);const url=localStorage.getItem('sk_book_url_'+b.id)||'';return `<tr><td style="font-weight:600">${b.subject}</td><td style="color:var(--text-muted)">${b.level}</td><td style="font-family:monospace;font-size:.8rem">${b.id}</td><td><span class="tag ${feat?'tag-success':'tag-inactive'}">${feat?'Featured':'—'}</span></td><td style="font-size:.79rem;color:var(--text-muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${url||'Default'}</td><td><div class="tbl-actions"><button class="btn-toggle" onclick="toggleFeatured('${b.id}')">${feat?'Unfeature':'Feature'}</button><button class="btn-edit" onclick="editUrl('${b.id}')">Edit URL</button><button class="btn-edit" onclick="editBook('${b.id}','${b.subject}','${b.level}')">Details</button></div></td></tr>`;}).join('')}</tbody></table>`;
 }
 
 function toggleFeatured(id) {
@@ -797,6 +998,49 @@ function editUrl(id) {
   if(val===null)return;
   if(val.trim())localStorage.setItem('sk_book_url_'+id,val.trim());else localStorage.removeItem('sk_book_url_'+id);
   renderBooks(); toast('URL saved.');
+}
+
+
+let currentBook = null;
+function editBook(id, subject, level) {
+  currentBook = { id, subject, level };
+  document.getElementById('bookAsin').value = id;
+  document.getElementById('bookTitle').value = localStorage.getItem('sk_book_title_' + id) || (subject + ' ' + level);
+  document.getElementById('bookCover').value = localStorage.getItem('sk_book_cover_' + id) || '';
+  document.getElementById('bookAmazon').value = localStorage.getItem('sk_book_url_' + id) || ('https://www.amazon.com.au/dp/' + id);
+  document.getElementById('bookPreviewIds').value = localStorage.getItem('sk_book_preview_' + id) || '';
+  document.getElementById('bookSamples').value = localStorage.getItem('sk_book_samples_' + id) || '';
+  document.getElementById('bookUnlock').value = '';
+  document.getElementById('bookSaveNote').textContent = '';
+}
+async function hashText(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function saveBookDetails() {
+  const note = document.getElementById('bookSaveNote');
+  if (!currentBook) { note.textContent = 'Pick Details on a book first.'; return; }
+  const id = currentBook.id;
+  const title = document.getElementById('bookTitle').value.trim();
+  const cover = document.getElementById('bookCover').value.trim();
+  const amazon = document.getElementById('bookAmazon').value.trim();
+  const samplesRaw = document.getElementById('bookSamples').value.trim();
+  let samples = [];
+  if (samplesRaw) { try { samples = JSON.parse(samplesRaw); } catch (e) { note.textContent = 'Sample pages must be valid JSON.'; return; } }
+  const previewIds = document.getElementById('bookPreviewIds').value.split(',').map(s => s.trim()).filter(Boolean);
+  localStorage.setItem('sk_book_title_' + id, title);
+  localStorage.setItem('sk_book_cover_' + id, cover);
+  localStorage.setItem('sk_book_url_' + id, amazon);
+  localStorage.setItem('sk_book_samples_' + id, samplesRaw);
+  localStorage.setItem('sk_book_preview_' + id, previewIds.join(','));
+  if (!_sb) { note.textContent = 'Saved in this browser only. Supabase is not connected, so the book table was not updated.'; return; }
+  const row = { title: title || id, subject: currentBook.subject, years: [currentBook.level], tests: [], cover_url: cover || null, amazon_url: amazon || null, sample_pages: samples, preview_question_ids: previewIds, featured: !!localStorage.getItem('sk_book_feat_' + id), asin: id };
+  const code = document.getElementById('bookUnlock').value.trim();
+  if (code) row.unlock_code_hash = await hashText(code);
+  const { error } = await _sb.from('books').insert([row]);
+  if (error) { note.textContent = 'Book table save failed: ' + error.message + '. Browser copy kept.'; return; }
+  note.textContent = 'Saved to the book table.';
+  renderBooks();
 }
 
 // Settings
