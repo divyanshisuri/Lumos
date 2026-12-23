@@ -7,6 +7,20 @@
 
 begin;
 
+-- Catalog gate: fails if any public table used by the app has RLS off.
+do $$
+declare
+  missing text;
+begin
+  select string_agg(tablename, ', ') into missing
+  from pg_tables
+  where schemaname = 'public' and not rowsecurity;
+  if missing is not null then
+    raise exception 'FAIL: public tables without RLS: %', missing;
+  end if;
+  raise notice 'PASS: every public table has RLS on';
+end $$;
+
 -- Paste ids printed by scripts/seed-test-users.mjs.
 -- admin_user, parent_a, parent_b, student_a, student_b, demo_user
 -- They are read from psql variables so the same file works on any test project:
@@ -102,6 +116,28 @@ begin
   exception when insufficient_privilege or others then
     if sqlerrm like 'FAIL:%' then raise; end if;
     raise notice 'PASS: demo cannot write attempts';
+  end;
+end $$;
+
+-- Logged out: anon reads published questions, books and published facts only.
+set local role anon;
+perform set_config('request.jwt.claims', '{}', true);
+select pg_temp.expect(
+  (select count(*) from public.questions where id = '33333333-3333-4333-8333-333333333333') = 1
+  and (select count(*) from public.questions where id = '44444444-4444-4444-8444-444444444444') = 0,
+  'anon sees published questions only');
+select pg_temp.expect(
+  (select count(*) from public.answers) = 0
+  and (select count(*) from public.students) = 0
+  and (select count(*) from public.attempts) = 0,
+  'anon cannot read student data');
+do $$
+begin
+  begin
+    perform count(*) from public.exams;
+    raise exception 'FAIL: anon read exams';
+  exception when insufficient_privilege then
+    raise notice 'PASS: anon cannot read exams';
   end;
 end $$;
 

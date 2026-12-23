@@ -628,7 +628,10 @@
  <option value="parent">Parent ‍‍</option>
  </select>
  </div>
- <label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;line-height:1.5;margin:12px 0"><input type="checkbox" id="signupConsent" style="margin-top:3px"/> I am the parent or legal guardian of any child who will use this account, or I am signing up for myself. I agree to the <a href="/pages/terms.html">Terms</a> and <a href="/pages/privacy.html">Privacy Policy</a>.</label>
+ <div style="border:1.5px solid var(--border);border-radius:12px;padding:14px;font-size:.85rem;line-height:1.6;margin:12px 0">
+<strong>What Lumos collects, in plain English.</strong> We collect a parent or guardian's name and email, plus each child's nickname, year level, target tests, and practice answers, scores, streaks, and garden progress. We collect it so your child can practise and you can see progress. It is stored with Supabase (Sydney region for the live project where possible) and protected so a student sees only their own data and a parent only their children's. Book questions may be drafted with help from an AI provider (Anthropic Claude) by an admin — student names, emails, answers, and results are never sent to an AI service. You can download or delete your data, a child profile, or your whole account from the profile page at any time. Full details: <a href="/pages/privacy.html">Privacy Policy</a>.
+</div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;line-height:1.5;margin:12px 0"><input type="checkbox" id="signupConsent" style="margin-top:3px"/> I am the parent or legal guardian of any child who will use this account, or I am signing up for myself. I agree to the <a href="/pages/terms.html">Terms</a> and <a href="/pages/privacy.html">Privacy Policy</a>.</label>
 <div class="error-msg" id="signupError"></div>
  <div class="success-msg" id="signupSuccess"></div>
  <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Account</button>
@@ -986,21 +989,9 @@
         }
 
         // ── DEMO LOGIN ──
-        async function demoLogin() {
-            if (!sb) return;
-            setLoading('loginBtn', true, 'Log In ');
-            try {
-                const { data, error } = await sb.auth.signInWithPassword({
-                    email: 'demo@smartkart.com.au',
-                    password: 'SmartKartDemo2025'
-                });
-                if (error) throw error;
-                showToast(' Logged in as Demo Student!');
-                setTimeout(() => goHome(data.user), 900);
-            } catch (e) {
-                showErr('loginError', 'Demo account not ready. Please sign up instead.');
-            }
-            setLoading('loginBtn', false, 'Log In ');
+        function demoLogin() {
+            sessionStorage.setItem('lumos_demo', '1');
+            window.location.href = '/pages/sample.html';
         }
 
         // ── REDIRECT AFTER LOGIN ──
@@ -1042,6 +1033,7 @@
         }
  </script>
 <script src="/js/main.js"></script>
+<p class="legal-disclaimer" style="font-size:.78rem;line-height:1.6;color:var(--text-light,#888);max-width:760px;margin:18px auto;padding:0 24px">Lumos is not affiliated with or endorsed by ACARA, the NSW Department of Education, ACER, or the WA Department of Education. NAPLAN is a registered trade mark of ACARA.</p>
 </body>
 
 </html>

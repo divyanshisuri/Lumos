@@ -685,7 +685,8 @@ async function loadDashboard() {
 }
 
 // Questions
-let qData = [], selectedIds = new Set();
+let qData = [], selectedIds = new Set(), qPage = 0;
+function pageQuestions(d) { qPage = Math.max(0, qPage + d); loadQuestions(); }
 
 async function loadQuestions() {
   if (!_sb) return;
@@ -694,7 +695,7 @@ async function loadQuestions() {
   const bar = document.getElementById('qLoadBar');
   bar.style.width = '40%';
   try {
-    let q = _sb.from('questions').select('*').order('created_at', {ascending:false}).limit(200);
+    let q = _sb.from('questions').select('*').order('created_at', {ascending:false}).range(qPage * 50, qPage * 50 + 49);
     if (subject) q = q.eq('subject', subject);
     if (year)    q = q.eq('year_level', year);
     const { data, error } = await q;
@@ -1087,7 +1088,7 @@ let _users = [];
 async function loadUsers() {
   if (!_sb) return;
   try {
-    const {data} = await _sb.from('user_stats').select('*').order('total_xp',{ascending:false});
+    const {data} = await _sb.from('user_stats').select('*').order('total_xp',{ascending:false}).limit(100);
     _users = data||[];
     document.getElementById('usersCount').textContent = `${_users.length} user${_users.length!==1?'s':''}`;
     renderUsers(_users);
@@ -1208,5 +1209,6 @@ async function clearAllQuestions() {
   catch(e){toast(e.message,'error');}
 }
 </script>
+<p class="legal-disclaimer" style="font-size:.78rem;line-height:1.6;color:var(--text-light,#888);max-width:760px;margin:18px auto;padding:0 24px">Lumos is not affiliated with or endorsed by ACARA, the NSW Department of Education, ACER, or the WA Department of Education. NAPLAN is a registered trade mark of ACARA.</p>
 </body>
 </html>

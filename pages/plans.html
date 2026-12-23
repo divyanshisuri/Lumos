@@ -205,7 +205,7 @@
  <div class="plan-card featured">
  <div class="plan-name">Practice Plan</div>
  <div class="plan-tagline">More practice, more mocks, and the full garden.</div>
- <div class="plan-price-wrap"><div class="plan-price" id="paidPrice">Price in AUD at checkout</div><div class="plan-per">Paid through Stripe Checkout in test mode. Books are bought on Amazon and are not part of this plan.</div></div>
+ <div class="plan-price-wrap"><div class="plan-price" id="paidPrice">Price not set yet</div><div class="plan-per" id="paidTerms">The paid plan bills in AUD including GST. It renews each billing period until you cancel. Cancel online from your profile — it takes no more steps than signing up, and access continues to the end of the paid period. If a free trial is ever offered, we will email a reminder before it ends, and before an annual renewal.</div></div>
  <div class="plan-divider"></div>
  <ul class="plan-features">
  <li><span class="feat-check"></span>No daily question limit</li>
@@ -259,14 +259,27 @@
  <div class="footer-logo"> Lumos</div>
  <p>Helping Australian students grow, one question at a time.</p>
  <p>© 2025 Lumos. All rights reserved.</p>
+<p class="legal-disclaimer" style="font-size:.78rem;line-height:1.6;color:var(--text-light,#888);max-width:760px;margin:18px auto;padding:0 24px">Lumos is not affiliated with or endorsed by ACARA, the NSW Department of Education, ACER, or the WA Department of Education. NAPLAN is a registered trade mark of ACARA.</p>
 </footer>
 
 <script src="/js/site-config.js"></script>
 <script src="/js/main.js"></script>
 <script>
+
+(function(){
+  const cfg = window.LUMOS_CONFIG || {};
+  const priceEl = document.getElementById('paidPrice');
+  if (priceEl) {
+    priceEl.textContent = cfg.paidPlanPriceAud ? ('$' + Number(cfg.paidPlanPriceAud).toFixed(2) + ' AUD / ' + (cfg.paidPlanPeriod || 'month') + ', including GST') : 'Price not set yet — checkout stays off until the owner sets it in Stripe.';
+  }
+  const note = document.getElementById('checkoutNote');
+  if (note && !cfg.paidPlanPriceAud) note.textContent = 'Checkout is off because no AUD price is configured yet. Nothing can be charged.';
+})();
+
 async function startCheckout(){
   const note=document.getElementById('checkoutNote');
   const cfg=window.LUMOS_CONFIG||{};
+  if(!cfg.paidPlanPriceAud){ note.textContent='No AUD price is configured yet, so checkout stays off. Nothing was charged.'; return; }
   if(!cfg.stripeCheckoutEndpoint || !cfg.stripePriceId){ note.textContent='Checkout is not switched on yet. Add the Stripe test price and checkout endpoint in js/site-config.js and the matching edge function secrets, then this button will send you to Stripe.'; return; }
   if(!window._supabase){ note.textContent='Supabase is not connected, so checkout cannot start.'; return; }
   const {data}=await window._supabase.auth.getSession();

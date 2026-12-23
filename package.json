@@ -1,0 +1,11 @@
+{
+  "name": "lumos",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lumos practice platform. Static site; this file exists only so tests and audits have one command.",
+  "scripts": {
+    "test": "node --test tests/",
+    "scan": "node scripts/scan-secrets.mjs",
+    "check": "npm test && npm run scan"
+  }
+}

@@ -1,6 +1,7 @@
 // Stripe Checkout in test mode. Secrets: STRIPE_SECRET_KEY (test key),
 // STRIPE_PRICE_ID, SITE_URL. The browser never sees the secret key.
 import Stripe from 'https://esm.sh/stripe@14.25.0?target=deno';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', {
   apiVersion: '2024-06-20',
@@ -16,6 +17,11 @@ Deno.serve(async (req) => {
   const priceId = body.priceId || Deno.env.get('STRIPE_PRICE_ID') || '';
   if (!priceId) return new Response('No price configured', { status: 500 });
   if (!body.userId) return new Response('Missing user', { status: 400 });
+  const userClient = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', {
+    global: { headers: { Authorization: auth } },
+  });
+  const { data: ok } = await userClient.rpc('allow_action', { p_action: 'checkout', p_limit: 10, p_minutes: 60 });
+  if (ok === false) return new Response('Rate limited', { status: 429 });
   const site = Deno.env.get('SITE_URL') || 'http://localhost:8000';
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
