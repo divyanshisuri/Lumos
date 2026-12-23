@@ -118,7 +118,10 @@ export function streakAfterActivity({ lastActive, today, streak = 0, restDayUsed
   const gap = Math.round((new Date(today) - new Date(lastActive)) / dayMs);
   if (gap === 1) return { streak: streak + 1, restDayUsedWeek };
   if (gap === 2) {
-    const week = today.slice(0, 4) + today.slice(5, 7) + today.slice(8, 10);
+    const d = new Date(today + 'T00:00:00Z');
+    const monday = new Date(d);
+    monday.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    const week = monday.toISOString().slice(0, 10);
     if (restDayUsedWeek !== week) return { streak: streak + 1, restDayUsedWeek: week };
   }
   return { streak: 1, restDayUsedWeek };

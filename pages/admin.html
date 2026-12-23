@@ -955,7 +955,7 @@ function genParams() {
 function aiProvider() {
   const A = window.LumosAI;
   const kind = document.getElementById('genProvider').value;
-  if (kind === 'claude' && window.LUMOS_AI_ENDPOINT) return A.createProvider({ provider: 'claude', endpoint: window.LUMOS_AI_ENDPOINT, apiKey: window.LUMOS_AI_KEY || '' });
+  if (kind === 'claude' && window.LUMOS_AI_ENDPOINT) return A.createProvider({ provider: 'claude', endpoint: window.LUMOS_AI_ENDPOINT });
   return A.createProvider({ provider: 'mock' });
 }
 async function runGeneration() {

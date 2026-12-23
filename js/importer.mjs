@@ -71,7 +71,7 @@ export function normaliseRow(raw, defaults = {}) {
   let answerIndex = null;
   if (raw.answer_index !== undefined && raw.answer_index !== '' && raw.answer_index !== null) {
     const n = Number(raw.answer_index);
-    answerIndex = Number.isInteger(n) ? (n >= 1 ? n - 1 : n) : null;
+    answerIndex = Number.isInteger(n) && n >= 0 ? n : null;
   }
   const correct = raw.correct_answer ?? raw.answer ?? null;
   if (answerIndex === null && correct !== null && String(correct).trim() !== '') {

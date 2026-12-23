@@ -1054,7 +1054,7 @@ async function applyBookExtras(){
   }
   if (!window._supabase) return;
   try {
-    const { data } = await window._supabase.from('books').select('asin,amazon_url,cover_url').not('asin','is',null);
+    const { data } = await window._supabase.from('books_public').select('asin,amazon_url,cover_url').not('asin','is',null);
     (data||[]).forEach(b => {
       document.querySelectorAll(`a[href*="/dp/${b.asin}"]`).forEach(a => {
         if (b.amazon_url) a.href = cfg.amazonAssociatesTag && window.LumosBilling ? window.LumosBilling.amazonUrlWithTag(b.amazon_url, cfg.amazonAssociatesTag) : b.amazon_url;

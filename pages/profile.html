@@ -839,12 +839,14 @@
     function renderChildDelete(children) {
       const wrap = document.getElementById('childDeleteWrap');
       if (!wrap) return;
-      wrap.innerHTML = children.length ? '<p style="font-weight:600">Delete a child profile</p>' + children.map(c => `<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span>${c.nickname} (${c.year_level})</span><button class="btn-danger" onclick="deleteChild('${c.id}')">Delete child</button></div>`).join('') : '<p style="font-size:.85rem">No child profiles on this account yet.</p>';
+      wrap.innerHTML = children.length ? '<p style="font-weight:600">Delete a child profile</p>' + children.map(c => `<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><span>${String(c.nickname || '').replace(/[<>&"']/g, '')} (${String(c.year_level || '').replace(/[<>&"']/g, '')})</span><button class="btn-danger" onclick="deleteChild('${c.id}', '${String(c.nickname || '').replace(/'/g, '')}')">Delete child</button></div>`).join('') : '<p style="font-size:.85rem">No child profiles on this account yet.</p>';
     }
-    async function deleteChild(id) {
+    async function deleteChild(id, nickname) {
       if (!confirm('Delete this child profile and their practice history? This cannot be undone.')) return;
       const { error } = await sb.from('students').delete().eq('id', id).eq('parent_id', currentUser.id);
       if (error) { alert(error.message); return; }
+      try { await sb.from('parent_child').delete().eq('parent_id', currentUser.id).ilike('child_name', (nickname || '') + '%'); } catch(e) {}
+      try { await sb.from('parent_student_links').delete().eq('parent_id', currentUser.id).eq('status', 'pending'); } catch(e) {}
       downloadMyData();
     }
 
@@ -880,16 +882,17 @@
       ],
       pro: [
         'Everything in Free',
-        'Full question bank — 50,000+ questions',
+        'The full published question bank for your year and tests',
         'GATE and ASET preparation packs',
         'Detailed performance analytics',
         'Priority support',
       ],
     };
 
-    function renderPlan(user) {
-      const plan = (user.user_metadata?.plan || 'free').toLowerCase();
-      const isPaid = plan !== 'free';
+    async function renderPlan(user) {
+      let plan = 'free';
+      try { const { data } = await sb.from('profiles').select('plan').eq('user_id', user.id).maybeSingle(); if (data?.plan) plan = data.plan.toLowerCase(); } catch(e) {}
+      const isPaid = plan === 'paid';
       document.getElementById('planName').textContent = isPaid ? 'Pro' : 'Free';
       const features = PLAN_FEATURES[isPaid ? 'pro' : 'free'];
       document.getElementById('planFeatures').innerHTML = features.map(f => `
@@ -899,10 +902,7 @@
  </li>`).join('');
       document.getElementById('planUpgradeCta').style.display = isPaid ? 'none' : '';
       document.getElementById('planManage').style.display = isPaid ? '' : 'none';
-      if (isPaid && user.user_metadata?.plan_expiry) {
-        document.getElementById('planExpiry').textContent =
-          'Renews ' + new Date(user.user_metadata.plan_expiry).toLocaleDateString('en-AU', { dateStyle: 'long' });
-      }
+      document.getElementById('planExpiry').textContent = isPaid ? 'Paid plan. It renews until you cancel from this page.' : '';
     }
 
     // ── PREFERENCES ──

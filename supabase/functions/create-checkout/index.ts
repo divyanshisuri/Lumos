@@ -9,6 +9,7 @@ const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', {
 });
 
 Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, content-type' } });
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405 });
   const auth = req.headers.get('Authorization') || '';
   if (!auth.startsWith('Bearer ')) return new Response('Log in first', { status: 401 });
@@ -16,7 +17,13 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return new Response('Bad JSON', { status: 400 }); }
   const priceId = body.priceId || Deno.env.get('STRIPE_PRICE_ID') || '';
   if (!priceId) return new Response('No price configured', { status: 500 });
-  if (!body.userId) return new Response('Missing user', { status: 400 });
+  const tokenClient = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', {
+    global: { headers: { Authorization: auth } },
+  });
+  const { data: tokenUser } = await tokenClient.auth.getUser();
+  if (!tokenUser.user) return new Response('Log in first', { status: 401 });
+  if (body.userId && body.userId !== tokenUser.user.id) return new Response('User mismatch', { status: 403 });
+  body.userId = tokenUser.user.id;
   const userClient = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_ANON_KEY') ?? '', {
     global: { headers: { Authorization: auth } },
   });

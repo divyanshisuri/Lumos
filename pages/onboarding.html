@@ -464,7 +464,7 @@ function checkStep2s() {
 
 // ── Step 2p: Parent ──
 function addChild() {
-  form.children.push({ name:'', yearLevel:'', dob:'', subjects:new Set(), linkMode: false, linkedEmail:'' });
+  form.children.push({ name:'', yearLevel:'', subjects:new Set(), linkMode: false, linkedEmail:'' });
   renderChildCards(); checkStep2p();
 }
 
@@ -510,8 +510,7 @@ function renderChildCards() {
  </div>
  </div>
  <div class="onb-field" style="margin-bottom:12px">
- <label class="onb-label">Date of Birth * <span class="onb-optional">(must be under 18)</span></label>
- <input class="onb-input" id="cDob${i}" type="date" value="${ch.dob}" max="${maxChildDob()}" oninput="updateChild(${i},'dob',this.value)"/>
+ <p style="font-size:.8rem;color:var(--text-light)">We only need a nickname and year level for your child — no date of birth and no child email.</p>
  </div>
  <div class="onb-field">
  <label class="onb-label">Subjects</label>
@@ -556,7 +555,7 @@ function checkStep2p() {
   const childSectionOpen = document.getElementById('childSection')?.style.display !== 'none';
   const childrenOk = !childSectionOpen || form.children.length === 0 || form.children.every(c => {
     if (c.linkMode) return c.linkedEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.linkedEmail);
-    return c.name && c.yearLevel && validateChildDob(c.dob);
+    return c.name && c.yearLevel;
   });
   document.getElementById('nextBtn2p').disabled = !(nameOk && verifiedOk && childrenOk);
   document.getElementById('err2p').textContent = '';
@@ -594,7 +593,7 @@ function goToStep3Parent() {
       } else {
         if (!c.name) { document.getElementById('err2p').textContent = `Please enter a name for Child ${i+1}.`; return; }
         if (!c.yearLevel) { document.getElementById('err2p').textContent = `Please select a year level for ${c.name}.`; return; }
-        if (!validateChildDob(c.dob)) { document.getElementById('err2p').textContent = `${c.name}'s date of birth must show they are under 18.`; return; }
+        if (!c.name || !c.yearLevel) { document.getElementById('err2p').textContent = `Add a nickname and year level for Child ${i+1}.`; return; }
       }
     }
   }
@@ -726,7 +725,7 @@ async function saveAndGo(dest) {
             child_name:       ch.name,
             child_year_level: ch.yearLevel,
             child_subjects:   [...ch.subjects],
-            child_dob:        ch.dob || null,
+            child_dob:        null,
           }).then(() => {}).catch(e => console.warn('Child save error:', e.message));
         }
       }

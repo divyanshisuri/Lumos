@@ -624,14 +624,14 @@
  <div class="form-group">
  <label>I am a...</label>
  <select id="signupRole">
- <option value="student">Student </option>
+ <option value="student">Student (15 or over) </option>
  <option value="parent">Parent ‍‍</option>
  </select>
  </div>
  <div style="border:1.5px solid var(--border);border-radius:12px;padding:14px;font-size:.85rem;line-height:1.6;margin:12px 0">
 <strong>What Lumos collects, in plain English.</strong> We collect a parent or guardian's name and email, plus each child's nickname, year level, target tests, and practice answers, scores, streaks, and garden progress. We collect it so your child can practise and you can see progress. It is stored with Supabase (Sydney region for the live project where possible) and protected so a student sees only their own data and a parent only their children's. Book questions may be drafted with help from an AI provider (Anthropic Claude) by an admin — student names, emails, answers, and results are never sent to an AI service. You can download or delete your data, a child profile, or your whole account from the profile page at any time. Full details: <a href="/pages/privacy.html">Privacy Policy</a>.
 </div>
-<label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;line-height:1.5;margin:12px 0"><input type="checkbox" id="signupConsent" style="margin-top:3px"/> I am the parent or legal guardian of any child who will use this account, or I am signing up for myself. I agree to the <a href="/pages/terms.html">Terms</a> and <a href="/pages/privacy.html">Privacy Policy</a>.</label>
+<label style="display:flex;gap:8px;align-items:flex-start;font-size:.85rem;line-height:1.5;margin:12px 0"><input type="checkbox" id="signupConsent" style="margin-top:3px"/> I am the parent or legal guardian of any child who will use this account, or I am 15 or over and signing up for myself. Children under 15 need a parent or guardian to create the account. I agree to the <a href="/pages/terms.html">Terms</a> and <a href="/pages/privacy.html">Privacy Policy</a>.</label>
 <div class="error-msg" id="signupError"></div>
  <div class="success-msg" id="signupSuccess"></div>
  <button class="btn-auth" id="signupBtn" onclick="doSignup()">Create Account</button>

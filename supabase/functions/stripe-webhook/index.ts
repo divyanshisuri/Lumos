@@ -23,8 +23,10 @@ Deno.serve(async (req) => {
     Deno.env.get('SUPABASE_URL') ?? '',
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
   );
-  const paidTypes = ['checkout.session.completed', 'customer.subscription.updated'];
-  if (paidTypes.includes(event.type)) {
+  const obj0: any = event.data.object;
+  const isPaidEvent = event.type === 'checkout.session.completed'
+    || (event.type === 'customer.subscription.updated' && ['active', 'trialing'].includes(obj0.status));
+  if (isPaidEvent) {
     const obj: any = event.data.object;
     const userId = obj.metadata?.user_id;
     if (userId) {

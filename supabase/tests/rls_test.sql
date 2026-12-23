@@ -33,6 +33,12 @@ values
   ('22222222-2222-4222-8222-222222222222', :'parent_b', 'Child B', 'Year 5')
 on conflict (id) do nothing;
 
+insert into public.fun_facts (id, body, source_link, status)
+values
+  ('66666666-6666-4666-8666-666666666666', 'Published fact fixture', 'https://example.org/fact', 'published'),
+  ('77777777-7777-4777-8777-777777777777', 'Draft fact fixture', 'https://example.org/fact', 'draft')
+on conflict (id) do nothing;
+
 insert into public.questions (id, subject, year_level, question_text, status, source)
 values
   ('33333333-3333-4333-8333-333333333333', 'Reading', 'Year 5', 'Published fixture', 'published', 'book'),
@@ -71,6 +77,7 @@ select pg_temp.expect(
   'student cannot read another student answers');
 
 -- Student A reads own answers, and only published questions.
+select pg_temp.as_student(:'student_a', 'student');
 select pg_temp.expect(
   (select count(*) from public.answers where student_user_id = :'student_a') >= 1,
   'student reads own answers');
@@ -102,6 +109,19 @@ select pg_temp.expect(
   (select count(*) from public.students where id = '11111111-1111-4111-8111-111111111111') = 1,
   'parent reads own children');
 
+-- Admin reads everything and can write content.
+select pg_temp.as_student(:'admin_id', 'admin');
+select pg_temp.expect(
+  (select count(*) from public.questions where id = '44444444-4444-4444-8444-444444444444') = 1
+  and (select count(*) from public.answers where student_user_id = :'student_a') >= 1,
+  'admin reads drafts and student answers');
+do $$
+begin
+  insert into public.questions (subject, year_level, question_text, status, source)
+  values ('Reading', 'Year 5', 'Admin fixture', 'draft', 'book');
+  raise notice 'PASS: admin can write questions';
+end $$;
+
 -- Demo reads published content but writes nothing.
 select pg_temp.as_student(:'demo_id', 'demo');
 select pg_temp.expect(
@@ -127,10 +147,33 @@ select pg_temp.expect(
   and (select count(*) from public.questions where id = '44444444-4444-4444-8444-444444444444') = 0,
   'anon sees published questions only');
 select pg_temp.expect(
-  (select count(*) from public.answers) = 0
-  and (select count(*) from public.students) = 0
-  and (select count(*) from public.attempts) = 0,
-  'anon cannot read student data');
+  (select count(*) from public.fun_facts where id = '66666666-6666-4666-8666-666666666666') = 1
+  and (select count(*) from public.fun_facts where id = '77777777-7777-4777-8777-777777777777') = 0,
+  'anon sees published fun facts only');
+do $$
+begin
+  begin
+    perform count(*) from public.answers;
+    raise exception 'FAIL: anon read answers';
+  exception when insufficient_privilege then
+    raise notice 'PASS: anon cannot read answers';
+  end;
+  begin
+    perform count(*) from public.students;
+    raise exception 'FAIL: anon read students';
+  exception when insufficient_privilege then
+    raise notice 'PASS: anon cannot read students';
+  end;
+  begin
+    perform count(*) from public.books;
+    raise exception 'FAIL: anon read the books table directly';
+  exception when insufficient_privilege then
+    raise notice 'PASS: anon cannot read the books table directly';
+  end;
+end $$;
+select pg_temp.expect(
+  (select count(*) from public.books_public) >= 0,
+  'anon can read the safe books view');
 do $$
 begin
   begin

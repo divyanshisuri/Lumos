@@ -31,9 +31,13 @@ export async function hashUnlockCode(code) {
 export function amazonUrlWithTag(url, tag) {
   if (!url) return url;
   if (!tag) return url;
-  const u = new URL(url);
-  u.searchParams.set('tag', tag);
-  return u.toString();
+  try {
+    const u = new URL(url);
+    u.searchParams.set('tag', tag);
+    return u.toString();
+  } catch {
+    return url;
+  }
 }
 
 export function checkoutPayload({ priceId, userId, email }) {

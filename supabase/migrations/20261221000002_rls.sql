@@ -22,7 +22,7 @@ drop policy if exists students_parent_own on public.students;
 create policy students_parent_own on public.students
   for all
   using (parent_id = auth.uid() or public.is_admin())
-  with check ((parent_id = auth.uid() and public.app_role() = 'parent') or public.is_admin());
+  with check (parent_id = auth.uid() or public.is_admin());
 
 drop policy if exists books_read on public.books;
 create policy books_read on public.books

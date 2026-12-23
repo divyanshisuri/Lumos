@@ -663,7 +663,7 @@
       const bg={info:'#e4ede0',warning:'#fef3c7',success:'#dcfce7'};
       const col={info:'#2e4a27',warning:'#92400e',success:'#14532d'};
       el.style.background=bg[a.type]||bg.info;el.style.color=col[a.type]||col.info;
-      document.getElementById('annText').innerHTML='<strong>'+a.title+'</strong> — '+a.message;
+      document.getElementById('annText').textContent = a.title + ' — ' + a.message;
       el.style.display='flex';el.dataset.annId=a.id;break;
     }
   }catch(e){}
@@ -1104,31 +1104,28 @@ function dismissAnn(){const el=document.getElementById('annBanner');if(el.datase
  <h2>Simple, honest pricing</h2>
  <div class="pricing-grid">
  <div class="price-card">
- <div class="price-badge">Starter</div>
- <div class="price-amount">$149<span>/year</span></div>
+ <div class="price-badge">Free</div>
+ <div class="price-amount">$0</div>
  <ul>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>13 Practice Tests</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>365 Days Access</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Detailed Explanations</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>1 Free Vocabulary Book</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>2 Marked Writing Tests</li>
+ <li>20 practice questions a day</li>
+ <li>One mock per test</li>
+ <li>Knowledge Garden, XP and streaks</li>
  </ul>
- <a href="pages/plans.html" class="btn-tan">Get Started</a>
+ <a href="pages/plans.html" class="btn-tan">See plans</a>
  </div>
  <div class="price-card featured">
- <div class="price-badge">Most Popular</div>
- <div class="price-amount">$249<span>/year</span></div>
+ <div class="price-badge">Practice Plan</div>
+ <div class="price-amount">Price in AUD on the Plans page</div>
  <ul>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>15 Practice Tests</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>365 Days Access</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Unlimited Attempts</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>1 Free Vocabulary Book</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>2 Marked Writing Tests</li>
- <li><svg class="chk" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10 8 14 16 6"/></svg>Priority New Resources</li>
+ <li>No daily question limit</li>
+ <li>More mocks for every test</li>
+ <li>Bills in AUD including GST, renews until you cancel</li>
+ <li>Cancel online from your profile, access to the end of the paid period</li>
  </ul>
- <a href="pages/plans.html" class="btn-tan" style="background:var(--c-tan);color:#140b00;">Get Platinum</a>
+ <a href="pages/plans.html" class="btn-tan" style="background:var(--c-tan);color:#140b00;">See the Practice Plan</a>
  </div>
  </div>
+ <p style="margin-top:14px">Books are bought on Amazon and are never part of a Lumos plan payment.</p>
  </div>
 </section>
 
@@ -1192,7 +1189,7 @@ function dismissAnn(){const el=document.getElementById('annBanner');if(el.datase
  <div id="koLegend" style="display:flex;flex-direction:column;gap:7px;width:200px;"></div>
  <div style="width:200px;border-top:1px solid var(--c-border);padding-top:14px;margin-top:4px;">
  <div style="font-size:.59rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c-sage);margin-bottom:8px;">Personalised Feedback</div>
- <p style="font-size:.8rem;color:var(--c-light);line-height:1.75;margin:0 0 11px;">Every wrong answer explains the concept, not just the answer. Writing tasks are scored on all six NAPLAN criteria — results come back instantly.</p>
+ <p style="font-size:.8rem;color:var(--c-light);line-height:1.75;margin:0 0 11px;">Every wrong answer explains the concept, not just the answer. Writing tasks are given practice feedback against six writing criteria (not an official mark) — results come back instantly.</p>
  <a href="pages/practice.html" style="font-size:.77rem;font-weight:600;color:#4a6741;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;">Try a question →</a>
  </div>
  </div>

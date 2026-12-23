@@ -7,15 +7,26 @@ alter default privileges in schema public revoke all on sequences from anon, aut
 revoke all on all tables in schema public from anon, authenticated;
 revoke all on all sequences in schema public from anon, authenticated;
 
--- Anon may read only published-filtered content tables. RLS still applies.
+-- Anon may read only published-filtered content. The books table itself is
+-- never anon-readable: it holds unlock_code_hash, and the redeem RPC compares
+-- that hash directly, so exposing it would expose the code. Anon reads the
+-- books_public view instead, which has no hash column.
 grant select on public.questions to anon;
-grant select on public.books to anon;
 grant select on public.fun_facts to anon;
 
+create or replace view public.books_public with (security_invoker = true) as
+  select id, title, subject, years, tests, cover_url, amazon_url,
+    sample_pages, featured, preview_question_ids, asin
+  from public.books;
+
+grant select on public.books_public to anon, authenticated;
+
 -- Authenticated read access to shared reference and published content.
-grant select on public.questions, public.books, public.fun_facts,
-  public.exams, public.sections, public.skills, public.passages,
-  public.announcements to authenticated;
+-- Admin content writes also need table privileges; RLS still decides rows.
+grant select, insert, update, delete on public.questions, public.books,
+  public.fun_facts, public.exams, public.sections, public.skills,
+  public.passages to authenticated;
+grant select on public.announcements to authenticated;
 
 -- Authenticated own-data tables. RLS restricts rows to the owner or admin.
 grant select, insert, update, delete on public.students,
@@ -29,6 +40,7 @@ grant select on public.audit_log to authenticated;
 
 -- Unlock outcomes are readable by their owner. Attempts stay private.
 grant select on public.unlock_redemptions to authenticated;
+grant select on public.unlock_attempts, public.action_rate_limits to authenticated;
 
 do $$
 begin
