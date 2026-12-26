@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="../css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<meta name="description" content="Contact Lumos for help with books, accounts, practice and plans."/>
+<title>Contact — Lumos</title>
+</head>
+<body>
+<nav class="navbar">
+ <div class="nav-logo">Lumos</div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/about.html">About</a></li>
+ <li><a href="/pages/test-papers.html">Test Papers</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/plans.html">Pricing</a></li>
+ <li><a href="/pages/contact.html">Contact</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+</nav>
+<main style="max-width:760px;margin:0 auto;padding:56px 24px 80px;line-height:1.8">
+<h1 style="font-family:var(--font-serif);font-weight:400;color:var(--forest);font-size:2.4rem">Contact</h1>
+<p>The fastest way to reach us is email: <a href="mailto:[CONTACT EMAIL]">[CONTACT EMAIL]</a> [OWNER TO SET]. For book orders, delivery, and returns, Amazon handles everything after you buy — the order confirmation from Amazon has their support links.</p>
+<h2 style="font-family:var(--font-serif);font-weight:400;color:var(--forest)">Common questions</h2>
+<p><strong>Where is my unlock code?</strong> Inside the front of your printed book. Type it on the <a href="/pages/books.html">Books page</a> and that book's questions unlock on your account.</p>
+<p><strong>How do I cancel the Practice Plan?</strong> From your <a href="/pages/profile.html">profile page</a> — one button, and access continues to the end of the paid period.</p>
+<p><strong>How do I delete an account or a child?</strong> Also from your profile page, under Your data. Deleting cannot be undone.</p>
+<p><strong>Is Lumos an official test site?</strong> No. Lumos is independent practice; see the footer note on every page.</p>
+<form id="contactForm" style="margin-top:28px;display:grid;gap:12px" onsubmit="return sendContact(event)">
+<label>Your email <input required type="email" id="cEmail" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:10px"/></label>
+<label>Message <textarea required id="cMsg" rows="5" style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:10px"></textarea></label>
+<button class="btn-primary" type="submit" style="justify-self:start">Open in your email app</button>
+<div id="cNote" style="font-size:.88rem"></div>
+</form>
+<script>
+function sendContact(e){ e.preventDefault(); var to='[CONTACT EMAIL]'; var note=document.getElementById('cNote'); if(to.indexOf('@')<0){ note.textContent='Email is not set up yet — please use the contact email once the owner adds it here.'; return false; } window.location.href='mailto:'+to+'?subject=Lumos%20contact&body='+encodeURIComponent(document.getElementById('cMsg').value+'\n\nFrom: '+document.getElementById('cEmail').value); return false; }
+</script>
+</main>
+<p class="legal-disclaimer" style="font-size:.78rem;line-height:1.6;color:var(--text-light,#888);max-width:760px;margin:18px auto;padding:0 24px">Lumos is not affiliated with or endorsed by ACARA, the NSW Department of Education, ACER, or the WA Department of Education. NAPLAN is a registered trade mark of ACARA.</p>
+</body>
+</html>

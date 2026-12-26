@@ -287,10 +287,14 @@ body { background: var(--cream); }
  </div>
  <ul class="nav-links">
  <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/dashboard.html">Dashboard</a></li>
+ <li><a href="/pages/about.html">About</a></li>
+ <li><a href="/pages/test-papers.html">Test Papers</a></li>
  <li><a href="/pages/books.html">Books</a></li>
  <li><a href="/pages/practice.html">Practice</a></li>
  <li><a href="/pages/progress.html">My Progress</a></li>
- <li><a href="/pages/plans.html">Plans</a></li>
+ <li><a href="/pages/plans.html">Pricing</a></li>
+ <li><a href="/pages/contact.html">Contact</a></li>
  <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
  </ul>
  <span id="navXpBadge" style="font-size:.8rem;font-weight:700;color:var(--forest);background:rgba(47,61,32,0.08);padding:5px 12px;border-radius:50px;display:none;white-space:nowrap">0</span>
@@ -728,6 +732,7 @@ function checkStartReady() {
 }
 
 async function startPractice() {
+  sessionAttemptId = null;
   if (!selectedSubject || !selectedYear) return;
   if (currentPlan === 'free' && usageGet('questions') >= 20) { alert('You have used today\'s 20 free questions. Come back tomorrow, unlock a book, or move to the Practice Plan on the Plans page.'); return; }
   document.getElementById('selectionScreen').style.display  = 'none';
@@ -981,6 +986,7 @@ function getNextUnansweredIndex() {
 }
 
 function loadQuestion() {
+  questionStartedAt = Date.now();
   if (!allQuestions.length) {
     document.getElementById('qText').textContent = 'No questions available for this topic yet. Upload questions via the admin page or try another subject.';
     document.getElementById('optionsGrid').innerHTML = '';
@@ -1143,9 +1149,20 @@ async function submitAnswer() {
   }
 }
 
+let sessionAttemptId = null;
+let questionStartedAt = Date.now();
 async function recordAnswer(q, isCorrect, xpGained) {
   try {
     await window._supabase.from('user_progress').insert({ user_id:currentUser.id, question_id:q._isDb?q._id:null, answer_given:q.type==='text'?'text':('ABCD'[state.selectedOption]||''), is_correct:isCorrect, xp_earned:xpGained });
+  } catch(e) {}
+  try {
+    if (!sessionAttemptId) {
+      const { data } = await window._supabase.from('attempts').insert({ student_user_id: currentUser.id, mode: mockState ? 'mock' : 'practice' }).select('id').single();
+      sessionAttemptId = data?.id || null;
+    }
+    if (sessionAttemptId && q._isDb && q._id) {
+      await window._supabase.from('answers').insert({ attempt_id: sessionAttemptId, question_id: q._id, student_user_id: currentUser.id, answer_given: q.type==='text'?'text':('ABCD'[state.selectedOption]||''), is_correct: isCorrect, time_seconds: Math.max(0, Math.round((Date.now()-questionStartedAt)/1000)) });
+    }
   } catch(e) {}
   await upsertUserStats(isCorrect, xpGained, q._subject || state.subject);
 }

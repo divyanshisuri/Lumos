@@ -163,10 +163,14 @@
  </div>
  <ul class="nav-links">
  <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/dashboard.html">Dashboard</a></li>
+ <li><a href="/pages/about.html">About</a></li>
+ <li><a href="/pages/test-papers.html">Test Papers</a></li>
  <li><a href="/pages/books.html">Books</a></li>
  <li><a href="/pages/practice.html">Practice</a></li>
  <li><a href="/pages/progress.html">My Progress</a></li>
- <li><a href="/pages/plans.html">Plans</a></li>
+ <li><a href="/pages/plans.html">Pricing</a></li>
+ <li><a href="/pages/contact.html">Contact</a></li>
  <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
  </ul>
  <div class="hamburger" onclick="toggleMenu()">
@@ -213,7 +217,8 @@
  <li><span class="feat-check"></span>Full Knowledge Garden</li>
  <li><span class="feat-check"></span>Cancel anytime</li>
  </ul>
- <button class="plan-btn plan-btn-gold" onclick="startCheckout()">Subscribe with Stripe</button>
+ <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px"><button class="btn-secondary" id="billMonthly" onclick="setPlanPeriod('month')">Monthly</button><button class="btn-secondary" id="billYearly" onclick="setPlanPeriod('year')">Yearly</button></div>
+<button class="plan-btn plan-btn-gold" onclick="startCheckout()">Subscribe with Stripe</button>
  <div id="checkoutNote" style="font-size:.85rem;margin-top:10px"></div>
  </div>
  </div>
@@ -276,16 +281,25 @@
   if (note && !cfg.paidPlanPriceAud) note.textContent = 'Checkout is off because no AUD price is configured yet. Nothing can be charged.';
 })();
 
+let planPeriod = 'month';
+function setPlanPeriod(p){
+  planPeriod = p;
+  const cfg = window.LUMOS_CONFIG || {};
+  const priceEl = document.getElementById('paidPrice');
+  const price = p === 'year' ? cfg.paidPlanYearlyPriceAud : cfg.paidPlanPriceAud;
+  if (priceEl) priceEl.textContent = price ? ('$' + Number(price).toFixed(2) + ' AUD / ' + p + ', including GST') : 'Price not set yet — checkout stays off until the owner sets it in Stripe.';
+}
 async function startCheckout(){
   const note=document.getElementById('checkoutNote');
   const cfg=window.LUMOS_CONFIG||{};
-  if(!cfg.paidPlanPriceAud){ note.textContent='No AUD price is configured yet, so checkout stays off. Nothing was charged.'; return; }
+  if(planPeriod==='month' && !cfg.paidPlanPriceAud){ note.textContent='No monthly AUD price is configured yet, so checkout stays off. Nothing was charged.'; return; }
+  if(planPeriod==='year' && !cfg.paidPlanYearlyPriceAud){ note.textContent='No yearly AUD price is configured yet, so checkout stays off. Nothing was charged.'; return; }
   if(!cfg.stripeCheckoutEndpoint || !cfg.stripePriceId){ note.textContent='Checkout is not switched on yet. Add the Stripe test price and checkout endpoint in js/site-config.js and the matching edge function secrets, then this button will send you to Stripe.'; return; }
   if(!window._supabase){ note.textContent='Supabase is not connected, so checkout cannot start.'; return; }
   const {data}=await window._supabase.auth.getSession();
   if(!data.session){ window.location.href='login.html?tab=signup'; return; }
   note.textContent='Opening Stripe Checkout (test mode)…';
-  const res=await fetch(cfg.stripeCheckoutEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+data.session.access_token},body:JSON.stringify({priceId:cfg.stripePriceId,userId:data.session.user.id,email:data.session.user.email})});
+  const res=await fetch(cfg.stripeCheckoutEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+data.session.access_token},body:JSON.stringify({priceId:(planPeriod==='year'&&cfg.stripeYearlyPriceId)?cfg.stripeYearlyPriceId:cfg.stripePriceId,userId:data.session.user.id,email:data.session.user.email})});
   if(!res.ok){ note.textContent='Checkout could not start. Nothing was charged.'; return; }
   const out=await res.json();
   if(out.url) window.location.href=out.url; else note.textContent='Checkout could not start. Nothing was charged.';

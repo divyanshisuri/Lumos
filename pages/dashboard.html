@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml"/>
+<meta name="description" content="Your Lumos dashboard: overview, tests, results, reports, recommendations, subscription, books and settings."/>
+<title>Dashboard — Lumos</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+.dash-wrap { max-width: 1100px; margin: 0 auto; padding: 36px 24px 80px; display: grid; grid-template-columns: 230px 1fr; gap: 24px; }
+.dash-side { display: flex; flex-direction: column; gap: 8px; }
+.dash-side a { padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--border); color: var(--forest); text-decoration: none; font-weight: 600; background: var(--white); }
+.dash-side a.active { background: var(--forest); color: #fff; }
+.dash-cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap: 14px; }
+.dash-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 18px; background: var(--white); }
+.dash-card .big { font-family: var(--font-serif); font-size: 1.9rem; color: var(--forest); }
+@media(max-width:800px){ .dash-wrap{grid-template-columns:1fr} .dash-side{flex-direction:row;flex-wrap:wrap} }
+</style>
+</head>
+<body>
+<nav class="navbar">
+ <div class="nav-logo">Lumos</div>
+ <ul class="nav-links">
+ <li><a href="/index.html">Home</a></li>
+ <li><a href="/pages/dashboard.html">Dashboard</a></li>
+ <li><a href="/pages/about.html">About</a></li>
+ <li><a href="/pages/test-papers.html">Test Papers</a></li>
+ <li><a href="/pages/books.html">Books</a></li>
+ <li><a href="/pages/plans.html">Pricing</a></li>
+ <li><a href="/pages/contact.html">Contact</a></li>
+ <li id="navAuthBtn"><a href="/pages/login.html" class="btn-nav">Log In</a></li>
+ </ul>
+</nav>
+
+<div class="dash-wrap">
+ <aside class="dash-side">
+  <a href="/pages/dashboard.html" class="active">Overview</a>
+  <a href="/pages/practice.html">Take a Test</a>
+  <a href="/pages/progress.html">My Results</a>
+  <a href="/pages/progress.html">Analysis Reports</a>
+  <a href="/pages/dashboard.html#recommendations">Recommendations</a>
+  <a href="/pages/plans.html">My Subscription</a>
+  <a href="/pages/books.html">Purchased Books</a>
+  <a href="/pages/profile.html">Settings</a>
+ </aside>
+ <main>
+  <h1 style="font-family:var(--font-serif);font-weight:400;color:var(--forest);font-size:2.1rem" id="dashWelcome">Welcome</h1>
+  <p style="color:var(--text-light);line-height:1.7">Your home base: plan, latest results, weak topics, and the next test to take. Test papers adapt per skill — starting near the middle, stepping up after correct answers, and settling down after wrong ones while the report builds itself.</p>
+  <div class="dash-cards" style="margin-top:20px">
+   <div class="dash-card"><div class="big" id="dPlan">Free</div><div>Current plan</div><p style="font-size:.85rem"><a href="/pages/plans.html">See plans</a></p></div>
+   <div class="dash-card"><div class="big" id="dXp">0</div><div>Total XP</div></div>
+   <div class="dash-card"><div class="big" id="dStreak">0</div><div>Day streak</div></div>
+   <div class="dash-card"><div class="big" id="dAcc">—</div><div>Accuracy</div></div>
+   <div class="dash-card"><div class="big" id="dWeak">—</div><div>Weakest topic</div></div>
+   <div class="dash-card"><div class="big" id="dPlants">0</div><div>Plants grown</div></div>
+  </div>
+
+  <h2 style="font-family:var(--font-serif);font-weight:400;color:var(--forest);margin-top:34px">Latest results</h2>
+  <div id="dResults" style="line-height:1.8">Answer some practice questions and your latest scores, subjects and accuracy will appear here and in <a href="/pages/progress.html">My Results</a>.</div>
+
+  <h2 id="recommendations" style="font-family:var(--font-serif);font-weight:400;color:var(--forest);margin-top:34px">Recommendations</h2>
+  <div id="dRecs" style="line-height:1.8">Finish a practice session or a mock and Lumos will point at the exact topic and book chapter to do next.</div>
+  <p style="margin-top:14px"><a href="/pages/practice.html" class="btn-primary" style="text-decoration:none">Take a test</a> <a href="/pages/progress.html" class="btn-primary" style="text-decoration:none">Open reports</a></p>
+
+  <h2 style="font-family:var(--font-serif);font-weight:400;color:var(--forest);margin-top:34px">Purchased and unlocked books</h2>
+  <div id="dBooks" style="line-height:1.8">Books are bought on Amazon. When you unlock a book with the code inside it, it will be listed here. <a href="/pages/books.html">Browse books</a></div>
+ </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="/js/supabase.js"></script>
+<script type="module">
+import * as R from '/js/results.mjs';
+window.LumosResults = R;
+</script>
+<script>
+(async function(){
+  const saved = JSON.parse(localStorage.getItem('smartkart_data') || localStorage.getItem('lumos_data') || '{}');
+  if (saved.subjects) {
+    const entries = Object.entries(saved.subjects).sort((a,b)=>a[1]-b[1]);
+    if (entries.length) document.getElementById('dWeak').textContent = entries[0][0];
+  }
+  if (!window._supabase) return;
+  const { data } = await window._supabase.auth.getSession();
+  const user = data?.session?.user;
+  if (!user) return;
+  const name = user.user_metadata?.name || user.email?.split('@')[0] || 'there';
+  document.getElementById('dashWelcome').textContent = 'Welcome, ' + name.split(' ')[0];
+  try {
+    const { data: prof } = await window._supabase.from('profiles').select('plan').eq('user_id', user.id).maybeSingle();
+    if (prof?.plan) document.getElementById('dPlan').textContent = prof.plan === 'paid' ? 'Practice Plan' : 'Free';
+  } catch(e) {}
+  try {
+    const { data: stats } = await window._supabase.from('user_stats').select('*').eq('user_id', user.id).maybeSingle();
+    if (stats) {
+      document.getElementById('dXp').textContent = stats.total_xp || 0;
+      document.getElementById('dStreak').textContent = stats.day_streak || 0;
+      document.getElementById('dPlants').textContent = stats.plants_unlocked || 0;
+      if (stats.total_answers) document.getElementById('dAcc').textContent = Math.round((stats.correct_answers||0)/stats.total_answers*100) + '%';
+      const acc = stats.accuracy_by_subject || {};
+      const perSkill = {}; Object.entries(acc).forEach(([k,v])=>{ perSkill[k]=v; });
+      const weak = window.LumosResults.weakestSkills(perSkill, 3);
+      if (weak.length) {
+        document.getElementById('dWeak').textContent = weak[0].skill;
+        document.getElementById('dRecs').innerHTML = '<ol style="margin-left:18px">' + window.LumosResults.nextSteps(weak, weak.map(w=>({skill:w.skill,title:w.skill+' in the Lumos books'}))).map(s=>'<li>'+s+'</li>').join('') + '</ol>';
+        document.getElementById('dResults').innerHTML = 'Weakest topics right now: ' + weak.map(w=>w.skill).join(', ') + '. Full section scores, time per question and charts are in <a href="/pages/progress.html">Analysis Reports</a>.';
+      }
+    }
+  } catch(e) {}
+  try {
+    const { data: unlocked } = await window._supabase.from('unlock_redemptions').select('book_id, redeemed_at').eq('account_id', user.id);
+    if (unlocked && unlocked.length) {
+      document.getElementById('dBooks').textContent = 'You have unlocked ' + unlocked.length + ' book' + (unlocked.length>1?'s':'') + ' on this account. Open one from the Books page to keep practising from it.';
+    }
+  } catch(e) {}
+})();
+</script>
+<p class="legal-disclaimer" style="font-size:.78rem;line-height:1.6;color:var(--text-light,#888);max-width:760px;margin:18px auto;padding:0 24px">Lumos is not affiliated with or endorsed by ACARA, the NSW Department of Education, ACER, or the WA Department of Education. NAPLAN is a registered trade mark of ACARA.</p>
+</body>
+</html>
